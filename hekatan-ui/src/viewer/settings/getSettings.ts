@@ -296,7 +296,7 @@ export function getSettings(
       label: "  Aristas (delim.)",
     });
     verFolder.addBinding(settings.malla, "val", {
-      label: "  Malla de áreas",
+      label: "  Malla / bordes de elementos",
     });
     verFolder.addBinding(settings.faces, "val", {
       label: "  Caras (fill)",

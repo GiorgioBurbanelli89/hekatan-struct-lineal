@@ -1096,7 +1096,13 @@ function loadExample(ex: ExampleDef) {
     // Elementos SIEMPRE (1-oct-2026): antes, con > 1500 cáscaras se apagaba todo y desaparecían también las vigas y
     // columnas. La malla de las áreas es otra casilla («Malla de áreas», apagada): sin ella solo va el contorno.
     if (sR.elements?.val !== undefined)    sR.elements.val = true;
-    if (sR.malla?.val !== undefined)       sR.malla.val = false;
+    // Malla / bordes de elementos (30-nov-2026, Jorge con el 2-001: «la delimitación de la malla»): en un modelo
+    // CHICO de cáscaras se ven los bordes de cada elemento sobre el colormap, como SAP2000; en uno grande solo el
+    // contorno (la malla entera tapa el colormap). Los del catálogo SAP2000 siempre con la malla.
+    if (sR.malla?.val !== undefined) {
+      const nAreas = (states.elements.rawVal ?? []).filter((e: number[]) => e.length === 3 || e.length === 4).length;
+      sR.malla.val = !!ex.sap2000 || (nAreas > 0 && nAreas <= 400);
+    }
     if (sR.nodes?.val !== undefined)       sR.nodes.val = true;
     if (sR.elemColumns?.val !== undefined) sR.elemColumns.val = true;
     if (sR.elemBeams?.val !== undefined)   sR.elemBeams.val = true;
