@@ -451,7 +451,10 @@ export function elements(
         }
       }
       if (!verMalla && (e.length === 3 || e.length === 4)) {
-        const nrm = normalDe(e.map((i) => nodes[i]) as Node[]);
+        // la normal con la geometría SIN deformar: con la deformada encendida cada elemento se quiebra un poco y
+        // todas sus aristas pasaban por «cambio de plano» (Malla OFF dibujaba la malla entera; 2-001, 30-nov-2026)
+        const geo = nodosBase.length === nodes.length ? nodosBase : nodes;
+        const nrm = normalDe(e.map((i) => geo[i]) as Node[]);
         for (const edge of elementToEdges(e)) {
           const k = edge[0] < edge[1] ? `${edge[0]},${edge[1]}` : `${edge[1]},${edge[0]}`;
           const r = bordes.get(k);
@@ -473,7 +476,9 @@ export function elements(
     // (losa con muro, quiebre de 10° o más)
     for (const r of bordes.values()) {
       const n0 = r.normales[0];
-      const quiebre = r.normales.length === 1 || r.normales.some((n) => Math.abs(n[0] * n0[0] + n[1] * n0[1] + n[2] * n0[2]) < 0.985);
+      // quiebre de 20° o más (losa con muro, cumbrera); una cáscara curva malla a malla (hemisferio 8×8: 9° por
+      // elemento) es UNA superficie: con 10° salía la malla entera aunque la casilla estuviera apagada
+      const quiebre = r.normales.length === 1 || r.normales.some((n) => Math.abs(n[0] * n0[0] + n[1] * n0[1] + n[2] * n0[2]) < 0.94);
       if (!quiebre) continue;
       const a = nodes[r.a], b = nodes[r.b];
       if (!a || !b) continue;

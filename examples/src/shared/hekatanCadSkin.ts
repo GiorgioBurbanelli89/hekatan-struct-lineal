@@ -356,7 +356,7 @@ export function botonABarraDeArriba(btn: HTMLButtonElement, intentos = 40): void
  */
 /** ids de botones que otros paneles dejan flotando y que la piel sube a la barra de arriba. Un panel
  *  nuevo con un boton flotante: añadir aqui su id (o llamar el mismo a botonABarraDeArriba). */
-const FLOTANTES_A_LA_BARRA = ["hk-franjas-btn", "hk-dne-btn"];
+const FLOTANTES_A_LA_BARRA = ["hk-malla-btn", "hk-franjas-btn", "hk-dne-btn"];
 
 function vigilarSolapes(): void {
   const q = (sel: string) => document.querySelector<HTMLElement>(sel);

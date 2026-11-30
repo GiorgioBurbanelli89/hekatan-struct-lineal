@@ -287,6 +287,18 @@ let mallaUsuario: boolean | null = null;
   mallaUsuario = s.malla.val;
   try { (window as any).__hekatanPintarMalla?.(); } catch { /* sin panel */ }
 };
+// «▦ Malla ON/OFF» en la barra de arriba, al lado de «▦ Franjas» (la piel lo sube por su id: FLOTANTES_A_LA_BARRA),
+// siempre a la vista aunque el panel de parámetros esté plegado.
+{
+  const b = document.createElement("button");
+  b.id = "hk-malla-btn"; b.type = "button";
+  b.title = "Malla / bordes de elementos de las cáscaras (también sobre el colormap). OFF = solo el contorno.";
+  b.style.cssText = "position:fixed;top:60px;right:120px;z-index:950;padding:4px 10px;background:#1f3b5a;color:#fff;border:1px solid #4a7fb0;border-radius:4px;font:12px sans-serif;cursor:pointer";
+  const pintar = () => { let on = false; try { on = !!(window as any).__hekatanMallaOn?.(); } catch { /* visor aún no */ } b.textContent = `▦ Malla ${on ? "ON" : "OFF"}`; };
+  b.addEventListener("click", () => { (window as any).__hekatanToggleMalla?.(); pintar(); });
+  pintar(); setInterval(pintar, 700);
+  document.body.appendChild(b);
+}
 
 // Propagación de unidades al viewer de hekatan-ui: cualquier cambio en
 // forceUnit/dispUnit del workspace se refleja en el colormap legend y en
