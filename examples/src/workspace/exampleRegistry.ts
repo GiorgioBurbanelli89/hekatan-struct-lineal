@@ -157,6 +157,14 @@ export interface ExampleDef {
    * directamente "Benchmarks" desde la categoría y validar el solver.
    */
   benchmark?: boolean;
+  /**
+   * Código del problema del manual de verificación de SAP2000 24 que reproduce este ejemplo
+   * (Manuals\Verification\Analysis): "2-001", "1-019"… El selector arma con él el catálogo
+   * «✅ Verificación SAP2000» con las mismas familias y números del manual (1 Frames, 2 Shells,
+   * 3 Planes, 4 Asolids, 5 Solids, 6 Links, 7 Cables), y `?t=sap2000-2-001` abre el ejemplo.
+   * Solo se pone si es EL MISMO problema (geometría, datos y carga del PDF), no uno parecido.
+   */
+  sap2000?: string;
   /** carpetas del Tweakpane que arrancan ABIERTAS en este ejemplo (sus parámetros son lo que se viene a tocar) */
   expandedFolders?: string[];
   /**
@@ -347,7 +355,7 @@ import { edificioConLosa } from "../edificio-con-losa/edificioConLosa";
 import { edificioConMuros } from "../edificio-con-muros/edificioConMuros";
 import { plane } from "../plane/plane";
 import { deepBeamFea } from "../deep-beam-fea/deepBeamFea";
-import { macnealHarderPlacaRect, roarkYoungAnular, macnealHarderPatch } from "../benchmark-sap-verif-shell/sapVerifShell";
+import { macnealHarderPlacaRect, roarkYoungAnular, macnealHarderPatch, sap2007Hemisferio } from "../benchmark-sap-verif-shell/sapVerifShell";
 import { membranaCSI } from "../membrana-csi/membranaCSI";
 import { plateThin } from "../plate-thin/plateThin";
 import { plateWithBeams } from "../plate-with-beams/plateWithBeams";
@@ -579,6 +587,7 @@ export const examplesRegistry: ExampleDef[] = [
   macnealHarderPatch,
   macnealHarderPlacaRect,
   roarkYoungAnular,
+  sap2007Hemisferio,
 
   // ════════════════════════════════════════════════════════════════════
   // 🏁 BENCHMARKS — Validación cruzada Hekatan vs ETABS / OpenSees / analítico

@@ -44,6 +44,7 @@ conexion-diafragma-cft
 conexion-end-plate
 conexion-rbs
 csi-importer
+deep-beam-fea
 diagrid
 drilling-dof
 edif-acero
@@ -96,6 +97,8 @@ itw-test-4-hemisferio
 layered-shell
 losa-plana
 losa-rect
+macneal-harder-1985-patch-test
+macneal-harder-1985-placa-rectangular
 membrana
 membrana-csi
 mesa-torsion
@@ -128,11 +131,13 @@ plate-with-beams
 portico-2d
 puente
 puente-losa-vigas
+roark-young-1975-placa-anular
 safe-bench-losa-cimentacion
 safe-bench-viga-cimentacion
 safe-bench-zapata-combinada
 safe-bench-zapata-comparativa
 safe-bench-zapata-conectada
+sap2000-2-007-hemisferio
 shear-wall-q4
 shell-thick
 shell-thin

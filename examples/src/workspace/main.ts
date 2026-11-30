@@ -269,6 +269,10 @@ import {
 import "./cursorAux";
 import { convertirEtiqueta, pasoRedondo } from "./unidadEtiqueta";
 
+/** Catálogo del manual de verificación de SAP2000 24 (Manuals\Verification\Analysis): familias y numeración del manual. */
+const SAP_CAT = "✅ Verificación SAP2000";
+const SAP_FAMILIAS: Record<string, string> = { "1": "Frames", "2": "Shells", "3": "Planes", "4": "Asolids", "5": "Solids", "6": "Links", "7": "Cables" };
+
 // Propagación de unidades al viewer de hekatan-ui: cualquier cambio en
 // forceUnit/dispUnit del workspace se refleja en el colormap legend y en
 // el scaling de sus valores (kN/m² → tonf/m², mm → cm, etc.).
@@ -4774,6 +4778,17 @@ function buildParamsPane() {
   // dijeran. Cada raíz ("1️⃣ Frames") aparece como cabecera que muestra TODO lo
   // suyo, y debajo van sus hojas indentadas.
   const catOptions: Record<string, string> = { [ALL]: ALL };
+  // ── ✅ Catálogo «Verificación SAP2000» (30-nov-2026, Jorge: «catalogarlos como para reconocerlos igual
+  // que en SAP2000»). No es un cajón del árbol (cada ejemplo sigue en su tipo de elemento): sale del campo
+  // `sap2000` del ExampleDef, con las MISMAS familias y números del manual de verificación de SAP2000 24.
+  const nSap = examplesRegistry.filter((e) => e.sap2000).length;
+  if (nSap) {
+    catOptions[`${SAP_CAT}  (todos: ${nSap})`] = SAP_CAT;
+    for (const [f, nom] of Object.entries(SAP_FAMILIAS)) {
+      const k = examplesRegistry.filter((e) => e.sap2000?.startsWith(f + "-")).length;
+      if (k) catOptions[`       ▸ SAP2000 · ${f} ${nom}  (${k})`] = `${SAP_CAT} · ${f}`;
+    }
+  }
   const raicesPuestas = new Set<string>();
   for (const c of sortedCats) {
     const segments = c.split(" · ");
@@ -4801,7 +4816,11 @@ function buildParamsPane() {
   const nITW = examplesRegistry.filter((e) => e.category?.includes("🌀 Drilling ITW")).length;
   if (nITW) catOptions[`🌀 Drilling ITW (todos: ${nITW})`] = ALL_ITW;
 
-  const selectorObj = { category: currentExample.category, id: currentExample.id };
+  // abierto desde el catálogo SAP2000 (o por ?t=sap2000-2-001): el selector se queda en el catálogo
+  const selectorObj = {
+    category: (currentExample.sap2000 && (window as any).__catSap) ? (window as any).__catSap as string : currentExample.category,
+    id: currentExample.id,
+  };
 
   // Con un modelo cargado por URL, el selector Categoria/Ejemplo cambiaria el
   // modelo por otro: es lo ultimo que se quiere tener a mano. Va dentro de un
@@ -4810,6 +4829,10 @@ function buildParamsPane() {
     ? pane.addFolder({ title: "📂 Cambiar de ejemplo", expanded: false })
     : pane;
 
+  // 🔎 Buscar: «2-001», «hemisf», «scordelis»… filtra el desplegable Ejemplo entre TODOS los ejemplos
+  // (nombre, id, código SAP2000 y categoría) y abre el primero. Vacío = vuelve a la categoría.
+  const buscarObj = { q: "" };
+  const bBuscar = selHost.addBinding(buscarObj, "q", { label: "🔎 Buscar" });
   const catBinding = selHost.addBinding(selectorObj, "category", {
     label: "Categoría", options: catOptions,
   });
@@ -4833,8 +4856,15 @@ function buildParamsPane() {
     }
     return false;
   };
-  const buildExOptions = (cat: string) =>
-    Object.fromEntries(
+  const buildExOptions = (cat: string) => {
+    if (cat === SAP_CAT || cat.startsWith(SAP_CAT + " · ")) {
+      const fam = cat === SAP_CAT ? "" : cat.slice(SAP_CAT.length + 3) + "-";
+      return Object.fromEntries(examplesRegistry
+        .filter((e) => e.sap2000 && e.sap2000.startsWith(fam))
+        .sort((a, b) => (a.sap2000! < b.sap2000! ? -1 : a.sap2000! > b.sap2000! ? 1 : a.name.localeCompare(b.name)))
+        .map((e) => [`${etiquetaTipo(e)} ${e.name}`, e.id]));
+    }
+    return Object.fromEntries(
       examplesRegistry
         .filter((e) => {
           if (cat === ALL) return true;
@@ -4849,6 +4879,7 @@ function buildParamsPane() {
         // saber cuál se iba a ejecutar solo.
         .map((e) => [`${etiquetaTipo(e)} ${e.benchmark ? "🏁 " : ""}${e.name}`, e.id])
     );
+  };
 
   let exBinding = selHost.addBinding(selectorObj, "id", {
     label: "Ejemplo", options: buildExOptions(selectorObj.category),
@@ -4859,7 +4890,34 @@ function buildParamsPane() {
     if (nextEx) setTimeout(() => loadExample(nextEx), 0);
   });
 
+  const rehacerEjemplos = (newOptions: Record<string, string>) => {
+    const newIds = Object.values(newOptions);
+    if (newIds.length === 0) return;
+    if (!newIds.includes(selectorObj.id)) selectorObj.id = newIds[0] as string;
+    try { exBinding.dispose(); } catch {}
+    exBinding = selHost.addBinding(selectorObj, "id", { label: "Ejemplo", options: newOptions, index: 3 });
+    exBinding.on("change", (ev) => {
+      const nextEx = examplesRegistry.find((x) => x.id === ev.value);
+      if (nextEx) setTimeout(() => loadExample(nextEx), 0);
+    });
+    const newEx = examplesRegistry.find((x) => x.id === selectorObj.id);
+    if (newEx && newEx.id !== currentExample?.id) setTimeout(() => loadExample(newEx), 0);
+  };
+  bBuscar.on("change", (ev) => {
+    const q = String(ev.value ?? "").trim().toLowerCase();
+    if (!q) { rehacerEjemplos(buildExOptions(selectorObj.category)); return; }
+    const hits = examplesRegistry.filter((x) =>
+      `${x.sap2000 ? "sap2000 " + x.sap2000 + " " : ""}${x.name} ${x.id} ${x.category}`.toLowerCase().includes(q));
+    // primero los del catálogo SAP2000 por código, después el resto en su orden
+    hits.sort((a, b) => (a.sap2000 ? 0 : 1) - (b.sap2000 ? 0 : 1) || (a.sap2000 ?? "").localeCompare(b.sap2000 ?? ""));
+    if (!hits.length) { bBuscar.label = "🔎 sin resultados"; return; }
+    bBuscar.label = `🔎 Buscar (${hits.length})`;
+    (window as any).__catSap = hits[0].sap2000 ? SAP_CAT : undefined;
+    rehacerEjemplos(Object.fromEntries(hits.map((x) => [`${etiquetaTipo(x)} ${x.name}`, x.id])));
+  });
+
   catBinding.on("change", (e) => {
+    (window as any).__catSap = (e.value === SAP_CAT || String(e.value).startsWith(SAP_CAT + " · ")) ? e.value : undefined;
     // Reconstruir el dropdown "Ejemplo" cuando cambia la categoría.
     const newOptions = buildExOptions(e.value);
     const newIds = Object.values(newOptions);
@@ -4871,7 +4929,7 @@ function buildParamsPane() {
     // que termine el constructor del pane).
     try { exBinding.dispose(); } catch {}
     exBinding = selHost.addBinding(selectorObj, "id", {
-      label: "Ejemplo", options: newOptions, index: 2,  // colocar justo después de Categoría
+      label: "Ejemplo", options: newOptions, index: 3,  // justo después de Buscar y Categoría
     });
     exBinding.on("change", (ev) => {
       const nextEx = examplesRegistry.find((x) => x.id === ev.value);
@@ -9929,8 +9987,12 @@ if (urlT === "zapata-aislada") {
 if (!urlT) {
   showMenu();
 } else {
+  const sapCod = /^(?:sap(?:2000)?-?)?([1-7]-\d{3})$/i.exec(urlT ?? "")?.[1];
+  const sapEx = !examplesRegistry.some((e) => e.id === urlT) && sapCod
+    ? examplesRegistry.find((e) => e.sap2000 === sapCod) : undefined;
+  if (sapEx) (window as any).__catSap = SAP_CAT;
   const initialEx =
-    examplesRegistry.find((e) => e.id === urlT) ||
+    examplesRegistry.find((e) => e.id === urlT) || sapEx ||
     examplesRegistry.find((e) => e.id === "new-blank") ||
     examplesRegistry[0];
 if (initialEx) {
