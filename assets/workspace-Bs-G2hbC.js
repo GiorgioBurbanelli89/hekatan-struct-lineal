@@ -95632,7 +95632,7 @@ body.hk-cad .tp-mllv_i, body.hk-cad .tp-txtv_i, body.hk-cad textarea{
         h && S > 0 && h.style.setProperty("top", S + 4 + "px", "important"), n = l + "|" + c + "|" + S + "|" + window.innerWidth;
       }
     };
-    new MutationObserver(() => o()).observe(document.body, {
+    (() => { const __op = {
       attributes: true,
       attributeFilter: [
         "style",
@@ -95640,7 +95640,7 @@ body.hk-cad .tp-mllv_i, body.hk-cad .tp-txtv_i, body.hk-cad textarea{
       ],
       subtree: true,
       childList: true
-    }), window.addEventListener("resize", o), setInterval(o, 800), o();
+    }; const __ob = new MutationObserver(() => { __ob.disconnect(); try { o(); } finally { __ob.observe(document.body, __op); } }); __ob.observe(document.body, __op); })(), window.addEventListener("resize", o), setInterval(o, 800), o();
   }
   function rk(e = "sin titulo") {
     var _a3;
