@@ -286,6 +286,9 @@ let mallaUsuario: boolean | null = null;
   s.malla.val = v ?? !s.malla.val;
   mallaUsuario = s.malla.val;
   try { (window as any).__hekatanPintarMalla?.(); } catch { /* sin panel */ }
+  // el visor pinta A DEMANDA: sin esto la malla cambiaba en la escena pero la pantalla seguía igual hasta mover el ratón
+  const ctx = (viewerElm as any)?.__ctx;
+  [0, 60, 250].forEach((ms) => setTimeout(() => { try { ctx?.render?.(); } catch { /* sin visor */ } }, ms));
 };
 // «▦ Malla ON/OFF» en la barra de arriba, al lado de «▦ Franjas» (la piel lo sube por su id: FLOTANTES_A_LA_BARRA),
 // siempre a la vista aunque el panel de parámetros esté plegado.

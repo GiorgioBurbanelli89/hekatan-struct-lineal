@@ -592,6 +592,8 @@ export function getViewer({
     // `van.derive` es la lista de ajustes que disparan un render, y un ajuste
     // nuevo que no esté aquí es invisible por mucho que su objeto funcione.
     settings.extruded?.val;
+    // la MALLA / bordes de elementos (30-nov-2026): faltaba aquí y la casilla cambiaba la escena sin repintarla
+    (settings as any).malla?.val;
 
     setTimeout(viewerRender); // setTimeout to ensure render is called after all updates are done in that event tick
   });
