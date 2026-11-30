@@ -467,6 +467,11 @@ lista 57.8) y el signo era el de la curvatura del solver, **al revés que CSI**.
   0.5–0.9 % en fuerzas y 0.5 % en uy, y se atribuyó a «lo que SAP y ETABS difieren». Re-exportados
   el 8-sep: SAP2000 = ETABS = Hekatan a 0.0000 % (flexión y membrana) en las 4 plantillas con losa.
 - Test `node tests/run.mjs fuerzas-cascara` (dual M y F, losa plana M; joints y nudo, 0.001 %).
+- **Hover y colormap = SAP2000 (30-nov-2026)**: dentro del Q4 SAP2000 NO interpola bilineal: 4 TRIÁNGULOS por el
+  centro (centro = media de los 4 joints, lineal en cada uno). Medido con su tooltip (78 lecturas, None y At All Joints):
+  ≤ 0.027 % con 4 triángulos, 3.95 % con bilineal. `hover.ts` (pesos λᵢ + λc/4, 6 decimales) y `pintarPorEsquinas` lo
+  usan; Settings «⊞ Stress Averaging» (None / At All Joints / Over Objects and Groups) y «Show Continuous Contours»
+  (solo pintado; el hover no cambia, como en SAP). `cli/shots/sap_hover/comparacion.md`, `cli/_struct_hover_puntos.mjs`.
 - **`automesh <tam>`** en el `.heks` (8-sep-2026, apagado por defecto): parte los paños Q4 en celdas
   ≤ tam por interpolación bilineal, como el `AUTOMESHOPTIONS … FLOORMESHMAXSIZE 1250` de ETABS.
   Medido contra el modelo de análisis de ETABS (losa 5×5 como un paño): misma malla (25 nudos,

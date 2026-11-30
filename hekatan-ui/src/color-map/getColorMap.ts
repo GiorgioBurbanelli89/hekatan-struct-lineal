@@ -101,6 +101,10 @@ export const colorMapScope: State<string> = van.state("auto");
 export const shellAveraging: State<string> = van.state("todos");
 /** Valores por esquina (elemento → [v por nudo del elemento], ya escalados), o null = pintar por nudo. */
 export const colorMapEsquinas: State<Map<number, number[]> | null> = van.state(null);
+/** «Show Continuous Contours (Enhanced Graphics)» de SAP2000: con las paletas CSI de 15 bandas, el color
+ *  se MEZCLA entre bandas en vez de saltar (SAP mezcla el RGB de una banda con la siguiente). Solo cambia el
+ *  pintado: el número del hover es el mismo (medido en SAP2000 24, 30-nov-2026). */
+export const contornosContinuos: State<boolean> = van.state(false);
 
 /** Lookup en la palette ACTIVA. Las paletas CSI (safe/etabs/sap2000) son de 15 BANDAS
  *  DISCRETAS (sin interpolar, como el "Fill" de SAFE/ETABS/SAP2000: cada valor cae en UNA
@@ -112,6 +116,10 @@ function sap2000Color(t: number): [number, number, number] {
   const pal = PALETTES[palName] ?? CSI_CONTOUR_15_STOPS;
   if (isDiscreteCsiPalette(palName)) {
     const n = pal.length;
+    if (contornosContinuos.val) {   // continuo: lineal entre los CENTROS de banda
+      const f = Math.max(0, Math.min(n - 1, t * n - 0.5)), i0 = Math.floor(f), i1 = Math.min(n - 1, i0 + 1), w = f - i0;
+      return [0, 1, 2].map((c) => pal[i0][c + 1] + (pal[i1][c + 1] - pal[i0][c + 1]) * w) as [number, number, number];
+    }
     const idx = Math.min(n - 1, Math.floor(t * n));
     const [, r, g, b] = pal[idx];
     return [r, g, b];
@@ -144,7 +152,7 @@ function buildSap2000Texture(): THREE.DataTexture {
   // Paletas CSI (safe/etabs/sap2000): filtro NEAREST → bordes de banda NÍTIDOS, sin
   // mezclar un texel del sample 256 con el vecino (como el "Fill" real de SAFE/ETABS/
   // SAP2000, no un degradado). Las continuas siguen con LinearFilter.
-  const nearest = isDiscreteCsiPalette(colorMapPalette.val);
+  const nearest = isDiscreteCsiPalette(colorMapPalette.val) && !contornosContinuos.val;
   tex.minFilter = nearest ? THREE.NearestFilter : THREE.LinearFilter;
   tex.magFilter = nearest ? THREE.NearestFilter : THREE.LinearFilter;
   tex.wrapS = THREE.ClampToEdgeWrapping;
@@ -274,6 +282,7 @@ export function getColorMap(
   // Reconstruir la textura del colormap cuando el usuario cambia la paleta en Settings.
   van.derive(() => {
     void colorMapPalette.val;  // dependencia
+    void contornosContinuos.val;
     const old = material.uniforms.cmap.value as THREE.DataTexture;
     material.uniforms.cmap.value = buildSap2000Texture();
     old?.dispose?.();
@@ -393,27 +402,26 @@ export function getColorMap(
       for (const k of [a, b, c]) { const p = N[e[k]] ?? [0, 0, 0]; pos.push(p[0], p[1], p[2]); vals.push(v[k] ?? v[0]); }
       faceToElem.push(ei); faceLocal.push(loc);
     };
-    // Q4: la superficie BILINEAL de los 4 valores, como la dibuja SAP2000 (lineal entre los joints a lo largo de
-    // cada dirección). Con 2 triángulos el color era lineal por triángulo y la diagonal se notaba: se subdivide.
-    const SUB = elements.val.length > 4000 ? 3 : elements.val.length > 1500 ? 4 : 6;   // tope de triángulos en modelos grandes
+    // Q4: 4 TRIÁNGULOS por el centro (centroide de los 4 nudos) con el valor del centro = media de las 4 esquinas y
+    // color lineal en cada uno: es lo que dibuja SAP2000 y lo que da su hover (medido el 30-nov-2026 en SAP2000 24,
+    // `cli/shots/sap_hover/comparacion.md`: 78 lecturas, ≤ 0.002 con esta regla y hasta 3.9 % con la bilineal que se
+    // usaba aquí desde el 17-oct). Con 2 triángulos la diagonal salía torcida; con 4 la «X» es simétrica, como en CSI.
     elements.val.forEach((e, ei) => {
       const v = esq.get(ei); if (!v || (e.length !== 3 && e.length !== 4)) return;
       if (e.length === 3) { tri(e, v, 0, 1, 2, ei, 0); return; }
       const X = e.map((k) => N[k] ?? [0, 0, 0]);
-      const at = (a: number, b: number) => {
-        const w = [(1 - a) * (1 - b), (1 + a) * (1 - b), (1 + a) * (1 + b), (1 - a) * (1 + b)].map((q) => q / 4);
-        return { p: [0, 1, 2].map((c) => w.reduce((s, q, i) => s + q * X[i][c], 0)), v: w.reduce((s, q, i) => s + q * (v[i] ?? v[0]), 0) };
-      };
-      for (let i = 0; i < SUB; i++) for (let j = 0; j < SUB; j++) {
-        const a0 = -1 + 2 * i / SUB, a1 = -1 + 2 * (i + 1) / SUB, b0 = -1 + 2 * j / SUB, b1 = -1 + 2 * (j + 1) / SUB;
-        const q = [at(a0, b0), at(a1, b0), at(a1, b1), at(a0, b1)];
-        for (const [x, y, z] of [[0, 1, 2], [0, 2, 3]]) { for (const k of [x, y, z]) { pos.push(...q[k].p); vals.push(q[k].v); } faceToElem.push(ei); faceLocal.push(-1); }
+      const c = [0, 1, 2].map((d) => (X[0][d] + X[1][d] + X[2][d] + X[3][d]) / 4);
+      const vv = [0, 1, 2, 3].map((i) => v[i] ?? v[0]), vc = (vv[0] + vv[1] + vv[2] + vv[3]) / 4;
+      for (let k = 0; k < 4; k++) {
+        const k2 = (k + 1) % 4;
+        pos.push(...X[k], ...X[k2], ...c); vals.push(vv[k], vv[k2], vc);
+        faceToElem.push(ei); faceLocal.push(-1);
       }
     });
     colorMap.geometry.setIndex(null);
     colorMap.geometry.setAttribute("position", new THREE.Float32BufferAttribute(pos, 3));
     colorMap.userData.faceToElem = faceToElem;
-    colorMap.userData.faceLocal = undefined;     // subdividido: los triángulos ya no son [0,1,2]/[0,2,3] del Q4
+    colorMap.userData.faceLocal = undefined;     // 4 triángulos por Q4: ya no son [0,1,2]/[0,2,3] del Q4
     const ok = vals.filter((x) => Number.isFinite(x));
     const rng = fixedColorMapRange.val;
     let [vMin, vMax] = rng ? [Math.min(rng[0], rng[1]), Math.max(rng[0], rng[1])] : robustRange(ok);

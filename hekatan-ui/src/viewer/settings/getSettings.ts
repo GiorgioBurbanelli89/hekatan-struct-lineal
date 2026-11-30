@@ -2,7 +2,7 @@ import { hoverPrefs } from "../hoverPrefs";
 import van, { State } from "vanjs-core";
 import { Pane } from "tweakpane";
 import { Mesh } from "hekatan-fem";
-import { colorMapPalette, colorMapScope, shellAveraging } from "../../color-map/getColorMap";
+import { colorMapPalette, colorMapScope, shellAveraging, contornosContinuos } from "../../color-map/getColorMap";
 
 import "./styles.css";
 
@@ -475,10 +475,12 @@ export function getSettings(
       fh.addBinding(hoverPrefs.todos, "val", { label: "todos los esfuerzos (no solo el elegido)" });
     }
     // «Stress Averaging» de SAP2000/ETABS: en la unión muro–losa promediar mezcla planos distintos.
+    // Mismos nombres que el diálogo «Display Shell Stresses» de SAP2000 (F9): Stress Averaging y Show Continuous Contours
     outputs.addBinding(shellAveraging, "val", {
-      options: { "en todos los nudos (CSI)": "todos", "por plano (muro / losa)": "objeto", "ninguno (sin promediar)": "ninguno" },
-      label: "⊞ Promediado",
+      options: { "None (sin promediar)": "ninguno", "At All Joints (en todos los nudos)": "todos", "Over Objects and Groups (por plano)": "objeto" },
+      label: "⊞ Stress Averaging",
     });
+    outputs.addBinding(contornosContinuos, "val", { label: "Show Continuous Contours" });
 
     // Solid results (elementos H8 sólidos: columna+viga, cubos, etc.)
     // Unidades se muestran en el LEGEND del colorbar (kN/m² para σ/τ/vM, m para u).

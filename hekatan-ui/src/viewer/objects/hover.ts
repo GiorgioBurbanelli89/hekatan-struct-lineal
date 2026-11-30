@@ -481,9 +481,10 @@ export function setupHover(ctx: HoverContext): THREE.Group {
         el.forEach((nd: number, k: number) => { const pp = projectNode(nd); if (!pp) return; const dd = Math.hypot(pp.x - mx, pp.y - my); if (dd < dJ) { dJ = dd; kJ = k; } });
         // PUNTO DEL CURSOR dentro de la cara (1-oct-2026, Jorge: «en SAP2000 el valor cambia al mover el cursor dentro de
         // la cara»). CSI calcula los esfuerzos SOLO en los 4 joints y entre ellos los supone LINEALES (manual de SAP2000,
-        // «Shell Element Internal Forces», figura (c)): v(ξ,η) = Σ Nᵢ(ξ,η)·vᵢ con las funciones bilineales del Q4.
+        // «Shell Element Internal Forces», figura (c)). (ξ,η) bilineal solo sirve para ubicar el punto: el VALOR va por
+        // 4 triángulos, ver Wq abajo (medido en SAP2000 24 el 30-nov-2026; la bilineal que había aquí no es la de CSI).
         // El rayo del cursor se corta con el plano del elemento (geometría dibujada) y (ξ,η) sale por Newton.
-        let Nq: number[] | null = null, xiQ = 0, etaQ = 0;
+        let Nq: number[] | null = null, Wq: number[] | null = null, ptQ: number[] | null = null, xiQ = 0, etaQ = 0;
         if (el.length === 4) {
           const Pq = el.map((k: number) => nodePos(k));
           if (Pq.every(Boolean)) {
@@ -510,6 +511,30 @@ export function setupHover(ctx: HoverContext): THREE.Group {
               }
               xiQ = Math.max(-1, Math.min(1, a)); etaQ = Math.max(-1, Math.min(1, b));
               Nq = [(1 - xiQ) * (1 - etaQ), (1 + xiQ) * (1 - etaQ), (1 + xiQ) * (1 + etaQ), (1 - xiQ) * (1 + etaQ)].map((v) => v / 4);
+              // REGLA DE SAP2000 (medida 30-nov-2026, cli/shots/sap_hover/): el hover NO es bilineal. CSI parte el Q4 en
+              // 4 TRIÁNGULOS por el centro (centroide de los 4 nudos), el valor del centro = media de los 4 joints y es
+              // LINEAL en cada triángulo. 13 puntos × M11/M22/M12 × None/At All Joints: 4 triángulos ≤ 0.002 (el redondeo
+              // de la coordenada del cursor); bilineal hasta 0.29 (3.9 % del máximo). Pesos por esquina: λᵢ + λc/4.
+              const X0 = (ctx.mesh?.nodes?.rawVal ?? []) as number[][];
+              if (el.every((k: number) => X0[k])) ptQ = [0, 1, 2].map((c) => Nq!.reduce((s2, w, i) => s2 + w * X0[el[i]][c], 0));
+              // los triángulos, en la geometría ORIGINAL (la dibujada puede ir deformada y el plano inclinado)
+              let Lw = L, qx = tx, qy = ty;
+              if (ptQ) {
+                const Q = el.map((k: number) => new THREE.Vector3(X0[k][0], X0[k][1], X0[k][2]));
+                const co = Q.reduce((a2, q) => a2.add(q), new THREE.Vector3()).multiplyScalar(0.25);
+                const no = Q[2].clone().sub(Q[0]).cross(Q[3].clone().sub(Q[1])).normalize();
+                const v1 = Q[1].clone().sub(Q[0]).normalize(), v2 = no.clone().cross(v1).normalize();
+                Lw = Q.map((q) => [q.clone().sub(co).dot(v1), q.clone().sub(co).dot(v2)]);
+                const pq = new THREE.Vector3(ptQ[0], ptQ[1], ptQ[2]).sub(co); qx = pq.dot(v1); qy = pq.dot(v2);
+              }
+              Wq = [0, 0, 0, 0];
+              for (let k = 0; k < 4; k++) {
+                const k2 = (k + 1) % 4, ax = Lw[k][0], ay = Lw[k][1], bx = Lw[k2][0], by = Lw[k2][1];
+                const den = ax * by - ay * bx; if (Math.abs(den) < 1e-14) continue;
+                const la = (qx * by - qy * bx) / den, lb = (ax * qy - ay * qx) / den, lc = 1 - la - lb;   // centro en (0,0)
+                if (la >= -1e-9 && lb >= -1e-9 && lc >= -1e-9) { Wq = [lc / 4, lc / 4, lc / 4, lc / 4]; Wq[k] += la; Wq[k2] += lb; break; }
+              }
+              if (Wq.every((w) => w === 0)) Wq = Nq;   // fuera de la cara (borde): la bilineal recortada
             }
           }
         }
@@ -526,13 +551,33 @@ export function setupHover(ctx: HoverContext): THREE.Group {
           ["pressure",   "p",   sF, units.stressUnit],
         ];
         const lines: string[] = [];
+        // «Over Objects and Groups» (objeto): la media en cada nudo SOLO entre los elementos del mismo plano que el del
+        // cursor (antes el hover daba aquí los joints sin promediar, distinto del colormap)
+        const EL0 = (ctx.mesh?.elements?.rawVal ?? []) as number[][], NX = (ctx.mesh?.nodes?.rawVal ?? []) as number[][];
+        const plano = (e: number[]): string => {
+          const p = e.map((i) => NX[i]); if (p.length < 3 || p.some((q) => !q)) return "x";
+          const u = [0, 1, 2].map((c) => p[1][c] - p[0][c]), v = [0, 1, 2].map((c) => p[2][c] - p[0][c]);
+          let n = [u[1] * v[2] - u[2] * v[1], u[2] * v[0] - u[0] * v[2], u[0] * v[1] - u[1] * v[0]];
+          const Ln = Math.hypot(n[0], n[1], n[2]) || 1; n = n.map((x) => x / Ln);
+          const k = n.findIndex((x) => Math.abs(x) > 1e-6); if (k >= 0 && n[k] < 0) n = n.map((x) => -x);
+          return n.map((x) => x.toFixed(3)).join(",") + "|" + (n[0] * p[0][0] + n[1] * p[0][1] + n[2] * p[0][2]).toFixed(3);
+        };
+        const porPlano = (mJ: Map<number, number[]>): number[] | null => {
+          const e0 = EL0[bestElem]; if (!e0) return null; const g0 = plano(e0);
+          const s = e0.map(() => 0), c = e0.map(() => 0);
+          EL0.forEach((e, ei) => { const vj = mJ.get(ei); if (!vj || !e.some((n) => e0.includes(n)) || plano(e) !== g0) return;
+            e.forEach((n, i) => { const k = e0.indexOf(n); if (k >= 0 && Number.isFinite(vj[i])) { s[k] += vj[i]; c[k]++; } }); });
+          return s.map((x, k) => (c[k] ? x / c[k] : NaN));
+        };
         const enPunto = (key: string): number | null => {
           const mJ = modoP !== "todos" ? ao?.[key + "joint"] : null;
           const m = (mJ instanceof Map && mJ.has(bestElem)) ? mJ : ao?.[key];
           if (!(m instanceof Map)) return null;
-          const v = m.get(bestElem); if (v == null) return null;
+          let v = m.get(bestElem); if (v == null) return null;
+          if (modoP === "objeto" && m === mJ && Array.isArray(v)) v = porPlano(mJ) ?? v;
+          const W = Wq ?? Nq;   // 4 triángulos por el centro (SAP2000); bilineal solo si no hay cara
           const x = typeof v === "number" ? v : Array.isArray(v)
-            ? (Nq && v.length === 4 ? Nq.reduce((s2, w, i) => s2 + w * (v[i] ?? 0), 0) : (v[kJ] ?? v[0])) : null;
+            ? (W && v.length === 4 ? W.reduce((s2: number, w: number, i: number) => s2 + w * (v[i] ?? 0), 0) : (v[kJ] ?? v[0])) : null;
           return x != null && Number.isFinite(x) ? x : null;
         };
         // SOLO el resultado elegido en «Resultados de cáscara» (Jorge, 1-oct-2026: «debería mostrar solo los resultados
@@ -559,20 +604,20 @@ export function setupHover(ctx: HoverContext): THREE.Group {
         const dCampos: Record<string, [string, number]> = { displacementX: ["Ux", 0], displacementY: ["Uy", 1], displacementZ: ["Uz", 2] };
         for (const [key, label, fct, unit] of fields) {
           if (!pedido(key)) continue;
-          const x = enPunto(key); if (x != null) lines.push(`${label} = ${fmt(x * fct, 3)} ${unit}`);
+          const x = enPunto(key); if (x != null) lines.push(`${label} = ${fmt(x * fct, 6)} ${unit}`);   // 6 decimales, como el de SAP2000
         }
         for (const [key, [label, f, fct, unit]] of Object.entries(derivados)) {
           if (!pedido(key)) continue;
-          const x = f(); if (x != null) lines.push(`${label} = ${fmt(x * fct, 3)} ${unit}`);
+          const x = f(); if (x != null) lines.push(`${label} = ${fmt(x * fct, 6)} ${unit}`);
         }
         for (const [key, [label, c]] of Object.entries(dCampos)) {
           if (!pedido(key)) continue;
           const x = desp(c); if (x != null) lines.push(`${label} = ${fmt(x * dF, 3)} ${units.dispUnit}`);
         }
-        const modoTxt = modoP === "todos" ? "promediado" : modoP === "objeto" ? "promediado por plano" : "sin promediar";
+        const modoTxt = modoP === "todos" ? "At All Joints (promediado)" : modoP === "objeto" ? "Over Objects and Groups (por plano)" : "None (sin promediar)";
         if (lines.length) lines.unshift(Nq
-          ? `en el punto del cursor (ξ ${xiQ.toFixed(2)}, η ${etaQ.toFixed(2)}) · ${modoTxt}
-(lineal entre los 4 nudos, como SAP2000; nudo más cercano: ${el[kJ]})`
+          ? `punto ${ptQ ? `(${ptQ.map((c) => c.toFixed(4)).join(", ")})` : `(ξ ${xiQ.toFixed(2)}, η ${etaQ.toFixed(2)})`} · ${modoTxt}
+(4 triángulos por el centro, como SAP2000; nudo más cercano: ${el[kJ]})`
           : `en el nudo ${el[kJ]} · ${modoTxt}`);
         // EJES LOCALES del elemento, la regla de CSI (Area Local Axes, ángulo 0) — la misma de computeQ4ShellStresses
         // en hekatan-fem/src/analyze.ts: eje 3 = normal; horizontal → eje 1 = +X; si no, eje 1 = Z × n (horizontal).

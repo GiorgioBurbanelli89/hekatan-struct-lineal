@@ -1,0 +1,82 @@
+# Placa 4x4 m simplemente apoyada, malla 4x4 Shell-Thin (DKE), q = -10 kN/m2. kN, m
+# Hover SAP2000 vs Hekatan Struct: promediado vs sin promediar (30-nov-2026)
+comportamiento sap2000
+node 1 0 0 0
+node 2 1 0 0
+node 3 2 0 0
+node 4 3 0 0
+node 5 4 0 0
+node 6 0 1 0
+node 7 1 1 0
+node 8 2 1 0
+node 9 3 1 0
+node 10 4 1 0
+node 11 0 2 0
+node 12 1 2 0
+node 13 2 2 0
+node 14 3 2 0
+node 15 4 2 0
+node 16 0 3 0
+node 17 1 3 0
+node 18 2 3 0
+node 19 3 3 0
+node 20 4 3 0
+node 21 0 4 0
+node 22 1 4 0
+node 23 2 4 0
+node 24 3 4 0
+node 25 4 4 0
+shell 1 1 2 7 6 0.2 25000000 0 0
+shell 2 2 3 8 7 0.2 25000000 0 0
+shell 3 3 4 9 8 0.2 25000000 0 0
+shell 4 4 5 10 9 0.2 25000000 0 0
+shell 5 6 7 12 11 0.2 25000000 0 0
+shell 6 7 8 13 12 0.2 25000000 0 0
+shell 7 8 9 14 13 0.2 25000000 0 0
+shell 8 9 10 15 14 0.2 25000000 0 0
+shell 9 11 12 17 16 0.2 25000000 0 0
+shell 10 12 13 18 17 0.2 25000000 0 0
+shell 11 13 14 19 18 0.2 25000000 0 0
+shell 12 14 15 20 19 0.2 25000000 0 0
+shell 13 16 17 22 21 0.2 25000000 0 0
+shell 14 17 18 23 22 0.2 25000000 0 0
+shell 15 18 19 24 23 0.2 25000000 0 0
+shell 16 19 20 25 24 0.2 25000000 0 0
+shelltype 1-16 thin
+shellnu 1-16 0.2
+areaload 1 -10
+areaload 2 -10
+areaload 3 -10
+areaload 4 -10
+areaload 5 -10
+areaload 6 -10
+areaload 7 -10
+areaload 8 -10
+areaload 9 -10
+areaload 10 -10
+areaload 11 -10
+areaload 12 -10
+areaload 13 -10
+areaload 14 -10
+areaload 15 -10
+areaload 16 -10
+support 1 0 0 1 0 0 0
+support 2 0 0 1 0 0 0
+support 3 0 0 1 0 0 0
+support 4 0 0 1 0 0 0
+support 5 0 0 1 0 0 0
+support 6 0 0 1 0 0 0
+support 10 0 0 1 0 0 0
+support 11 0 0 1 0 0 0
+support 15 0 0 1 0 0 0
+support 16 0 0 1 0 0 0
+support 20 0 0 1 0 0 0
+support 21 0 0 1 0 0 0
+support 22 0 0 1 0 0 0
+support 23 0 0 1 0 0 0
+support 24 0 0 1 0 0 0
+support 25 0 0 1 0 0 0
+support 1 1 1 1 0 0 1
+support 5 0 1 1 0 0 1
+vista bendingXX
+solve

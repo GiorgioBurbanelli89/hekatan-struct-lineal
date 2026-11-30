@@ -32,7 +32,7 @@ import { iniciarDiagrama2D } from "./diagram2d";
 import "./styles.css";
 import { getLegend } from "../color-map/getLegend";
 import { unidades as unidadesVista, M_POR, KPA_POR } from "../unidades";
-import { colorMapScope, robustRange, setCampoEsDesplazamiento, shellAveraging, colorMapEsquinas } from "../color-map/getColorMap";
+import { colorMapScope, robustRange, setCampoEsDesplazamiento, shellAveraging, colorMapEsquinas, contornosContinuos } from "../color-map/getColorMap";
 import { getTheme, onThemeChange, ThemeColors } from "../theme";
 
 export interface ViewerContext3D {
@@ -1526,6 +1526,7 @@ function getColorMapValues(mesh: Mesh, settings: Settings): State<number[]> {
     }
     colorMapEsquinas.val = esquinas;
     (window as any).__hekatanPromediado = shellAveraging;
+    (window as any).__hekatanContinuos = contornosContinuos;
 
     // ── Rango por familia (Settings → "Rango colormap") ──
     // Solo si el ejemplo no fija su propio rango. Clasifica cada Q4 por su plano (los 4 nudos con la
