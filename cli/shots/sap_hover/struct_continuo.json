@@ -1,0 +1,59 @@
+{
+ "errs": [],
+ "res": [
+  {
+   "modo": "ninguno",
+   "campo": "bendingXX",
+   "x": 1.496,
+   "y": 1.512,
+   "px": [
+    562.8260869565217,
+    544.5652173912646
+   ],
+   "punto": [
+    1.496,
+    1.512
+   ],
+   "M11": null,
+   "M22": null,
+   "M12": null,
+   "txt": "Shell 5\nnodos: [6, 7, 12, 11]\n──── results ────\npunto (1.4960, 1.5120, 0.0000) · None (sin promediar)\n(4 triángulos por el centro, como SAP2000; nudo más cercano: 11)\nM11 = 0.597827 tonf·m/m\nejes: 1→+X 2→+Y 3→+Z\n(11: cara ⟂ eje 1 · 22: cara ⟂ eje 2)"
+  },
+  {
+   "modo": "todos",
+   "campo": "bendingXX",
+   "x": 1.496,
+   "y": 1.512,
+   "px": [
+    562.8260869565217,
+    544.5652173912646
+   ],
+   "punto": [
+    1.496,
+    1.512
+   ],
+   "M11": null,
+   "M22": null,
+   "M12": null,
+   "txt": "Shell 5\nnodos: [6, 7, 12, 11]\n──── results ────\npunto (1.4960, 1.5120, 0.0000) · At All Joints (promediado)\n(4 triángulos por el centro, como SAP2000; nudo más cercano: 11)\nM11 = 0.600138 tonf·m/m\nejes: 1→+X 2→+Y 3→+Z\n(11: cara ⟂ eje 1 · 22: cara ⟂ eje 2)"
+  },
+  {
+   "modo": "objeto",
+   "campo": "bendingXX",
+   "x": 1.496,
+   "y": 1.512,
+   "px": [
+    562.8260869565217,
+    544.5652173912646
+   ],
+   "punto": [
+    1.496,
+    1.512
+   ],
+   "M11": null,
+   "M22": null,
+   "M12": null,
+   "txt": "Shell 5\nnodos: [6, 7, 12, 11]\n──── results ────\npunto (1.4960, 1.5120, 0.0000) · Over Objects and Groups (por plano)\n(4 triángulos por el centro, como SAP2000; nudo más cercano: 11)\nM11 = 0.600138 tonf·m/m\nejes: 1→+X 2→+Y 3→+Z\n(11: cara ⟂ eje 1 · 22: cara ⟂ eje 2)"
+  }
+ ]
+}
