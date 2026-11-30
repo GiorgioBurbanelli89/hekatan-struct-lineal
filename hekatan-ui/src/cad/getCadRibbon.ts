@@ -888,6 +888,7 @@ export function addCadRibbon(host: HTMLElement, hooks: RibbonHooks): HTMLElement
   mkConm("SNAP", "F9", "Engancha a los cruces de la rejilla", () => W2.__hekatanSnapEnabled === true, () => W2.__hekatanToggleSnap?.());
   mkConm("ORTO", "F8", "Solo horizontales y verticales", () => !!W2.__hekatanOrthoMode, () => W2.__hekatanToggleOrtho?.());
   mkConm("OSNAP", "F3", "Referencias a objetos: extremo, medio, nudo, intersección…", () => W2.__hekatanOsnapOn !== false, () => W2.__hekatanToggleOsnap?.());
+  mkConm("MALLA", "▦", "Malla / bordes de elementos de las cáscaras, también sobre el colormap", () => !!W2.__hekatanMallaOn?.(), () => W2.__hekatanToggleMalla?.());
   setInterval(pintarConm, 600); setTimeout(pintarConm, 300);
   const rotV = document.createElement("div");
   rotV.textContent = "Vista · plano de trabajo · precisión";

@@ -273,6 +273,21 @@ import { convertirEtiqueta, pasoRedondo } from "./unidadEtiqueta";
 const SAP_CAT = "✅ Verificación SAP2000";
 const SAP_FAMILIAS: Record<string, string> = { "1": "Frames", "2": "Shells", "3": "Planes", "4": "Asolids", "5": "Solids", "6": "Links", "7": "Cables" };
 
+/**
+ * MALLA / bordes de elementos (30-nov-2026, Jorge: «Uno decide si se visualiza la malla o no»). Al cargar un ejemplo
+ * arranca encendida en los chicos (catálogo SAP2000 o ≤ 400 áreas) y apagada en los grandes; en cuanto el usuario la
+ * cambia (botón «▦ Malla» del panel o de la cinta) manda SU elección en todos los ejemplos siguientes.
+ */
+let mallaUsuario: boolean | null = null;
+(window as any).__hekatanMallaOn = () => !!(viewerElm as any)?.__settings?.malla?.val;
+(window as any).__hekatanToggleMalla = (v?: boolean) => {
+  const s = (viewerElm as any)?.__settings;
+  if (!s?.malla) return;
+  s.malla.val = v ?? !s.malla.val;
+  mallaUsuario = s.malla.val;
+  try { (window as any).__hekatanPintarMalla?.(); } catch { /* sin panel */ }
+};
+
 // Propagación de unidades al viewer de hekatan-ui: cualquier cambio en
 // forceUnit/dispUnit del workspace se refleja en el colormap legend y en
 // el scaling de sus valores (kN/m² → tonf/m², mm → cm, etc.).
@@ -1101,7 +1116,8 @@ function loadExample(ex: ExampleDef) {
     // contorno (la malla entera tapa el colormap). Los del catálogo SAP2000 siempre con la malla.
     if (sR.malla?.val !== undefined) {
       const nAreas = (states.elements.rawVal ?? []).filter((e: number[]) => e.length === 3 || e.length === 4).length;
-      sR.malla.val = !!ex.sap2000 || (nAreas > 0 && nAreas <= 400);
+      sR.malla.val = mallaUsuario ?? (!!ex.sap2000 || (nAreas > 0 && nAreas <= 400));
+      try { (window as any).__hekatanPintarMalla?.(); } catch { /* sin panel */ }
     }
     if (sR.nodes?.val !== undefined)       sR.nodes.val = true;
     if (sR.elemColumns?.val !== undefined) sR.elemColumns.val = true;
@@ -4895,6 +4911,12 @@ function buildParamsPane() {
     // ── BUGFIX: defer loadExample a next tick (ver comentario abajo) ──
     if (nextEx) setTimeout(() => loadExample(nextEx), 0);
   });
+  // ▦ Malla / bordes de elementos: a la vista, no escondido en Settings › Ver (Jorge: «uno decide»)
+  const tituloMalla = () => `▦ Malla de elementos: ${(window as any).__hekatanMallaOn?.() ? "ON" : "OFF"}`;
+  const bMalla = pane.addButton({ title: tituloMalla() });
+  bMalla.element.id = "hk-btn-malla";
+  bMalla.on("click", () => { (window as any).__hekatanToggleMalla?.(); bMalla.title = tituloMalla(); });
+  (window as any).__hekatanPintarMalla = () => { try { bMalla.title = tituloMalla(); } catch { /* panel rehecho */ } };
 
   const rehacerEjemplos = (newOptions: Record<string, string>) => {
     const newIds = Object.values(newOptions);
