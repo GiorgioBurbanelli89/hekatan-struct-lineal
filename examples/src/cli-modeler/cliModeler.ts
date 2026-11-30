@@ -237,6 +237,8 @@ interface ParsedModel {
    *  deja la malla congelada. `cells` son los IDs de shell que lo implementan. */
   areaObjs: Array<{ id: number; pts: number[]; cells: number[] }>;
   supports: Map<number, [boolean, boolean, boolean, boolean, boolean, boolean]>;
+  /** `grounddisp`: desplazamiento impuesto en los GDL restringidos (Ground Displacement de SAP2000) */
+  groundDisp: Map<number, [number, number, number, number, number, number]>;
   loads: Map<number, [number, number, number, number, number, number]>;
   /** Carga uniformemente repartida sobre una BARRA, kN/m, en ejes GLOBALES.
    *  Es el `SetLoadDistributed` de ETABS. Hasta ahora solo habia carga nodal,
@@ -378,6 +380,7 @@ export function parseCliCommands(text: string): ParsedModel {
     frameReleases: new Map(),
     areaObjs: [],
     supports: new Map(),
+    groundDisp: new Map(),
     loads: new Map(),
     frameLoads: new Map(),
     loadsPat: new Map(),
@@ -1158,6 +1161,17 @@ export function parseCliCommands(text: string): ParsedModel {
           m.supports.set(nodeId, parseSupportSpec(spec));
           break;
         }
+        // grounddisp nodeID ux uy uz rx ry rz — desplazamiento IMPUESTO (el «Ground Displacement» de SAP2000,
+        // JOINT LOADS - GROUND DISPLACEMENT). Solo actúa en los GDL que `support` restringe, como SAP2000.
+        // Giros mano derecha: rx = +dw/dy, ry = -dw/dx. Se resuelve en hekatan-fem/deformCpp.ts (30-nov-2026).
+        case "grounddisp":
+        case "dispimp": {
+          const nodeId = parseInt(tokens[1], 10);
+          const v = [2, 3, 4, 5, 6, 7].map((k) => parseFloat(tokens[k] ?? "0") || 0) as [number, number, number, number, number, number];
+          if (!isFinite(nodeId)) { m.errors.push("grounddisp: uso grounddisp <nudo> ux uy uz rx ry rz"); break; }
+          m.groundDisp.set(nodeId, v);
+          break;
+        }
         case "load":
         case "l": {
           const nodeId = parseInt(tokens[1], 10);
@@ -1339,7 +1353,7 @@ export function parseCliCommands(text: string): ParsedModel {
         case "reset":
         case "clear":
           m.nodes.clear(); m.frames.length = 0; m.shells.length = 0; m.solids.length = 0;
-          m.supports.clear(); m.loads.clear(); m.frameLoads.clear();
+          m.supports.clear(); m.groundDisp.clear(); m.loads.clear(); m.frameLoads.clear();
           m.springs.length = 0; m.masses.clear(); m.diaphragms.clear();
           break;
         default:
@@ -2144,6 +2158,15 @@ export const cliModeler: ExampleDef = {
       const idx = idToIdx.get(id);
       if (idx !== undefined) supports.set(idx, sp);
     }
+    const groundDisplacements = new Map<number, [number,number,number,number,number,number]>();
+    for (const [id, gdv] of m.groundDisp.entries()) {
+      const idx = idToIdx.get(id);
+      if (idx === undefined) { m.errors.push(`grounddisp ${id}: el nudo no existe`); continue; }
+      const sp = supports.get(idx);
+      if (!sp || gdv.some((v, k) => v !== 0 && !sp[k]))
+        m.errors.push(`grounddisp ${id}: hay valores en GDL sin restringir (support); se ignoran, como SAP2000`);
+      groundDisplacements.set(idx, [...gdv] as any);
+    }
     const loads = new Map<number, [number,number,number,number,number,number]>();
     for (const [id, ld] of m.loads.entries()) {
       const idx = idToIdx.get(id);
@@ -2533,7 +2556,7 @@ export const cliModeler: ExampleDef = {
     // para que ETABS y SAP2000 tengan los mismos casos que Struct (16-oct-2026).
     const patronesFinales: Record<string, Map<number, number[]>> = { Dead: new Map([...loads].map(([k, v]) => [k, [...v]])) };
     for (const [p, mp] of loadsOtros) patronesFinales[p] = new Map([...mp].map(([k, v]) => [k, [...v]]));
-    states.nodeInputs.val = { supports, loads, masses, diaphragms, cargasPorPatron, patronesFinales, deadSinPeso,
+    states.nodeInputs.val = { supports, groundDisplacements, loads, masses, diaphragms, cargasPorPatron, patronesFinales, deadSinPeso,
                               springs: springsList } as any;
     if ((states as any).springs) (states as any).springs.val = springsList;
     // Modificadores por elemento, indexados como los shells en `elements`

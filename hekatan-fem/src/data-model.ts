@@ -36,6 +36,12 @@ export type NodeInputs = {
   >;
   loads?: Map<number, [number, number, number, number, number, number]>;
   /**
+   * Desplazamiento IMPUESTO en los GDL restringidos de un nudo: el «Ground Displacement» de
+   * SAP2000 (JOINT LOADS - GROUND DISPLACEMENT). [ux uy uz rx ry rz]; solo actúa en los GDL que
+   * `supports` fija (en un GDL libre se ignora, como SAP2000). Ver deformCpp.ts.
+   */
+  groundDisplacements?: Map<number, [number, number, number, number, number, number]>;
+  /**
    * Masa concentrada en el nudo, en toneladas. La que NO sale del peso propio
    * de los elementos.
    *

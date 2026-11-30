@@ -14,7 +14,80 @@ import { releasesA12 } from "./utils/releasesA12";
 // @ts-ignore, load wasm
 const mod = await createModule();
 
+/**
+ * DESPLAZAMIENTOS IMPUESTOS (el «Ground Displacement» de SAP2000, 30-nov-2026).
+ * `nodeInputs.groundDisplacements` = valor por GDL; solo actúa donde `supports` restringe (como SAP2000:
+ * en un GDL libre se ignora). Los GDL restringidos con valor 0 siguen eliminados (apoyo exacto). Los de
+ * valor ≠ 0 salen del apoyo y se imponen con un muelle k + una fuerza k·t, CORRIGIENDO t hasta que
+ * u = δ: t ← t + (δ − u). Cada vuelta reduce el error por S/(S+k) (S = rigidez condensada del GDL), así
+ * que no depende de acertar con k — solo cuántas vueltas. Converge a 1e-13 relativo (lo mide aquí mismo).
+ * Reacción en el GDL impuesto = k·(t − u), la fuerza que hace el apoyo. Sin el WASM tocado.
+ */
 export function deformCpp(
+  nodes: Node[],
+  elements: Element[],
+  nodeInputs: NodeInputs,
+  elementInputs: ElementInputs,
+  springs?: Array<{ node: number; dof: number; k: number }>
+): DeformOutputs {
+  const gd = (nodeInputs as any)?.groundDisplacements as Map<number, number[]> | undefined;
+  if (!gd || gd.size === 0 || nodes.length === 0) return deformCppBase(nodes, elements, nodeInputs, elementInputs, springs);
+  const supports = new Map(nodeInputs.supports ?? []);
+  const presc: Array<{ n: number; d: number; v: number }> = [];
+  for (const [n, v] of gd) {
+    const s = supports.get(n); if (!s) continue;
+    const s2 = [...s] as typeof s;
+    for (let d = 0; d < 6; d++) if (s[d] && Math.abs(v[d] ?? 0) > 0) { presc.push({ n, d, v: v[d] }); s2[d] = false; }
+    supports.set(n, s2);
+  }
+  if (!presc.length) return deformCppBase(nodes, elements, nodeInputs, elementInputs, springs);
+  // escala del muelle: rigidez axial/membrana mayor del modelo (E·t o E·A); en giros × L² del modelo
+  let kT = 0;
+  elements.forEach((_, i) => {
+    const E = elementInputs.elasticities?.get(i) ?? 0;
+    const a = elementInputs.thicknesses?.get(i) ?? elementInputs.areas?.get(i) ?? 0;
+    kT = Math.max(kT, E * a);
+  });
+  if (!(kT > 0)) kT = 1;
+  let L2 = 0;
+  for (let k = 0; k < 3; k++) { const xs = nodes.map((p) => p[k]); L2 += (Math.max(...xs) - Math.min(...xs)) ** 2; }
+  const kDe = (d: number) => (d < 3 ? kT : kT * (L2 || 1));
+  const t = presc.map((p) => p.v);
+  const vmax = Math.max(...presc.map((p) => Math.abs(p.v)));
+  let out: DeformOutputs | undefined;
+  let err = Infinity, it = 0;
+  for (; it < 60; it++) {
+    const loads = new Map<number, [number, number, number, number, number, number]>();
+    for (const [n, f] of nodeInputs.loads ?? []) loads.set(n, [...f] as any);
+    presc.forEach((p, j) => {
+      const f = loads.get(p.n) ?? [0, 0, 0, 0, 0, 0];
+      f[p.d] += kDe(p.d) * t[j]; loads.set(p.n, f);
+    });
+    const sp = [...(springs ?? []), ...presc.map((p) => ({ node: p.n, dof: p.d, k: kDe(p.d) }))];
+    out = deformCppBase(nodes, elements, { ...nodeInputs, supports, loads } as NodeInputs, elementInputs, sp);
+    err = 0;
+    presc.forEach((p, j) => {
+      const u = out!.deformations.get(p.n)?.[p.d] ?? 0;
+      err = Math.max(err, Math.abs(p.v - u));
+      t[j] += p.v - u;
+    });
+    if (err <= 1e-13 * vmax) break;
+  }
+  // el GDL impuesto vale EXACTAMENTE δ (lo que queda es < 1e-13·δ) y su reacción es la fuerza del muelle
+  presc.forEach((p, j) => {
+    const u = out!.deformations.get(p.n)!;
+    const tPrev = t[j] - (p.v - u[p.d]);   // el t con el que se resolvió la última vuelta
+    const R = kDe(p.d) * (tPrev - u[p.d]);
+    u[p.d] = p.v;
+    const r = (out!.reactions.get(p.n) ?? [0, 0, 0, 0, 0, 0]) as number[];
+    r[p.d] = R; out!.reactions.set(p.n, r as any);
+  });
+  if (err > 1e-9 * vmax) console.warn(`[deform] desplazamientos impuestos: no convergió (error ${err.toExponential(2)} tras ${it} vueltas)`);
+  (out as any).groundDispIter = { vueltas: it + 1, error: err };
+  return out!;
+}
+
+function deformCppBase(
   nodes: Node[],
   elements: Element[],
   nodeInputs: NodeInputs,

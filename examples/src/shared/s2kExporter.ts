@@ -719,6 +719,20 @@ export function exportS2k(input: S2kExportInput): string {
     }
   }
 
+  // ── JOINT LOADS - GROUND DISPLACEMENT (30-nov-2026) ──
+  // `grounddisp` del .heks (nodeInputs.groundDisplacements): el desplazamiento impuesto de SAP2000 sobre los GDL
+  // restringidos. Formato de la tabla leído de un .$2k que escribe SAP2000 24 (galpon-bodega-electoral/_esp_t_*.$2k).
+  // Sin esta tabla el patch test 2-001 llegaba a SAP2000 con los apoyos a cero: todo nulo, sin error.
+  const desplazamientosImpuestos = (pat: string) => {
+    const gd = (nodeInputs as any).groundDisplacements as Map<number, number[]> | undefined;
+    const filas: string[] = [];
+    for (const [idx, v] of [...(gd ?? new Map())].sort((a, b) => a[0] - b[0])) {
+      if (!v.some((x: number) => Math.abs(x) > 0)) continue;
+      filas.push(`   Joint=${idx + 1}   LoadPat=${pat}   CoordSys=GLOBAL   U1=${fmt(v[0])}   U2=${fmt(v[1])}   U3=${fmt(v[2])}   R1=${fmt(v[3])}   R2=${fmt(v[4])}   R3=${fmt(v[5])}`);
+    }
+    if (filas.length) { push(`TABLE:  "JOINT LOADS - GROUND DISPLACEMENT"`); filas.forEach(push); blank(); }
+  };
+
   // ── CARGAS ──
   // `patrones: true` (heks_a_csi.mjs patrones=1, 18-sep-2026): TODOS los patrones del .heks por separado
   // (Dead, DNE, Live...), cada uno su caso, sus combinaciones, y el PESO PROPIO lo calcula SAP2000
@@ -746,6 +760,7 @@ export function exportS2k(input: S2kExportInput): string {
       filasJ.push(`   Joint=${idx + 1}   LoadPat=${p}   CoordSys=GLOBAL   F1=${fmt(f[0])}   F2=${fmt(f[1])}   F3=${fmt(f[2])}   M1=${fmt(f[3])}   M2=${fmt(f[4])}   M3=${fmt(f[5])}`);
     }
     if (filasJ.length) { push(`TABLE:  "JOINT LOADS - FORCE"`); filasJ.forEach(push); blank(); }
+    desplazamientosImpuestos(pats.find((p) => /^dead$/i.test(p)) ?? pats[0] ?? "Dead");
     const filasF: string[] = [];
     for (const p of pats) for (const [idx, w] of flPP[p] ?? new Map()) {
       const el = elements[idx]; if (!el || el.length !== 2) continue;
@@ -823,6 +838,7 @@ export function exportS2k(input: S2kExportInput): string {
       }
       blank();
     }
+    desplazamientosImpuestos("DEAD");
   
     // ── FRAME LOADS - DISTRIBUTED ──
     // Sin esta tabla el .s2k salia SIN CARGA en cuanto el modelo cargaba por
