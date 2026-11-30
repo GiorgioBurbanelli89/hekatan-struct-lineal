@@ -408,8 +408,16 @@ function vigilarSolapes(): void {
       ultimo = L + "|" + R + "|" + b + "|" + window.innerWidth;
     }
   };
-  const obs = new MutationObserver(() => ajustar());
-  obs.observe(document.body, { attributes: true, attributeFilter: ["style", "class"], subtree: true, childList: true });
+  // 30-nov-2026 (APK Struct en Android: pantalla BLANCA, hilo principal al 100 %): ajustar() escribe en
+  // body.style (--hk-abajo, --hk-izq…) y Chrome anota un cambio de «style» AUNQUE el valor sea el mismo →
+  // el observador se despertaba con sus PROPIAS escrituras: 160 000 vueltas en 15 s, la página nunca pintaba.
+  // Medido envolviendo MutationObserver por CDP en el emulador. Ahora el observador se desconecta mientras ajusta.
+  const opciones: MutationObserverInit = { attributes: true, attributeFilter: ["style", "class"], subtree: true, childList: true };
+  const obs = new MutationObserver(() => {
+    obs.disconnect();
+    try { ajustar(); } finally { obs.observe(document.body, opciones); }
+  });
+  obs.observe(document.body, opciones);
   window.addEventListener("resize", ajustar);
   setInterval(ajustar, 800);      // red de seguridad: paneles y cinta nacen tarde y sin avisar
   ajustar();
