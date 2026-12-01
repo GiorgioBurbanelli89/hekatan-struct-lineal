@@ -597,6 +597,7 @@ export const newBlank: ExampleDef = {
         //    une las colas. Apuntan EN el sentido de la carga y acaban en la barra. ──
         const q = Math.hypot(w[0], w[1], w[2]); if (q < 1e-9) continue;
         const u = [w[0] / q, w[1] / q, w[2] / q];
+        const t = [d[0] / L, d[1] / L, d[2] / L];   // eje de la barra (abre la punta de flecha); lo quitó 2e50faa9a → «t is not defined» en cada rebuild con carga
         const hFl = Math.min(1.2, Math.max(0.25, 0.08 * q)) * ((p.escalaCargaQ ?? 1) as number);   // alto de la flecha (m)
         const nFl = Math.max(2, Math.round(L / 0.5)) + 1;
         const color = 0xf97316;
