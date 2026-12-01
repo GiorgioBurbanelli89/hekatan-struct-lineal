@@ -152,3 +152,66 @@
   #hkm-fab { flex-direction: row; }
 }
 @media (min-width: 601px) and (min-height: 501px) { #hkm-fab { display: none; } }
+
+/* ── 1-dic-2026 (tras la Fase 2): el DIBUJO manda. Botones flotantes COMPACTOS y la cinta de Revit (Rejilla, Columna, Viga,
+   Losa, Nivel, 3D) de vuelta en el celular SIN robar alto: sus botones entran al PRINCIPIO de la barra de arriba (que ya se
+   desliza), su barra de opciones sale arriba solo cuando la herramienta la tiene, y del navegador de plantas solo ▼ ▲ y el
+   nivel activo. Medido con tests/movil/encuadre_cotas.mjs e iso_movil.mjs. */
+@media (max-width: 600px) and (orientation: portrait), (max-height: 500px) and (orientation: landscape) {
+  /* la cinta de Revit: visible otra vez (antes oculta entera), pero sin la caja que tapaba; ver struct_movil.js (hkmCinta) */
+  html body #hk-revit { display: block !important; position: fixed !important; inset: 0 !important; pointer-events: none !important; z-index: 9000 !important; }
+  html body.hkm-revit-off #hk-revit { display: none !important; }
+  html body #hk-cad-tit > .rv-bar { position: static !important; display: flex !important; flex: none !important; gap: 1px !important; padding: 0 2px !important;
+    margin: 0 4px 0 0 !important; border: none !important; border-right: 1px solid #1e3a4a !important; border-radius: 0 !important; box-shadow: none !important;
+    background: transparent !important; pointer-events: auto !important; align-items: center !important; height: 38px !important; }
+  html body #hk-cad-tit > .rv-bar .rv-b { min-width: 40px !important; height: 36px !important; padding: 1px 2px !important; font: 600 9px system-ui, sans-serif !important; color: #dbeafe; }
+  html body #hk-cad-tit > .rv-bar .rv-b .ic { font-size: 15px !important; line-height: 16px !important; }
+  html body #hk-cad-tit > .rv-bar .rv-sep { margin: 4px 2px !important; }
+  html body.hkm-revit-off #hk-cad-tit > .rv-bar { display: none !important; }
+  /* opciones de la herramienta (formulario de Rejilla, «En ejes», «Replicar nivel»): bajo la barra, envuelven, sin el texto largo */
+  html body #hk-revit .rv-op { position: fixed !important; top: 42px !important; left: 4px !important; right: 4px !important; flex-wrap: wrap !important;
+    white-space: normal !important; gap: 4px 6px !important; padding: 4px 6px !important; max-height: 40dvh !important; overflow-y: auto !important; font-size: 12px !important; }
+  html body #hk-revit .rv-op > span.hkm-largo { display: none !important; }
+  html body #hk-revit .rv-op input[type=text], html body #hk-revit .rv-op input[type=number] { height: 30px !important; font-size: 14px !important; }
+  html body #hk-revit .rv-op button, html body #hk-revit .rv-op select { height: 32px !important; font-size: 13px !important; }
+  /* plantas: solo ▼ ▲ y el nivel activo, arriba a la derecha */
+  html body #hk-revit .rv-nav { position: fixed !important; right: 4px !important; left: auto !important; top: calc(44px + var(--hkm-op, 0px)) !important; width: 92px !important;
+    padding: 3px !important; pointer-events: auto !important; }
+  html body #hk-revit .rv-nav > :not(.rv-pisos):not(.rv-niv[data-z].on) { display: none !important; }
+  html body #hk-revit .rv-nav .rv-pisos { margin: 0 0 2px !important; }
+  html body #hk-revit .rv-nav .rv-pisos button { height: 30px !important; font-size: 15px !important; }
+  html body #hk-revit .rv-nav .rv-niv { padding: 1px 3px !important; font-size: 10px !important; }
+  html body #hk-revit .rv-nav .rv-niv .rv-x { display: none !important; }
+  html body #hk-revit .rv-msg { display: none !important; }
+  /* ⟳ 🔒 ↩ ↪: una FILA de botones de 34 px arriba a la izquierda (antes columna de 44 px: 194 px de alto sobre el dibujo) */
+  html body #hk-tactil-botones { flex-direction: row !important; left: 4px !important; top: calc(44px + var(--hkm-op, 0px)) !important; gap: 4px !important; }
+  html body #hk-tactil-botones button { width: 34px !important; height: 34px !important; font-size: 15px !important; border-radius: 8px !important; }
+  /* cruceta de la cámara PLEGADA en un botón ✥ (2 dedos ya mueven y hacen zoom); se despliega encima de él */
+  html body #hkm-cruceta { position: fixed; left: 6px; bottom: calc(32px + env(safe-area-inset-bottom)); z-index: 9500; width: 36px; height: 36px; border-radius: 10px;
+    border: 1px solid #1e3a4a; background: rgba(15,23,42,.92); color: #cdeefb; font: 600 18px system-ui, sans-serif; padding: 0; }
+  html body #hkm-cruceta.on { background: #0e7490; border-color: #22d3ee; color: #fff; }
+  html body:not(.hkm-cruceta) #hk-nav-camara { display: none !important; }
+  html body #hk-nav-camara { grid-template-columns: repeat(3, 30px) !important; }
+  html body #hk-nav-camara > * { width: 30px !important; height: 30px !important; }
+  html body.hkm-teclado #hkm-cruceta, html body.hkm-diag #hkm-cruceta, html body.hkm-pane #hkm-cruceta, html body.hkm-panel #hkm-cruceta, html body.hk-ed-hoja #hkm-cruceta { display: none !important; }
+  /* 📁 ☰ ⌨ algo más chicos */
+  #hkm-fab { gap: 8px; }
+  #hkm-fab button { width: 42px; height: 42px; font-size: 19px; }
+}
+/* en HORIZONTAL el alto es lo que falta: ⟳🔒↩↪ en COLUMNA a la izquierda y 📁☰⌨ en columna a la derecha → el modelo usa todo el alto */
+@media (max-height: 500px) and (orientation: landscape) {
+  html body #hk-tactil-botones { flex-direction: column !important; }
+  html body #hkm-fab { flex-direction: column !important; }
+}
+@media (max-width: 600px) and (orientation: portrait), (max-height: 500px) and (orientation: landscape) {
+  /* «⚡ Acceso rápido» va con la cruceta: plegada ✥ = fuera (en horizontal quedaba sobre el dibujo) */
+  html body:not(.hkm-cruceta) #hk-acceso-boton { display: none !important; }
+}
+@media (max-width: 600px) and (orientation: portrait), (max-height: 500px) and (orientation: landscape) {
+  /* fuera de #hk-revit los estilos de modoRevit.ts ya no la alcanzan: se repiten aquí (icono arriba, nombre abajo) */
+  html body #hk-cad-tit > .rv-bar .rv-b { display: flex !important; flex-direction: column !important; align-items: center !important; justify-content: center !important;
+    background: transparent !important; border: 1px solid transparent !important; border-radius: 6px !important; box-shadow: none !important; cursor: pointer; }
+  html body #hk-cad-tit > .rv-bar .rv-b .ta { display: none !important; }
+  html body #hk-cad-tit > .rv-bar .rv-b.on { background: #0e7490 !important; border-color: #22d3ee !important; color: #fff !important; }
+  html body #hk-cad-tit > .rv-bar .rv-sep { width: 1px !important; align-self: stretch !important; background: #1e3a4a !important; }
+}

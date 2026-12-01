@@ -102,7 +102,8 @@
     const n = document.getElementById('hk-nav-camara'); if (!n) return;
     const imp = (e, k, v) => e.style.setProperty(k, v, 'important');
     imp(n, 'right', 'auto'); imp(n, 'width', 'auto'); imp(n, 'height', 'auto'); imp(n, 'left', '8px'); imp(n, 'top', 'auto');
-    imp(n, 'bottom', document.body.classList.contains('hkm-cmd') ? 'calc(var(--hk-cmd-hueco, 66px) + 10px)' : '40px');
+    // plegada en ✥ (1-dic-2026): al abrirla sale ENCIMA del botón ✥ (bottom 32 + 36 + 6)
+    imp(n, 'bottom', document.body.classList.contains('hkm-cmd') ? 'calc(var(--hk-cmd-hueco, 66px) + 10px)' : '74px');
     imp(n, 'pointer-events', 'none'); [...n.children].forEach((c) => imp(c, 'pointer-events', 'auto'));
     const a = document.getElementById('hk-acceso-boton');
     if (a) { const r = n.getBoundingClientRect(); imp(a, 'left', '8px'); imp(a, 'right', 'auto'); imp(a, 'top', Math.max(92, r.top - a.offsetHeight - 8) + 'px'); imp(a, 'bottom', 'auto'); }
@@ -131,6 +132,45 @@
   const encuadra = () => { if (innerWidth > 600 && innerHeight > 500) return; try { window.__hekatanAutoFit && window.__hekatanAutoFit(); } catch (e) {} rehaz(); };
   window.addEventListener('load', () => setTimeout(encuadra, 1500));
   window.addEventListener('orientationchange', () => setTimeout(() => { window.dispatchEvent(new Event('resize')); setTimeout(encuadra, 300); }, 300));
+})();
+
+// ── 1-dic-2026: CINTA DE REVIT en el celular (Rejilla, Columna, Viga, Losa, Nivel, 3D) y botones flotantes compactos ──
+// Jorge: «no olvides dibujo ISO 3D en el móvil». La cinta estaba oculta entera en el celular. Sus botones entran al principio
+// de la barra de arriba (que ya se desliza: no roban alto), la barra de opciones sale bajo ella solo cuando hace falta (y empuja
+// ⟳🔒↩↪ y ▼▲ hacia abajo, var --hkm-op) y la cruceta de la cámara se pliega en ✥. Ver struct_movil.css.
+(function () {
+  const chica = () => innerWidth <= 600 || innerHeight <= 500;
+  let bCruz = null;
+  const tic = () => {
+    const tit = document.getElementById('hk-cad-tit'), raiz = document.getElementById('hk-revit');
+    const rb = document.querySelector('#hk-cad-tit > .rv-bar') || document.querySelector('#hk-revit .rv-bar');
+    const M = window.__hekatanModoRevit; const on = !!(M && M.estado && M.estado().encendido);
+    document.body.classList.toggle('hkm-revit-off', !on);
+    if (rb && tit && raiz) {
+      if (chica() && (rb.parentElement !== tit || tit.firstElementChild !== rb)) { tit.insertBefore(rb, tit.firstChild); setTimeout(() => window.dispatchEvent(new Event('resize')), 60); }
+      else if (!chica() && rb.parentElement === tit) raiz.insertBefore(rb, raiz.firstChild);
+    }
+    if (!chica()) { document.body.style.removeProperty('--hkm-op'); return; }
+    const op = document.querySelector('#hk-revit .rv-op');
+    const vis = op && getComputedStyle(op).display !== 'none' && op.offsetHeight > 0;
+    const alto = vis ? Math.round(op.getBoundingClientRect().bottom - 40) + 'px' : '0px';
+    if (document.body.style.getPropertyValue('--hkm-op') !== alto) document.body.style.setProperty('--hkm-op', alto);
+    document.body.classList.toggle('hkm-op', !!vis);
+    if (vis) op.querySelectorAll(':scope > span').forEach((s) => s.classList.toggle('hkm-largo', (s.textContent || '').trim().length > 24));
+    if (!bCruz) {
+      bCruz = document.createElement('button'); bCruz.id = 'hkm-cruceta'; bCruz.type = 'button'; bCruz.textContent = '✥'; bCruz.title = 'Botones de la cámara (desplazar, zoom, inicio)';
+      bCruz.addEventListener('click', () => { const v = document.body.classList.toggle('hkm-cruceta'); bCruz.classList.toggle('on', v); });
+      document.body.appendChild(bCruz);
+    }
+    bCruz.style.display = document.getElementById('hk-nav-camara') ? '' : 'none';
+  };
+  setInterval(tic, 400);
+  // Rejilla «Crear ⏎» en el celular: el formulario se cierra solo (tapaba la mitad de arriba) — el modelo se encuadra (teclado_movil.js)
+  document.addEventListener('click', (e) => {
+    if (!chica()) return;
+    const b = e.target && e.target.closest && e.target.closest('#hk-revit .rv-op [data-hk-aceptar]'); if (!b) return;
+    setTimeout(() => { try { window.__hekatanModoRevit.usar('modificar'); } catch (x) {} }, 350);
+  }, true);
 })();
 
 // ── Solo en el APK de Hekatan Struct ──────────────────────────────────────────

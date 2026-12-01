@@ -1,5 +1,5 @@
-const __vite__mapDeps=(i,m=__vite__mapDeps,d=(m.f||(m.f=["assets/cimentacionImportadaUI-CuL7tpUZ.js","assets/aiAgent-DqxJeWuS.js","assets/aiAgent-BhY8c8nT.css","assets/cimentacionPlanta-D2sG-Wr6.js","assets/__vite-browser-external-D7Ct-6yo.js","assets/tutorFem-G2aC2aop.js"])))=>i.map(i=>d[i]);
-import { d as Kt, a as tn, g as w2, m as Rn, t as tE, b as R2, s as Kp, p as Sg, B as In, F as P2, L as Un, c as un, j as Md, v as Pn, G as li, V as kt, e as Fm, f as kn, C as gd, h as W0, S as Ad, i as Id, k as Yc, M as nE, l as pi, n as ox, o as Mg, P as ax, q as fu, r as oE, u as aE, H as sx, w as ix, R as bd, x as Sa, D as Ls, y as _n, z as rx, A as Z0, T as sE, E as gg, _ as Zo, I as Qp, J as jn, K as lx, N as iE, O as Ag, Q as ho, U as cx, W as k2, X as Ig, Y as $2, Z as Tl, $ as Po, a0 as dx, a1 as es, a2 as rE, a3 as mx, a4 as ux, a5 as px, a6 as F2, a7 as bg, a8 as xg, a9 as lE, aa as Wa, ab as Ng, ac as ef, ad as fx, ae as cE, af as dE, ag as mE, ah as hu, ai as hx, aj as Ex, ak as Sx, al as Mx, am as uE, an as Tg, ao as gx, ap as Ax, aq as Ix, ar as bx, as as xd, at as xx, au as Nx, av as Tx, aw as yx, __tla as __tla_0 } from "./aiAgent-DqxJeWuS.js";
+const __vite__mapDeps=(i,m=__vite__mapDeps,d=(m.f||(m.f=["assets/cimentacionImportadaUI-DaQvpcOj.js","assets/aiAgent-DX1yFwAV.js","assets/aiAgent-BhY8c8nT.css","assets/cimentacionPlanta-DDLci8LE.js","assets/__vite-browser-external-D7Ct-6yo.js","assets/tutorFem-CB-SYNmq.js"])))=>i.map(i=>d[i]);
+import { d as Wt, a as on, g as w2, m as Rn, t as tE, b as R2, s as Kp, p as Sg, B as In, F as P2, L as Un, c as un, j as Md, v as Pn, G as li, V as kt, e as Fm, f as kn, C as gd, h as W0, S as Ad, i as Id, k as Yc, M as nE, l as pi, n as ox, o as Mg, P as ax, q as fu, r as oE, u as aE, H as sx, w as ix, R as bd, x as Sa, D as Ls, y as _n, z as rx, A as Z0, T as sE, E as gg, _ as Zo, I as Qp, J as jn, K as lx, N as iE, O as Ag, Q as ho, U as cx, W as k2, X as Ig, Y as $2, Z as Tl, $ as Po, a0 as dx, a1 as es, a2 as rE, a3 as mx, a4 as ux, a5 as px, a6 as F2, a7 as bg, a8 as xg, a9 as lE, aa as Wa, ab as Ng, ac as ef, ad as fx, ae as cE, af as dE, ag as mE, ah as hu, ai as hx, aj as Ex, ak as Sx, al as Mx, am as uE, an as Tg, ao as gx, ap as Ax, aq as Ix, ar as bx, as as xd, at as xx, au as Nx, av as Tx, aw as yx, __tla as __tla_0 } from "./aiAgent-DX1yFwAV.js";
 import { _ as Cx } from "./__vite-browser-external-D7Ct-6yo.js";
 let ro, qw, kS, DA, w6, Ym, y9, R6;
 let __tla = Promise.all([
@@ -1782,7 +1782,7 @@ let __tla = Promise.all([
       }, d = {
         ...o,
         frameFixedEnd: p
-      }, h = Kt(e, t, u, d, s), E = tn(e, t, d, h);
+      }, h = Wt(e, t, u, d, s), E = on(e, t, d, h);
       l.push({
         deformations: h.deformations,
         reactions: h.reactions,
@@ -2094,7 +2094,7 @@ let __tla = Promise.all([
   }
   function Rg(e, t, n, o, a) {
     var _a2;
-    const i = Kt(e, t, n, o, a).reactions ?? /* @__PURE__ */ new Map(), r = [
+    const i = Wt(e, t, n, o, a).reactions ?? /* @__PURE__ */ new Map(), r = [
       ...((_a2 = n.supports) == null ? void 0 : _a2.keys()) ?? []
     ];
     if (!r.length) throw new Error("el caso base no tiene apoyos: no hay reacciones que aplicar");
@@ -2122,7 +2122,7 @@ let __tla = Promise.all([
       ...o,
       frameLoads: void 0,
       frameFixedEnd: void 0
-    }, u = Kt(e, t, m, p), d = tn(e, t, p, u), h = [
+    }, u = Wt(e, t, m, p), d = on(e, t, p, u), h = [
       ...new Set(t.flat())
     ];
     return {
@@ -4613,7 +4613,7 @@ cortante basal [kN]  M\xE1x ${de(ae.tM, ae.vM, 2)}  M\xEDn ${de(ae.tm, ae.vm, 2)
       }
       const M = performance.now();
       try {
-        const T = A ? (_b3 = Kt(h, E, S, f, S.springs)) == null ? void 0 : _b3.deformations : void 0;
+        const T = A ? (_b3 = Wt(h, E, S, f, S.springs)) == null ? void 0 : _b3.deformations : void 0;
         i = R2(h, E, S, f, g, s.nModos, T) ?? null;
       } catch (T) {
         i = null, s.info = "\u2717 " + String(T), a.refresh();
@@ -6302,7 +6302,7 @@ ${(performance.now() - T).toFixed(0)} ms \xB7 como SAP2000 Steady State`, a.refr
         ], v = x.m[L];
         I === 0 ? O[0] = v / x.M : I === 1 ? O[1] = v / x.M : (O[0] = -v * x.rel[L][1] / x.J, O[1] = v * x.rel[L][0] / x.J), b.set(T, O);
       });
-      const N = Kt(e, t, {
+      const N = Wt(e, t, {
         ...n,
         loads: b
       }, o).deformations;
@@ -6432,7 +6432,7 @@ ${(performance.now() - T).toFixed(0)} ms \xB7 como SAP2000 Steady State`, a.refr
       diaphragms: RE(n == null ? void 0 : n.diaphragms)
     }, l = X2(e, t, r, o);
     if (!l.length) throw new Error("el modelo no tiene pisos");
-    const c = Md(e, t, o, Oc(n, o)), m = r.diaphragms.size ? (b) => r.diaphragms.has(b) : void 0, p = (b) => Kt(e, t, {
+    const c = Md(e, t, o, Oc(n, o)), m = r.diaphragms.size ? (b) => r.diaphragms.has(b) : void 0, p = (b) => Wt(e, t, {
       ...r,
       loads: b
     }, o).deformations, u = Rn(e, t, r, o, 3, 0, 0, Oc(n, o).incluyeElementos, r.diaphragms, r.springs), d = u.massParticipation ?? [], h = (u.frequencies ?? []).slice(0, 3).map((b, N) => {
@@ -6849,7 +6849,7 @@ ${(performance.now() - T).toFixed(0)} ms \xB7 como SAP2000 Steady State`, a.refr
       diaphragms: DE(n.diaphragms)
     }, l = X2(e, t, r, i);
     if (!l.length) throw new Error("el modelo no tiene pisos (ni diafragmas ni cotas con masa)");
-    const c = Md(e, t, i, Oc(n, i)), m = r.diaphragms.size ? (j) => r.diaphragms.has(j) : void 0, p = (j) => Kt(e, t, {
+    const c = Md(e, t, i, Oc(n, i)), m = r.diaphragms.size ? (j) => r.diaphragms.has(j) : void 0, p = (j) => Wt(e, t, {
       ...r,
       loads: j
     }, i).deformations, u = Rn(e, t, r, i, a.nModos, 0, 0, Oc(n, i).incluyeElementos, r.diaphragms, r.springs), d = u.massParticipation ?? [], h = (u.frequencies ?? []).map((j, Q) => {
@@ -8925,7 +8925,7 @@ la zapata (SAFE y OpenSees).`);
           ...T,
           supports: L(T.supports),
           diaphragms: L(T.diaphragms)
-        }, v = X2(M, I, O, N), w = (y) => Kt(M, I, {
+        }, v = X2(M, I, O, N), w = (y) => Wt(M, I, {
           ...O,
           loads: y
         }, N).deformations, C = zg(M, v, O.diaphragms, w);
@@ -12804,7 +12804,7 @@ ${c.desequilibrio > 1e-6 ? "\u26A0 el modelo no cierra el equilibrio con sus car
       }
       je.val = Et, Qe.val = Ke, z.clear(), (_a3 = window.__hekatanRefreshSelection) == null ? void 0 : _a3.call(window), (_b4 = s.onRebuild) == null ? void 0 : _b4.call(s), alert(`\u2713 ${at} nodo(s) extruidos a frames de altura ${$e}m en direcci\xF3n (${we.map((xt) => xt.toFixed(2)).join(",")}).`);
     });
-    const qe = i.addFolder({
+    const Je = i.addFolder({
       title: "\u{1F4AC} AI Assistant (gratis)",
       expanded: false
     }), st = {
@@ -12815,7 +12815,7 @@ ${c.desequilibrio > 1e-6 ? "\u26A0 el modelo no cierra el equilibrio con sus car
       prompt: "",
       response: ""
     };
-    st.apiKey = pi.getKey(st.providerId), qe.addButton({
+    st.apiKey = pi.getKey(st.providerId), Je.addButton({
       title: "\u{1F916} Agente IA \u2014 modela por ti"
     }).on("click", () => ox()), Mg();
     const tt = {};
@@ -12823,7 +12823,7 @@ ${c.desequilibrio > 1e-6 ? "\u26A0 el modelo no cierra el equilibrio con sus car
     const mt = {
       id: st.providerId
     };
-    qe.addBinding(mt, "id", {
+    Je.addBinding(mt, "id", {
       label: "Provider",
       options: tt
     }).on("change", (z) => {
@@ -12837,8 +12837,8 @@ ${c.desequilibrio > 1e-6 ? "\u26A0 el modelo no cierra el equilibrio con sus car
       key: ""
     };
     let Xt = null;
-    const It = document.createElement("div");
-    It.style.cssText = [
+    const bt = document.createElement("div");
+    bt.style.cssText = [
       "padding:8px",
       "display:flex",
       "flex-direction:column",
@@ -12883,9 +12883,9 @@ ${c.desequilibrio > 1e-6 ? "\u26A0 el modelo no cierra el equilibrio con sus car
     const Ue = document.createElement("button");
     Ue.textContent = "\u2713 Ejecutar como comandos CLI", Ue.style.cssText = "padding:6px;background:#34d399;color:#000;border:none;border-radius:4px;cursor:pointer;font-weight:bold;", Ue.disabled = true;
     const ht = document.createElement("div");
-    ht.style.cssText = "color:#888;font-size:11px;line-height:1.4;", It.appendChild(pt), It.appendChild(it), It.appendChild(_t), It.appendChild(xe), It.appendChild(Ue), It.appendChild(ht), setTimeout(() => {
+    ht.style.cssText = "color:#888;font-size:11px;line-height:1.4;", bt.appendChild(pt), bt.appendChild(it), bt.appendChild(_t), bt.appendChild(xe), bt.appendChild(Ue), bt.appendChild(ht), setTimeout(() => {
       var _a3, _b4;
-      return (_b4 = (_a3 = qe.element) == null ? void 0 : _a3.appendChild) == null ? void 0 : _b4.call(_a3, It);
+      return (_b4 = (_a3 = Je.element) == null ? void 0 : _a3.appendChild) == null ? void 0 : _b4.call(_a3, bt);
     }, 50);
     const nt = async (z) => {
       const ue = await ix(z);
@@ -12942,7 +12942,7 @@ ${c.desequilibrio > 1e-6 ? "\u26A0 el modelo no cierra el equilibrio con sus car
       const ue = {};
       for (const $e of z.models) ue[$e.name] = $e.id;
       const he = pi.getModel(z.id);
-      if (ft.id = he || z.defaultModel, st.model = ft.id, Ft = qe.addBinding(ft, "id", {
+      if (ft.id = he || z.defaultModel, st.model = ft.id, Ft = Je.addBinding(ft, "id", {
         label: "Modelo",
         options: ue
       }), Ft.on("change", ($e) => {
@@ -12954,7 +12954,7 @@ ${c.desequilibrio > 1e-6 ? "\u26A0 el modelo no cierra el equilibrio con sus car
         }
         Xt = null;
       }
-      z.requiresKey ? (Dt.key = pi.getKey(z.id), Xt = qe.addBinding(Dt, "key", {
+      z.requiresKey ? (Dt.key = pi.getKey(z.id), Xt = Je.addBinding(Dt, "key", {
         label: "API Key"
       }), Xt.on("change", ($e) => {
         pi.setKey(z.id, $e.value), st.apiKey = $e.value;
@@ -13000,7 +13000,7 @@ Inici\xE1 Ollama o instalalo desde ollama.com`);
           pe.textContent = "\u{1F50C} Test conexi\xF3n";
         }
       }
-    }, It.appendChild(pe), Ne.onclick = async () => {
+    }, bt.appendChild(pe), Ne.onclick = async () => {
       const z = fu(st.providerId);
       if (!z) {
         alert("Provider no encontrado.");
@@ -13079,7 +13079,7 @@ Inici\xE1 Ollama o instalalo desde ollama.com`);
         if (!At) continue;
         const le = At[Nt], Ce = At[Nt + 1], Be = Ke[le], He = Ke[Ce];
         if (!Be || !He) continue;
-        const Je = [
+        const qe = [
           Be[0] + we[0] * $e,
           Be[1] + we[1] * $e,
           Be[2] + we[2] * $e
@@ -13088,7 +13088,7 @@ Inici\xE1 Ollama o instalalo desde ollama.com`);
           He[1] + we[1] * $e,
           He[2] + we[2] * $e
         ];
-        Ke.push(Je);
+        Ke.push(qe);
         const ut = Ke.length - 1;
         Ke.push(dt);
         const rt = Ke.length - 1, ot = at.length;
@@ -15821,7 +15821,7 @@ Inici\xE1 Ollama o instalalo desde ollama.com`);
       Ye == null ? void 0 : Ye(), Ye = null, Te.style.display = "none";
     }, Xe = () => {
       yt = false, window.__hekatanAyudaModo = false, q.style.background = "transparent", q.style.color = "#22d3ee", document.body.style.cursor = "", u();
-    }, qe = (xe, Ue, ht, nt) => {
+    }, Je = (xe, Ue, ht, nt) => {
       Ye == null ? void 0 : Ye(), Te.innerHTML = "";
       const Rt = document.createElement("div");
       Rt.style.cssText = "display:flex;align-items:center;justify-content:space-between;margin-bottom:8px", Rt.innerHTML = `<div style="font:600 15px inherit;color:#22d3ee">${Ue}</div>`;
@@ -15843,32 +15843,32 @@ Inici\xE1 Ollama o instalalo desde ollama.com`);
       const Ue = xe.target;
       if (!Ue || Te.contains(Ue)) return;
       if (xe.preventDefault(), xe.stopPropagation(), q.contains(Ue)) {
-        qe("ayuda", "? Ayuda \u2014 toca un bot\xF3n", q.title);
+        Je("ayuda", "? Ayuda \u2014 toca un bot\xF3n", q.title);
         return;
       }
       const ht = Ue.closest("button"), nt = ht ? Ee().get(ht) : void 0;
       if (nt) {
-        qe(nt.id, `${nt.icono} ${nt.nombre} (${nt.tecla})`, nt.ayuda, nt.id);
+        Je(nt.id, `${nt.icono} ${nt.nombre} (${nt.tecla})`, nt.ayuda, nt.id);
         return;
       }
       const Rt = Ue.closest("input,button") ?? Ue, Ot = (Rt.getAttribute("title") || "").toLowerCase();
-      if (Ot.includes("grilla auxiliar") && Ot.includes("replicar")) return void qe("repGrid", "\u25A6\xD7  Replicar la grilla auxiliar", Rt.title);
-      if (Ot.includes("grilla auxiliar")) return void qe("grillaAux", "\u25A6+  Grilla auxiliar", Rt.title);
-      if (Ot.includes("paralela a si misma")) return void qe("moverGrilla", "\u2195  Mover la grilla con el cursor", Rt.title);
-      if (Ot.includes("origen local")) return void qe("scu", "\u2316  Origen local (SCU)", Rt.title);
-      if (Ot.includes("distancia del plano")) return void qe("cotaZ", "Distancia del plano de trabajo", Rt.title);
-      if (Ot.includes("cota z")) return void qe("cotaZ", "Cota Z \u2014 a qu\xE9 altura dibujas", Rt.title);
-      if (Ot.includes("pisos de arriba")) return void qe("subir", "\u21C8 Subir \u2014 replicar plantas", Rt.title);
+      if (Ot.includes("grilla auxiliar") && Ot.includes("replicar")) return void Je("repGrid", "\u25A6\xD7  Replicar la grilla auxiliar", Rt.title);
+      if (Ot.includes("grilla auxiliar")) return void Je("grillaAux", "\u25A6+  Grilla auxiliar", Rt.title);
+      if (Ot.includes("paralela a si misma")) return void Je("moverGrilla", "\u2195  Mover la grilla con el cursor", Rt.title);
+      if (Ot.includes("origen local")) return void Je("scu", "\u2316  Origen local (SCU)", Rt.title);
+      if (Ot.includes("distancia del plano")) return void Je("cotaZ", "Distancia del plano de trabajo", Rt.title);
+      if (Ot.includes("cota z")) return void Je("cotaZ", "Cota Z \u2014 a qu\xE9 altura dibujas", Rt.title);
+      if (Ot.includes("pisos de arriba")) return void Je("subir", "\u21C8 Subir \u2014 replicar plantas", Rt.title);
       const pe = (Rt.textContent || "").replace(/\s+/g, " ").trim();
-      if (/^SNAP/.test(pe)) return void qe("snap", "SNAP (F9) \u2014 caer en los cruces", Rt.title || "");
-      if (pe === "\u25B4" || Ot.includes("plegar")) return void qe("plegar", "\u25B4 Plegar la cinta", Rt.title || "");
-      if (pe === "\u25BE" || Ot.includes("a\xF1adir a la cinta")) return void qe("extras", "\u25BE A\xF1adir a la cinta", Rt.title || "");
-      if (/^ORTO/.test(pe)) return void qe("orto", "ORTO (F8) \u2014 recto en X o en Y", Rt.title || "");
-      if (/^OSNAP/.test(pe)) return void qe("osnap", "OSNAP (F3) \u2014 referencias a objetos", Rt.title || "");
-      if (/(Planta|Frente|Lado|3D)/.test(pe) && /(XY|XZ|YZ)/.test(pe)) return void qe("vista", `${pe} \u2014 vista y plano de trabajo`, Rt.title || "");
-      if (Ot.includes("rejilla") || (Rt.textContent || "").includes("Rejilla")) return void qe("rejilla", "\u{1F3D7} Rejilla \u2014 ejes, niveles y columnas", Rt.title || "");
+      if (/^SNAP/.test(pe)) return void Je("snap", "SNAP (F9) \u2014 caer en los cruces", Rt.title || "");
+      if (pe === "\u25B4" || Ot.includes("plegar")) return void Je("plegar", "\u25B4 Plegar la cinta", Rt.title || "");
+      if (pe === "\u25BE" || Ot.includes("a\xF1adir a la cinta")) return void Je("extras", "\u25BE A\xF1adir a la cinta", Rt.title || "");
+      if (/^ORTO/.test(pe)) return void Je("orto", "ORTO (F8) \u2014 recto en X o en Y", Rt.title || "");
+      if (/^OSNAP/.test(pe)) return void Je("osnap", "OSNAP (F3) \u2014 referencias a objetos", Rt.title || "");
+      if (/(Planta|Frente|Lado|3D)/.test(pe) && /(XY|XZ|YZ)/.test(pe)) return void Je("vista", `${pe} \u2014 vista y plano de trabajo`, Rt.title || "");
+      if (Ot.includes("rejilla") || (Rt.textContent || "").includes("Rejilla")) return void Je("rejilla", "\u{1F3D7} Rejilla \u2014 ejes, niveles y columnas", Rt.title || "");
       const z = (Rt.textContent || "").replace(/\s+/g, " ").trim().slice(0, 48);
-      qe("_nada", z || "Esta parte de la pantalla", Rt.title || "Todav\xEDa no hay un ejemplo animado de esto. Dime cu\xE1l falta y lo a\xF1ado.");
+      Je("_nada", z || "Esta parte de la pantalla", Rt.title || "Todav\xEDa no hay un ejemplo animado de esto. Dime cu\xE1l falta y lo a\xF1ado.");
     }, true);
     for (const xe of [
       "click",
@@ -15950,7 +15950,7 @@ Inici\xE1 Ollama o instalalo desde ollama.com`);
       }
     }
     let Xt = false;
-    const It = (xe) => {
+    const bt = (xe) => {
       if (Ft || Xt) return;
       const Ue = xe.target;
       if (!Ue || Ue.tagName !== "CANVAS" || !Ue.closest("#viewer")) return;
@@ -15965,7 +15965,7 @@ Inici\xE1 Ollama o instalalo desde ollama.com`);
       }
       const xe = t.getTool();
       (!xe || xe === "select" || xe === "none") && (pt = false, Dt(false, false));
-    }, 250), e.addEventListener("pointerdown", It, true), mt.addEventListener("click", () => Dt(true)), ft.addEventListener("click", () => {
+    }, 250), e.addEventListener("pointerdown", bt, true), mt.addEventListener("click", () => Dt(true)), ft.addEventListener("click", () => {
       Xt = true, Dt(false);
     }), window.__hekatanRibbonDefecto = (xe) => {
       try {
@@ -16086,31 +16086,31 @@ Inici\xE1 Ollama o instalalo desde ollama.com`);
       ]
     }, l(), n;
   }
-  const hn = () => window, aS = "hk_modo_revit";
+  const En = () => window, aS = "hk_modo_revit";
   function c4(e, t, n) {
     if (document.getElementById("hk-revit")) return;
     const o = () => e.__ctx, a = () => e.querySelector("canvas"), s = () => [
-      ...(hn().__hekatanLevels ?? []).filter((Be) => Be.tipo !== "aux")
+      ...(En().__hekatanLevels ?? []).filter((Be) => Be.tipo !== "aux")
     ].sort((Be, He) => Be.z - He.z), i = () => {
       var _a2, _b3;
-      const le = hn().__hekatanLevels;
+      const le = En().__hekatanLevels;
       le && (le.length || (le.push({
         label: "N+0.00",
         z: 0
       }, {
         label: "N+3.00",
         z: 3
-      }), (_b3 = (_a2 = hn()).__hekatanRefreshLevels) == null ? void 0 : _b3.call(_a2)));
+      }), (_b3 = (_a2 = En()).__hekatanRefreshLevels) == null ? void 0 : _b3.call(_a2)));
     }, r = () => {
-      const le = hn().__hekatanAxisGrids ?? [], Ce = /* @__PURE__ */ new Set(), Be = /* @__PURE__ */ new Set();
+      const le = En().__hekatanAxisGrids ?? [], Ce = /* @__PURE__ */ new Set(), Be = /* @__PURE__ */ new Set();
       for (const He of le) Math.abs(He.start[0] - He.end[0]) < 1e-6 ? Ce.add(+He.start[0].toFixed(6)) : Math.abs(He.start[1] - He.end[1]) < 1e-6 && Be.add(+He.start[1].toFixed(6));
       return {
         xs: [
           ...Ce
-        ].sort((He, Je) => He - Je),
+        ].sort((He, qe) => He - qe),
         ys: [
           ...Be
-        ].sort((He, Je) => He - Je)
+        ].sort((He, qe) => He - qe)
       };
     };
     let l = 0;
@@ -16133,7 +16133,7 @@ Inici\xE1 Ollama o instalalo desde ollama.com`);
       ] : null;
     }, u = (le) => {
       var _a2, _b3, _c3;
-      const Ce = hn(), Be = ((_a2 = Ce.__hekatanUndoMarca) == null ? void 0 : _a2.call(Ce)) ?? 0;
+      const Ce = En(), Be = ((_a2 = Ce.__hekatanUndoMarca) == null ? void 0 : _a2.call(Ce)) ?? 0;
       (_b3 = Ce.__hekatanPushUndo) == null ? void 0 : _b3.call(Ce);
       try {
         return le();
@@ -16142,9 +16142,9 @@ Inici\xE1 Ollama o instalalo desde ollama.com`);
       }
     }, d = (le) => {
       var _a2, _b3, _c3, _d2, _e2, _f2, _g2, _h2;
-      const Ce = hn().__hekatanDrawingPoints, Be = hn().__hekatanDrawingPolylines, He = hn().__hekatanDrawingAreas;
+      const Ce = En().__hekatanDrawingPoints, Be = En().__hekatanDrawingPolylines, He = En().__hekatanDrawingAreas;
       if (!Ce || !Be) return 0;
-      const Je = [
+      const qe = [
         ...Ce.rawVal
       ];
       let dt = [
@@ -16153,66 +16153,66 @@ Inici\xE1 Ollama o instalalo desde ollama.com`);
       dt.length && dt[dt.length - 1].length === 0 && (dt = dt.slice(0, -1));
       const ut = [
         ...(He == null ? void 0 : He.rawVal) ?? []
-      ], rt = new Set(ut), ot = (H) => H.map((W) => Math.round(W * 1e4)).join(","), bt = /* @__PURE__ */ new Map();
-      Je.forEach((H, W) => {
-        H && !bt.has(ot(H)) && bt.set(ot(H), W);
+      ], rt = new Set(ut), ot = (H) => H.map((W) => Math.round(W * 1e4)).join(","), It = /* @__PURE__ */ new Map();
+      qe.forEach((H, W) => {
+        H && !It.has(ot(H)) && It.set(ot(H), W);
       });
       const Ut = (H, W) => (W ? "A" : "L") + [
-        ...new Set(H.map((fe) => ot(Je[fe])))
+        ...new Set(H.map((fe) => ot(qe[fe])))
       ].sort().join("|"), $t = /* @__PURE__ */ new Set();
       dt.forEach((H, W) => {
         H.length >= 2 && $t.add(Ut(H, rt.has(W)));
       });
       let en = 0;
-      const Wt = (H) => {
-        const W = bt.get(ot(H));
-        return W ?? (Je.push(H), bt.set(ot(H), Je.length - 1), Je.length - 1);
+      const Kt = (H) => {
+        const W = It.get(ot(H));
+        return W ?? (qe.push(H), It.set(ot(H), qe.length - 1), qe.length - 1);
       }, Zt = (H, W) => {
         const fe = [
-          Wt(H),
-          Wt(W)
+          Kt(H),
+          Kt(W)
         ];
         if (fe[0] === fe[1]) return false;
         const ge = Ut(fe, false);
         return $t.has(ge) ? false : ($t.add(ge), dt.push(fe), en++, true);
-      }, sn = (H) => {
-        const W = H.map(Wt), fe = [
+      }, nn = (H) => {
+        const W = H.map(Kt), fe = [
           ...W,
           W[0]
         ], ge = Ut(fe, true);
         return $t.has(ge) ? false : ($t.add(ge), dt.push(fe), ut.push(dt.length - 1), en++, true);
       };
-      (_b3 = (_a2 = hn()).__hekatanPushUndo) == null ? void 0 : _b3.call(_a2), le({
-        punto: Wt,
+      (_b3 = (_a2 = En()).__hekatanPushUndo) == null ? void 0 : _b3.call(_a2), le({
+        punto: Kt,
         barra: Zt,
-        area: sn,
-        P: Je
+        area: nn,
+        P: qe
       }), dt.push([]);
-      const on = e.__ctx, En = on && {
-        cam: on.camera,
-        pos: on.camera.position.clone(),
-        up: on.camera.up.clone(),
-        zoom: on.camera.zoom,
+      const tn = e.__ctx, fn = tn && {
+        cam: tn.camera,
+        pos: tn.camera.position.clone(),
+        up: tn.camera.up.clone(),
+        zoom: tn.camera.zoom,
         lrtb: [
-          on.camera.left,
-          on.camera.right,
-          on.camera.top,
-          on.camera.bottom
+          tn.camera.left,
+          tn.camera.right,
+          tn.camera.top,
+          tn.camera.bottom
         ],
-        tgt: (_d2 = (_c3 = on.controls) == null ? void 0 : _c3.target) == null ? void 0 : _d2.clone()
+        tgt: (_d2 = (_c3 = tn.controls) == null ? void 0 : _c3.target) == null ? void 0 : _d2.clone()
       }, We = () => {
         var _a3, _b4, _c4, _d3;
-        if (!En) return;
-        on.camera !== En.cam && ((_a3 = on.setActiveCamera) == null ? void 0 : _a3.call(on, En.cam));
-        const H = En.cam;
-        H.position.copy(En.pos), H.up.copy(En.up), H.zoom = En.zoom, H.isOrthographicCamera && ([H.left, H.right, H.top, H.bottom] = En.lrtb), En.tgt && (on.controls.target.copy(En.tgt), H.lookAt(En.tgt)), H.updateProjectionMatrix(), (_c4 = (_b4 = on.controls) == null ? void 0 : _b4.update) == null ? void 0 : _c4.call(_b4), (_d3 = on.render) == null ? void 0 : _d3.call(on);
+        if (!fn) return;
+        tn.camera !== fn.cam && ((_a3 = tn.setActiveCamera) == null ? void 0 : _a3.call(tn, fn.cam));
+        const H = fn.cam;
+        H.position.copy(fn.pos), H.up.copy(fn.up), H.zoom = fn.zoom, H.isOrthographicCamera && ([H.left, H.right, H.top, H.bottom] = fn.lrtb), fn.tgt && (tn.controls.target.copy(fn.tgt), H.lookAt(fn.tgt)), H.updateProjectionMatrix(), (_c4 = (_b4 = tn.controls) == null ? void 0 : _b4.update) == null ? void 0 : _c4.call(_b4), (_d3 = tn.render) == null ? void 0 : _d3.call(tn);
       };
-      Ce.val = Je, Be.val = dt, He && (He.val = ut);
+      Ce.val = qe, Be.val = dt, He && (He.val = ut);
       try {
-        (_f2 = (_e2 = hn()).__hekatanRebuild) == null ? void 0 : _f2.call(_e2);
+        (_f2 = (_e2 = En()).__hekatanRebuild) == null ? void 0 : _f2.call(_e2);
       } catch {
       }
-      return We(), setTimeout(We, 60), setTimeout(We, 400), (_h2 = (_g2 = hn()).__hekatanAjustarRejilla) == null ? void 0 : _h2.call(_g2), en;
+      return We(), setTimeout(We, 60), setTimeout(We, 400), (_h2 = (_g2 = En()).__hekatanAjustarRejilla) == null ? void 0 : _h2.call(_g2), en;
     }, h = document.createElement("style");
     h.textContent = `
   #hk-revit{position:absolute;inset:0;pointer-events:none;z-index:55;font:12px system-ui,-apple-system,Segoe UI,sans-serif;color:#dbeafe}
@@ -16336,62 +16336,62 @@ Inici\xE1 Ollama o instalalo desde ollama.com`);
     const N = (le, Ce) => u(() => T(le, Ce)), T = (le, Ce) => {
       var _a2, _b3, _c3, _d2, _e2, _f2;
       if (!isFinite(Ce)) return "Cota no v\xE1lida.";
-      const Be = s(), He = Be.findIndex((bt) => Math.abs(bt.z - le) < 1e-6);
+      const Be = s(), He = Be.findIndex((It) => Math.abs(It.z - le) < 1e-6);
       if (He < 0) return "No encuentro el nivel.";
-      const Je = ((_a2 = Be[He - 1]) == null ? void 0 : _a2.z) ?? -1 / 0, dt = ((_b3 = Be[He + 1]) == null ? void 0 : _b3.z) ?? 1 / 0;
-      if (!(Ce > Je + 1e-6 && Ce < dt - 1e-6)) return "La cota tiene que quedar entre el nivel de abajo y el de arriba.";
-      const rt = hn().__hekatanLevels.find((bt) => Math.abs(bt.z - le) < 1e-6), ot = /^N[+-]?\d/.test(rt.label);
-      return rt.z = Ce, ot && (rt.label = `N${Ce >= 0 ? "+" : ""}${Ce.toFixed(2)}`), b && d(({ P: bt }) => {
-        for (let Ut = 0; Ut < bt.length; Ut++) bt[Ut] && Math.abs(bt[Ut][2] - le) < 1e-6 && (bt[Ut] = [
-          bt[Ut][0],
-          bt[Ut][1],
+      const qe = ((_a2 = Be[He - 1]) == null ? void 0 : _a2.z) ?? -1 / 0, dt = ((_b3 = Be[He + 1]) == null ? void 0 : _b3.z) ?? 1 / 0;
+      if (!(Ce > qe + 1e-6 && Ce < dt - 1e-6)) return "La cota tiene que quedar entre el nivel de abajo y el de arriba.";
+      const rt = En().__hekatanLevels.find((It) => Math.abs(It.z - le) < 1e-6), ot = /^N[+-]?\d/.test(rt.label);
+      return rt.z = Ce, ot && (rt.label = `N${Ce >= 0 ? "+" : ""}${Ce.toFixed(2)}`), b && d(({ P: It }) => {
+        for (let Ut = 0; Ut < It.length; Ut++) It[Ut] && Math.abs(It[Ut][2] - le) < 1e-6 && (It[Ut] = [
+          It[Ut][0],
+          It[Ut][1],
           Ce
         ]);
-      }), (_d2 = (_c3 = hn()).__hekatanRefreshLevels) == null ? void 0 : _d2.call(_c3), (_f2 = (_e2 = hn()).__hekatanAjustarRejilla) == null ? void 0 : _f2.call(_e2), Math.abs(l - le) < 1e-6 ? $(Ce) : w(), null;
+      }), (_d2 = (_c3 = En()).__hekatanRefreshLevels) == null ? void 0 : _d2.call(_c3), (_f2 = (_e2 = En()).__hekatanAjustarRejilla) == null ? void 0 : _f2.call(_e2), Math.abs(l - le) < 1e-6 ? $(Ce) : w(), null;
     }, L = (le, Ce) => u(() => O(le, Ce)), O = (le, Ce) => {
       var _a2, _b3, _c3, _d2;
       if (!isFinite(Ce)) return "Posici\xF3n no v\xE1lida.";
-      const Be = hn().__hekatanAxisGrids ?? [], He = Be.find((bt) => bt.label === le);
+      const Be = En().__hekatanAxisGrids ?? [], He = Be.find((It) => It.label === le);
       if (!He) return "No encuentro el eje.";
-      const Je = Math.abs(He.start[0] - He.end[0]) < 1e-6 ? 0 : 1, dt = He.start[Je];
-      if (Be.some((bt) => bt !== He && Math.abs(bt.start[Je] - bt.end[Je]) < 1e-6 && Math.abs(bt.start[Je] - Ce) < 1e-6)) return "Ya hay un eje en esa posici\xF3n.";
-      He.start[Je] = Ce, He.end[Je] = Ce;
-      const ut = Be.filter((bt) => Math.abs(bt.start[Je] - bt.end[Je]) < 1e-6).map((bt) => bt.start[Je]), rt = Math.min(...ut), ot = Math.max(...ut);
-      for (const bt of Be) if (Math.abs(bt.start[Je] - bt.end[Je]) > 1e-6) {
-        const Ut = bt.end[Je] >= bt.start[Je];
-        bt.start[Je] = Ut ? rt : ot, bt.end[Je] = Ut ? ot : rt;
+      const qe = Math.abs(He.start[0] - He.end[0]) < 1e-6 ? 0 : 1, dt = He.start[qe];
+      if (Be.some((It) => It !== He && Math.abs(It.start[qe] - It.end[qe]) < 1e-6 && Math.abs(It.start[qe] - Ce) < 1e-6)) return "Ya hay un eje en esa posici\xF3n.";
+      He.start[qe] = Ce, He.end[qe] = Ce;
+      const ut = Be.filter((It) => Math.abs(It.start[qe] - It.end[qe]) < 1e-6).map((It) => It.start[qe]), rt = Math.min(...ut), ot = Math.max(...ut);
+      for (const It of Be) if (Math.abs(It.start[qe] - It.end[qe]) > 1e-6) {
+        const Ut = It.end[qe] >= It.start[qe];
+        It.start[qe] = Ut ? rt : ot, It.end[qe] = Ut ? ot : rt;
       }
-      return b && d(({ P: bt }) => {
-        for (let Ut = 0; Ut < bt.length; Ut++) if (bt[Ut] && Math.abs(bt[Ut][Je] - dt) < 1e-6) {
+      return b && d(({ P: It }) => {
+        for (let Ut = 0; Ut < It.length; Ut++) if (It[Ut] && Math.abs(It[Ut][qe] - dt) < 1e-6) {
           const $t = [
-            ...bt[Ut]
+            ...It[Ut]
           ];
-          $t[Je] = Ce, bt[Ut] = $t;
+          $t[qe] = Ce, It[Ut] = $t;
         }
-      }), (_b3 = (_a2 = hn()).__hekatanRefreshAxes) == null ? void 0 : _b3.call(_a2), (_d2 = (_c3 = hn()).__hekatanAjustarRejilla) == null ? void 0 : _d2.call(_c3), w(), null;
+      }), (_b3 = (_a2 = En()).__hekatanRefreshAxes) == null ? void 0 : _b3.call(_a2), (_d2 = (_c3 = En()).__hekatanAjustarRejilla) == null ? void 0 : _d2.call(_c3), w(), null;
     }, v = (le, Ce, Be) => {
       le.title = "Clic (o toque) para cambiar la cifra", le.classList.add("rv-ed"), le.addEventListener("pointerdown", (He) => He.stopPropagation()), le.addEventListener("click", (He) => {
         He.stopPropagation();
-        const Je = document.createElement("input");
-        Je.type = "text", Je.value = Ce.toFixed(2), Je.style.cssText = "width:64px;height:28px;background:#0a1622;border:1px solid #22d3ee;border-radius:4px;color:#ecfeff;font:13px Consolas,monospace;text-align:right", le.replaceWith(Je), Je.focus(), Je.select();
+        const qe = document.createElement("input");
+        qe.type = "text", qe.value = Ce.toFixed(2), qe.style.cssText = "width:64px;height:28px;background:#0a1622;border:1px solid #22d3ee;border-radius:4px;color:#ecfeff;font:13px Consolas,monospace;text-align:right", le.replaceWith(qe), qe.focus(), qe.select();
         const dt = (ut) => {
           if (ut) {
-            const rt = Be(parseFloat(Je.value.replace(",", ".")));
+            const rt = Be(parseFloat(qe.value.replace(",", ".")));
             rt && (M(rt), w());
           } else w();
         };
-        Je.addEventListener("keydown", (ut) => {
+        qe.addEventListener("keydown", (ut) => {
           ut.stopPropagation(), ut.key === "Enter" && dt(true), ut.key === "Escape" && dt(false);
-        }), Je.addEventListener("blur", () => setTimeout(() => {
-          document.hasFocus() && document.activeElement !== Je && dt(false);
-        }, 0)), Je.addEventListener("click", (ut) => ut.stopPropagation());
+        }), qe.addEventListener("blur", () => setTimeout(() => {
+          document.hasFocus() && document.activeElement !== qe && dt(false);
+        }, 0)), qe.addEventListener("click", (ut) => ut.stopPropagation());
       });
     }, w = () => {
       g.innerHTML = "<h4>PLANTAS</h4>";
       {
         const rt = document.createElement("div");
         rt.className = "rv-pisos";
-        for (const [ot, bt, Ut] of [
+        for (const [ot, It, Ut] of [
           [
             "\u25BC",
             -1,
@@ -16404,7 +16404,7 @@ Inici\xE1 Ollama o instalalo desde ollama.com`);
           ]
         ]) {
           const $t = document.createElement("button");
-          $t.type = "button", $t.textContent = ot, $t.title = Ut, $t.dataset.rvPiso = String(bt), $t.onclick = () => k(bt), rt.appendChild($t);
+          $t.type = "button", $t.textContent = ot, $t.title = Ut, $t.dataset.rvPiso = String(It), $t.onclick = () => k(It), rt.appendChild($t);
         }
         g.appendChild(rt);
       }
@@ -16413,22 +16413,22 @@ Inici\xE1 Ollama o instalalo desde ollama.com`);
       ].reverse();
       for (const rt of le) {
         const ot = document.createElement("div");
-        ot.className = "rv-niv" + (Math.abs(rt.z - l) < 1e-6 ? " on" : ""), ot.dataset.z = String(rt.z), ot.innerHTML = `<span>${rt.label}</span><span style="display:flex;align-items:center"><span class="rv-cota" style="color:#94a3b8">${rt.z.toFixed(2)}</span><span class="rv-x" title="Quitar este nivel (si no tiene elementos)">\xD7</span></span>`, ot.addEventListener("click", () => $(rt.z)), ot.querySelector(".rv-x").addEventListener("click", (bt) => {
-          bt.stopPropagation(), y(rt.z);
-        }), v(ot.querySelector(".rv-cota"), rt.z, (bt) => N(rt.z, bt)), g.appendChild(ot);
+        ot.className = "rv-niv" + (Math.abs(rt.z - l) < 1e-6 ? " on" : ""), ot.dataset.z = String(rt.z), ot.innerHTML = `<span>${rt.label}</span><span style="display:flex;align-items:center"><span class="rv-cota" style="color:#94a3b8">${rt.z.toFixed(2)}</span><span class="rv-x" title="Quitar este nivel (si no tiene elementos)">\xD7</span></span>`, ot.addEventListener("click", () => $(rt.z)), ot.querySelector(".rv-x").addEventListener("click", (It) => {
+          It.stopPropagation(), y(rt.z);
+        }), v(ot.querySelector(".rv-cota"), rt.z, (It) => N(rt.z, It)), g.appendChild(ot);
       }
       const Ce = document.createElement("div");
       Ce.className = "rv-add";
       const Be = document.createElement("input");
-      Be.type = "text", Be.title = "Cota Z del nivel nuevo (m)", Be.value = String(+(Math.max(0, ...s().map((rt) => rt.z)) + (parseFloat(String(hn().__hekatanAlturaPiso ?? 3)) || 3)).toFixed(2));
+      Be.type = "text", Be.title = "Cota Z del nivel nuevo (m)", Be.value = String(+(Math.max(0, ...s().map((rt) => rt.z)) + (parseFloat(String(En().__hekatanAlturaPiso ?? 3)) || 3)).toFixed(2));
       const He = document.createElement("button");
       He.textContent = "+ Nivel", He.title = "A\xF1ade un nivel a la cota escrita (Z, m)";
-      const Je = () => {
+      const qe = () => {
         const rt = parseFloat(Be.value.replace(",", "."));
         isFinite(rt) && C(void 0, rt);
       };
-      He.onclick = Je, Be.addEventListener("keydown", (rt) => {
-        rt.stopPropagation(), rt.key === "Enter" && Je();
+      He.onclick = qe, Be.addEventListener("keydown", (rt) => {
+        rt.stopPropagation(), rt.key === "Enter" && qe();
       }), Ce.append(Be, He), g.appendChild(Ce);
       {
         const rt = document.createElement("h4");
@@ -16457,18 +16457,18 @@ Inici\xE1 Ollama o instalalo desde ollama.com`);
           en.className = "rv-niv" + (_ === "alzado" && R === Ut ? " on" : ""), en.dataset.alzado = Ut, en.innerHTML = `<span>${$t}</span>`, en.addEventListener("click", () => X(Ut)), ot.appendChild(en);
         }
         g.appendChild(ot);
-        const bt = document.createElement("div");
-        bt.className = "rv-niv" + (_ === "3d" ? " on" : ""), bt.dataset.vista3d = "1", bt.style.marginTop = "6px", bt.innerHTML = "<span>\u{1F9CA} Vista 3D</span>", bt.addEventListener("click", () => U()), g.appendChild(bt);
+        const It = document.createElement("div");
+        It.className = "rv-niv" + (_ === "3d" ? " on" : ""), It.dataset.vista3d = "1", It.style.marginTop = "6px", It.innerHTML = "<span>\u{1F9CA} Vista 3D</span>", It.addEventListener("click", () => U()), g.appendChild(It);
       }
-      const dt = hn().__hekatanAxisGrids ?? [];
+      const dt = En().__hekatanAxisGrids ?? [];
       if (dt.length) {
         const rt = document.createElement("h4");
         rt.textContent = "EJES", rt.style.marginTop = "10px", g.appendChild(rt);
         const ot = document.createElement("div");
         ot.style.cssText = "display:grid;grid-template-columns:1fr 1fr;gap:0 6px;max-height:190px;overflow:auto";
-        for (const bt of dt) {
-          const Ut = Math.abs(bt.start[0] - bt.end[0]) < 1e-6 ? 0 : 1, $t = document.createElement("div");
-          $t.className = "rv-niv", $t.dataset.eje = bt.label, $t.innerHTML = `<span>${bt.label}</span><span class="rv-cota" style="color:#94a3b8">${bt.start[Ut].toFixed(2)}</span>`, v($t.querySelector(".rv-cota"), bt.start[Ut], (en) => L(bt.label, en)), ot.appendChild($t);
+        for (const It of dt) {
+          const Ut = Math.abs(It.start[0] - It.end[0]) < 1e-6 ? 0 : 1, $t = document.createElement("div");
+          $t.className = "rv-niv", $t.dataset.eje = It.label, $t.innerHTML = `<span>${It.label}</span><span class="rv-cota" style="color:#94a3b8">${It.start[Ut].toFixed(2)}</span>`, v($t.querySelector(".rv-cota"), It.start[Ut], (en) => L(It.label, en)), ot.appendChild($t);
         }
         g.appendChild(ot);
       }
@@ -16480,37 +16480,37 @@ Inici\xE1 Ollama o instalalo desde ollama.com`);
         } catch {
         }
       }, g.appendChild(ut);
-    }, C = (le = parseFloat(String(hn().__hekatanAlturaPiso ?? 3)) || 3, Ce) => {
+    }, C = (le = parseFloat(String(En().__hekatanAlturaPiso ?? 3)) || 3, Ce) => {
       var _a2, _b3, _c3, _d2;
       i();
-      const Be = hn().__hekatanLevels, He = Math.max(0, ...s().map((dt) => dt.z)), Je = Ce !== void 0 ? +Ce.toFixed(4) : +(He + le).toFixed(4);
-      if (s().some((dt) => Math.abs(dt.z - Je) < 1e-6)) {
-        M(`Ya existe un nivel a ${Je.toFixed(2)} m.`);
+      const Be = En().__hekatanLevels, He = Math.max(0, ...s().map((dt) => dt.z)), qe = Ce !== void 0 ? +Ce.toFixed(4) : +(He + le).toFixed(4);
+      if (s().some((dt) => Math.abs(dt.z - qe) < 1e-6)) {
+        M(`Ya existe un nivel a ${qe.toFixed(2)} m.`);
         return;
       }
-      (_b3 = (_a2 = hn()).__hekatanPushUndo) == null ? void 0 : _b3.call(_a2), Be.push({
-        label: `N${Je >= 0 ? "+" : "-"}${Math.abs(Je).toFixed(2)}`,
-        z: Je
-      }), Be.sort((dt, ut) => dt.z - ut.z), (_d2 = (_c3 = hn()).__hekatanRefreshLevels) == null ? void 0 : _d2.call(_c3), w(), $(Je);
+      (_b3 = (_a2 = En()).__hekatanPushUndo) == null ? void 0 : _b3.call(_a2), Be.push({
+        label: `N${qe >= 0 ? "+" : "-"}${Math.abs(qe).toFixed(2)}`,
+        z: qe
+      }), Be.sort((dt, ut) => dt.z - ut.z), (_d2 = (_c3 = En()).__hekatanRefreshLevels) == null ? void 0 : _d2.call(_c3), w(), $(qe);
     }, y = (le) => {
       var _a2, _b3, _c3, _d2, _e2;
-      const Ce = hn().__hekatanLevels, Be = s();
+      const Ce = En().__hekatanLevels, Be = s();
       if (Be.length <= 1) {
         M("Tiene que quedar al menos un nivel.");
         return;
       }
       const He = le === void 0 ? Be[Be.length - 1] : Be.find((dt) => Math.abs(dt.z - le) < 1e-6) ?? Be[Be.length - 1];
-      if ((((_a2 = hn().__hekatanDrawingPoints) == null ? void 0 : _a2.rawVal) ?? []).some((dt) => Math.abs(dt[2] - He.z) < 1e-6)) {
+      if ((((_a2 = En().__hekatanDrawingPoints) == null ? void 0 : _a2.rawVal) ?? []).some((dt) => Math.abs(dt[2] - He.z) < 1e-6)) {
         M(`${He.label} tiene elementos: b\xF3rralos antes de quitar el nivel.`);
         return;
       }
-      (_c3 = (_b3 = hn()).__hekatanPushUndo) == null ? void 0 : _c3.call(_b3), Ce.splice(Ce.indexOf(He), 1), (_e2 = (_d2 = hn()).__hekatanRefreshLevels) == null ? void 0 : _e2.call(_d2), Math.abs(l - He.z) < 1e-6 ? $((Be.filter((dt) => dt !== He).pop() ?? Be[0]).z) : w();
+      (_c3 = (_b3 = En()).__hekatanPushUndo) == null ? void 0 : _c3.call(_b3), Ce.splice(Ce.indexOf(He), 1), (_e2 = (_d2 = En()).__hekatanRefreshLevels) == null ? void 0 : _e2.call(_d2), Math.abs(l - He.z) < 1e-6 ? $((Be.filter((dt) => dt !== He).pop() ?? Be[0]).z) : w();
     };
     let _ = "planta", R = "S";
     const $ = (le) => {
       var _a2, _b3, _c3;
       l = le, _ = "planta", tt(), yt(), F();
-      const Ce = (_b3 = (_a2 = hn().__hekatanCadState) == null ? void 0 : _a2.get) == null ? void 0 : _b3.call(_a2);
+      const Ce = (_b3 = (_a2 = En().__hekatanCadState) == null ? void 0 : _a2.get) == null ? void 0 : _b3.call(_a2);
       Ce && (Ce.workZ = le), n.setPlane("xy");
       const Be = document.getElementById("hk-dist-plano");
       Be && (Be.value = String(le)), n.setView("plan"), Q("plan"), setTimeout(() => Q("plan"), 150), w(), M(`Planta ${((_c3 = s().find((He) => Math.abs(He.z - le) < 1e-6)) == null ? void 0 : _c3.label) ?? le} \u2014 elige Columna, Viga, Losa o Muro.`);
@@ -16519,16 +16519,16 @@ Inici\xE1 Ollama o instalalo desde ollama.com`);
       if (!Ce.length) return;
       let Be = Ce.findIndex((dt) => Math.abs(dt.z - l) < 1e-6);
       Be < 0 && (Be = 0);
-      const He = Math.max(0, Math.min(Ce.length - 1, Be + le)), Je = Ce[He].z;
+      const He = Math.max(0, Math.min(Ce.length - 1, Be + le)), qe = Ce[He].z;
       if (_ === "planta") {
-        $(Je);
+        $(qe);
         return;
       }
       if (_ === "alzado") {
-        l = Je, w();
+        l = qe, w();
         return;
       }
-      P(Je);
+      P(qe);
     }, D = new li();
     D.name = "hk-revit-plano-activo";
     const F = () => {
@@ -16545,32 +16545,32 @@ Inici\xE1 Ollama o instalalo desde ollama.com`);
       Ce.scene.children.includes(D) || Ce.scene.add(D);
       const { xs: Be, ys: He } = r();
       if (!Be.length || !He.length) return;
-      const Je = 1, dt = Math.min(...Be) - Je, ut = Math.max(...Be) + Je, rt = Math.min(...He) - Je, ot = Math.max(...He) + Je, bt = [
+      const qe = 1, dt = Math.min(...Be) - qe, ut = Math.max(...Be) + qe, rt = Math.min(...He) - qe, ot = Math.max(...He) + qe, It = [
         new kt(dt, rt, le),
         new kt(ut, rt, le),
         new kt(ut, ot, le),
         new kt(dt, ot, le)
       ], Ut = new In().setFromPoints([
-        bt[0],
-        bt[1],
-        bt[2],
-        bt[0],
-        bt[2],
-        bt[3]
+        It[0],
+        It[1],
+        It[2],
+        It[0],
+        It[2],
+        It[3]
       ]), $t = new _n(Ut, new Sa({
         color: 2282478,
         transparent: true,
         opacity: 0.07,
         side: Ls,
         depthWrite: false
-      })), en = new rx(new In().setFromPoints(bt), new un({
+      })), en = new rx(new In().setFromPoints(It), new un({
         color: 2282478,
         transparent: true,
         opacity: 0.7
-      })), Wt = [];
-      for (const sn of Be) Wt.push(new kt(sn, rt, le), new kt(sn, ot, le));
-      for (const sn of He) Wt.push(new kt(dt, sn, le), new kt(ut, sn, le));
-      const Zt = new Un(new In().setFromPoints(Wt), new un({
+      })), Kt = [];
+      for (const nn of Be) Kt.push(new kt(nn, rt, le), new kt(nn, ot, le));
+      for (const nn of He) Kt.push(new kt(dt, nn, le), new kt(ut, nn, le));
+      const Zt = new Un(new In().setFromPoints(Kt), new un({
         color: 6809849,
         transparent: true,
         opacity: 0.45
@@ -16579,11 +16579,11 @@ Inici\xE1 Ollama o instalalo desde ollama.com`);
     }, P = (le) => {
       var _a2, _b3, _c3, _d2, _e2, _f2;
       l = le, B(le);
-      const Ce = (_b3 = (_a2 = hn().__hekatanCadState) == null ? void 0 : _a2.get) == null ? void 0 : _b3.call(_a2);
+      const Ce = (_b3 = (_a2 = En().__hekatanCadState) == null ? void 0 : _a2.get) == null ? void 0 : _b3.call(_a2);
       Ce && (Ce.workZ = le);
       const Be = document.getElementById("hk-dist-plano");
       Be && (Be.value = String(le));
-      const He = hn().__hekatanDrawingGridTarget;
+      const He = En().__hekatanDrawingGridTarget;
       He && (He.val = {
         position: [
           0,
@@ -16597,7 +16597,7 @@ Inici\xE1 Ollama o instalalo desde ollama.com`);
         ]
       });
       try {
-        (_d2 = (_c3 = hn()).__hekatanAjustarRejilla) == null ? void 0 : _d2.call(_c3);
+        (_d2 = (_c3 = En()).__hekatanAjustarRejilla) == null ? void 0 : _d2.call(_c3);
       } catch {
       }
       w(), (_f2 = (_e2 = o()) == null ? void 0 : _e2.render) == null ? void 0 : _f2.call(_e2), M(`3D \xB7 dibujando en ${Y(le)} (\u25B2\u25BC cambia de nivel). Columna: un clic en un cruce; Viga: clic-clic; Losa: clic en el vano.`);
@@ -16607,8 +16607,8 @@ Inici\xE1 Ollama o instalalo desde ollama.com`);
     }, U = () => {
       var _a2, _b3, _c3, _d2, _e2;
       _ = "3d", tt(), yt(), w(), n.setView("iso");
-      const le = hn().__hekatanDrawingGridTarget, Ce = ((_a2 = s()[0]) == null ? void 0 : _a2.z) ?? 0, Be = String(((_d2 = (_c3 = (_b3 = hn().__hekatanCadState) == null ? void 0 : _b3.get) == null ? void 0 : _c3.call(_b3)) == null ? void 0 : _d2.workPlane) ?? "xy"), He = ((_e2 = le == null ? void 0 : le.rawVal) == null ? void 0 : _e2.rotation) ?? [], Je = Math.abs((He[0] ?? 0) - Math.PI / 2) < 1e-6 && Math.abs(He[1] ?? 0) < 1e-6 && Math.abs(He[2] ?? 0) < 1e-6;
-      le && Be === "xy" && !Je && (le.val = {
+      const le = En().__hekatanDrawingGridTarget, Ce = ((_a2 = s()[0]) == null ? void 0 : _a2.z) ?? 0, Be = String(((_d2 = (_c3 = (_b3 = En().__hekatanCadState) == null ? void 0 : _b3.get) == null ? void 0 : _c3.call(_b3)) == null ? void 0 : _d2.workPlane) ?? "xy"), He = ((_e2 = le == null ? void 0 : le.rawVal) == null ? void 0 : _e2.rotation) ?? [], qe = Math.abs((He[0] ?? 0) - Math.PI / 2) < 1e-6 && Math.abs(He[1] ?? 0) < 1e-6 && Math.abs(He[2] ?? 0) < 1e-6;
+      le && Be === "xy" && !qe && (le.val = {
         position: [
           0,
           0,
@@ -16621,19 +16621,19 @@ Inici\xE1 Ollama o instalalo desde ollama.com`);
         ]
       }), Q("iso"), setTimeout(() => Q("iso"), 150), _e(), B(l);
     }, ne = () => {
-      const { xs: le, ys: Ce } = r(), Be = le.length ? Math.min(...le) : 0, He = le.length ? Math.max(...le) : 10, Je = Ce.length ? Math.min(...Ce) : 0, dt = Ce.length ? Math.max(...Ce) : 10, ut = R, rt = ut === "S" || ut === "N", ot = ut === "S" ? Je : ut === "N" ? dt : ut === "O" ? Be : He, bt = rt ? Be : Je, Ut = rt ? He : dt, $t = (Zt, sn) => rt ? [
+      const { xs: le, ys: Ce } = r(), Be = le.length ? Math.min(...le) : 0, He = le.length ? Math.max(...le) : 10, qe = Ce.length ? Math.min(...Ce) : 0, dt = Ce.length ? Math.max(...Ce) : 10, ut = R, rt = ut === "S" || ut === "N", ot = ut === "S" ? qe : ut === "N" ? dt : ut === "O" ? Be : He, It = rt ? Be : qe, Ut = rt ? He : dt, $t = (Zt, nn) => rt ? [
         Zt,
         ot,
-        sn
+        nn
       ] : [
         ot,
         Zt,
-        sn
+        nn
       ], en = rt ? new kt(0, 1, 0) : new kt(1, 0, 0);
       return {
         enX: rt,
         fijo: ot,
-        u0: bt,
+        u0: It,
         u1: Ut,
         punto: $t,
         normal: en,
@@ -16673,37 +16673,37 @@ Inici\xE1 Ollama o instalalo desde ollama.com`);
       var _a2, _b3, _c3, _d2, _e2, _f2, _g2, _h2, _i2, _j;
       const Ce = e.__ctx;
       if (!Ce) return;
-      const { xs: Be, ys: He } = r(), Je = ((_a2 = hn().__hekatanDrawingPoints) == null ? void 0 : _a2.rawVal) ?? [], dt = [
+      const { xs: Be, ys: He } = r(), qe = ((_a2 = En().__hekatanDrawingPoints) == null ? void 0 : _a2.rawVal) ?? [], dt = [
         ...Be,
-        ...Je.map((on) => on[0])
+        ...qe.map((tn) => tn[0])
       ], ut = [
         ...He,
-        ...Je.map((on) => on[1])
+        ...qe.map((tn) => tn[1])
       ], rt = [
-        ...s().map((on) => on.z),
-        ...Je.map((on) => on[2])
+        ...s().map((tn) => tn.z),
+        ...qe.map((tn) => tn[2])
       ];
       if (!dt.length || !ut.length) return;
-      const ot = Math.min(...dt), bt = Math.max(...dt), Ut = Math.min(...ut), $t = Math.max(...ut), en = rt.length ? Math.min(...rt) : 0, Wt = rt.length ? Math.max(...rt) : 0, Zt = e.clientWidth || innerWidth, sn = e.clientHeight || innerHeight;
+      const ot = Math.min(...dt), It = Math.max(...dt), Ut = Math.min(...ut), $t = Math.max(...ut), en = rt.length ? Math.min(...rt) : 0, Kt = rt.length ? Math.max(...rt) : 0, Zt = e.clientWidth || innerWidth, nn = e.clientHeight || innerHeight;
       if ((le === "plan" || le === "alzado") && Ce.orthoCamera) {
-        const on = a(), En = on.getBoundingClientRect(), We = (Qt, Nn) => document.elementFromPoint(Qt, Nn) === on;
+        const tn = a(), fn = tn.getBoundingClientRect(), We = (Qt, Nn) => document.elementFromPoint(Qt, Nn) === tn;
         let H = 0, W = 0;
-        for (let Qt = En.top + 2; Qt < En.top + En.height * 0.5; Qt += 4) We(En.left + En.width / 2, Qt) || (H = Qt - En.top + 6);
-        for (let Qt = En.bottom - 2; Qt > En.top + En.height * 0.5; Qt -= 4) We(En.left + En.width / 2, Qt) || (W = En.bottom - Qt + 6);
-        H = Math.max(H, (parseFloat(f.style.top) || 74) + 40 - (En.top - t.getBoundingClientRect().top)), at || (H += 56);
+        for (let Qt = fn.top + 2; Qt < fn.top + fn.height * 0.5; Qt += 4) We(fn.left + fn.width / 2, Qt) || (H = Qt - fn.top + 6);
+        for (let Qt = fn.bottom - 2; Qt > fn.top + fn.height * 0.5; Qt -= 4) We(fn.left + fn.width / 2, Qt) || (W = fn.bottom - Qt + 6);
+        H = Math.max(H, (parseFloat(f.style.top) || 74) + 40 - (fn.top - t.getBoundingClientRect().top)), at || (H += 56);
         {
           const Qt = document.getElementById("hk-leyenda-tipos"), Nn = Qt == null ? void 0 : Qt.getBoundingClientRect();
-          Qt && Nn && Nn.height && getComputedStyle(Qt).display !== "none" && (H = Math.max(H, Nn.bottom - En.top + 8));
+          Qt && Nn && Nn.height && getComputedStyle(Qt).display !== "none" && (H = Math.max(H, Nn.bottom - fn.top + 8));
         }
-        const fe = g.getBoundingClientRect(), ge = fe.width > 0 ? Math.max(24, En.right - fe.left + 16) : 24, Fe = 24, lt = ne(), St = (hn().__hekatanGridConfig ?? {}).rect, gt = le === "plan" ? St ? Math.min(St.x0, ot) : ot : lt.u0, Ct = le === "plan" ? St ? Math.max(St.x1, bt) : bt : lt.u1, Lt = le === "plan" ? St ? Math.min(St.y0, Ut) : Ut : Math.min(en, 0), Yt = le === "plan" ? St ? Math.max(St.y1, $t) : $t : Wt + Math.max(4, 0.4 * (Wt - Math.min(en, 0))), Gt = le === "plan" && St ? 0.04 : 0.35, Pt = (Ct - gt) * (1 + Gt) + 1, wt = (Yt - Lt) * (1 + Gt) + 1, Tt = le === "plan" && St || le === "alzado" ? 44 : 0, zt = Math.max(200, Zt - Fe - ge - 2 * Tt), jt = Math.max(150, sn - H - W - 2 * Tt), Ht = Math.max(Pt * sn / (2 * zt), wt * sn / (2 * jt)), an = Ht * Zt / sn, bn = 2 * Ht / sn, wn = (Fe + (Zt - ge)) / 2 - Zt / 2, Bt = (H + (sn - W)) / 2 - sn / 2, mn = (Lt + Yt) / 2, xn = (gt + Ct) / 2 - (le === "alzado" && (R === "N" || R === "O") ? -1 : 1) * wn * bn, Kn = mn + Bt * bn, Bn = Ce.orthoCamera;
-        if (Bn.left = -an, Bn.right = an, Bn.top = Ht, Bn.bottom = -Ht, Bn.zoom = 1, le === "plan") Bn.position.set(xn, Kn, l + 1e3), Bn.up.set(0, 1, 0), Bn.lookAt(xn, Kn, l), (_c3 = (_b3 = Ce.controls) == null ? void 0 : _b3.target) == null ? void 0 : _c3.set(xn, Kn, l);
+        const fe = g.getBoundingClientRect(), ge = fe.width > 0 ? Math.max(24, fn.right - fe.left + 16) : 24, Fe = 24, lt = ne(), St = (En().__hekatanGridConfig ?? {}).rect, gt = le === "plan" ? St ? Math.min(St.x0, ot) : ot : lt.u0, Ct = le === "plan" ? St ? Math.max(St.x1, It) : It : lt.u1, Lt = le === "plan" ? St ? Math.min(St.y0, Ut) : Ut : Math.min(en, 0), Yt = le === "plan" ? St ? Math.max(St.y1, $t) : $t : Kt + Math.max(4, 0.4 * (Kt - Math.min(en, 0))), Gt = le === "plan" && St ? 0.04 : 0.35, Pt = (Ct - gt) * (1 + Gt) + 1, wt = (Yt - Lt) * (1 + Gt) + 1, Tt = le === "plan" && St || le === "alzado" ? 44 : 0, zt = Math.max(200, Zt - Fe - ge - 2 * Tt), jt = Math.max(150, nn - H - W - 2 * Tt), Ht = Math.max(Pt * nn / (2 * zt), wt * nn / (2 * jt)), sn = Ht * Zt / nn, bn = 2 * Ht / nn, wn = (Fe + (Zt - ge)) / 2 - Zt / 2, Bt = (H + (nn - W)) / 2 - nn / 2, mn = (Lt + Yt) / 2, xn = (gt + Ct) / 2 - (le === "alzado" && (R === "N" || R === "O") ? -1 : 1) * wn * bn, Kn = mn + Bt * bn, Bn = Ce.orthoCamera;
+        if (Bn.left = -sn, Bn.right = sn, Bn.top = Ht, Bn.bottom = -Ht, Bn.zoom = 1, le === "plan") Bn.position.set(xn, Kn, l + 1e3), Bn.up.set(0, 1, 0), Bn.lookAt(xn, Kn, l), (_c3 = (_b3 = Ce.controls) == null ? void 0 : _b3.target) == null ? void 0 : _c3.set(xn, Kn, l);
         else {
           const Qt = lt.punto(xn, Kn), Nn = lt.desde;
           Bn.position.set(Qt[0] + Nn[0] * 1e3, Qt[1] + Nn[1] * 1e3, Qt[2]), Bn.up.set(0, 0, 1), Bn.lookAt(Qt[0], Qt[1], Qt[2]), (_e2 = (_d2 = Ce.controls) == null ? void 0 : _d2.target) == null ? void 0 : _e2.set(Qt[0], Qt[1], Qt[2]);
         }
         Bn.updateProjectionMatrix();
       } else if (Ce.perspCamera) {
-        const on = Math.max(2, 0.15 * Math.max(bt - ot, $t - Ut)), En = ot - on, We = bt + on, H = Ut - on, W = $t + on, fe = (En + We) / 2, ge = (H + W) / 2, Fe = (en + Wt) / 2, lt = 0.5 * Math.hypot(We - En, W - H, Wt - en) + 0.5, St = Ce.perspCamera, gt = (St.fov ?? 50) * Math.PI / 180, Ct = Zt / sn, Lt = Math.min(gt, 2 * Math.atan(Math.tan(gt / 2) * Ct)), Yt = lt / Math.sin(Lt / 2) * 0.95, Gt = new kt(0.6, -0.7, 0.55).normalize();
+        const tn = Math.max(2, 0.15 * Math.max(It - ot, $t - Ut)), fn = ot - tn, We = It + tn, H = Ut - tn, W = $t + tn, fe = (fn + We) / 2, ge = (H + W) / 2, Fe = (en + Kt) / 2, lt = 0.5 * Math.hypot(We - fn, W - H, Kt - en) + 0.5, St = Ce.perspCamera, gt = (St.fov ?? 50) * Math.PI / 180, Ct = Zt / nn, Lt = Math.min(gt, 2 * Math.atan(Math.tan(gt / 2) * Ct)), Yt = lt / Math.sin(Lt / 2) * 0.95, Gt = new kt(0.6, -0.7, 0.55).normalize();
         St.position.set(fe + Yt * Gt.x, ge + Yt * Gt.y, Fe + Yt * Gt.z), St.up.set(0, 0, 1), St.lookAt(fe, ge, Fe), St.updateProjectionMatrix(), (_g2 = (_f2 = Ce.controls) == null ? void 0 : _f2.target) == null ? void 0 : _g2.set(fe, ge, Fe);
       }
       (_i2 = (_h2 = Ce.controls) == null ? void 0 : _h2.update) == null ? void 0 : _i2.call(_h2), (_j = Ce.render) == null ? void 0 : _j.call(Ce);
@@ -16713,7 +16713,7 @@ Inici\xE1 Ollama o instalalo desde ollama.com`);
       var _a2, _b3, _c3, _d2, _e2;
       le === "nivel" && _ !== "alzado" ? X(R) : le !== "nivel" && le !== "modificar" && _ === "alzado" && $(l), ee = le, de = null, V(), tt(), x.forEach((dt, ut) => dt.classList.toggle("on", ut === le));
       try {
-        (_b3 = (_a2 = hn().__hekatanCadState) == null ? void 0 : _a2.setTool) == null ? void 0 : _b3.call(_a2, le === "modificar" ? "select" : "none"), (_d2 = (_c3 = hn()).__hekatanCadResetPending) == null ? void 0 : _d2.call(_c3);
+        (_b3 = (_a2 = En().__hekatanCadState) == null ? void 0 : _a2.setTool) == null ? void 0 : _b3.call(_a2, le === "modificar" ? "select" : "none"), (_d2 = (_c3 = En()).__hekatanCadResetPending) == null ? void 0 : _d2.call(_c3);
       } catch {
       }
       f.innerHTML = "", f.style.display = "none";
@@ -16758,8 +16758,8 @@ Inici\xE1 Ollama o instalalo desde ollama.com`);
         muro: "MURO: clic en el inicio y en el final."
       };
       _e();
-      const Je = _ === "3d" && le !== "modificar" && le !== "nivel" && le !== "eje" ? ` (en 3D: cota ${((_e2 = s().find((dt) => Math.abs(dt.z - l) < 1e-6)) == null ? void 0 : _e2.label) ?? l}; para otra, la orden PT z=\u2026)` : "";
-      M(He[le] + Je);
+      const qe = _ === "3d" && le !== "modificar" && le !== "nivel" && le !== "eje" ? ` (en 3D: cota ${((_e2 = s().find((dt) => Math.abs(dt.z - l) < 1e-6)) == null ? void 0 : _e2.label) ?? l}; para otra, la orden PT z=\u2026)` : "";
+      M(He[le] + qe);
     }, Ae = (le) => {
       const { xs: Ce, ys: Be } = r();
       if (!Ce.length || !Be.length) {
@@ -16768,21 +16768,21 @@ Inici\xE1 Ollama o instalalo desde ollama.com`);
       }
       const He = le ? s().map((dt) => dt.z) : [
         l
-      ], Je = d(({ barra: dt }) => {
+      ], qe = d(({ barra: dt }) => {
         for (const ut of He) {
           const rt = p(ut);
-          if (!(!rt || le && rt[1] !== ut)) for (const ot of Ce) for (const bt of Be) dt([
+          if (!(!rt || le && rt[1] !== ut)) for (const ot of Ce) for (const It of Be) dt([
             ot,
-            bt,
+            It,
             rt[0]
           ], [
             ot,
-            bt,
+            It,
             rt[1]
           ]);
         }
       });
-      M(`${Je} columna${Je === 1 ? "" : "s"} nueva${Je === 1 ? "" : "s"} (las que ya estaban no se duplican).`);
+      M(`${qe} columna${qe === 1 ? "" : "s"} nueva${qe === 1 ? "" : "s"} (las que ya estaban no se duplican).`);
     }, se = (le) => {
       const { xs: Ce, ys: Be } = r();
       if (!Ce.length || !Be.length) {
@@ -16791,7 +16791,7 @@ Inici\xE1 Ollama o instalalo desde ollama.com`);
       }
       const He = le ? s().map((dt) => dt.z).filter((dt) => c(dt) != null) : [
         l
-      ], Je = d(({ barra: dt }) => {
+      ], qe = d(({ barra: dt }) => {
         for (const ut of He) {
           for (const rt of Be) for (let ot = 0; ot + 1 < Ce.length; ot++) dt([
             Ce[ot],
@@ -16813,12 +16813,12 @@ Inici\xE1 Ollama o instalalo desde ollama.com`);
           ]);
         }
       });
-      M(`${Je} viga${Je === 1 ? "" : "s"} nueva${Je === 1 ? "" : "s"}.`);
+      M(`${qe} viga${qe === 1 ? "" : "s"} nueva${qe === 1 ? "" : "s"}.`);
     }, Z = (le, Ce) => {
-      const { xs: Be, ys: He } = r(), Je = Be.findIndex((ut, rt) => rt + 1 < Be.length && le > ut && le < Be[rt + 1]), dt = He.findIndex((ut, rt) => rt + 1 < He.length && Ce > ut && Ce < He[rt + 1]);
-      return Je < 0 || dt < 0 ? null : {
-        x0: Be[Je],
-        x1: Be[Je + 1],
+      const { xs: Be, ys: He } = r(), qe = Be.findIndex((ut, rt) => rt + 1 < Be.length && le > ut && le < Be[rt + 1]), dt = He.findIndex((ut, rt) => rt + 1 < He.length && Ce > ut && Ce < He[rt + 1]);
+      return qe < 0 || dt < 0 ? null : {
+        x0: Be[qe],
+        x1: Be[qe + 1],
         y0: He[dt],
         y1: He[dt + 1]
       };
@@ -16830,7 +16830,7 @@ Inici\xE1 Ollama o instalalo desde ollama.com`);
       }
       const He = le ? s().map((dt) => dt.z).filter((dt) => c(dt) != null) : [
         l
-      ], Je = d(({ area: dt }) => {
+      ], qe = d(({ area: dt }) => {
         for (const ut of He) for (let rt = 0; rt + 1 < Ce.length; rt++) for (let ot = 0; ot + 1 < Be.length; ot++) dt([
           [
             Ce[rt],
@@ -16854,7 +16854,7 @@ Inici\xE1 Ollama o instalalo desde ollama.com`);
           ]
         ]);
       });
-      M(`${Je} losa${Je === 1 ? "" : "s"} nueva${Je === 1 ? "" : "s"}.`);
+      M(`${qe} losa${qe === 1 ? "" : "s"} nueva${qe === 1 ? "" : "s"}.`);
     }, K = "hk_revit_rejilla", J = () => {
       me("modificar"), x.get("ejes").classList.add("on"), f.innerHTML = "", f.style.display = "flex", f.dataset.hkForm = "rejilla";
       let le = {};
@@ -16862,17 +16862,17 @@ Inici\xE1 Ollama o instalalo desde ollama.com`);
         le = JSON.parse(localStorage.getItem(K) || "{}");
       } catch {
       }
-      const Ce = (sn, on, En = 46) => {
+      const Ce = (nn, tn, fn = 46) => {
         const We = document.createElement("input");
-        return We.type = "text", We.value = sn, We.title = on, We.style.width = En + "px", f.appendChild(We), We;
-      }, Be = (sn) => {
-        const on = document.createElement("span");
-        return on.textContent = sn, f.appendChild(on), on;
+        return We.type = "text", We.value = nn, We.title = tn, We.style.width = fn + "px", f.appendChild(We), We;
+      }, Be = (nn) => {
+        const tn = document.createElement("span");
+        return tn.textContent = nn, f.appendChild(tn), tn;
       };
       Be("Vanos X");
       const He = Ce(le.x ?? "3x5", "Vanos en X: \xAB3x5\xBB = 3 vanos de 5 m, o \xAB5,6,5\xBB", 52);
       Be("Vanos Y");
-      const Je = Ce(le.y ?? "0", "Vanos en Y: \xAB2x5\xBB\u2026 \xB7 0 = P\xD3RTICO 2D (plano XZ)", 52);
+      const qe = Ce(le.y ?? "0", "Vanos en Y: \xAB2x5\xBB\u2026 \xB7 0 = P\xD3RTICO 2D (plano XZ)", 52);
       Be("Pisos");
       const dt = Ce(le.z ?? "2x3", "Pisos: \xAB2x3\xBB = 2 pisos de 3 m, o \xAB3.5,3,3\xBB", 52);
       Be("Malla");
@@ -16882,7 +16882,7 @@ Inici\xE1 Ollama o instalalo desde ollama.com`);
       Be("kN/m\xB2"), Be("Base");
       const ot = document.createElement("select");
       ot.title = "Apoyos en los nudos de la base";
-      for (const [sn, on] of [
+      for (const [nn, tn] of [
         [
           "emp",
           "Empotrada"
@@ -16896,11 +16896,11 @@ Inici\xE1 Ollama o instalalo desde ollama.com`);
           "Sin apoyos"
         ]
       ]) {
-        const En = document.createElement("option");
-        En.value = sn, En.textContent = on, ot.appendChild(En);
+        const fn = document.createElement("option");
+        fn.value = nn, fn.textContent = tn, ot.appendChild(fn);
       }
       ot.value = le.b ?? "emp", ot.style.cssText = "height:24px;background:#0a1622;border:1px solid #1e3a4a;border-radius:5px;color:#cdeefb;font:12px system-ui", f.appendChild(ot), Be("q vigas");
-      const bt = Ce(le.q ?? "10", "Carga vertical en TODAS las vigas (kN/m, hacia abajo). 0 = sin carga", 40);
+      const It = Ce(le.q ?? "10", "Carga vertical en TODAS las vigas (kN/m, hacia abajo). 0 = sin carga", 40);
       Be("kN/m");
       const Ut = document.createElement("label");
       Ut.title = "Columnas, vigas y (en 3D) losas en todos los niveles", Ut.innerHTML = `<input type="checkbox" ${le.e === false ? "" : "checked"}> Estructura`, f.appendChild(Ut);
@@ -16908,33 +16908,33 @@ Inici\xE1 Ollama o instalalo desde ollama.com`);
       $t.title = "Losa en cada vano (solo en 3D)", $t.innerHTML = `<input type="checkbox" ${le.l === false ? "" : "checked"}> Losas`, f.appendChild($t);
       const en = document.createElement("button");
       en.textContent = "Crear \u23CE", en.dataset.hkAceptar = "1", f.appendChild(en);
-      const Wt = Ut.firstChild, Zt = $t.firstChild;
-      f.onkeydown = (sn) => {
-        const on = sn.target;
-        sn.key === "Enter" && on.tagName !== "BUTTON" && (sn.preventDefault(), sn.stopPropagation(), en.click());
+      const Kt = Ut.firstChild, Zt = $t.firstChild;
+      f.onkeydown = (nn) => {
+        const tn = nn.target;
+        nn.key === "Enter" && tn.tagName !== "BUTTON" && (nn.preventDefault(), nn.stopPropagation(), en.click());
       }, en.onclick = () => {
         try {
           localStorage.setItem(K, JSON.stringify({
             x: He.value,
-            y: Je.value,
+            y: qe.value,
             z: dt.value,
             m: ut.value,
             a: rt.value,
             b: ot.value,
-            q: bt.value,
-            e: Wt.checked,
+            q: It.value,
+            e: Kt.checked,
             l: Zt.checked
           }));
         } catch {
         }
-        const sn = (on) => parseFloat(on.value.replace(",", ".")) || 0;
-        Me(He.value, Je.value, dt.value, {
-          estructura: Wt.checked,
+        const nn = (tn) => parseFloat(tn.value.replace(",", ".")) || 0;
+        Me(He.value, qe.value, dt.value, {
+          estructura: Kt.checked,
           losas: Zt.checked,
           base: ot.value,
-          q: sn(bt),
-          malla: sn(ut),
-          qLosa: sn(rt)
+          q: nn(It),
+          malla: nn(ut),
+          qLosa: nn(rt)
         });
       }, setTimeout(() => {
         He.focus(), He.select();
@@ -16946,68 +16946,68 @@ Inici\xE1 Ollama o instalalo desde ollama.com`);
         const ot = [
           rt[0]
         ];
-        for (let bt = 0; bt + 1 < rt.length; bt++) {
-          const Ut = Math.max(1, Math.ceil((rt[bt + 1] - rt[bt]) / le - 1e-9));
-          for (let $t = 1; $t <= Ut; $t++) ot.push(+(rt[bt] + (rt[bt + 1] - rt[bt]) * $t / Ut).toFixed(6));
+        for (let It = 0; It + 1 < rt.length; It++) {
+          const Ut = Math.max(1, Math.ceil((rt[It + 1] - rt[It]) / le - 1e-9));
+          for (let $t = 1; $t <= Ut; $t++) ot.push(+(rt[It] + (rt[It + 1] - rt[It]) * $t / Ut).toFixed(6));
         }
         return ot;
-      }, Je = He(Ce), dt = He(Be), ut = s().map((rt) => rt.z).filter((rt) => c(rt) != null);
+      }, qe = He(Ce), dt = He(Be), ut = s().map((rt) => rt.z).filter((rt) => c(rt) != null);
       return d(({ barra: rt, area: ot }) => {
-        for (const bt of ut) {
-          for (const Ut of Be) for (let $t = 0; $t + 1 < Je.length; $t++) rt([
-            Je[$t],
+        for (const It of ut) {
+          for (const Ut of Be) for (let $t = 0; $t + 1 < qe.length; $t++) rt([
+            qe[$t],
             Ut,
-            bt
+            It
           ], [
-            Je[$t + 1],
+            qe[$t + 1],
             Ut,
-            bt
+            It
           ]);
           for (const Ut of Ce) for (let $t = 0; $t + 1 < dt.length; $t++) rt([
             Ut,
             dt[$t],
-            bt
+            It
           ], [
             Ut,
             dt[$t + 1],
-            bt
+            It
           ]);
-          for (let Ut = 0; Ut + 1 < Je.length; Ut++) for (let $t = 0; $t + 1 < dt.length; $t++) ot([
+          for (let Ut = 0; Ut + 1 < qe.length; Ut++) for (let $t = 0; $t + 1 < dt.length; $t++) ot([
             [
-              Je[Ut],
+              qe[Ut],
               dt[$t],
-              bt
+              It
             ],
             [
-              Je[Ut + 1],
+              qe[Ut + 1],
               dt[$t],
-              bt
+              It
             ],
             [
-              Je[Ut + 1],
+              qe[Ut + 1],
               dt[$t + 1],
-              bt
+              It
             ],
             [
-              Je[Ut],
+              qe[Ut],
               dt[$t + 1],
-              bt
+              It
             ]
           ]);
         }
       });
     }, Me = (le, Ce, Be, He = {}) => {
       var _a2, _b3, _c3, _d2, _e2, _f2, _g2, _h2, _i2, _j, _k2, _l;
-      const Je = hn(), dt = ((_a2 = Je.__hekatanUndoMarca) == null ? void 0 : _a2.call(Je)) ?? 0, ut = !/[1-9]/.test(Ce.replace(/^\s*0+([.,]0*)?\s*$/, ""));
-      if ((_b3 = Je.__hekatanGenerarRejilla) == null ? void 0 : _b3.call(Je, le, ut ? "" : Ce, Be, false), (_c3 = Je.__hekatanAjustarRejilla) == null ? void 0 : _c3.call(Je), He.estructura !== false) {
+      const qe = En(), dt = ((_a2 = qe.__hekatanUndoMarca) == null ? void 0 : _a2.call(qe)) ?? 0, ut = !/[1-9]/.test(Ce.replace(/^\s*0+([.,]0*)?\s*$/, ""));
+      if ((_b3 = qe.__hekatanGenerarRejilla) == null ? void 0 : _b3.call(qe, le, ut ? "" : Ce, Be, false), (_c3 = qe.__hekatanAjustarRejilla) == null ? void 0 : _c3.call(qe), He.estructura !== false) {
         Ae(true);
         const $t = !ut && He.losas !== false && He.malla && He.malla > 0 ? He.malla : 0;
         if ($t ? ie($t) : (se(true), !ut && He.losas !== false && re(true)), !ut && He.losas !== false && He.qLosa) {
-          const We = Je.__hekatanManualAreaLoads ?? (Je.__hekatanManualAreaLoads = /* @__PURE__ */ new Map());
-          for (const H of ((_d2 = Je.__hekatanDrawingAreas) == null ? void 0 : _d2.rawVal) ?? []) We.set(H, -Math.abs(He.qLosa));
+          const We = qe.__hekatanManualAreaLoads ?? (qe.__hekatanManualAreaLoads = /* @__PURE__ */ new Map());
+          for (const H of ((_d2 = qe.__hekatanDrawingAreas) == null ? void 0 : _d2.rawVal) ?? []) We.set(H, -Math.abs(He.qLosa));
         }
-        const en = ((_e2 = Je.__hekatanDrawingPoints) == null ? void 0 : _e2.rawVal) ?? [], Wt = ((_f2 = Je.__hekatanDrawingPolylines) == null ? void 0 : _f2.rawVal) ?? [], Zt = new Set(((_g2 = Je.__hekatanDrawingAreas) == null ? void 0 : _g2.rawVal) ?? []), sn = ((_h2 = s()[0]) == null ? void 0 : _h2.z) ?? 0, on = Je.__hekatanManualSupports;
-        if (on && He.base !== "no") {
+        const en = ((_e2 = qe.__hekatanDrawingPoints) == null ? void 0 : _e2.rawVal) ?? [], Kt = ((_f2 = qe.__hekatanDrawingPolylines) == null ? void 0 : _f2.rawVal) ?? [], Zt = new Set(((_g2 = qe.__hekatanDrawingAreas) == null ? void 0 : _g2.rawVal) ?? []), nn = ((_h2 = s()[0]) == null ? void 0 : _h2.z) ?? 0, tn = qe.__hekatanManualSupports;
+        if (tn && He.base !== "no") {
           const We = He.base === "art" ? ut ? [
             true,
             true,
@@ -17031,16 +17031,16 @@ Inici\xE1 Ollama o instalalo desde ollama.com`);
             true
           ];
           en.forEach((H, W) => {
-            H && Math.abs(H[2] - sn) < 1e-6 && Wt.some((fe) => fe.includes(W)) && on.set(W, [
+            H && Math.abs(H[2] - nn) < 1e-6 && Kt.some((fe) => fe.includes(W)) && tn.set(W, [
               ...We
             ]);
           });
         }
-        const En = Je.__hekatanManualDistLoads;
-        En && He.q && Wt.forEach((We, H) => {
+        const fn = qe.__hekatanManualDistLoads;
+        fn && He.q && Kt.forEach((We, H) => {
           if (!(Zt.has(H) || We.length < 2)) for (let W = 0; W + 1 < We.length; W++) {
             const fe = en[We[W]], ge = en[We[W + 1]];
-            fe && ge && Math.abs(fe[2] - ge[2]) < 1e-6 && fe[2] > sn + 1e-6 && En.set(`${H}:${W}`, [
+            fe && ge && Math.abs(fe[2] - ge[2]) < 1e-6 && fe[2] > nn + 1e-6 && fn.set(`${H}:${W}`, [
               0,
               0,
               -Math.abs(He.q)
@@ -17048,11 +17048,11 @@ Inici\xE1 Ollama o instalalo desde ollama.com`);
           }
         });
         try {
-          (_i2 = Je.__hekatanRebuild) == null ? void 0 : _i2.call(Je);
+          (_i2 = qe.__hekatanRebuild) == null ? void 0 : _i2.call(qe);
         } catch {
         }
       }
-      (_j = Je.__hekatanUndoUnir) == null ? void 0 : _j.call(Je, dt), w();
+      (_j = qe.__hekatanUndoUnir) == null ? void 0 : _j.call(qe, dt), w();
       const rt = s();
       l = rt.length ? rt[rt.length - 1].z : 0, me("modificar");
       const ot = () => {
@@ -17065,21 +17065,21 @@ Inici\xE1 Ollama o instalalo desde ollama.com`);
         }
       };
       ot(), setTimeout(ot, 450), setTimeout(ot, 1e3);
-      const bt = (((_k2 = Je.__hekatanDrawingPolylines) == null ? void 0 : _k2.rawVal) ?? []).filter(($t) => $t.length >= 2).length, Ut = (((_l = Je.__hekatanDrawingAreas) == null ? void 0 : _l.rawVal) ?? []).length;
-      M(`${ut ? "P\xF3rtico 2D" : "Edificio"} creado: ${bt} elementos${Ut ? ` (${Ut} celdas de losa${He.qLosa ? `, q = ${He.qLosa} kN/m\xB2` : ""})` : ""}${He.base !== "no" && He.estructura !== false ? ", base " + (He.base === "art" ? "articulada" : "empotrada") : ""}${He.q ? `, q = ${He.q} kN/m en vigas` : ""}. Ctrl+Z lo deshace entero.`);
+      const It = (((_k2 = qe.__hekatanDrawingPolylines) == null ? void 0 : _k2.rawVal) ?? []).filter(($t) => $t.length >= 2).length, Ut = (((_l = qe.__hekatanDrawingAreas) == null ? void 0 : _l.rawVal) ?? []).length;
+      M(`${ut ? "P\xF3rtico 2D" : "Edificio"} creado: ${It} elementos${Ut ? ` (${Ut} celdas de losa${He.qLosa ? `, q = ${He.qLosa} kN/m\xB2` : ""})` : ""}${He.base !== "no" && He.estructura !== false ? ", base " + (He.base === "art" ? "articulada" : "empotrada") : ""}${He.q ? `, q = ${He.q} kN/m en vigas` : ""}. Ctrl+Z lo deshace entero.`);
     }, be = new bd(), ye = (le) => {
       const Ce = o(), Be = a();
       if (!Ce || !Be) return null;
       const He = Be.getBoundingClientRect();
       be.setFromCamera(new Yc((le.clientX - He.left) / He.width * 2 - 1, -((le.clientY - He.top) / He.height) * 2 + 1), Ce.camera);
-      const Je = new kt();
+      const qe = new kt();
       if (_ === "alzado") {
         const dt = ne();
-        return be.ray.intersectPlane(new Z0(dt.normal, -dt.fijo), Je) ? dt.punto(dt.enX ? Je.x : Je.y, Je.z) : null;
+        return be.ray.intersectPlane(new Z0(dt.normal, -dt.fijo), qe) ? dt.punto(dt.enX ? qe.x : qe.y, qe.z) : null;
       }
-      return be.ray.intersectPlane(new Z0(new kt(0, 0, 1), -l), Je) ? [
-        Je.x,
-        Je.y,
+      return be.ray.intersectPlane(new Z0(new kt(0, 0, 1), -l), qe) ? [
+        qe.x,
+        qe.y,
         l
       ] : null;
     }, ce = (le) => {
@@ -17088,17 +17088,17 @@ Inici\xE1 Ollama o instalalo desde ollama.com`);
         1e9,
         1e9
       ];
-      const He = Be.getBoundingClientRect(), Je = new kt(...le).project(Ce.camera);
+      const He = Be.getBoundingClientRect(), qe = new kt(...le).project(Ce.camera);
       return [
-        (Je.x * 0.5 + 0.5) * He.width + He.left,
-        (-Je.y * 0.5 + 0.5) * He.height + He.top
+        (qe.x * 0.5 + 0.5) * He.width + He.left,
+        (-qe.y * 0.5 + 0.5) * He.height + He.top
       ];
     }, Ge = (le) => {
       var _a2;
       const Ce = ye(le);
       if (!Ce) return null;
-      const { xs: Be, ys: He } = r(), Je = [];
-      for (const rt of Be) for (const ot of He) Je.push({
+      const { xs: Be, ys: He } = r(), qe = [];
+      for (const rt of Be) for (const ot of He) qe.push({
         p: [
           rt,
           ot,
@@ -17106,7 +17106,7 @@ Inici\xE1 Ollama o instalalo desde ollama.com`);
         ],
         tipo: "cruce de ejes"
       });
-      for (const rt of ((_a2 = hn().__hekatanDrawingPoints) == null ? void 0 : _a2.rawVal) ?? []) Math.abs(rt[2] - l) < 1e-6 && Je.push({
+      for (const rt of ((_a2 = En().__hekatanDrawingPoints) == null ? void 0 : _a2.rawVal) ?? []) Math.abs(rt[2] - l) < 1e-6 && qe.push({
         p: [
           rt[0],
           rt[1],
@@ -17115,9 +17115,9 @@ Inici\xE1 Ollama o instalalo desde ollama.com`);
         tipo: "nudo"
       });
       let dt = null, ut = 16;
-      for (const rt of Je) {
-        const ot = ce(rt.p), bt = Math.hypot(ot[0] - le.clientX, ot[1] - le.clientY);
-        bt < ut && (ut = bt, dt = rt);
+      for (const rt of qe) {
+        const ot = ce(rt.p), It = Math.hypot(ot[0] - le.clientX, ot[1] - le.clientY);
+        It < ut && (ut = It, dt = rt);
       }
       if (dt) return dt;
       for (const rt of Be) {
@@ -17178,7 +17178,7 @@ Inici\xE1 Ollama o instalalo desde ollama.com`);
       const Ce = new In().setFromPoints(le.map((He) => new kt(...He))), Be = new kn(Ce, Pe);
       Be.renderOrder = 999, Oe.add(Be);
     }, q = (le) => {
-      const Ce = new In(), Be = le.map((Je) => new kt(...Je));
+      const Ce = new In(), Be = le.map((qe) => new kt(...qe));
       Ce.setFromPoints([
         Be[0],
         Be[1],
@@ -17216,7 +17216,7 @@ Inici\xE1 Ollama o instalalo desde ollama.com`);
     }, _e = () => {
       var _a2, _b3, _c3;
       if (_ !== "3d") return;
-      const le = Number((_c3 = (_b3 = (_a2 = hn().__hekatanCadState) == null ? void 0 : _a2.get) == null ? void 0 : _b3.call(_a2)) == null ? void 0 : _c3.workZ);
+      const le = Number((_c3 = (_b3 = (_a2 = En().__hekatanCadState) == null ? void 0 : _a2.get) == null ? void 0 : _b3.call(_a2)) == null ? void 0 : _c3.workZ);
       isFinite(le) && (l = le);
     }, Ie = (le) => {
       _e();
@@ -17228,45 +17228,45 @@ Inici\xE1 Ollama o instalalo desde ollama.com`);
       }
       const Be = Ge(le);
       if (!Be) return;
-      const He = Be.p, Je = p(l);
+      const He = Be.p, qe = p(l);
       if (Se(He, 0.4), ee === "eje") {
         xe(He), Ce.render();
         return;
       }
-      if (ee === "columna" && Je && te([
+      if (ee === "columna" && qe && te([
         [
           He[0],
           He[1],
-          Je[0]
+          qe[0]
         ],
         [
           He[0],
           He[1],
-          Je[1]
+          qe[1]
         ]
       ]), ee === "viga" && de && te([
         de,
         He
-      ]), ee === "muro" && de && Je && q([
+      ]), ee === "muro" && de && qe && q([
         [
           de[0],
           de[1],
-          Je[0]
+          qe[0]
         ],
         [
           He[0],
           He[1],
-          Je[0]
+          qe[0]
         ],
         [
           He[0],
           He[1],
-          Je[1]
+          qe[1]
         ],
         [
           de[0],
           de[1],
-          Je[1]
+          qe[1]
         ]
       ]), ee === "losa") {
         const dt = ye(le), ut = dt && Z(dt[0], dt[1]);
@@ -17311,7 +17311,7 @@ Inici\xE1 Ollama o instalalo desde ollama.com`);
           M("Hace falta otro nivel (+ Nivel).");
           return;
         }
-        const Je = d(({ barra: dt }) => {
+        const qe = d(({ barra: dt }) => {
           dt([
             Be[0],
             Be[1],
@@ -17322,15 +17322,15 @@ Inici\xE1 Ollama o instalalo desde ollama.com`);
             He[1]
           ]);
         });
-        M(Je ? `Columna en (${Be[0]}, ${Be[1]}).` : "Ah\xED ya hay una columna.");
+        M(qe ? `Columna en (${Be[0]}, ${Be[1]}).` : "Ah\xED ya hay una columna.");
       } else if (ee === "viga") {
         if (!de) {
           de = Be, M("VIGA: clic en el final.");
           return;
         }
-        const Je = de;
+        const qe = de;
         d(({ barra: dt }) => {
-          dt(Je, Be);
+          dt(qe, Be);
         }), de = ae ? Be : null, M(ae ? "Viga puesta \xB7 sigue en cadena (Esc termina)." : "Viga puesta.");
       } else if (ee === "muro") {
         if (!He) {
@@ -17341,12 +17341,12 @@ Inici\xE1 Ollama o instalalo desde ollama.com`);
           de = Be, M("MURO: clic en el final.");
           return;
         }
-        const Je = de;
+        const qe = de;
         de = null, d(({ area: dt }) => {
           dt([
             [
-              Je[0],
-              Je[1],
+              qe[0],
+              qe[1],
               He[0]
             ],
             [
@@ -17360,14 +17360,14 @@ Inici\xE1 Ollama o instalalo desde ollama.com`);
               He[1]
             ],
             [
-              Je[0],
-              Je[1],
+              qe[0],
+              qe[1],
               He[1]
             ]
           ]);
         }), M("Muro puesto.");
       } else if (ee === "losa") {
-        const Je = ye(le), dt = Je && Z(Je[0], Je[1]);
+        const qe = ye(le), dt = qe && Z(qe[0], qe[1]);
         if (!dt) {
           M("Clic DENTRO de un vano (entre cuatro ejes).");
           return;
@@ -17432,34 +17432,34 @@ Inici\xE1 Ollama o instalalo desde ollama.com`);
         "axis-grids"
       ]) {
         const en = le.scene.getObjectByName($t);
-        en == null ? void 0 : en.traverse((Wt) => {
-          Wt !== en && Wt.visible && Wt.type !== "Group" && (Wt.visible = false, Wt.userData.ocultoAlzado = true);
+        en == null ? void 0 : en.traverse((Kt) => {
+          Kt !== en && Kt.visible && Kt.type !== "Group" && (Kt.visible = false, Kt.userData.ocultoAlzado = true);
         });
       }
-      const Ce = ne(), Be = s(), He = Be.length ? Math.max(...Be.map(($t) => $t.z)) : 3, Je = Be.length ? Math.min(...Be.map(($t) => $t.z)) : 0, dt = Math.max(1.5, 0.12 * (Ce.u1 - Ce.u0)), ut = Math.max(1, 0.12 * (He - Je)), rt = ($t, en) => {
-        const Wt = new In().setFromPoints([
+      const Ce = ne(), Be = s(), He = Be.length ? Math.max(...Be.map(($t) => $t.z)) : 3, qe = Be.length ? Math.min(...Be.map(($t) => $t.z)) : 0, dt = Math.max(1.5, 0.12 * (Ce.u1 - Ce.u0)), ut = Math.max(1, 0.12 * (He - qe)), rt = ($t, en) => {
+        const Kt = new In().setFromPoints([
           new kt(...$t),
           new kt(...en)
-        ]), Zt = new kn(Wt, Ve);
+        ]), Zt = new kn(Kt, Ve);
         Zt.computeLineDistances(), Zt.renderOrder = 997, Le.add(Zt);
       }, ot = R === "S" || R === "E" ? Ce.u0 - dt : Ce.u1 + dt;
       for (const $t of Be) rt(Ce.punto(Ce.u0 - dt, $t.z), Ce.punto(Ce.u1 + dt, $t.z));
-      const bt = mt().filter(($t) => ft($t) === (Ce.enX ? 0 : 1));
-      for (const $t of bt) {
+      const It = mt().filter(($t) => ft($t) === (Ce.enX ? 0 : 1));
+      for (const $t of It) {
         const en = $t.start[Ce.enX ? 0 : 1];
-        rt(Ce.punto(en, Je - ut * 0.5), Ce.punto(en, He + ut));
+        rt(Ce.punto(en, qe - ut * 0.5), Ce.punto(en, He + ut));
       }
       le.render();
       const Ut = () => {
         Ze.innerHTML = "";
         const $t = t.getBoundingClientRect();
         for (const en of Be) {
-          const [Wt, Zt] = ce(Ce.punto(ot, en.z)), sn = document.createElement("div");
-          sn.textContent = `${en.label}`, sn.style.cssText = `position:absolute;top:${Zt - $t.top}px;left:${Wt - $t.left}px;transform:translate(-100%,-50%);margin:0 6px;background:#0b1220;border:1px solid #94a3b8;color:#e2e8f0;font:600 11px Consolas,monospace;padding:1px 6px;border-radius:3px;white-space:nowrap`, Ze.appendChild(sn);
+          const [Kt, Zt] = ce(Ce.punto(ot, en.z)), nn = document.createElement("div");
+          nn.textContent = `${en.label}`, nn.style.cssText = `position:absolute;top:${Zt - $t.top}px;left:${Kt - $t.left}px;transform:translate(-100%,-50%);margin:0 6px;background:#0b1220;border:1px solid #94a3b8;color:#e2e8f0;font:600 11px Consolas,monospace;padding:1px 6px;border-radius:3px;white-space:nowrap`, Ze.appendChild(nn);
         }
-        for (const en of bt) {
-          const Wt = en.start[Ce.enX ? 0 : 1], [Zt, sn] = ce(Ce.punto(Wt, He + ut)), on = document.createElement("div");
-          on.textContent = en.label, on.style.cssText = `position:absolute;top:${sn - $t.top}px;left:${Zt - $t.left}px;transform:translate(-50%,-100%);width:24px;height:24px;border-radius:50%;background:#0b1220;border:2px solid #cbd5e1;color:#e2e8f0;font:700 12px Consolas,monospace;display:flex;align-items:center;justify-content:center`, Ze.appendChild(on);
+        for (const en of It) {
+          const Kt = en.start[Ce.enX ? 0 : 1], [Zt, nn] = ce(Ce.punto(Kt, He + ut)), tn = document.createElement("div");
+          tn.textContent = en.label, tn.style.cssText = `position:absolute;top:${nn - $t.top}px;left:${Zt - $t.left}px;transform:translate(-50%,-100%);width:24px;height:24px;border-radius:50%;background:#0b1220;border:2px solid #cbd5e1;color:#e2e8f0;font:700 12px Consolas,monospace;display:flex;align-items:center;justify-content:center`, Ze.appendChild(tn);
         }
         Mt = requestAnimationFrame(Ut);
       };
@@ -17474,16 +17474,16 @@ Inici\xE1 Ollama o instalalo desde ollama.com`);
       const le = t.getBoundingClientRect(), Ce = "http://www.w3.org/2000/svg", Be = document.createElementNS(Ce, "svg");
       Be.setAttribute("width", "100%"), Be.setAttribute("height", "100%"), Be.style.cssText = "position:absolute;inset:0;overflow:visible", Te.appendChild(Be);
       for (const He of Ee) {
-        const [Je, dt] = ce(He.a), [ut, rt] = ce(He.b), ot = Je - le.left, bt = dt - le.top, Ut = ut - le.left, $t = rt - le.top, en = Math.hypot(Ut - ot, $t - bt) || 1, Wt = -($t - bt) / en * 6, Zt = (Ut - ot) / en * 6, sn = (En, We, H, W) => {
+        const [qe, dt] = ce(He.a), [ut, rt] = ce(He.b), ot = qe - le.left, It = dt - le.top, Ut = ut - le.left, $t = rt - le.top, en = Math.hypot(Ut - ot, $t - It) || 1, Kt = -($t - It) / en * 6, Zt = (Ut - ot) / en * 6, nn = (fn, We, H, W) => {
           const fe = document.createElementNS(Ce, "line");
-          fe.setAttribute("x1", String(En)), fe.setAttribute("y1", String(We)), fe.setAttribute("x2", String(H)), fe.setAttribute("y2", String(W)), fe.setAttribute("stroke", "#38bdf8"), fe.setAttribute("stroke-width", "1.5"), Be.appendChild(fe);
+          fe.setAttribute("x1", String(fn)), fe.setAttribute("y1", String(We)), fe.setAttribute("x2", String(H)), fe.setAttribute("y2", String(W)), fe.setAttribute("stroke", "#38bdf8"), fe.setAttribute("stroke-width", "1.5"), Be.appendChild(fe);
         };
-        sn(ot, bt, Ut, $t), sn(ot - Wt, bt - Zt, ot + Wt, bt + Zt), sn(Ut - Wt, $t - Zt, Ut + Wt, $t + Zt);
-        const on = document.createElement("div");
-        on.className = "rv-cota-t", on.textContent = He.valor.toFixed(2), on.style.cssText = `position:absolute;left:${(ot + Ut) / 2}px;top:${(bt + $t) / 2}px;transform:translate(-50%,-50%);background:#0b1220;border:1px solid #38bdf8;color:#7dd3fc;font:600 12px Consolas,monospace;padding:1px 6px;border-radius:4px;` + (He.aplicar ? "pointer-events:auto;cursor:text" : "pointer-events:none"), He.aplicar && (on.title = "Pulsa para escribir la distancia"), He.aplicar && on.addEventListener("pointerdown", (En) => {
-          En.stopPropagation(), En.preventDefault();
+        nn(ot, It, Ut, $t), nn(ot - Kt, It - Zt, ot + Kt, It + Zt), nn(Ut - Kt, $t - Zt, Ut + Kt, $t + Zt);
+        const tn = document.createElement("div");
+        tn.className = "rv-cota-t", tn.textContent = He.valor.toFixed(2), tn.style.cssText = `position:absolute;left:${(ot + Ut) / 2}px;top:${(It + $t) / 2}px;transform:translate(-50%,-50%);background:#0b1220;border:1px solid #38bdf8;color:#7dd3fc;font:600 12px Consolas,monospace;padding:1px 6px;border-radius:4px;` + (He.aplicar ? "pointer-events:auto;cursor:text" : "pointer-events:none"), He.aplicar && (tn.title = "Pulsa para escribir la distancia"), He.aplicar && tn.addEventListener("pointerdown", (fn) => {
+          fn.stopPropagation(), fn.preventDefault();
           const We = document.createElement("input");
-          We.type = "text", We.value = He.valor.toFixed(2), We.className = "rv-cota-in", We.style.cssText = on.style.cssText + ";width:64px;outline:none;color:#ecfeff;border-color:#22d3ee", cancelAnimationFrame(ke), ke = 0, on.replaceWith(We), setTimeout(() => {
+          We.type = "text", We.value = He.valor.toFixed(2), We.className = "rv-cota-in", We.style.cssText = tn.style.cssText + ";width:64px;outline:none;color:#ecfeff;border-color:#22d3ee", cancelAnimationFrame(ke), ke = 0, tn.replaceWith(We), setTimeout(() => {
             We.focus(), We.select();
           }, 0);
           let H = false;
@@ -17493,7 +17493,7 @@ Inici\xE1 Ollama o instalalo desde ollama.com`);
                 const ge = He.aplicar(parseFloat(We.value.replace(",", ".")));
                 ge && M(ge);
               }
-              qe();
+              Je();
             }
           };
           We.addEventListener("keydown", (fe) => {
@@ -17501,9 +17501,9 @@ Inici\xE1 Ollama o instalalo desde ollama.com`);
           }), We.addEventListener("blur", () => setTimeout(() => {
             document.hasFocus() && document.activeElement !== We && W(false);
           }, 0));
-        }), Te.appendChild(on);
+        }), Te.appendChild(tn);
       }
-    }, qe = () => {
+    }, Je = () => {
       cancelAnimationFrame(ke), ke = 0;
       const le = () => {
         if (!Ee.length) {
@@ -17514,42 +17514,42 @@ Inici\xE1 Ollama o instalalo desde ollama.com`);
       };
       le();
     }, st = (le) => {
-      Ee = le, qe();
+      Ee = le, Je();
     };
     function tt() {
       Ee = [], Te.innerHTML = "", cancelAnimationFrame(ke), ke = 0, Xt = null;
     }
-    const mt = () => hn().__hekatanAxisGrids ?? [], ft = (le) => Math.abs(le.start[0] - le.end[0]) < 1e-6 ? 0 : Math.abs(le.start[1] - le.end[1]) < 1e-6 ? 1 : -1, Ft = (le, Ce = false) => {
+    const mt = () => En().__hekatanAxisGrids ?? [], ft = (le) => Math.abs(le.start[0] - le.end[0]) < 1e-6 ? 0 : Math.abs(le.start[1] - le.end[1]) < 1e-6 ? 1 : -1, Ft = (le, Ce = false) => {
       const Be = mt(), He = Be.find((Zt) => Zt.label === le);
       if (!He) return [];
-      const Je = ft(He);
-      if (Je < 0) return [];
-      const dt = He.start[Je], ut = 1 - Je, rt = Math.min(He.start[ut], He.end[ut]), ot = Math.max(He.start[ut], He.end[ut]), bt = Be.filter((Zt) => Zt !== He && ft(Zt) === Je).map((Zt) => Zt.start[Je]).sort((Zt, sn) => Zt - sn), Ut = bt.filter((Zt) => Zt < dt - 1e-9).pop(), $t = bt.find((Zt) => Zt > dt + 1e-9);
+      const qe = ft(He);
+      if (qe < 0) return [];
+      const dt = He.start[qe], ut = 1 - qe, rt = Math.min(He.start[ut], He.end[ut]), ot = Math.max(He.start[ut], He.end[ut]), It = Be.filter((Zt) => Zt !== He && ft(Zt) === qe).map((Zt) => Zt.start[qe]).sort((Zt, nn) => Zt - nn), Ut = It.filter((Zt) => Zt < dt - 1e-9).pop(), $t = It.find((Zt) => Zt > dt + 1e-9);
       let en = [
         Ut,
         $t
       ].filter((Zt) => Zt !== void 0);
       Ce && en.length > 1 && (en = [
-        en.sort((Zt, sn) => Math.abs(Zt - dt) - Math.abs(sn - dt))[0]
+        en.sort((Zt, nn) => Math.abs(Zt - dt) - Math.abs(nn - dt))[0]
       ]);
-      const Wt = He.end[ut] >= He.start[ut] ? ot - 0.18 * (ot - rt) : rt + 0.18 * (ot - rt);
+      const Kt = He.end[ut] >= He.start[ut] ? ot - 0.18 * (ot - rt) : rt + 0.18 * (ot - rt);
       return en.map((Zt) => {
-        const sn = [
+        const nn = [
           0,
           0,
           l
-        ], on = [
+        ], tn = [
           0,
           0,
           l
         ];
-        return sn[Je] = Zt, on[Je] = dt, sn[ut] = Wt, on[ut] = Wt, {
-          a: sn,
-          b: on,
+        return nn[qe] = Zt, tn[qe] = dt, nn[ut] = Kt, tn[ut] = Kt, {
+          a: nn,
+          b: tn,
           valor: Math.abs(dt - Zt),
-          aplicar: (En) => {
-            if (!(En > 0)) return "La distancia tiene que ser mayor que cero.";
-            const We = +(Zt + Math.sign(dt - Zt) * En).toFixed(6), H = L(le, We);
+          aplicar: (fn) => {
+            if (!(fn > 0)) return "La distancia tiene que ser mayor que cero.";
+            const We = +(Zt + Math.sign(dt - Zt) * fn).toFixed(6), H = L(le, We);
             return H || (Xt = {
               tipo: "eje",
               id: le
@@ -17561,50 +17561,50 @@ Inici\xE1 Ollama o instalalo desde ollama.com`);
       var _a2, _b3;
       const Be = s(), He = Be.findIndex((rt) => Math.abs(rt.z - le) < 1e-6);
       if (He < 0) return [];
-      let Je = [
+      let qe = [
         (_a2 = Be[He - 1]) == null ? void 0 : _a2.z,
         (_b3 = Be[He + 1]) == null ? void 0 : _b3.z
       ].filter((rt) => rt !== void 0);
-      Ce && Je.length > 1 && (Je = [
+      Ce && qe.length > 1 && (qe = [
         Be[He - 1].z
       ]);
       const dt = ne(), ut = G(dt);
-      return Je.map((rt) => ({
+      return qe.map((rt) => ({
         a: dt.punto(ut, rt),
         b: dt.punto(ut, le),
         valor: Math.abs(le - rt),
         aplicar: (ot) => {
           if (!(ot > 0)) return "La distancia tiene que ser mayor que cero.";
-          const bt = +(rt + Math.sign(le - rt) * ot).toFixed(6), Ut = N(le, bt);
+          const It = +(rt + Math.sign(le - rt) * ot).toFixed(6), Ut = N(le, It);
           return Ut || (Ye(), Xt = {
             tipo: "nivel",
-            id: String(bt)
-          }, st(Dt(bt))), Ut;
+            id: String(It)
+          }, st(Dt(It))), Ut;
         }
       }));
     };
     let Xt = null;
-    const It = (le) => {
+    const bt = (le) => {
       var _a2, _b3;
-      const Ce = ((_a2 = hn().__hekatanDrawingPoints) == null ? void 0 : _a2.rawVal) ?? [], Be = ((_b3 = hn().__hekatanDrawingPolylines) == null ? void 0 : _b3.rawVal) ?? [], He = 8, Je = le.clientX, dt = le.clientY, ut = Ce.map((rt) => ce(rt));
-      for (const [rt, ot] of ut) if (Math.hypot(rt - Je, ot - dt) <= He) return true;
+      const Ce = ((_a2 = En().__hekatanDrawingPoints) == null ? void 0 : _a2.rawVal) ?? [], Be = ((_b3 = En().__hekatanDrawingPolylines) == null ? void 0 : _b3.rawVal) ?? [], He = 8, qe = le.clientX, dt = le.clientY, ut = Ce.map((rt) => ce(rt));
+      for (const [rt, ot] of ut) if (Math.hypot(rt - qe, ot - dt) <= He) return true;
       for (const rt of Be) for (let ot = 0; ot + 1 < ((rt == null ? void 0 : rt.length) ?? 0); ot++) {
-        const bt = ut[rt[ot]], Ut = ut[rt[ot + 1]];
-        if (!bt || !Ut) continue;
-        const $t = Ut[0] - bt[0], en = Ut[1] - bt[1], Wt = $t * $t + en * en || 1, Zt = Math.max(0, Math.min(1, ((Je - bt[0]) * $t + (dt - bt[1]) * en) / Wt));
-        if (Math.hypot(Je - (bt[0] + Zt * $t), dt - (bt[1] + Zt * en)) <= He / 2) return true;
+        const It = ut[rt[ot]], Ut = ut[rt[ot + 1]];
+        if (!It || !Ut) continue;
+        const $t = Ut[0] - It[0], en = Ut[1] - It[1], Kt = $t * $t + en * en || 1, Zt = Math.max(0, Math.min(1, ((qe - It[0]) * $t + (dt - It[1]) * en) / Kt));
+        if (Math.hypot(qe - (It[0] + Zt * $t), dt - (It[1] + Zt * en)) <= He / 2) return true;
       }
       return false;
     }, pt = (le) => {
       var _a2, _b3, _c3;
-      if (It(le) || ((_b3 = (_a2 = hn()).__hekatanRectEnCurso) == null ? void 0 : _b3.call(_a2))) return false;
+      if (bt(le) || ((_b3 = (_a2 = En()).__hekatanRectEnCurso) == null ? void 0 : _b3.call(_a2))) return false;
       const Ce = (Be, He) => {
-        const [Je, dt] = ce(Be), [ut, rt] = ce(He), ot = ut - Je, bt = rt - dt, Ut = ot * ot + bt * bt || 1, $t = Math.max(0, Math.min(1, ((le.clientX - Je) * ot + (le.clientY - dt) * bt) / Ut));
-        return Math.hypot(le.clientX - (Je + $t * ot), le.clientY - (dt + $t * bt));
+        const [qe, dt] = ce(Be), [ut, rt] = ce(He), ot = ut - qe, It = rt - dt, Ut = ot * ot + It * It || 1, $t = Math.max(0, Math.min(1, ((le.clientX - qe) * ot + (le.clientY - dt) * It) / Ut));
+        return Math.hypot(le.clientX - (qe + $t * ot), le.clientY - (dt + $t * It));
       };
       if (_ === "planta") {
         let Be = null, He = 7;
-        const Je = (hn().__hekatanGridConfig ?? {}).rect;
+        const qe = (En().__hekatanGridConfig ?? {}).rect;
         for (const dt of mt()) {
           let ut = [
             dt.start[0],
@@ -17615,20 +17615,20 @@ Inici\xE1 Ollama o instalalo desde ollama.com`);
             dt.end[1],
             l
           ];
-          Je && (Math.abs(ut[0] - rt[0]) < 1e-9 ? (ut = [
+          qe && (Math.abs(ut[0] - rt[0]) < 1e-9 ? (ut = [
             ut[0],
-            Je.y0,
+            qe.y0,
             l
           ], rt = [
             rt[0],
-            Je.y1,
+            qe.y1,
             l
           ]) : Math.abs(ut[1] - rt[1]) < 1e-9 && (ut = [
-            Je.x0,
+            qe.x0,
             ut[1],
             l
           ], rt = [
-            Je.x1,
+            qe.x1,
             rt[1],
             l
           ]));
@@ -17642,10 +17642,10 @@ Inici\xE1 Ollama o instalalo desde ollama.com`);
       }
       if (_ === "alzado") {
         const Be = ne();
-        let He = null, Je = 7;
+        let He = null, qe = 7;
         for (const ut of s()) {
           const rt = Ce(Be.punto(Be.u0 - 2, ut.z), Be.punto(Be.u1 + 2, ut.z));
-          rt < Je && (Je = rt, He = ut.z);
+          rt < qe && (qe = rt, He = ut.z);
         }
         if (He === null) return false;
         const dt = He;
@@ -17658,9 +17658,9 @@ Inici\xE1 Ollama o instalalo desde ollama.com`);
     }, it = (le) => {
       const Ce = mt();
       if (le) {
-        const He = new Set(Ce.filter((Je) => !/^\d+$/.test(Je.label)).map((Je) => Je.label));
-        for (let Je = 0; Je < 702; Je++) {
-          const dt = Je < 26 ? String.fromCharCode(65 + Je) : String.fromCharCode(64 + Math.floor(Je / 26)) + String.fromCharCode(65 + Je % 26);
+        const He = new Set(Ce.filter((qe) => !/^\d+$/.test(qe.label)).map((qe) => qe.label));
+        for (let qe = 0; qe < 702; qe++) {
+          const dt = qe < 26 ? String.fromCharCode(65 + qe) : String.fromCharCode(64 + Math.floor(qe / 26)) + String.fromCharCode(65 + qe % 26);
           if (!He.has(dt)) return dt;
         }
         return "Z" + Ce.length;
@@ -17676,9 +17676,9 @@ Inici\xE1 Ollama o instalalo desde ollama.com`);
       le[1],
       l
     ] : le, Ne = (le, Ce) => {
-      const Be = Math.abs(le[0] - Ce[0]) < 1e-9, He = Be ? 0 : 1, Je = 1 - He, dt = le[He], ut = mt().filter(($t) => ft($t) === He).map(($t) => $t.start[He]);
+      const Be = Math.abs(le[0] - Ce[0]) < 1e-9, He = Be ? 0 : 1, qe = 1 - He, dt = le[He], ut = mt().filter(($t) => ft($t) === He).map(($t) => $t.start[He]);
       if (!ut.length) return [];
-      const rt = ut.reduce(($t, en) => Math.abs(en - dt) < Math.abs($t - dt) ? en : $t, ut[0]), ot = le[Je] + 0.82 * (Ce[Je] - le[Je]), bt = [
+      const rt = ut.reduce(($t, en) => Math.abs(en - dt) < Math.abs($t - dt) ? en : $t, ut[0]), ot = le[qe] + 0.82 * (Ce[qe] - le[qe]), It = [
         0,
         0,
         l
@@ -17687,9 +17687,9 @@ Inici\xE1 Ollama o instalalo desde ollama.com`);
         0,
         l
       ];
-      return bt[He] = rt, Ut[He] = dt, bt[Je] = ot, Ut[Je] = ot, Math.abs(dt - rt) > 1e-9 ? [
+      return It[He] = rt, Ut[He] = dt, It[qe] = ot, Ut[qe] = ot, Math.abs(dt - rt) > 1e-9 ? [
         {
-          a: bt,
+          a: It,
           b: Ut,
           valor: Math.abs(dt - rt)
         }
@@ -17717,13 +17717,13 @@ Inici\xE1 Ollama o instalalo desde ollama.com`);
         M("El eje es demasiado corto.");
         return;
       }
-      const He = Math.abs(Ce[0] - Be[0]) < 1e-9, Je = He ? 0 : 1;
-      if (mt().some((ut) => ft(ut) === Je && Math.abs(ut.start[Je] - Ce[Je]) < 1e-6)) {
+      const He = Math.abs(Ce[0] - Be[0]) < 1e-9, qe = He ? 0 : 1;
+      if (mt().some((ut) => ft(ut) === qe && Math.abs(ut.start[qe] - Ce[qe]) < 1e-6)) {
         M("Ya hay un eje ah\xED.");
         return;
       }
       const dt = it(He);
-      (_b3 = (_a2 = hn()).__hekatanPushUndo) == null ? void 0 : _b3.call(_a2), mt().push({
+      (_b3 = (_a2 = En()).__hekatanPushUndo) == null ? void 0 : _b3.call(_a2), mt().push({
         label: dt,
         start: [
           Ce[0],
@@ -17735,7 +17735,7 @@ Inici\xE1 Ollama o instalalo desde ollama.com`);
           Be[1],
           0
         ]
-      }), (_d2 = (_c3 = hn()).__hekatanRefreshAxes) == null ? void 0 : _d2.call(_c3), (_f2 = (_e2 = hn()).__hekatanAjustarRejilla) == null ? void 0 : _f2.call(_e2), w(), V(), Xt = {
+      }), (_d2 = (_c3 = En()).__hekatanRefreshAxes) == null ? void 0 : _d2.call(_c3), (_f2 = (_e2 = En()).__hekatanAjustarRejilla) == null ? void 0 : _f2.call(_e2), w(), V(), Xt = {
         tipo: "eje",
         id: dt
       }, st(Ft(dt, true)), M(`Eje ${dt} creado. Pulsa la cota azul para fijar la distancia exacta.`);
@@ -17750,8 +17750,8 @@ Inici\xE1 Ollama o instalalo desde ollama.com`);
         M("REPLICAR: primero un eje (dib\xFAjalo o pulsa uno con Modificar).");
         return;
       }
-      const Je = ft(He);
-      if (Je < 0) {
+      const qe = ft(He);
+      if (qe < 0) {
         M("REPLICAR: solo ejes horizontales o verticales.");
         return;
       }
@@ -17761,23 +17761,23 @@ Inici\xE1 Ollama o instalalo desde ollama.com`);
       }
       let dt = He.label;
       for (let ut = 1; ut <= le; ut++) {
-        const rt = +(He.start[Je] + ut * Ce).toFixed(6);
-        if (Be.some(($t) => ft($t) === Je && Math.abs($t.start[Je] - rt) < 1e-6)) {
+        const rt = +(He.start[qe] + ut * Ce).toFixed(6);
+        if (Be.some(($t) => ft($t) === qe && Math.abs($t.start[qe] - rt) < 1e-6)) {
           M(`Ya hay un eje en ${rt} m.`);
           break;
         }
-        const ot = it(Je === 0), bt = [
+        const ot = it(qe === 0), It = [
           ...He.start
         ], Ut = [
           ...He.end
         ];
-        bt[Je] = rt, Ut[Je] = rt, Be.push({
+        It[qe] = rt, Ut[qe] = rt, Be.push({
           label: ot,
-          start: bt,
+          start: It,
           end: Ut
         }), dt = ot;
       }
-      (_b3 = (_a2 = hn()).__hekatanRefreshAxes) == null ? void 0 : _b3.call(_a2), (_d2 = (_c3 = hn()).__hekatanAjustarRejilla) == null ? void 0 : _d2.call(_c3), w(), V(), Xt = {
+      (_b3 = (_a2 = En()).__hekatanRefreshAxes) == null ? void 0 : _b3.call(_a2), (_d2 = (_c3 = En()).__hekatanAjustarRejilla) == null ? void 0 : _d2.call(_c3), w(), V(), Xt = {
         tipo: "eje",
         id: dt
       }, st(Ft(dt, true)), M(`Replicado: ${le} eje(s) cada ${Ce} m. Pulsa la cota azul de \xAB${dt}\xBB para ajustar la distancia.`);
@@ -17796,17 +17796,17 @@ Inici\xE1 Ollama o instalalo desde ollama.com`);
         M("REPLICAR: copias \u2265 1 y altura distinta de 0.");
         return;
       }
-      const Je = (Xt == null ? void 0 : Xt.tipo) === "nivel" ? +Xt.id : He.some((rt) => Math.abs(rt.z - l) < 1e-6) ? l : He[He.length - 1].z;
-      let dt = Je, ut = 0;
+      const qe = (Xt == null ? void 0 : Xt.tipo) === "nivel" ? +Xt.id : He.some((rt) => Math.abs(rt.z - l) < 1e-6) ? l : He[He.length - 1].z;
+      let dt = qe, ut = 0;
       if (Be) {
-        const rt = hn(), ot = rt.__hekatanSelection, bt = ((_a2 = rt.__hekatanDrawingPoints) == null ? void 0 : _a2.rawVal) ?? [], Ut = ((_b3 = rt.__hekatanDrawingPolylines) == null ? void 0 : _b3.rawVal) ?? [];
+        const rt = En(), ot = rt.__hekatanSelection, It = ((_a2 = rt.__hekatanDrawingPoints) == null ? void 0 : _a2.rawVal) ?? [], Ut = ((_b3 = rt.__hekatanDrawingPolylines) == null ? void 0 : _b3.rawVal) ?? [];
         if (ot) {
           ot.clear();
-          const $t = (Wt) => !!bt[Wt] && Math.abs(bt[Wt][2] - Je) < 1e-6, en = /* @__PURE__ */ new Set();
-          Ut.forEach((Wt, Zt) => {
-            Wt.length >= 2 && Wt.every($t) && (ot.add("poly:" + Zt), Wt.forEach((sn) => en.add(sn)));
-          }), bt.forEach((Wt, Zt) => {
-            $t(Zt) && !en.has(Zt) && ot.add("pt:" + Zt);
+          const $t = (nn) => !!It[nn] && Math.abs(It[nn][2] - qe) < 1e-6, en = /* @__PURE__ */ new Set(), Kt = c(qe) ?? -1 / 0, Zt = (nn) => nn.every((tn) => !!It[tn] && It[tn][2] <= qe + 1e-6 && It[tn][2] >= Kt - 1e-6) && nn.some($t) && !nn.every($t) && nn.every((tn) => Math.abs(It[tn][0] - It[nn[0]][0]) < 1e-6 && Math.abs(It[tn][1] - It[nn[0]][1]) < 1e-6);
+          Ut.forEach((nn, tn) => {
+            nn.length >= 2 && (nn.every($t) || Zt(nn)) && (ot.add("poly:" + tn), nn.forEach((fn) => en.add(fn)));
+          }), It.forEach((nn, tn) => {
+            $t(tn) && !en.has(tn) && ot.add("pt:" + tn);
           }), ut = ((_c3 = rt.__hekatanReplicateSelection) == null ? void 0 : _c3.call(rt, 0, 0, Ce, le)) ?? 0, ot.clear();
           try {
             (_d2 = rt.__hekatanRefreshSelection) == null ? void 0 : _d2.call(rt);
@@ -17816,19 +17816,19 @@ Inici\xE1 Ollama o instalalo desde ollama.com`);
       }
       i();
       for (let rt = 1; rt <= le; rt++) {
-        const ot = +(Je + rt * Ce).toFixed(6);
-        if (s().some((bt) => Math.abs(bt.z - ot) < 1e-6)) {
+        const ot = +(qe + rt * Ce).toFixed(6);
+        if (s().some((It) => Math.abs(It.z - ot) < 1e-6)) {
           M(`Ya hay un nivel a ${ot} m.`);
           break;
         }
-        hn().__hekatanLevels.push({
+        En().__hekatanLevels.push({
           label: `N${ot >= 0 ? "+" : ""}${ot.toFixed(2)}`,
           z: ot
         }), dt = ot;
       }
-      (_f2 = (_e2 = hn()).__hekatanRefreshLevels) == null ? void 0 : _f2.call(_e2), (_h2 = (_g2 = hn()).__hekatanAjustarRejilla) == null ? void 0 : _h2.call(_g2), w(), V(), Ye();
+      (_f2 = (_e2 = En()).__hekatanRefreshLevels) == null ? void 0 : _f2.call(_e2), (_h2 = (_g2 = En()).__hekatanAjustarRejilla) == null ? void 0 : _h2.call(_g2), w(), V(), Ye();
       try {
-        Be && ((_j = (_i2 = hn()).__hekatanRebuild) == null ? void 0 : _j.call(_i2));
+        Be && ((_j = (_i2 = En()).__hekatanRebuild) == null ? void 0 : _j.call(_i2));
       } catch {
       }
       Xt = {
@@ -17836,19 +17836,19 @@ Inici\xE1 Ollama o instalalo desde ollama.com`);
         id: String(dt)
       }, st(Dt(dt, true)), M(`Replicado: ${le} nivel(es) cada ${Ce} m${Be ? ` con lo dibujado (${ut} copia${ut === 1 ? "" : "s"})` : ""}. Pulsa la cota azul para ajustar la altura.`);
     }
-    hn().__hekatanReplicarEje = ht, hn().__hekatanReplicarNivel = Rt;
+    En().__hekatanReplicarEje = ht, En().__hekatanReplicarNivel = Rt;
     const pe = (le) => {
       var _a2;
       const Ce = ye(le);
       if (!Ce) return null;
       let Be = Math.round(Ce[2] * 10) / 10;
-      for (const He of ((_a2 = hn().__hekatanDrawingPoints) == null ? void 0 : _a2.rawVal) ?? []) {
-        const Je = ce([
+      for (const He of ((_a2 = En().__hekatanDrawingPoints) == null ? void 0 : _a2.rawVal) ?? []) {
+        const qe = ce([
           Ce[0],
           Ce[1],
           He[2]
         ]);
-        if (Math.abs(Je[1] - le.clientY) < 6) {
+        if (Math.abs(qe[1] - le.clientY) < 6) {
           Be = He[2];
           break;
         }
@@ -17857,11 +17857,11 @@ Inici\xE1 Ollama o instalalo desde ollama.com`);
     }, z = (le) => {
       const Ce = s();
       if (!Ce.length) return [];
-      const Be = Ce.reduce((ut, rt) => Math.abs(rt.z - le) < Math.abs(ut - le) ? rt.z : ut, Ce[0].z), He = ne(), Je = G(He), dt = le >= Be ? 1 : -1;
+      const Be = Ce.reduce((ut, rt) => Math.abs(rt.z - le) < Math.abs(ut - le) ? rt.z : ut, Ce[0].z), He = ne(), qe = G(He), dt = le >= Be ? 1 : -1;
       return Math.abs(le - Be) > 1e-9 ? [
         {
-          a: He.punto(Je, Be),
-          b: He.punto(Je, le),
+          a: He.punto(qe, Be),
+          b: He.punto(qe, le),
           valor: Math.abs(le - Be),
           prov: true,
           aplicar: (ut) => ut > 0 ? ue(+(Be + dt * ut).toFixed(4)) : "La distancia tiene que ser mayor que cero."
@@ -17870,10 +17870,10 @@ Inici\xE1 Ollama o instalalo desde ollama.com`);
     };
     function ue(le) {
       var _a2, _b3, _c3, _d2, _e2, _f2;
-      return s().some((Ce) => Math.abs(Ce.z - le) < 1e-6) ? "Ya hay un nivel a esa cota." : ((_b3 = (_a2 = hn()).__hekatanPushUndo) == null ? void 0 : _b3.call(_a2), i(), hn().__hekatanLevels.push({
+      return s().some((Ce) => Math.abs(Ce.z - le) < 1e-6) ? "Ya hay un nivel a esa cota." : ((_b3 = (_a2 = En()).__hekatanPushUndo) == null ? void 0 : _b3.call(_a2), i(), En().__hekatanLevels.push({
         label: `N${le >= 0 ? "+" : "-"}${Math.abs(le).toFixed(2)}`,
         z: le
-      }), hn().__hekatanLevels.sort((Ce, Be) => Ce.z - Be.z), (_d2 = (_c3 = hn()).__hekatanRefreshLevels) == null ? void 0 : _d2.call(_c3), (_f2 = (_e2 = hn()).__hekatanAjustarRejilla) == null ? void 0 : _f2.call(_e2), w(), V(), Ye(), Xt = {
+      }), En().__hekatanLevels.sort((Ce, Be) => Ce.z - Be.z), (_d2 = (_c3 = En()).__hekatanRefreshLevels) == null ? void 0 : _d2.call(_c3), (_f2 = (_e2 = En()).__hekatanAjustarRejilla) == null ? void 0 : _f2.call(_e2), w(), V(), Ye(), Xt = {
         tipo: "nivel",
         id: String(le)
       }, st(Dt(le, true)), M(`Nivel N${le >= 0 ? "+" : "-"}${Math.abs(le).toFixed(2)} creado. Pulsa su cota azul para ajustar la altura.`), null);
@@ -17942,7 +17942,7 @@ Inici\xE1 Ollama o instalalo desde ollama.com`);
       if (!/^[a-z]$/i.test(le.key) || le.ctrlKey || le.altKey) return;
       const Be = performance.now();
       Qe = (Be - Et < 900 ? Qe : "") + le.key.toUpperCase(), Et = Be;
-      const Je = {
+      const qe = {
         CL: () => me("columna"),
         BM: () => me("viga"),
         SB: () => me("losa"),
@@ -17950,7 +17950,7 @@ Inici\xE1 Ollama o instalalo desde ollama.com`);
         GR: () => me("eje"),
         LL: () => me("nivel")
       }[Qe.slice(-2)];
-      Je && (le.preventDefault(), le.stopPropagation(), Qe = "", Je());
+      qe && (le.preventDefault(), le.stopPropagation(), Qe = "", qe());
     }, true);
     const Ke = document.createElement("button");
     Ke.id = "hk-revit-toggle", Ke.type = "button";
@@ -17960,7 +17960,7 @@ Inici\xE1 Ollama o instalalo desde ollama.com`);
       at = le, document.body.classList.toggle("hk-revit-on", le), setTimeout(() => {
         var _a3, _b4;
         try {
-          (_b4 = (_a3 = hn()).__hekatanRefrescarGrillas) == null ? void 0 : _b4.call(_a3);
+          (_b4 = (_a3 = En()).__hekatanRefrescarGrillas) == null ? void 0 : _b4.call(_a3);
         } catch {
         }
       }, 0), ve(), E.style.display = le ? "block" : "none", Ke.textContent = le ? "Cinta cl\xE1sica" : "\u{1F3DB} Modo Revit", Ke.title = le ? "Volver a la cinta de herramientas de siempre" : "Dibujar por niveles: Columna, Viga, Losa, Muro", n.cinta(!le), setTimeout(Re, 0);
@@ -17970,7 +17970,7 @@ Inici\xE1 Ollama o instalalo desde ollama.com`);
       }
       if (le) {
         try {
-          (_b3 = (_a2 = hn()).__hekatanAccesoRapido) == null ? void 0 : _b3.call(_a2, false);
+          (_b3 = (_a2 = En()).__hekatanAccesoRapido) == null ? void 0 : _b3.call(_a2, false);
         } catch {
         }
         i(), w(), me("modificar");
@@ -18007,16 +18007,16 @@ Inici\xE1 Ollama o instalalo desde ollama.com`);
       ct(g, "right", Ce && Ce.left < le.right - 20 && Ce.left > le.left + 200 ? `${Math.round(le.right - Ce.left + 8)}px` : "8px");
       let He = document.getElementById("hk3-cmd-input");
       for (let ut = 0; ut < 6 && He && He.getBoundingClientRect().width < innerWidth * 0.6; ut++) He = He.parentElement;
-      let Je = He ? He.getBoundingClientRect().top : le.bottom;
+      let qe = He ? He.getBoundingClientRect().top : le.bottom;
       for (const ut of [
         "hk3-cmd-echo",
         "hk3-cmd-hist",
         "hk-cad-cmdlog"
       ]) {
         const rt = et(document.getElementById(ut));
-        rt && (Je = Math.min(Je, rt.top));
+        rt && (qe = Math.min(qe, rt.top));
       }
-      ct(A, "bottom", `${Math.max(10, Math.round(le.bottom - Je + 6))}px`);
+      ct(A, "bottom", `${Math.max(10, Math.round(le.bottom - qe + 6))}px`);
       {
         const ut = A.getBoundingClientRect();
         let rt = innerWidth;
@@ -18026,8 +18026,8 @@ Inici\xE1 Ollama o instalalo desde ollama.com`);
         }
         const ot = 16;
         A.style.left !== ot + "px" && (A.style.left = ot + "px", A.style.transform = "none");
-        const bt = `${Math.max(160, Math.round(rt - le.left - ot - 12))}px`;
-        A.style.maxWidth !== bt && (A.style.maxWidth = bt);
+        const It = `${Math.max(160, Math.round(rt - le.left - ot - 12))}px`;
+        A.style.maxWidth !== It && (A.style.maxWidth = It);
       }
       const dt = document.getElementById("hk-leyenda-tipos");
       if (dt) {
@@ -18357,19 +18357,19 @@ Inici\xE1 Ollama o instalalo desde ollama.com`);
     };
     R();
   }
-  const fn = () => window, Kc = 1e-6;
+  const hn = () => window, Kc = 1e-6;
   function u4() {
-    if (fn().__hkEditar) return;
+    if (hn().__hkEditar) return;
     const e = () => {
       var _a2;
-      return ((_a2 = fn().__hekatanDrawingPoints) == null ? void 0 : _a2.rawVal) ?? [];
+      return ((_a2 = hn().__hekatanDrawingPoints) == null ? void 0 : _a2.rawVal) ?? [];
     }, t = () => {
       var _a2;
-      return ((_a2 = fn().__hekatanDrawingPolylines) == null ? void 0 : _a2.rawVal) ?? [];
+      return ((_a2 = hn().__hekatanDrawingPolylines) == null ? void 0 : _a2.rawVal) ?? [];
     }, n = () => {
       var _a2;
-      return new Set(((_a2 = fn().__hekatanDrawingAreas) == null ? void 0 : _a2.rawVal) ?? []);
-    }, o = () => fn().__hekatanSelection ?? /* @__PURE__ */ new Set(), a = () => document.getElementById("viewer") ?? [
+      return new Set(((_a2 = hn().__hekatanDrawingAreas) == null ? void 0 : _a2.rawVal) ?? []);
+    }, o = () => hn().__hekatanSelection ?? /* @__PURE__ */ new Set(), a = () => document.getElementById("viewer") ?? [
       ...document.querySelectorAll("*")
     ].find((pe) => pe.__ctx), s = () => {
       var _a2;
@@ -18379,19 +18379,19 @@ Inici\xE1 Ollama o instalalo desde ollama.com`);
       return (_a2 = a()) == null ? void 0 : _a2.querySelector("canvas");
     }, r = () => matchMedia("(pointer: coarse)").matches || navigator.maxTouchPoints > 0, l = () => innerWidth <= 600 || innerHeight <= 500, c = () => {
       var _a2, _b3, _c3, _d2, _e2;
-      const pe = (_b3 = (_a2 = fn().__hekatanModoRevit) == null ? void 0 : _a2.estado) == null ? void 0 : _b3.call(_a2);
-      return (pe == null ? void 0 : pe.encendido) && pe.herr && pe.herr !== "modificar" ? "revit:" + pe.herr : String(((_e2 = (_d2 = (_c3 = fn().__hekatanCadState) == null ? void 0 : _c3.get) == null ? void 0 : _d2.call(_c3)) == null ? void 0 : _e2.tool) ?? "select");
+      const pe = (_b3 = (_a2 = hn().__hekatanModoRevit) == null ? void 0 : _a2.estado) == null ? void 0 : _b3.call(_a2);
+      return (pe == null ? void 0 : pe.encendido) && pe.herr && pe.herr !== "modificar" ? "revit:" + pe.herr : String(((_e2 = (_d2 = (_c3 = hn().__hekatanCadState) == null ? void 0 : _c3.get) == null ? void 0 : _d2.call(_c3)) == null ? void 0 : _e2.tool) ?? "select");
     }, m = () => {
       const pe = c();
       return pe === "select" || pe === "none" || !pe;
     }, p = (pe) => {
       var _a2, _b3, _c3, _d2;
       try {
-        (_b3 = (_a2 = fn()).__hekatanCadStatus) == null ? void 0 : _b3.call(_a2, pe);
+        (_b3 = (_a2 = hn()).__hekatanCadStatus) == null ? void 0 : _b3.call(_a2, pe);
       } catch {
       }
       try {
-        (_d2 = (_c3 = fn()).__hekatanRefreshStatus) == null ? void 0 : _d2.call(_c3, pe);
+        (_d2 = (_c3 = hn()).__hekatanRefreshStatus) == null ? void 0 : _d2.call(_c3, pe);
       } catch {
       }
     }, u = (pe) => {
@@ -18462,11 +18462,11 @@ Inici\xE1 Ollama o instalalo desde ollama.com`);
     }, M = (pe) => {
       var _a2, _b3, _c3, _d2;
       try {
-        (_b3 = (_a2 = fn()).__hekatanSelectIds) == null ? void 0 : _b3.call(_a2, pe);
+        (_b3 = (_a2 = hn()).__hekatanSelectIds) == null ? void 0 : _b3.call(_a2, pe);
       } catch {
       }
       try {
-        (_d2 = (_c3 = fn()).__hekatanRefreshSelection) == null ? void 0 : _d2.call(_c3);
+        (_d2 = (_c3 = hn()).__hekatanRefreshSelection) == null ? void 0 : _d2.call(_c3);
       } catch {
       }
     }, I = () => {
@@ -18520,20 +18520,20 @@ Inici\xE1 Ollama o instalalo desde ollama.com`);
     }, T = () => {
       var _a2, _b3, _c3, _d2, _e2, _f2, _g2, _h2, _i2, _j, _k2, _l, _m2, _n2;
       try {
-        (_b3 = (_a2 = fn()).__hekatanRefreshAxes) == null ? void 0 : _b3.call(_a2), (_d2 = (_c3 = fn()).__hekatanRefreshLevels) == null ? void 0 : _d2.call(_c3), (_f2 = (_e2 = fn()).__hekatanAjustarRejilla) == null ? void 0 : _f2.call(_e2);
+        (_b3 = (_a2 = hn()).__hekatanRefreshAxes) == null ? void 0 : _b3.call(_a2), (_d2 = (_c3 = hn()).__hekatanRefreshLevels) == null ? void 0 : _d2.call(_c3), (_f2 = (_e2 = hn()).__hekatanAjustarRejilla) == null ? void 0 : _f2.call(_e2);
       } catch {
       }
       try {
-        (_h2 = (_g2 = fn()).__hekatanRebuild) == null ? void 0 : _h2.call(_g2);
+        (_h2 = (_g2 = hn()).__hekatanRebuild) == null ? void 0 : _h2.call(_g2);
       } catch (pe) {
         console.warn("[editar] rebuild:", pe);
       }
       try {
-        (_j = (_i2 = fn()).__hekatanRefreshSelection) == null ? void 0 : _j.call(_i2);
+        (_j = (_i2 = hn()).__hekatanRefreshSelection) == null ? void 0 : _j.call(_i2);
       } catch {
       }
       try {
-        (_l = (_k2 = fn().__hekatanModoRevit) == null ? void 0 : _k2.refrescar) == null ? void 0 : _l.call(_k2);
+        (_l = (_k2 = hn().__hekatanModoRevit) == null ? void 0 : _k2.refrescar) == null ? void 0 : _l.call(_k2);
       } catch {
       }
       try {
@@ -18546,11 +18546,11 @@ Inici\xE1 Ollama o instalalo desde ollama.com`);
     const O = () => {
       var _a2, _b3;
       try {
-        (_b3 = (_a2 = fn()).__hekatanPushUndo) == null ? void 0 : _b3.call(_a2);
+        (_b3 = (_a2 = hn()).__hekatanPushUndo) == null ? void 0 : _b3.call(_a2);
       } catch {
       }
     }, v = (pe) => {
-      fn().__hekatanDrawingPoints.val = pe, T();
+      hn().__hekatanDrawingPoints.val = pe, T();
     }, w = (pe, z) => {
       O();
       const ue = new Set(pe);
@@ -18568,18 +18568,18 @@ Inici\xE1 Ollama o instalalo desde ollama.com`);
         ];
         return $e[pe] += ue, $e;
       });
-      if (pe < 2) for (const we of fn().__hekatanAxisGrids ?? []) for (const $e of [
+      if (pe < 2) for (const we of hn().__hekatanAxisGrids ?? []) for (const $e of [
         we.start,
         we.end
       ]) $e[pe] >= z - Kc && ($e[pe] += ue);
       if (pe === 2) {
-        for (const we of fn().__hekatanLevels ?? []) if (we.z >= z - Kc) {
+        for (const we of hn().__hekatanLevels ?? []) if (we.z >= z - Kc) {
           const $e = /^N[+-]?\d/.test(we.label);
           we.z += ue, $e && (we.label = `N${we.z >= 0 ? "+" : ""}${we.z.toFixed(2)}`);
         }
       }
       v(he);
-    }, y = (pe) => (fn().__hekatanAxisGrids ?? []).filter((z) => Math.abs(z.start[pe] - z.end[pe]) < Kc).map((z) => z.start[pe]), _ = () => (fn().__hekatanLevels ?? []).map((pe) => pe.z), R = [
+    }, y = (pe) => (hn().__hekatanAxisGrids ?? []).filter((z) => Math.abs(z.start[pe] - z.end[pe]) < Kc).map((z) => z.start[pe]), _ = () => (hn().__hekatanLevels ?? []).map((pe) => pe.z), R = [
       "x",
       "y",
       "z"
@@ -18703,13 +18703,13 @@ Inici\xE1 Ollama o instalalo desde ollama.com`);
             (ue[1] + he[1]) / 2,
             (ue[2] + he[2]) / 2
           ], Nt = /* @__PURE__ */ new Set();
-          z.forEach((He, Je) => {
-            He && Math.abs(He[0] - ue[0]) < 1e-4 && Math.abs(He[1] - ue[1]) < 1e-4 && Nt.add(Je);
+          z.forEach((He, qe) => {
+            He && Math.abs(He[0] - ue[0]) < 1e-4 && Math.abs(He[1] - ue[1]) < 1e-4 && Nt.add(qe);
           });
           const At = $(ue, ve, ct, Nt) ?? $(he, ve, ct, Nt);
           let le = At != null ? z[At][ve] : null;
           if (le == null) {
-            const He = y(ve).filter((Je) => (Je - ue[ve]) * ct > 1e-4).sort((Je, dt) => (Je - dt) * ct)[0];
+            const He = y(ve).filter((qe) => (qe - ue[ve]) * ct > 1e-4).sort((qe, dt) => (qe - dt) * ct)[0];
             He != null && (le = He);
           }
           if (le == null) continue;
@@ -18726,12 +18726,12 @@ Inici\xE1 Ollama o instalalo desde ollama.com`);
             ayuda: "distancia a la columna / eje vecino: mueve la columna entera (las vigas se estiran)",
             aplicar: (He) => {
               if (!(He > 0)) return "Valor no v\xE1lido.";
-              const Je = [
+              const qe = [
                 0,
                 0,
                 0
               ];
-              return Je[ve] = Be - ct * He - ue[ve], w(Nt, Je), null;
+              return qe[ve] = Be - ct * He - ue[ve], w(Nt, qe), null;
             }
           });
         }
@@ -18878,7 +18878,7 @@ Inici\xE1 Ollama o instalalo desde ollama.com`);
             t: Ce - ve / 2 - 3,
             b: Ce + ve / 2 + 3
           };
-          if (!ue.some((bt) => ot.l < bt.r && ot.r > bt.l && ot.t < bt.b && ot.b > bt.t)) {
+          if (!ue.some((It) => ot.l < It.r && ot.r > It.l && ot.t < It.b && ot.b > It.t)) {
             Be = true;
             break;
           }
@@ -18890,7 +18890,7 @@ Inici\xE1 Ollama o instalalo desde ollama.com`);
         if (je.style.left = le + "px", je.style.top = Ce + "px", je !== me) {
           const rt = je.getBoundingClientRect();
           let ot = false;
-          for (const [bt, Ut] of [
+          for (const [It, Ut] of [
             [
               rt.left + rt.width / 2,
               rt.top + rt.height / 2
@@ -18912,7 +18912,7 @@ Inici\xE1 Ollama o instalalo desde ollama.com`);
               rt.bottom - 2
             ]
           ]) {
-            const $t = document.elementFromPoint(bt, Ut);
+            const $t = document.elementFromPoint(It, Ut);
             if ($t && $t !== je && !U.contains($t) && $t.tagName !== "CANVAS" && !Y.contains($t) && $t !== document.body) {
               ot = true;
               break;
@@ -18929,16 +18929,16 @@ Inici\xE1 Ollama o instalalo desde ollama.com`);
           t: Ce - ve / 2,
           b: Ce + ve / 2
         });
-        const Je = {
+        const qe = {
           x: Qe.x + ct * At,
           y: Qe.y + et * At
         }, dt = {
           x: Et.x + ct * At,
           y: Et.y + et * At
         }, ut = $e.principal ? "#fbbf24" : "#38bdf8";
-        Q(Qe.x + ct * 4, Qe.y + et * 4, Je.x + ct * 5, Je.y + et * 5, ut, 0.8, "3 3"), Q(Et.x + ct * 4, Et.y + et * 4, dt.x + ct * 5, dt.y + et * 5, ut, 0.8, "3 3"), Q(Je.x, Je.y, dt.x, dt.y, ut, 1.4);
+        Q(Qe.x + ct * 4, Qe.y + et * 4, qe.x + ct * 5, qe.y + et * 5, ut, 0.8, "3 3"), Q(Et.x + ct * 4, Et.y + et * 4, dt.x + ct * 5, dt.y + et * 5, ut, 0.8, "3 3"), Q(qe.x, qe.y, dt.x, dt.y, ut, 1.4);
         for (const rt of [
-          Je,
+          qe,
           dt
         ]) Q(rt.x - (Ke / xt + ct) * 5, rt.y - (at / xt + et) * 5, rt.x + (Ke / xt + ct) * 5, rt.y + (at / xt + et) * 5, ut, 1.6);
       }
@@ -19089,7 +19089,7 @@ Inici\xE1 Ollama o instalalo desde ollama.com`);
         activo: false,
         dedo: he
       };
-    }, ce = () => fn().__hekatanSnapEnabled === false ? 0.01 : Math.max(0.01, Math.min(1, +(fn().__hekatanSnap2D ?? 0.05) || 0.05)), Ge = (pe, z, ue) => {
+    }, ce = () => hn().__hekatanSnapEnabled === false ? 0.01 : Math.max(0.01, Math.min(1, +(hn().__hekatanSnap2D ?? 0.05) || 0.05)), Ge = (pe, z, ue) => {
       const he = E(z, ue, pe.ref);
       if (!he) return;
       const we = e(), $e = t(), je = new Set(pe.nudos);
@@ -19134,7 +19134,7 @@ Inici\xE1 Ollama o instalalo desde ollama.com`);
         }
       }), xt) Qe = xt.dd, Et = xt.nom;
       else {
-        const ve = d(), ct = [], et = fn().__hekatanAxisGrids ?? [];
+        const ve = d(), ct = [], et = hn().__hekatanAxisGrids ?? [];
         for (let Nt = 0; Nt < 3; Nt++) {
           if (Nt === ve || ve < 0 && Nt === 2) continue;
           const At = u(pe.ref), le = (() => {
@@ -19147,7 +19147,7 @@ Inici\xE1 Ollama o instalalo desde ollama.com`);
             Qe[Nt] = 0, ct.push("orto");
             continue;
           }
-          const Ce = Nt === 2 ? (fn().__hekatanLevels ?? []).map((He) => ({
+          const Ce = Nt === 2 ? (hn().__hekatanLevels ?? []).map((He) => ({
             c: He.z,
             nom: He.label
           })) : et.filter((He) => Math.abs(He.start[Nt] - He.end[Nt]) < Kc).map((He) => ({
@@ -19157,7 +19157,7 @@ Inici\xE1 Ollama o instalalo desde ollama.com`);
           let Be = false;
           for (const He of at) {
             if (Be) break;
-            for (const Je of Ce) {
+            for (const qe of Ce) {
               const dt = [
                 ...He
               ];
@@ -19165,10 +19165,10 @@ Inici\xE1 Ollama o instalalo desde ollama.com`);
               const ut = u(dt), rt = [
                 ...dt
               ];
-              rt[Nt] = Je.c;
+              rt[Nt] = qe.c;
               const ot = u(rt);
               if (ut && ot && Math.hypot(ut.x - ot.x, ut.y - ot.y) < Ke) {
-                Qe[Nt] = Je.c - He[Nt], ct.push(Je.nom), Be = true;
+                Qe[Nt] = qe.c - He[Nt], ct.push(qe.nom), Be = true;
                 break;
               }
             }
@@ -19226,7 +19226,7 @@ Inici\xE1 Ollama o instalalo desde ollama.com`);
       pe.stopImmediatePropagation(), pe.cancelable && pe.preventDefault();
     };
     window.addEventListener("pointerdown", (pe) => {
-      if (pe.__hkTactil || pe.pointerType !== "mouse" || pe.button !== 0 || !oe(pe) || pe.ctrlKey || pe.shiftKey || pe.altKey || pe.metaKey || !m() || fn().__hekatanBloquearVentana) return;
+      if (pe.__hkTactil || pe.pointerType !== "mouse" || pe.button !== 0 || !oe(pe) || pe.ctrlKey || pe.shiftKey || pe.altKey || pe.metaKey || !m() || hn().__hekatanBloquearVentana) return;
       const z = f(pe.clientX, pe.clientY);
       z && (Me = {
         e: z,
@@ -19236,7 +19236,7 @@ Inici\xE1 Ollama o instalalo desde ollama.com`);
     }, true), window.addEventListener("pointermove", (pe) => {
       pe.__hkTactil || pe.pointerType !== "mouse" || (Me && !ie && pe.buttons & 1 && Math.hypot(pe.clientX - Me.x, pe.clientY - Me.y) > 5 && (ie = ye(Me.e, Me.x, Me.y, false), ie && (ie.activo = true)), ie ? (V(pe), Ge(ie, pe.clientX, pe.clientY)) : Me && !(pe.buttons & 1) && (Me = null));
     }, true), window.addEventListener("pointerup", (pe) => {
-      pe.__hkTactil || (pe.button === 2 && oe(pe) && m() && f(pe.clientX, pe.clientY) && (fn().__hekatanRClickOnElement = true), !(pe.pointerType !== "mouse" || pe.button !== 0) && (ie && (V(pe), Pe(ie), be = performance.now()), Me = null));
+      pe.__hkTactil || (pe.button === 2 && oe(pe) && m() && f(pe.clientX, pe.clientY) && (hn().__hekatanRClickOnElement = true), !(pe.pointerType !== "mouse" || pe.button !== 0) && (ie && (V(pe), Pe(ie), be = performance.now()), Me = null));
     }, true), window.addEventListener("click", (pe) => {
       performance.now() - be < 400 && (V(pe), be = 0);
     }, true), window.addEventListener("click", (pe) => {
@@ -19456,14 +19456,14 @@ Inici\xE1 Ollama o instalalo desde ollama.com`);
           name: `R ${z[1]}x${z[2]}`
         };
       }
-      const ue = (_a2 = fn().__hekatanSectionDB) == null ? void 0 : _a2[pe];
+      const ue = (_a2 = hn().__hekatanSectionDB) == null ? void 0 : _a2[pe];
       return ue ? {
         ...ue,
         name: pe
-      } : ((_c3 = (_b3 = fn()).__hekatanChsProps) == null ? void 0 : _c3.call(_b3, pe)) ?? null;
+      } : ((_c3 = (_b3 = hn()).__hekatanChsProps) == null ? void 0 : _c3.call(_b3, pe)) ?? null;
     }, Ee = (pe) => {
       var _a2;
-      return (_a2 = fn())[pe] ?? (_a2[pe] = /* @__PURE__ */ new Map());
+      return (_a2 = hn())[pe] ?? (_a2[pe] = /* @__PURE__ */ new Map());
     }, Te = (pe) => `${pe.P}:${pe.S}`, ke = (pe) => {
       T(), de = "", j(pe), Rt();
     }, Xe = {
@@ -19576,7 +19576,7 @@ Inici\xE1 Ollama o instalalo desde ollama.com`);
         for (const he of z.areas) pe ? ue.set(he, -pe) : ue.delete(he);
         ke(`\u2713 Carga ${pe} kN/m\xB2 \u2193 \u2192 ${z.areas.length} losa(s)`);
       }
-    }, qe = [
+    }, Je = [
       "__hekatanManualSections",
       "__hekatanManualModifiers",
       "__hekatanManualMaterial",
@@ -19612,17 +19612,17 @@ Inici\xE1 Ollama o instalalo desde ollama.com`);
           ...Nt,
           ...Et.slice(Qe.S + 1)
         ], we += et;
-        for (const At of qe) {
-          const le = fn()[At];
+        for (const At of Je) {
+          const le = hn()[At];
           if (!(le == null ? void 0 : le.size)) continue;
           const Ce = [
             ...le.entries()
           ].filter(([Be]) => Be.startsWith(Qe.P + ":"));
           for (const [Be] of Ce) le.delete(Be);
           for (const [Be, He] of Ce) {
-            const Je = +Be.split(":")[1];
-            if (Je > Qe.S) le.set(`${Qe.P}:${Je + et}`, He);
-            else if (Je < Qe.S) le.set(Be, He);
+            const qe = +Be.split(":")[1];
+            if (qe > Qe.S) le.set(`${Qe.P}:${qe + et}`, He);
+            else if (qe < Qe.S) le.set(Be, He);
             else for (let dt = 0; dt <= et; dt++) if (At === "__hekatanManualReleases") {
               const ut = {
                 i: dt === 0 ? [
@@ -19643,8 +19643,8 @@ Inici\xE1 Ollama o instalalo desde ollama.com`);
               [
                 ...ut.i,
                 ...ut.j
-              ].some(Boolean) && le.set(`${Qe.P}:${Je + dt}`, ut);
-            } else le.set(`${Qe.P}:${Je + dt}`, Array.isArray(He) ? [
+              ].some(Boolean) && le.set(`${Qe.P}:${qe + dt}`, ut);
+            } else le.set(`${Qe.P}:${qe + dt}`, Array.isArray(He) ? [
               ...He
             ] : typeof He == "object" ? {
               ...He
@@ -19653,7 +19653,7 @@ Inici\xE1 Ollama o instalalo desde ollama.com`);
         }
         for (let At = 0; At <= et; At++) $e.push(`seg:${Qe.P}:${Qe.S + At}`);
       }
-      return we ? (fn().__hekatanDrawingPoints.val = ue, fn().__hekatanDrawingPolylines.val = he, T(), M($e), we) : 0;
+      return we ? (hn().__hekatanDrawingPoints.val = ue, hn().__hekatanDrawingPolylines.val = he, T(), M($e), we) : 0;
     }, tt = () => {
       var _a2, _b3, _c3, _d2, _e2, _f2, _g2, _h2;
       const pe = I();
@@ -19678,7 +19678,7 @@ Inici\xE1 Ollama o instalalo desde ollama.com`);
           Re[0] * ve[1] - Re[1] * ve[0]
         ];
         return Math.hypot(...ct) < 1e-6 * (Math.hypot(...Re) * Math.hypot(...ve) + 1e-12) && Re[0] * ve[0] + Re[1] * ve[1] + Re[2] * ve[2] > 0;
-      }, we = ((_b3 = (_a2 = fn()).__hekatanUndoMarca) == null ? void 0 : _b3.call(_a2)) ?? 0;
+      }, we = ((_b3 = (_a2 = hn()).__hekatanUndoMarca) == null ? void 0 : _b3.call(_a2)) ?? 0;
       O();
       const $e = t().map((Ke) => [
         ...Ke
@@ -19711,21 +19711,21 @@ Inici\xE1 Ollama o instalalo desde ollama.com`);
           ]), je.push(`seg:${at.P}:0`), Qe++, Et.add(Te(Ke)), Et.add(Te(at)));
         }
       }
-      if (!Qe) return (_d2 = (_c3 = fn()).__hekatanUndoUnir) == null ? void 0 : _d2.call(_c3, we), 0;
-      if (fn().__hekatanDrawingPolylines.val = $e, je.length) {
+      if (!Qe) return (_d2 = (_c3 = hn()).__hekatanUndoUnir) == null ? void 0 : _d2.call(_c3, we), 0;
+      if (hn().__hekatanDrawingPolylines.val = $e, je.length) {
         M(je);
         try {
-          (_f2 = (_e2 = fn()).__hekatanDeleteSelected) == null ? void 0 : _f2.call(_e2);
+          (_f2 = (_e2 = hn()).__hekatanDeleteSelected) == null ? void 0 : _f2.call(_e2);
         } catch {
         }
       }
-      return (_h2 = (_g2 = fn()).__hekatanUndoUnir) == null ? void 0 : _h2.call(_g2, we), T(), M([]), Qe;
+      return (_h2 = (_g2 = hn()).__hekatanUndoUnir) == null ? void 0 : _h2.call(_g2, we), T(), M([]), Qe;
     }, mt = () => {
       const pe = I(), z = [];
       if (pe.barras.length) {
         const ue = new Set(pe.barras.map(N)), he = new Set(pe.barras.map(($e) => {
           var _a2, _b3;
-          return ((_b3 = (_a2 = fn().__hekatanManualSections) == null ? void 0 : _a2.get(Te($e))) == null ? void 0 : _b3.name) ?? "";
+          return ((_b3 = (_a2 = hn().__hekatanManualSections) == null ? void 0 : _a2.get(Te($e))) == null ? void 0 : _b3.name) ?? "";
         })), we = n();
         t().forEach(($e, je) => {
           var _a2, _b3;
@@ -19735,7 +19735,7 @@ Inici\xE1 Ollama o instalalo desde ollama.com`);
               S: Qe,
               a: $e[Qe],
               b: $e[Qe + 1]
-            }, Ke = N(Et), at = ((_b3 = (_a2 = fn().__hekatanManualSections) == null ? void 0 : _a2.get(Te(Et))) == null ? void 0 : _b3.name) ?? "";
+            }, Ke = N(Et), at = ((_b3 = (_a2 = hn().__hekatanManualSections) == null ? void 0 : _a2.get(Te(Et))) == null ? void 0 : _b3.name) ?? "";
             (ue.has(Ke) || Ke.startsWith("viga") && [
               ...ue
             ].some((xt) => xt.startsWith("viga"))) && he.has(at) && z.push(`seg:${je}:${Qe}`);
@@ -19785,17 +19785,17 @@ Inici\xE1 Ollama o instalalo desde ollama.com`);
         const Be = document.createElement("div");
         Be.className = "ay", Be.textContent = ct, ve.appendChild(Be);
         const He = () => {
-          const Je = Nt(le.value);
-          if (Je) {
-            j(Je, true);
+          const qe = Nt(le.value);
+          if (qe) {
+            j(qe, true);
             return;
           }
           Le();
         };
-        le.addEventListener("keydown", (Je) => {
-          Je.stopPropagation(), Je.key === "Enter" && (Je.preventDefault(), He()), Je.key === "Escape" && Le();
-        }), Ce.addEventListener("click", (Je) => {
-          Je.stopPropagation(), He();
+        le.addEventListener("keydown", (qe) => {
+          qe.stopPropagation(), qe.key === "Enter" && (qe.preventDefault(), He()), qe.key === "Escape" && Le();
+        }), Ce.addEventListener("click", (qe) => {
+          qe.stopPropagation(), He();
         });
       }, xt = (ve, ct) => {
         for (const [et, Nt] of ct) {
@@ -19809,16 +19809,16 @@ Inici\xE1 Ollama o instalalo desde ollama.com`);
         var _a2, _b3;
         const et = Ft(ct);
         if (!et) return "Escriba el desplazamiento, ej. 1, 0";
-        const Nt = ((_b3 = (_a2 = fn()).__hekatanMoveSelection) == null ? void 0 : _b3.call(_a2, et[0], et[1], et[2])) ?? 0;
+        const Nt = ((_b3 = (_a2 = hn()).__hekatanMoveSelection) == null ? void 0 : _b3.call(_a2, et[0], et[1], et[2])) ?? 0;
         return j(`\u2713 Movidos ${Nt} nudos`), null;
       })), Ke("\u29C9", "Copiar", void 0, (ve) => at(ve, `${ft()} en m`, "5, 0", (ct) => {
         var _a2, _b3;
         const et = Ft(ct);
-        return et ? ((_b3 = (_a2 = fn()).__hekatanReplicateSelection) == null ? void 0 : _b3.call(_a2, et[0], et[1], et[2], 1), T(), j("\u2713 Copiado"), null) : "Escriba el desplazamiento";
+        return et ? ((_b3 = (_a2 = hn()).__hekatanReplicateSelection) == null ? void 0 : _b3.call(_a2, et[0], et[1], et[2], 1), T(), j("\u2713 Copiado"), null) : "Escriba el desplazamiento";
       })), Ke("\u22F0", "Replicar / matriz", void 0, (ve) => at(ve, `${ft()} ; copias   (ej. 5,0 ; 3)`, "5, 0 ; 2", (ct) => {
         var _a2, _b3;
         const [et, Nt] = ct.split(/[;×x*]/), At = Ft(et ?? ""), le = Math.round(+(Nt ?? "1"));
-        return !At || !(le >= 1) ? "Ej.: 5,0 ; 3" : ((_b3 = (_a2 = fn()).__hekatanReplicateSelection) == null ? void 0 : _b3.call(_a2, At[0], At[1], At[2], le), T(), j(`\u2713 ${le} copia(s)`), null);
+        return !At || !(le >= 1) ? "Ej.: 5,0 ; 3" : ((_b3 = (_a2 = hn()).__hekatanReplicateSelection) == null ? void 0 : _b3.call(_a2, At[0], At[1], At[2], le), T(), j(`\u2713 ${le} copia(s)`), null);
       })), Ke("\u21CB", "Espejo (copia)", void 0, (ve) => {
         const ct = [
           ...x()
@@ -19827,7 +19827,7 @@ Inici\xE1 Ollama o instalalo desde ollama.com`);
           var _a2, _b3;
           const At = /^\s*([xyz])\s*=\s*(-?[\d.]+)\s*$/i.exec(Nt);
           if (!At) return "Ej.: x = 15";
-          const le = +At[2], Ce = "xyz".indexOf(At[1].toLowerCase()), Be = ((_b3 = (_a2 = fn()).__hekatanMirrorSelection) == null ? void 0 : _b3.call(_a2, Ce === 0 ? le : 0, Ce === 1 ? le : 0, Ce === 2 ? le : 0, Ce === 0 ? 1 : 0, Ce === 1 ? 1 : 0, Ce === 2 ? 1 : 0)) ?? 0;
+          const le = +At[2], Ce = "xyz".indexOf(At[1].toLowerCase()), Be = ((_b3 = (_a2 = hn()).__hekatanMirrorSelection) == null ? void 0 : _b3.call(_a2, Ce === 0 ? le : 0, Ce === 1 ? le : 0, Ce === 2 ? le : 0, Ce === 0 ? 1 : 0, Ce === 1 ? 1 : 0, Ce === 2 ? 1 : 0)) ?? 0;
           return T(), j(`\u2713 Espejo: ${Be} objeto(s)`), null;
         });
       }), we && (Ke("\u2702", "Dividir", void 0, (ve) => {
@@ -19858,14 +19858,14 @@ Inici\xE1 Ollama o instalalo desde ollama.com`);
       }), Ke("\u27C2", "Recortar", () => {
         var _a2, _b3;
         try {
-          (_b3 = (_a2 = fn().__hekatanCadState) == null ? void 0 : _a2.setTool) == null ? void 0 : _b3.call(_a2, "trim");
+          (_b3 = (_a2 = hn().__hekatanCadState) == null ? void 0 : _a2.setTool) == null ? void 0 : _b3.call(_a2, "trim");
         } catch {
         }
         j("RECORTAR: clic en el contorno y luego en el trozo a quitar");
       }), Ke("\u27F6", "Alargar", () => {
         var _a2, _b3;
         try {
-          (_b3 = (_a2 = fn().__hekatanCadState) == null ? void 0 : _a2.setTool) == null ? void 0 : _b3.call(_a2, "extend");
+          (_b3 = (_a2 = hn().__hekatanCadState) == null ? void 0 : _a2.setTool) == null ? void 0 : _b3.call(_a2, "extend");
         } catch {
         }
         j("ALARGAR: clic en el contorno y luego en la barra a alargar");
@@ -19881,7 +19881,7 @@ Inici\xE1 Ollama o instalalo desde ollama.com`);
       }, "decimal")), Ke("\u2261", "Designar similares", () => mt()), Ke("\u{1F5D1}", "Borrar", () => {
         var _a2, _b3;
         try {
-          (_b3 = (_a2 = fn()).__hekatanDeleteSelected) == null ? void 0 : _b3.call(_a2);
+          (_b3 = (_a2 = hn()).__hekatanDeleteSelected) == null ? void 0 : _b3.call(_a2);
         } catch {
         }
         T(), j("\u2713 Borrado");
@@ -19903,21 +19903,21 @@ Inici\xE1 Ollama o instalalo desde ollama.com`);
     window.addEventListener("contextmenu", (pe) => {
       !oe(pe) || pe.__hkTactil || Xt(pe.clientX, pe.clientY, false) && V(pe);
     }, true);
-    let It = null;
+    let bt = null;
     window.addEventListener("touchstart", (pe) => {
       if (pe.touches.length !== 1 || !oe(pe)) {
-        It && (clearTimeout(It.t), It = null);
+        bt && (clearTimeout(bt.t), bt = null);
         return;
       }
       const z = pe.touches[0], ue = z.clientX, he = z.clientY;
-      It && clearTimeout(It.t), It = {
+      bt && clearTimeout(bt.t), bt = {
         x: ue,
         y: he,
         t: window.setTimeout(() => {
-          if (It = null, !(ie == null ? void 0 : ie.activo) && Xt(ue, he, true)) {
+          if (bt = null, !(ie == null ? void 0 : ie.activo) && Xt(ue, he, true)) {
             performance.now(), Se = true, ie = null;
             try {
-              fn().__hkTactil && (document.getElementById("hk-tactil-lupa").style.display = "none");
+              hn().__hkTactil && (document.getElementById("hk-tactil-lupa").style.display = "none");
             } catch {
             }
           }
@@ -19927,15 +19927,15 @@ Inici\xE1 Ollama o instalalo desde ollama.com`);
       capture: true,
       passive: true
     }), window.addEventListener("touchmove", (pe) => {
-      if (!It) return;
+      if (!bt) return;
       const z = pe.touches[0];
-      (!z || Math.hypot(z.clientX - It.x, z.clientY - It.y) > 10 || pe.touches.length > 1) && (clearTimeout(It.t), It = null);
+      (!z || Math.hypot(z.clientX - bt.x, z.clientY - bt.y) > 10 || pe.touches.length > 1) && (clearTimeout(bt.t), bt = null);
     }, {
       capture: true,
       passive: true
     });
     const pt = () => {
-      It && (clearTimeout(It.t), It = null);
+      bt && (clearTimeout(bt.t), bt = null);
     };
     window.addEventListener("touchend", pt, {
       capture: true,
@@ -20042,8 +20042,8 @@ Inici\xE1 Ollama o instalalo desde ollama.com`);
         const Ce = document.createElement("select");
         Ce.dataset.ed = le;
         for (const [Be, He] of et) {
-          const Je = document.createElement("option");
-          Je.value = Be, Je.textContent = He, Ce.appendChild(Je);
+          const qe = document.createElement("option");
+          qe.value = Be, qe.textContent = He, Ce.appendChild(qe);
         }
         if (!et.some(([Be]) => Be === Nt)) {
           const Be = document.createElement("option");
@@ -20088,7 +20088,7 @@ Inici\xE1 Ollama o instalalo desde ollama.com`);
         et.textContent = "Barra", it.appendChild(et);
         const Nt = pe.barras.map((He) => {
           var _a2, _b3;
-          return ((_b3 = (_a2 = fn().__hekatanManualSections) == null ? void 0 : _a2.get(Te(He))) == null ? void 0 : _b3.name) ?? "Por defecto";
+          return ((_b3 = (_a2 = hn().__hekatanManualSections) == null ? void 0 : _a2.get(Te(He))) == null ? void 0 : _b3.name) ?? "Por defecto";
         }), At = xt(Nt);
         Et("Secci\xF3n", Ke(Ve.map((He) => [
           He,
@@ -20096,30 +20096,30 @@ Inici\xE1 Ollama o instalalo desde ollama.com`);
         ]), At ?? "", (He) => Xe.seccion(He), "seccion"));
         const le = pe.barras.map((He) => {
           var _a2;
-          return ((_a2 = fn().__hekatanManualMaterial) == null ? void 0 : _a2.get(Te(He))) ?? "Del modelo";
+          return ((_a2 = hn().__hekatanManualMaterial) == null ? void 0 : _a2.get(Te(He))) ?? "Del modelo";
         });
         Et("Material", Ke(Ze, xt(le) ?? "", (He) => Xe.material(He), "material"));
         const Ce = pe.barras.map((He) => {
           var _a2;
-          const Je = (_a2 = fn().__hekatanManualDistLoads) == null ? void 0 : _a2.get(Te(He));
-          return Je ? -Je[2] : 0;
+          const qe = (_a2 = hn().__hekatanManualDistLoads) == null ? void 0 : _a2.get(Te(He));
+          return qe ? -qe[2] : 0;
         });
         Et("Carga \u2193 kN/m", at(xt(Ce), (He) => Xe.cargaBarra(He), "carga-barra"));
         const Be = pe.barras.map((He) => {
           var _a2;
-          const Je = (_a2 = fn().__hekatanManualReleases) == null ? void 0 : _a2.get(Te(He));
-          if (!Je) return 0;
-          const dt = Je.i.some(Boolean), ut = Je.j.some(Boolean);
+          const qe = (_a2 = hn().__hekatanManualReleases) == null ? void 0 : _a2.get(Te(He));
+          if (!qe) return 0;
+          const dt = qe.i.some(Boolean), ut = qe.j.some(Boolean);
           return dt && ut ? 3 : dt ? 1 : ut ? 2 : 0;
         });
-        if (Et("Extremos", Ke(yt.map(([He], Je) => [
-          String(Je),
+        if (Et("Extremos", Ke(yt.map(([He], qe) => [
+          String(qe),
           He
         ]), String(xt(Be) ?? ""), (He) => Xe.extremos(+He), "extremos")), z === 1) {
           const He = D(pe.barras[0])[0];
-          He && Et(He.tipo === "h" ? "Altura (m)" : "Longitud (m)", at(He.valor, (Je) => {
-            const dt = He.aplicar(Je);
-            dt ? j(dt, true) : (de = "", j(`\u2713 ${Ae(Je)} m`));
+          He && Et(He.tipo === "h" ? "Altura (m)" : "Longitud (m)", at(He.valor, (qe) => {
+            const dt = He.aplicar(qe);
+            dt ? j(dt, true) : (de = "", j(`\u2713 ${Ae(qe)} m`));
           }, "longitud"));
         }
       }
@@ -20128,16 +20128,16 @@ Inici\xE1 Ollama o instalalo desde ollama.com`);
         et.textContent = "Nudo", it.appendChild(et);
         const Nt = pe.nudos.map((Be) => {
           var _a2;
-          const He = (_a2 = fn().__hekatanManualSupports) == null ? void 0 : _a2.get(Be);
-          return He ? Mt.findIndex(([, Je]) => JSON.stringify(Je) === JSON.stringify(He.map(Boolean))) : -1;
+          const He = (_a2 = hn().__hekatanManualSupports) == null ? void 0 : _a2.get(Be);
+          return He ? Mt.findIndex(([, qe]) => JSON.stringify(qe) === JSON.stringify(He.map(Boolean))) : -1;
         }), At = xt(Nt), le = document.createElement("div");
-        le.className = "seg", Mt.forEach(([Be, , He], Je) => {
+        le.className = "seg", Mt.forEach(([Be, , He], qe) => {
           const dt = document.createElement("button");
-          dt.textContent = He, dt.title = Be, dt.dataset.ed = "apoyo-" + Be, At === Je && dt.classList.add("on"), dt.onclick = () => Xe.apoyo(Je), le.appendChild(dt);
+          dt.textContent = He, dt.title = Be, dt.dataset.ed = "apoyo-" + Be, At === qe && dt.classList.add("on"), dt.onclick = () => Xe.apoyo(qe), le.appendChild(dt);
         }), Et("Apoyo", le);
         const Ce = pe.nudos.map((Be) => {
           var _a2;
-          const He = (_a2 = fn().__hekatanManualLoads) == null ? void 0 : _a2.get(Be);
+          const He = (_a2 = hn().__hekatanManualLoads) == null ? void 0 : _a2.get(Be);
           return He ? -He[2] : 0;
         });
         if (Et("Carga \u2193 kN", at(xt(Ce), (Be) => Xe.cargaNudo(Be), "carga-nudo")), ue === 1 && !z) {
@@ -20146,13 +20146,13 @@ Inici\xE1 Ollama o instalalo desde ollama.com`);
             "X",
             "Y",
             "Z"
-          ].forEach((He, Je) => Et(`${He} (m)`, at(Be[Je], (dt) => {
+          ].forEach((He, qe) => Et(`${He} (m)`, at(Be[qe], (dt) => {
             const ut = [
               0,
               0,
               0
             ];
-            ut[Je] = dt - Be[Je], w([
+            ut[qe] = dt - Be[qe], w([
               pe.nudos[0]
             ], ut), de = "", j(`\u2713 ${He} = ${Ae(dt)} m`);
           }, "coord-" + He)));
@@ -20163,12 +20163,12 @@ Inici\xE1 Ollama o instalalo desde ollama.com`);
         et.textContent = "Losa", it.appendChild(et);
         const Nt = pe.areas.map((le) => {
           var _a2, _b3;
-          return ((_b3 = (_a2 = fn().__hekatanManualArea) == null ? void 0 : _a2.get(le)) == null ? void 0 : _b3.thickness) ?? null;
+          return ((_b3 = (_a2 = hn().__hekatanManualArea) == null ? void 0 : _a2.get(le)) == null ? void 0 : _b3.thickness) ?? null;
         });
         Et("Espesor (m)", at(xt(Nt) ?? (Nt.every((le) => le == null) ? 0.2 : null), (le) => Xe.espesor(le), "espesor"));
         const At = pe.areas.map((le) => {
           var _a2;
-          const Ce = (_a2 = fn().__hekatanManualAreaLoads) == null ? void 0 : _a2.get(le);
+          const Ce = (_a2 = hn().__hekatanManualAreaLoads) == null ? void 0 : _a2.get(le);
           return Ce ? -Ce : 0;
         });
         Et("Carga \u2193 kN/m\xB2", at(xt(At), (le) => Xe.cargaArea(le), "carga-area"));
@@ -20180,7 +20180,7 @@ Inici\xE1 Ollama o instalalo desde ollama.com`);
         var _a2, _b3;
         document.body.classList.toggle("hk-ed-mas");
         try {
-          (_b3 = (_a2 = fn()).__hekatanRefreshPropsPane) == null ? void 0 : _b3.call(_a2);
+          (_b3 = (_a2 = hn()).__hekatanRefreshPropsPane) == null ? void 0 : _b3.call(_a2);
         } catch {
         }
       };
@@ -20188,7 +20188,7 @@ Inici\xE1 Ollama o instalalo desde ollama.com`);
       ct.textContent = "\u{1F5D1} Borrar", ct.onclick = () => {
         var _a2, _b3;
         try {
-          (_b3 = (_a2 = fn()).__hekatanDeleteSelected) == null ? void 0 : _b3.call(_a2);
+          (_b3 = (_a2 = hn()).__hekatanDeleteSelected) == null ? void 0 : _b3.call(_a2);
         } catch {
         }
         T(), j("\u2713 Borrado");
@@ -20205,7 +20205,7 @@ Inici\xE1 Ollama o instalalo desde ollama.com`);
           "Deshacer (Ctrl+Z)",
           () => {
             var _a2, _b3;
-            return (_b3 = (_a2 = fn()).__hekatanUndo) == null ? void 0 : _b3.call(_a2);
+            return (_b3 = (_a2 = hn()).__hekatanUndo) == null ? void 0 : _b3.call(_a2);
           }
         ],
         [
@@ -20213,7 +20213,7 @@ Inici\xE1 Ollama o instalalo desde ollama.com`);
           "Rehacer (Ctrl+Y)",
           () => {
             var _a2, _b3;
-            return (_b3 = (_a2 = fn()).__hekatanRedo) == null ? void 0 : _b3.call(_a2);
+            return (_b3 = (_a2 = hn()).__hekatanRedo) == null ? void 0 : _b3.call(_a2);
           }
         ]
       ]) {
@@ -20236,14 +20236,14 @@ Inici\xE1 Ollama o instalalo desde ollama.com`);
         ...o()
       ].sort().join(",");
       ue !== nt && (nt = ue, _t = true);
-      const he = ue + "|" + c() + "|" + L + "|" + (z ? z.matrixWorld.elements.map(($e) => $e.toFixed(4)).join(",") + z.zoom + (z.top ?? "") : "") + "|" + innerWidth + "x" + innerHeight + "|" + (((_b3 = fn().__hekatanDrawingPoints) == null ? void 0 : _b3.rawVal) ? e().length : 0) + "|" + (((_c3 = fn().__hekatanDrawingPoints) == null ? void 0 : _c3.rawVal) === Ot ? "" : Math.random());
-      if (Ot = (_d2 = fn().__hekatanDrawingPoints) == null ? void 0 : _d2.rawVal, he === de) return;
+      const he = ue + "|" + c() + "|" + L + "|" + (z ? z.matrixWorld.elements.map(($e) => $e.toFixed(4)).join(",") + z.zoom + (z.top ?? "") : "") + "|" + innerWidth + "x" + innerHeight + "|" + (((_b3 = hn().__hekatanDrawingPoints) == null ? void 0 : _b3.rawVal) ? e().length : 0) + "|" + (((_c3 = hn().__hekatanDrawingPoints) == null ? void 0 : _c3.rawVal) === Ot ? "" : Math.random());
+      if (Ot = (_d2 = hn().__hekatanDrawingPoints) == null ? void 0 : _d2.rawVal, he === de) return;
       de = he;
       const we = ue + "|" + L + "|" + _t + "|" + c();
       we !== Ne && !(it.contains(document.activeElement) && ((_e2 = document.activeElement) == null ? void 0 : _e2.tagName) === "INPUT") ? (Ne = we, Ue()) : ze(), me || (ae = F()), se();
     }
     let Ot = null;
-    setInterval(Rt, 120), fn().__hkEditar = {
+    setInterval(Rt, 120), hn().__hkEditar = {
       agarrar(pe, z) {
         if (!m()) return false;
         const ue = f(pe, z, true);
@@ -24594,7 +24594,7 @@ ${x.join(`
         ...((_b3 = n.springs) == null ? void 0 : _b3.length) ? {
           springs: n.springs
         } : {}
-      }, l.comportamiento ?? (l.comportamiento = n.fuente === "S2K" ? "sap2000" : n.fuente === "E2K" ? "etabs" : n.fuente === "F2K" ? "safe" : void 0), t.elementInputs.val = l, ((_c3 = n.springs) == null ? void 0 : _c3.length) && !e.cubierta && Zo(() => import("./cimentacionImportadaUI-CuL7tpUZ.js").then(async (m10) => {
+      }, l.comportamiento ?? (l.comportamiento = n.fuente === "S2K" ? "sap2000" : n.fuente === "E2K" ? "etabs" : n.fuente === "F2K" ? "safe" : void 0), t.elementInputs.val = l, ((_c3 = n.springs) == null ? void 0 : _c3.length) && !e.cubierta && Zo(() => import("./cimentacionImportadaUI-DaQvpcOj.js").then(async (m10) => {
         await m10.__tla;
         return m10;
       }), __vite__mapDeps([0,1,2,3,4])).then((S) => S.montarEditorImportado(t, n.archivo ?? "modelo")).catch((S) => console.warn("[Zapatas]", S));
@@ -27719,10 +27719,10 @@ solve
         if (Se && O.set(Pe, Se), o.fixedEndPat.size) {
           const Ee = CA();
           for (const [Te, ke] of o.fixedEndPat) {
-            const Xe = Ee ? Ee[Te] ?? 0 : 1, qe = ke.get(ce.id);
-            if (!Xe || !qe) continue;
+            const Xe = Ee ? Ee[Te] ?? 0 : 1, Je = ke.get(ce.id);
+            if (!Xe || !Je) continue;
             const st = v.get(Pe) ?? new Array(12).fill(0);
-            v.set(Pe, st.map((tt, mt) => tt + Xe * qe[mt]));
+            v.set(Pe, st.map((tt, mt) => tt + Xe * Je[mt]));
           }
         }
         const _e2 = o.frameShearAreas.get(ce.id);
@@ -27834,7 +27834,7 @@ solve
           p.set(Pe, Ee.A), d.set(Pe, Ee.Iz), u.set(Pe, Ee.Iy), h.set(Pe, Ee.J), C.set(Pe, Ee.As2), w.set(Pe, Ee.As3), S.set(Pe, Ye.h), f.set(Pe, Ye.b);
           const Te = (Ye.b - 2 * Ye.tw) * (Ye.h - 2 * Ye.t), ke = Ye.b * Ye.h - Te;
           E.set(Pe, ((ce.rho ?? 7.85) * ke + Ye.rhoC * Te) / Ee.A);
-          const Xe = (qe) => Math.round(qe * 1e3);
+          const Xe = (Je) => Math.round(Je * 1e3);
           g.set(Pe, {
             type: "CFT",
             b: Ye.b,
@@ -27926,20 +27926,20 @@ solve
               Ze[0] - yt[0],
               Ze[1] - yt[1],
               Ze[2] - yt[2]
-            ], Xe = ce(Ee, Ee), qe = ce(Ee, Te), st = ce(Te, Te), tt = ce(Ee, ke), mt = ce(Te, ke), ft = Xe * st - qe * qe;
+            ], Xe = ce(Ee, Ee), Je = ce(Ee, Te), st = ce(Te, Te), tt = ce(Ee, ke), mt = ce(Te, ke), ft = Xe * st - Je * Je;
             if (ft < 1e-10 * Xe * st) continue;
-            const Ft = (qe * mt - st * tt) / ft, Dt = (Xe * mt - qe * tt) / ft;
+            const Ft = (Je * mt - st * tt) / ft, Dt = (Xe * mt - Je * tt) / ft;
             if (Ft < 1e-6 || Ft > 1 - 1e-6 || Dt < 1e-6 || Dt > 1 - 1e-6) continue;
             const Xt = [
               Ze[0] + Ft * Ee[0],
               Ze[1] + Ft * Ee[1],
               Ze[2] + Ft * Ee[2]
-            ], It = [
+            ], bt = [
               yt[0] + Dt * Te[0],
               yt[1] + Dt * Te[1],
               yt[2] + Dt * Te[2]
             ];
-            if (Math.hypot(Xt[0] - It[0], Xt[1] - It[1], Xt[2] - It[2]) > 1e-6) continue;
+            if (Math.hypot(Xt[0] - bt[0], Xt[1] - bt[1], Xt[2] - bt[2]) > 1e-6) continue;
             const pt = Pe(Xt);
             for (const it of [
               te,
@@ -28238,7 +28238,7 @@ solve
               0,
               0
             ], ke = yt[3 * Ye + 1], Xe = yt[3 * Ye + 2];
-            for (let qe = 0; qe < 3; qe++) Te[3 + qe] += ke * Ie[qe] + Xe * Ve[qe];
+            for (let Je = 0; Je < 3; Je++) Te[3 + Je] += ke * Ie[Je] + Xe * Ve[Je];
             k.set(Ee, Te);
           }
         }
@@ -28469,16 +28469,16 @@ solve
                 Te[2] - Ee[2]
               ], Xe = ke[0] * ke[0] + ke[1] * ke[1] + ke[2] * ke[2];
               if (Xe < 1e-24) continue;
-              const qe = [
+              const Je = [
                 De[0] - Ee[0],
                 De[1] - Ee[1],
                 De[2] - Ee[2]
-              ], st = (qe[0] * ke[0] + qe[1] * ke[1] + qe[2] * ke[2]) / Xe;
+              ], st = (Je[0] * ke[0] + Je[1] * ke[1] + Je[2] * ke[2]) / Xe;
               if (st <= 1e-6 || st >= 1 - 1e-6) continue;
               const tt = [
-                qe[0] - st * ke[0],
-                qe[1] - st * ke[1],
-                qe[2] - st * ke[2]
+                Je[0] - st * ke[0],
+                Je[1] - st * ke[1],
+                Je[2] - st * ke[2]
               ];
               Math.hypot(tt[0], tt[1], tt[2]) <= Ve * Math.sqrt(Xe) && (Mt = true);
             }
@@ -28835,7 +28835,7 @@ solve
         const ce = nd({
           Dead: k,
           ...Object.fromEntries(B)
-        }), Ge = (Oe) => Kt(i, l, {
+        }), Ge = (Oe) => Wt(i, l, {
           ...t.nodeInputs.val,
           loads: ce
         }, t.elementInputs.val, Oe.length ? Oe : void 0);
@@ -28872,7 +28872,7 @@ solve
           }, console.log(`[CLI Modeler] suelo solo compresi\xF3n: ${te}/${Q.length - V} nudos en contacto` + (V ? `, pernos solo tracci\xF3n: ${q}/${V} activos` : "") + `, ${oe.iteraciones} iteraciones (${oe.historial.join(" \u2192 ")})${oe.convergio ? "" : " \u2014 " + oe.mensaje}`), oe.convergio || o.errors.push(`suelo solo compresi\xF3n: ${oe.mensaje}`);
         } else t.deformOutputs.val = Ge(j);
         try {
-          t.analyzeOutputs.val = tn(i, l, t.elementInputs.val, t.deformOutputs.val);
+          t.analyzeOutputs.val = on(i, l, t.elementInputs.val, t.deformOutputs.val);
         } catch (Oe) {
           console.warn("[CLI Modeler] analyze:", (Oe == null ? void 0 : Oe.message) ?? Oe);
         }
@@ -29697,7 +29697,7 @@ solve
       };
       t.nodeInputs.val = w, t.elementInputs.val = C;
       try {
-        t.deformOutputs.val = Kt(u, d, w, C, v);
+        t.deformOutputs.val = Wt(u, d, w, C, v);
       } catch (k) {
         console.warn("[Viga Winkler] deform error:", k);
       }
@@ -30047,15 +30047,15 @@ solve
       const n = e.Lz1, o = e.Bz1, a = e.Lv, s = e.Bv, i = e.Hv, r = e.Lz2, l = e.Bz2, c = e.tz, m = e.bc;
       e.Hp;
       const p = 9.80665, u = (e.useDead ?? 1) >= 0.5 ? 1 : 0, d = (e.useLive ?? 1) >= 0.5 ? 1 : 0, h = (u * (e.P1 ?? 0) + d * (e.P1_L ?? 0)) * p, E = (u * (e.P2 ?? 0) + d * (e.P2_L ?? 0)) * p, S = e.ks, f = (u * (e.M1x ?? 0) + d * (e.M1x_L ?? 0)) * p, g = (u * (e.M1y ?? 0) + d * (e.M1y_L ?? 0)) * p, A = (u * (e.M2x ?? 0) + d * (e.M2x_L ?? 0)) * p, M = (u * (e.M2y ?? 0) + d * (e.M2y_L ?? 0)) * p, I = Math.round(e.nSubX), x = Math.round(e.nSubY), b = (o - l) / 2, N = m / 2, T = o / 2, L = n + a + r / 2, O = l / 2 + b, v = T;
-      function w(Xe, qe, st, tt) {
+      function w(Xe, Je, st, tt) {
         const mt = [
           Xe,
-          ...st.filter((Dt) => Dt > Xe && Dt < qe),
-          qe
+          ...st.filter((Dt) => Dt > Xe && Dt < Je),
+          Je
         ].sort((Dt, Xt) => Dt - Xt), ft = mt.filter((Dt, Xt) => Xt === 0 || Dt - mt[Xt - 1] > 1e-6), Ft = [];
         for (let Dt = 0; Dt < ft.length - 1; Dt++) {
-          const Xt = ft[Dt], It = ft[Dt + 1], pt = Math.max(1, Math.round((It - Xt) / ((qe - Xe) / tt)));
-          for (let it = 0; it < pt; it++) Ft.push(Xt + (It - Xt) * it / pt);
+          const Xt = ft[Dt], bt = ft[Dt + 1], pt = Math.max(1, Math.round((bt - Xt) / ((Je - Xe) / tt)));
+          for (let it = 0; it < pt; it++) Ft.push(Xt + (bt - Xt) * it / pt);
         }
         return Ft.push(ft[ft.length - 1]), Ft;
       }
@@ -30069,43 +30069,43 @@ solve
       ], I), R = w(b, b + l, [
         O,
         v
-      ], x), $ = [], k = [], D = /* @__PURE__ */ new Map(), F = /* @__PURE__ */ new Map(), B = /* @__PURE__ */ new Map(), P = /* @__PURE__ */ new Map(), Y = /* @__PURE__ */ new Map(), U = /* @__PURE__ */ new Map(), ne = /* @__PURE__ */ new Map(), G = /* @__PURE__ */ new Map(), X = /* @__PURE__ */ new Map(), j = /* @__PURE__ */ new Map(), Q = /* @__PURE__ */ new Map(), ee = /* @__PURE__ */ new Map(), ae = /* @__PURE__ */ new Map(), de = (Xe, qe, st) => {
-        const tt = `${Xe.toFixed(4)},${qe.toFixed(4)},${st.toFixed(4)}`;
+      ], x), $ = [], k = [], D = /* @__PURE__ */ new Map(), F = /* @__PURE__ */ new Map(), B = /* @__PURE__ */ new Map(), P = /* @__PURE__ */ new Map(), Y = /* @__PURE__ */ new Map(), U = /* @__PURE__ */ new Map(), ne = /* @__PURE__ */ new Map(), G = /* @__PURE__ */ new Map(), X = /* @__PURE__ */ new Map(), j = /* @__PURE__ */ new Map(), Q = /* @__PURE__ */ new Map(), ee = /* @__PURE__ */ new Map(), ae = /* @__PURE__ */ new Map(), de = (Xe, Je, st) => {
+        const tt = `${Xe.toFixed(4)},${Je.toFixed(4)},${st.toFixed(4)}`;
         if (ae.has(tt)) return ae.get(tt);
         const mt = $.length;
         return $.push([
           Xe,
-          qe,
+          Je,
           st
         ]), ae.set(tt, mt), mt;
       }, me = [];
       for (let Xe = 0; Xe < y.length; Xe++) {
-        const qe = [];
-        for (let st = 0; st < C.length; st++) qe.push(de(C[st], y[Xe], 0));
-        me.push(qe);
+        const Je = [];
+        for (let st = 0; st < C.length; st++) Je.push(de(C[st], y[Xe], 0));
+        me.push(Je);
       }
-      for (let Xe = 0; Xe < y.length - 1; Xe++) for (let qe = 0; qe < C.length - 1; qe++) {
+      for (let Xe = 0; Xe < y.length - 1; Xe++) for (let Je = 0; Je < C.length - 1; Je++) {
         const st = k.length;
         k.push([
-          me[Xe][qe],
-          me[Xe][qe + 1],
-          me[Xe + 1][qe + 1],
-          me[Xe + 1][qe]
+          me[Xe][Je],
+          me[Xe][Je + 1],
+          me[Xe + 1][Je + 1],
+          me[Xe + 1][Je]
         ]), U.set(st, c), B.set(st, cc), P.set(st, b0), Q.set(st, Bu);
       }
       const Ae = [];
       for (let Xe = 0; Xe < R.length; Xe++) {
-        const qe = [];
-        for (let st = 0; st < _.length; st++) qe.push(de(_[st], R[Xe], 0));
-        Ae.push(qe);
+        const Je = [];
+        for (let st = 0; st < _.length; st++) Je.push(de(_[st], R[Xe], 0));
+        Ae.push(Je);
       }
-      for (let Xe = 0; Xe < R.length - 1; Xe++) for (let qe = 0; qe < _.length - 1; qe++) {
+      for (let Xe = 0; Xe < R.length - 1; Xe++) for (let Je = 0; Je < _.length - 1; Je++) {
         const st = k.length;
         k.push([
-          Ae[Xe][qe],
-          Ae[Xe][qe + 1],
-          Ae[Xe + 1][qe + 1],
-          Ae[Xe + 1][qe]
+          Ae[Xe][Je],
+          Ae[Xe][Je + 1],
+          Ae[Xe + 1][Je + 1],
+          Ae[Xe + 1][Je]
         ]), U.set(st, c), B.set(st, cc), P.set(st, b0), Q.set(st, Bu);
       }
       const se = de(N, T, 0), Z = de(L, O, 0), re = [];
@@ -30113,11 +30113,11 @@ solve
       for (const Xe of _) Xe <= L + 1e-6 && re.push(de(Xe, O, 0));
       let K = 0;
       for (let Xe = 0; Xe < re.length - 1; Xe++) {
-        const qe = re[Xe], st = re[Xe + 1];
-        if (qe === st) continue;
+        const Je = re[Xe], st = re[Xe + 1];
+        if (Je === st) continue;
         const tt = k.length;
         k.push([
-          qe,
+          Je,
           st
         ]), B.set(tt, cc), P.set(tt, b0), j.set(tt, vS), Y.set(tt, s * i), G.set(tt, s * i ** 3 / 12), ne.set(tt, i * s ** 3 / 12), X.set(tt, 0.28 * s * i ** 3), Q.set(tt, Bu), ee.set(tt, {
           type: "rect",
@@ -30127,11 +30127,11 @@ solve
       }
       console.log(`[viga amarre] ${K} segmentos col-a-col compartiendo nodos con slab`);
       const J = 0.5, ie = cc * 1e3, Me = vS * 1e3, be = m * m * 100, ye = m ** 4 / 12 * 100, ce = 0.14 * m ** 4 * 100;
-      function Ge(Xe, qe, st, tt, mt, ft) {
+      function Ge(Xe, Je, st, tt, mt, ft) {
         let Ft = 0;
         for (let Dt = 0; Dt < mt.length; Dt++) for (let Xt = 0; Xt < tt.length; Xt++) {
-          const It = tt[Xt], pt = mt[Dt];
-          if (Math.abs(It - qe) > J / 2 + 1e-6 || Math.abs(pt - st) > J / 2 + 1e-6) continue;
+          const bt = tt[Xt], pt = mt[Dt];
+          if (Math.abs(bt - Je) > J / 2 + 1e-6 || Math.abs(pt - st) > J / 2 + 1e-6) continue;
           const it = ft[Dt][Xt];
           if (it === Xe) continue;
           const _t = k.length;
@@ -30163,37 +30163,37 @@ solve
         0
       ]);
       const oe = n / I, V = o / x, te = r / I, q = l / x, Se = 0.5, _e = [], Ie = [];
-      for (let Xe = 0; Xe < y.length; Xe++) for (let qe = 0; qe < C.length; qe++) {
-        const st = oe * V * (qe === 0 || qe === C.length - 1 ? 0.5 : 1) * (Xe === 0 || Xe === y.length - 1 ? 0.5 : 1), tt = S * st, mt = S * st * Se;
+      for (let Xe = 0; Xe < y.length; Xe++) for (let Je = 0; Je < C.length; Je++) {
+        const st = oe * V * (Je === 0 || Je === C.length - 1 ? 0.5 : 1) * (Xe === 0 || Xe === y.length - 1 ? 0.5 : 1), tt = S * st, mt = S * st * Se;
         _e.push({
-          node: me[Xe][qe],
+          node: me[Xe][Je],
           dof: 0,
           k: mt
         }), _e.push({
-          node: me[Xe][qe],
+          node: me[Xe][Je],
           dof: 1,
           k: mt
         }), _e.push({
-          node: me[Xe][qe],
+          node: me[Xe][Je],
           dof: 2,
           k: tt
-        }), Ie.push(me[Xe][qe]);
+        }), Ie.push(me[Xe][Je]);
       }
-      for (let Xe = 0; Xe < R.length; Xe++) for (let qe = 0; qe < _.length; qe++) {
-        const st = te * q * (qe === 0 || qe === _.length - 1 ? 0.5 : 1) * (Xe === 0 || Xe === R.length - 1 ? 0.5 : 1), tt = S * st, mt = S * st * Se;
+      for (let Xe = 0; Xe < R.length; Xe++) for (let Je = 0; Je < _.length; Je++) {
+        const st = te * q * (Je === 0 || Je === _.length - 1 ? 0.5 : 1) * (Xe === 0 || Xe === R.length - 1 ? 0.5 : 1), tt = S * st, mt = S * st * Se;
         _e.push({
-          node: Ae[Xe][qe],
+          node: Ae[Xe][Je],
           dof: 0,
           k: mt
         }), _e.push({
-          node: Ae[Xe][qe],
+          node: Ae[Xe][Je],
           dof: 1,
           k: mt
         }), _e.push({
-          node: Ae[Xe][qe],
+          node: Ae[Xe][Je],
           dof: 2,
           k: tt
-        }), Ie.push(Ae[Xe][qe]);
+        }), Ie.push(Ae[Xe][Je]);
       }
       const De = S * oe * V * 1e-4;
       _e.push({
@@ -30229,17 +30229,17 @@ solve
         sectionShapes: ee
       };
       try {
-        t.deformOutputs.val = Kt(t.nodes.val, t.elements.val, t.nodeInputs.val, t.elementInputs.val, _e);
-        const Xe = tn(t.nodes.val, t.elements.val, t.elementInputs.val, t.deformOutputs.val), qe = t.deformOutputs.rawVal.deformations, st = /* @__PURE__ */ new Map();
+        t.deformOutputs.val = Wt(t.nodes.val, t.elements.val, t.nodeInputs.val, t.elementInputs.val, _e);
+        const Xe = on(t.nodes.val, t.elements.val, t.elementInputs.val, t.deformOutputs.val), Je = t.deformOutputs.rawVal.deformations, st = /* @__PURE__ */ new Map();
         let tt = 0, mt = 0;
-        t.elements.rawVal.forEach((Xt, It) => {
+        t.elements.rawVal.forEach((Xt, bt) => {
           if (Xt.length !== 4) return;
           const pt = [];
           for (const it of Xt) {
-            const _t = qe == null ? void 0 : qe.get(it), Ne = _t ? _t[2] : 0, ze = S * Ne;
+            const _t = Je == null ? void 0 : Je.get(it), Ne = _t ? _t[2] : 0, ze = S * Ne;
             pt.push(ze), ze < tt && (tt = ze), ze > mt && (mt = ze);
           }
-          st.set(It, pt);
+          st.set(bt, pt);
         }), Xe.pressure = st;
         const ft = 9.80665, Ft = Math.min(-12 * ft, mt), Dt = Math.max(-26 * ft, tt);
         Xe.colorMapRanges = {
@@ -30254,11 +30254,11 @@ solve
       const Le = t.deformOutputs.rawVal.deformations;
       let Ve = 1e-9;
       for (const Xe of Ie) {
-        const qe = Le == null ? void 0 : Le.get(Xe);
-        qe && Number.isFinite(qe[2]) && (Ve = Math.max(Ve, Math.abs(qe[2])));
+        const Je = Le == null ? void 0 : Le.get(Xe);
+        Je && Number.isFinite(Je[2]) && (Ve = Math.max(Ve, Math.abs(Je[2])));
       }
-      const Ze = new Set(Ie), yt = LS * 12, Ee = (_a2 = document.querySelector("#viewer")) == null ? void 0 : _a2.__settings, Te = (Xe, qe, st = 1) => {
-        const tt = Xe ? qe : 0, ft = -(Ve * Math.max(tt, 1) + g6), Ft = st > 0 ? st : st < 0 ? -1 / st : 1, Dt = A6 * Ft, Xt = I6 * Ft, It = [];
+      const Ze = new Set(Ie), yt = LS * 12, Ee = (_a2 = document.querySelector("#viewer")) == null ? void 0 : _a2.__settings, Te = (Xe, Je, st = 1) => {
+        const tt = Xe ? Je : 0, ft = -(Ve * Math.max(tt, 1) + g6), Ft = st > 0 ? st : st < 0 ? -1 / st : 1, Dt = A6 * Ft, Xt = I6 * Ft, bt = [];
         for (const pt of Ie) {
           if (!Ze.has(pt)) continue;
           const it = t.nodes.rawVal[pt];
@@ -30275,7 +30275,7 @@ solve
             const ve = 0.05 + 0.9 * (Re / yt), [ct, et, Nt] = ue(ve), At = 2 * Math.PI * LS * (Re / yt);
             Ke.push(new kt(ct + Dt * Math.cos(At), et + Dt * Math.sin(At), Nt));
           }
-          Ke.push(new kt(Rt, Ot, pe)), It.push(new kn(new In().setFromPoints(Ke), b6));
+          Ke.push(new kt(Rt, Ot, pe)), bt.push(new kn(new In().setFromPoints(Ke), b6));
           const at = Xt, xt = [
             new kt(_t - at, Ne - at, ft),
             new kt(_t + at, Ne - at, ft),
@@ -30283,14 +30283,14 @@ solve
             new kt(_t - at, Ne + at, ft),
             new kt(_t - at, Ne - at, ft)
           ];
-          It.push(new kn(new In().setFromPoints(xt), x6));
+          bt.push(new kn(new In().setFromPoints(xt), x6));
         }
-        return It;
+        return bt;
       }, ke = Gs.v;
       Ee ? Pn.derive(() => {
         if (Gs.v !== ke) return;
-        const Xe = Ee.deformedShape.val, qe = Ee.deformScale.val, st = Ee.displayScale.val;
-        t.objects3D.val = Te(Xe, qe, st);
+        const Xe = Ee.deformedShape.val, Je = Ee.deformScale.val, st = Ee.displayScale.val;
+        t.objects3D.val = Te(Xe, Je, st);
       }) : t.objects3D.val = Te(true, 1, 1);
     },
     runModal(e, t, n) {
@@ -31164,8 +31164,8 @@ Abrilo en SAFE 20.x: File \u2192 Import \u2192 SAFE Text File (.f2k)`), console.
         sectionShapes: ee
       };
       try {
-        t.deformOutputs.val = Kt(t.nodes.val, t.elements.val, t.nodeInputs.val, t.elementInputs.val, Me);
-        const Ie = tn(t.nodes.val, t.elements.val, t.elementInputs.val, t.deformOutputs.val), De = t.deformOutputs.rawVal.deformations, Le = /* @__PURE__ */ new Map();
+        t.deformOutputs.val = Wt(t.nodes.val, t.elements.val, t.nodeInputs.val, t.elementInputs.val, Me);
+        const Ie = on(t.nodes.val, t.elements.val, t.elementInputs.val, t.deformOutputs.val), De = t.deformOutputs.rawVal.deformations, Le = /* @__PURE__ */ new Map();
         let Ve = 0;
         t.elements.rawVal.forEach((st, tt) => {
           if (st.length !== 4) return;
@@ -31188,8 +31188,8 @@ Abrilo en SAFE 20.x: File \u2192 Import \u2192 SAFE Text File (.f2k)`), console.
         }), Number.isFinite(yt) || (yt = 0);
         const Ye = yt / ds, Ee = Mt / e.q_adm, ke = vi * a ** 3 / (12 * (1 - Ur ** 2)) / (m * n ** 4), Xe = [];
         p ? Xe.push("Simple") : (u && Xe.push(`D${E ? "\xD7" + x : ""}`), d && Xe.push(`L${E ? "\xD7" + b : ""}`), h && Xe.push(`S${E ? "\xD7" + N : ""}`), Xe.length || Xe.push("\u26A0 NINGUNO activo"));
-        const qe = Xe.join(" + ");
-        console.log(`[Zapata Aislada]  Patrones activos: ${qe}
+        const Je = Xe.join(" + ");
+        console.log(`[Zapata Aislada]  Patrones activos: ${Je}
   Cargas totales: P=${T.toFixed(2)} tonf, Mx=${L.toFixed(2)} tonf\xB7m, My=${O.toFixed(2)} tonf\xB7m
   Patrones: D(${e.P_D}, ${e.Mx_D}, ${e.My_D}) L(${e.P_L}, ${e.Mx_L}, ${e.My_L}) S(${e.P_S}, ${e.Mx_S}, ${e.My_S})
   q_max (centro) = -${Mt.toFixed(2)} tonf/m\xB2
@@ -31212,9 +31212,9 @@ Abrilo en SAFE 20.x: File \u2192 Import \u2192 SAFE Text File (.f2k)`), console.
           if (!V.has(ke)) continue;
           const Xe = t.nodes.rawVal[ke];
           if (!Xe) continue;
-          const qe = Xe[0], st = Xe[1], tt = Ge == null ? void 0 : Ge.get(ke), mt = (z) => Number.isFinite(z) ? z : 0, ft = tt ? mt(tt[0]) : 0, Ft = tt ? mt(tt[1]) : 0, Dt = tt ? mt(tt[2]) : 0, Xt = qe + ft * Ve, It = st + Ft * Ve, pt = 0 + Dt * Ve, it = pt - Mt, _t = (z) => [
-            qe + (Xt - qe) * z,
-            st + (It - st) * z,
+          const Je = Xe[0], st = Xe[1], tt = Ge == null ? void 0 : Ge.get(ke), mt = (z) => Number.isFinite(z) ? z : 0, ft = tt ? mt(tt[0]) : 0, Ft = tt ? mt(tt[1]) : 0, Dt = tt ? mt(tt[2]) : 0, Xt = Je + ft * Ve, bt = st + Ft * Ve, pt = 0 + Dt * Ve, it = pt - Mt, _t = (z) => [
+            Je + (Xt - Je) * z,
+            st + (bt - st) * z,
             Mt + it * z
           ], [Ne, ze, xe] = _t(0), [Ue, ht, nt] = _t(0.05), Rt = [
             new kt(Ne, ze, xe),
@@ -31224,13 +31224,13 @@ Abrilo en SAFE 20.x: File \u2192 Import \u2192 SAFE Text File (.f2k)`), console.
             const ue = 0.05 + 0.9 * (z / oe), [he, we, $e] = _t(ue), je = 2 * Math.PI * RS * (z / oe);
             Rt.push(new kt(he + Ye * Math.cos(je), we + Ye * Math.sin(je), $e));
           }
-          Rt.push(new kt(Xt, It, pt)), Te.push(new kn(new In().setFromPoints(Rt), _6));
+          Rt.push(new kt(Xt, bt, pt)), Te.push(new kn(new In().setFromPoints(Rt), _6));
           const Ot = Ee, pe = [
-            new kt(qe - Ot, st - Ot, Mt),
-            new kt(qe + Ot, st - Ot, Mt),
-            new kt(qe + Ot, st + Ot, Mt),
-            new kt(qe - Ot, st + Ot, Mt),
-            new kt(qe - Ot, st - Ot, Mt)
+            new kt(Je - Ot, st - Ot, Mt),
+            new kt(Je + Ot, st - Ot, Mt),
+            new kt(Je + Ot, st + Ot, Mt),
+            new kt(Je - Ot, st + Ot, Mt),
+            new kt(Je - Ot, st - Ot, Mt)
           ];
           Te.push(new kn(new In().setFromPoints(pe), v6));
         }
@@ -31404,7 +31404,7 @@ Ac = dec(0.5*(L1c + L2c)*Bd, 4)
 #: Hasta e/L = 1/6 el problema es lineal y todo coincide; m\xE1s all\xE1, el FEM sigue a la f\xF3rmula del tri\xE1ngulo con el borde levantado. Hekatan y SAP2000 quedan a menos de 0.06 % (lo que queda es la tolerancia de convergencia de SAP2000, 1e-4).
 `;
   PA = (...e) => {
-    Zo(() => import("./tutorFem-G2aC2aop.js").then(async (m) => {
+    Zo(() => import("./tutorFem-CB-SYNmq.js").then(async (m) => {
       await m.__tla;
       return m;
     }), __vite__mapDeps([5,1,2,4])).then((t) => t.herramientasZapata(...e));
@@ -31924,8 +31924,8 @@ Ac = dec(0.5*(L1c + L2c)*Bd, 4)
           thicknesses: N
         };
         try {
-          const T = Kt(a, s, o.nodeInputs.val, o.elementInputs.val);
-          o.deformOutputs.val = T, o.analyzeOutputs.val = tn(a, s, o.elementInputs.val, T);
+          const T = Wt(a, s, o.nodeInputs.val, o.elementInputs.val);
+          o.deformOutputs.val = T, o.analyzeOutputs.val = on(a, s, o.elementInputs.val, T);
         } catch (T) {
           console.warn(`${e.id} solver error:`, T);
         }
@@ -32878,9 +32878,9 @@ Ac = dec(0.5*(L1c + L2c)*Bd, 4)
         loads: a.cargas
       }, t.elementInputs.val = s;
       try {
-        const r = Kt(a.nodes, i, t.nodeInputs.val, s);
+        const r = Wt(a.nodes, i, t.nodeInputs.val, s);
         t.deformOutputs.val = r;
-        const l = tn(a.nodes, i, s, r);
+        const l = on(a.nodes, i, s, r);
         t.analyzeOutputs.val = l;
         const c = R2(a.nodes, i, t.nodeInputs.val, s, l.normals, Math.round(e.modos)), m = [
           "columna",
@@ -33335,8 +33335,8 @@ Ac = dec(0.5*(L1c + L2c)*Bd, 4)
       }, t.elementInputs.val = r;
       const l = Z6[n], c = Math.abs(e.a - l[0]) < 1e-9 && (n === 2 || Math.abs(e.b - l[1]) < 1e-9) && Math.abs(e.t - l[2]) < 1e-12 && Math.abs(e.q - l[3]) < 1e-9, m = performance.now();
       try {
-        const p = Kt(s.nodes, s.elements, t.nodeInputs.val, r);
-        t.analyzeOutputs.val = tn(s.nodes, s.elements, r, p);
+        const p = Wt(s.nodes, s.elements, t.nodeInputs.val, r);
+        t.analyzeOutputs.val = on(s.nodes, s.elements, r, p);
         const u = R2(s.nodes, s.elements, t.nodeInputs.val, r, void 0, zu + 2, p.deformations);
         if (!u || !u.factors.length) throw new Error("sin modos (\xBFno hay compresi\xF3n?)");
         const d = u.factors.map((A, M) => M).sort((A, M) => {
@@ -33518,8 +33518,8 @@ Ac = dec(0.5*(L1c + L2c)*Bd, 4)
         loads: u
       }, t.elementInputs.val = c;
       try {
-        const d = Kt(i, r, t.nodeInputs.val, c);
-        if (t.deformOutputs.val = d, t.analyzeOutputs.val = tn(i, r, c, d), Math.round(e.caso) === 1) {
+        const d = Wt(i, r, t.nodeInputs.val, c);
+        if (t.deformOutputs.val = d, t.analyzeOutputs.val = on(i, r, c, d), Math.round(e.caso) === 1) {
           const g = wg(i, r, {
             supports: m
           }, c, {
@@ -33803,8 +33803,8 @@ Ac = dec(0.5*(L1c + L2c)*Bd, 4)
         loads: m
       }, t.elementInputs.val = l;
       try {
-        const u = Kt(a, s, t.nodeInputs.val, l);
-        t.deformOutputs.val = u, t.analyzeOutputs.val = tn(a, s, l, u);
+        const u = Wt(a, s, t.nodeInputs.val, l);
+        t.deformOutputs.val = u, t.analyzeOutputs.val = on(a, s, l, u);
         const d = Rg(a, s, t.nodeInputs.val, l);
         let h = 0, E = 0;
         for (const [, S] of d.bendingsZ) h = Math.max(h, -S[0], S[1]);
@@ -35079,8 +35079,8 @@ Ac = dec(0.5*(L1c + L2c)*Bd, 4)
       }, t.elementInputs.val = a;
       const r = Math.round(e.caso), l = r === 1 ? 0 : Math.round(e.carga), c = Math.abs(e.dK - 0.04) < 1e-9;
       try {
-        const m = Kt(n.nodes, s, t.nodeInputs.val, a);
-        t.deformOutputs.val = m, t.analyzeOutputs.val = tn(n.nodes, s, a, m);
+        const m = Wt(n.nodes, s, t.nodeInputs.val, a);
+        t.deformOutputs.val = m, t.analyzeOutputs.val = on(n.nodes, s, a, m);
         const p = [
           ...Ta.frec
         ], u = {
@@ -40070,7 +40070,7 @@ solve
           Iz: we * he ** 3 / 12,
           J: 0.21 * Math.pow(Math.min(he, we), 3) * Math.max(he, we)
         };
-      }, Oe = e.matCol < 0.5 ? l : c, Pe = e.matCol < 0.5 ? u : d, oe = e.matCol < 0.5 ? m : p, V = e.matCol < 0.5 ? Si : i1, te = e.matViga < 0.5 ? l : c, q = e.matViga < 0.5 ? u : d, Se = e.matViga < 0.5 ? m : p, _e = e.matViga < 0.5 ? Si : i1, Ie = /* @__PURE__ */ new Map(), De = /* @__PURE__ */ new Map(), Le = /* @__PURE__ */ new Map(), Ve = /* @__PURE__ */ new Map(), Ze = /* @__PURE__ */ new Map(), Mt = /* @__PURE__ */ new Map(), yt = /* @__PURE__ */ new Map(), Ye = /* @__PURE__ */ new Map(), Ee = /* @__PURE__ */ new Map(), Te = /* @__PURE__ */ new Map(), ke = /* @__PURE__ */ new Map(), Xe = /* @__PURE__ */ new Map(), qe = /* @__PURE__ */ new Map(), st = /* @__PURE__ */ new Map(), tt = /* @__PURE__ */ new Map(), mt = Math.round(e.slabType), ft = mt === 2 ? 0 : 1, Ft = mt === 1 ? 0 : 1, Dt = e.crackedSections > 0.5, Xt = e.matCol < 0.5 && Dt ? 0.7 : 1, It = e.matViga < 0.5 && Dt ? 0.35 : 1, pt = Dt ? 0.25 : 1, it = 1, _t = e.massSource > 0.5, Ne = e.qDead + 0.25 * e.qLive, ze = _t ? Ne / eh / Math.max(e.slabT, 0.05) : Si, xe = /* @__PURE__ */ new Map();
+      }, Oe = e.matCol < 0.5 ? l : c, Pe = e.matCol < 0.5 ? u : d, oe = e.matCol < 0.5 ? m : p, V = e.matCol < 0.5 ? Si : i1, te = e.matViga < 0.5 ? l : c, q = e.matViga < 0.5 ? u : d, Se = e.matViga < 0.5 ? m : p, _e = e.matViga < 0.5 ? Si : i1, Ie = /* @__PURE__ */ new Map(), De = /* @__PURE__ */ new Map(), Le = /* @__PURE__ */ new Map(), Ve = /* @__PURE__ */ new Map(), Ze = /* @__PURE__ */ new Map(), Mt = /* @__PURE__ */ new Map(), yt = /* @__PURE__ */ new Map(), Ye = /* @__PURE__ */ new Map(), Ee = /* @__PURE__ */ new Map(), Te = /* @__PURE__ */ new Map(), ke = /* @__PURE__ */ new Map(), Xe = /* @__PURE__ */ new Map(), Je = /* @__PURE__ */ new Map(), st = /* @__PURE__ */ new Map(), tt = /* @__PURE__ */ new Map(), mt = Math.round(e.slabType), ft = mt === 2 ? 0 : 1, Ft = mt === 1 ? 0 : 1, Dt = e.crackedSections > 0.5, Xt = e.matCol < 0.5 && Dt ? 0.7 : 1, bt = e.matViga < 0.5 && Dt ? 0.35 : 1, pt = Dt ? 0.25 : 1, it = 1, _t = e.massSource > 0.5, Ne = e.qDead + 0.25 * e.qLive, ze = _t ? Ne / eh / Math.max(e.slabT, 0.05) : Si, xe = /* @__PURE__ */ new Map();
       for (const z of O) for (const ue of L[z]) xe.set(ue, y.get(z) ?? 0);
       const Ue = /* @__PURE__ */ new Map(), ht = (z) => {
         if (Math.round(e.offsets ?? 1) !== 1) return 1;
@@ -40083,7 +40083,7 @@ solve
       };
       for (let z = 0; z < L.length; z++) {
         const ue = y.get(z) ?? 0;
-        if (C.has(z)) Ie.set(z, l), De.set(z, u), Ye.set(z, m), Ee.set(z, e.slabT), st.set(z, ft * it), tt.set(z, Ft * pt), qe.set(z, Math.round(e.slabForm ?? 1)), yt.set(z, ze);
+        if (C.has(z)) Ie.set(z, l), De.set(z, u), Ye.set(z, m), Ee.set(z, e.slabT), st.set(z, ft * it), tt.set(z, Ft * pt), Je.set(z, Math.round(e.slabForm ?? 1)), yt.set(z, ze);
         else if (B.has(z)) Ie.set(z, l), De.set(z, u), Ye.set(z, m), Ee.set(z, e.tMuro ?? 0.25), yt.set(z, _t ? 0 : Si);
         else if (O.has(z)) {
           const he = ce(Math.min(ue, 7));
@@ -40109,7 +40109,7 @@ solve
           yt.set(z, _t ? 0 : we);
         } else {
           const he = Ge(Math.min(ue, 7), w.has(z));
-          if (Ie.set(z, te), De.set(z, q), Ye.set(z, Se), Le.set(z, he.A), Ve.set(z, he.Iz * It), Ze.set(z, he.Iy * It), Mt.set(z, he.J), ye) {
+          if (Ie.set(z, te), De.set(z, q), Ye.set(z, Se), Le.set(z, he.A), Ve.set(z, he.Iz * bt), Ze.set(z, he.Iy * bt), Mt.set(z, he.J), ye) {
             ke.set(z, he.As2), Te.set(z, he.As3);
             const we = ($e) => Math.round($e * 1e4) / 10;
             Xe.set(z, {
@@ -40177,7 +40177,7 @@ solve
         thicknesses: Ee,
         membraneModifiers: st,
         bendingModifiers: tt,
-        plateFormulations: qe,
+        plateFormulations: Je,
         ...Me || be || ye ? {
           shearAreasY: Te,
           shearAreasZ: ke,
@@ -40193,8 +40193,8 @@ solve
           }, (z) => ye && w.has(z) ? e.vigSecH ?? 0.3 : ie[Math.min(y.get(z) ?? 0, 7)] ?? e.vigaH, Math.min(1, Math.max(0, e.rz ?? 0)))
         } : {}
       };
-      const Ot = Kt(N, L, t.nodeInputs.val, t.elementInputs.val);
-      t.deformOutputs.val = Ot, t.analyzeOutputs.val = tn(N, L, t.elementInputs.val, Ot);
+      const Ot = Wt(N, L, t.nodeInputs.val, t.elementInputs.val);
+      t.deformOutputs.val = Ot, t.analyzeOutputs.val = on(N, L, t.elementInputs.val, Ot);
       const pe = xC(g, A, M);
       try {
         const z = vC(N, L, t.analyzeOutputs.rawVal, t.elementInputs.rawVal, Math.round(e.matCol), Math.round(e.matViga), O);
@@ -40251,14 +40251,14 @@ solve
             }), Be = new un({
               color: 1118481,
               linewidth: 2
-            }), He = re[0] ?? e.colSize, Je = K[0] ?? e.colSize;
+            }), He = re[0] ?? e.colSize, qe = K[0] ?? e.colSize;
             for (const ut of ve) {
-              const rt = ut.Lz, ot = ut.Bz, bt = ut.t;
+              const rt = ut.Lz, ot = ut.Bz, It = ut.t;
               let Ut = 0, $t = 0;
               ut.tipo === "esquinera" ? (Ut = ut.x < he / 2 ? -(rt / 2 - at) : rt / 2 - at, $t = ut.y < we / 2 ? -(ot / 2 - at) : ot / 2 - at) : ut.tipo === "lindero" && (Math.abs(ut.x) < 1e-3 || Math.abs(ut.x - he) < 1e-3 ? Ut = ut.x < he / 2 ? -(rt / 2 - at) : rt / 2 - at : (Math.abs(ut.y) < 1e-3 || Math.abs(ut.y - we) < 1e-3) && ($t = ut.y < we / 2 ? -(ot / 2 - at) : ot / 2 - at));
-              const en = ut.x - Ut, Wt = ut.y - $t, Zt = -Qe, sn = Zt - bt / 2, on = Zt - bt, En = ut.ratio;
+              const en = ut.x - Ut, Kt = ut.y - $t, Zt = -Qe, nn = Zt - It / 2, tn = Zt - It, fn = ut.ratio;
               let We = 4906624;
-              if (En > 1.5 ? We = 15680580 : En > 1 ? We = 16096779 : En > 0.8 && (We = 16498468), Qe > 1e-3) {
+              if (fn > 1.5 ? We = 15680580 : fn > 1 ? We = 16096779 : fn > 0.8 && (We = 16498468), Qe > 1e-3) {
                 const W = new In().setFromPoints([
                   new kt(ut.x, ut.y, 0),
                   new kt(ut.x, ut.y, -Qe)
@@ -40269,8 +40269,8 @@ solve
                 }))), et.push(Oa(`Df=${Qe.toFixed(2)}m`, ut.x + 0.1, ut.y + 0.1, -Qe / 2, "#60a5fa"));
               }
               if (Re === 0) {
-                const W = new jn(rt, ot, bt), fe = new _n(W, Nt(We));
-                fe.position.set(en, Wt, sn), et.push(fe);
+                const W = new jn(rt, ot, It), fe = new _n(W, Nt(We));
+                fe.position.set(en, Kt, nn), et.push(fe);
                 const ge = new Un(new Po(W), At);
                 ge.position.copy(fe.position), et.push(ge);
               } else {
@@ -40281,17 +40281,17 @@ solve
                   roughness: 0.6,
                   side: Ls
                 }), ge = new _n(W, fe);
-                ge.position.set(en, Wt, Zt), et.push(ge);
+                ge.position.set(en, Kt, Zt), et.push(ge);
                 const Fe = new _n(W.clone(), fe.clone());
-                Fe.position.set(en, Wt, on), et.push(Fe);
+                Fe.position.set(en, Kt, tn), et.push(Fe);
                 const lt = rt / Ke, St = ot / Ke, gt = [];
                 for (let Pt = 0; Pt <= Ke; Pt++) {
                   const wt = -rt / 2 + Pt * lt;
-                  gt.push(new kt(en + wt, Wt - ot / 2, Zt), new kt(en + wt, Wt + ot / 2, Zt)), gt.push(new kt(en + wt, Wt - ot / 2, on), new kt(en + wt, Wt + ot / 2, on));
+                  gt.push(new kt(en + wt, Kt - ot / 2, Zt), new kt(en + wt, Kt + ot / 2, Zt)), gt.push(new kt(en + wt, Kt - ot / 2, tn), new kt(en + wt, Kt + ot / 2, tn));
                 }
                 for (let Pt = 0; Pt <= Ke; Pt++) {
                   const wt = -ot / 2 + Pt * St;
-                  gt.push(new kt(en - rt / 2, Wt + wt, Zt), new kt(en + rt / 2, Wt + wt, Zt)), gt.push(new kt(en - rt / 2, Wt + wt, on), new kt(en + rt / 2, Wt + wt, on));
+                  gt.push(new kt(en - rt / 2, Kt + wt, Zt), new kt(en + rt / 2, Kt + wt, Zt)), gt.push(new kt(en - rt / 2, Kt + wt, tn), new kt(en + rt / 2, Kt + wt, tn));
                 }
                 const Ct = new In().setFromPoints(gt);
                 et.push(new Un(Ct, le));
@@ -40315,32 +40315,32 @@ solve
                 ], Yt = [];
                 for (let Pt = 0; Pt < 4; Pt++) {
                   const [wt, Tt] = Lt[Pt], [zt, jt] = Lt[(Pt + 1) % 4];
-                  Yt.push(new kt(en + wt, Wt + Tt, Zt), new kt(en + zt, Wt + jt, Zt)), Yt.push(new kt(en + wt, Wt + Tt, on), new kt(en + zt, Wt + jt, on)), Yt.push(new kt(en + wt, Wt + Tt, Zt), new kt(en + wt, Wt + Tt, on));
+                  Yt.push(new kt(en + wt, Kt + Tt, Zt), new kt(en + zt, Kt + jt, Zt)), Yt.push(new kt(en + wt, Kt + Tt, tn), new kt(en + zt, Kt + jt, tn)), Yt.push(new kt(en + wt, Kt + Tt, Zt), new kt(en + wt, Kt + Tt, tn));
                 }
                 const Gt = new In().setFromPoints(Yt);
                 et.push(new Un(Gt, At));
               }
-              (e.mostrarLabelsZapatas ?? 1) >= 0.5 && et.push(Oa(`${ut.tipo[0].toUpperCase()} ${rt.toFixed(2)}\xD7${ot.toFixed(2)}\xD7${bt.toFixed(2)}m \u03C3/q=${ut.ratio.toFixed(2)}`, en, Wt, on - 0.2, En <= 1 ? "#4ade80" : En <= 1.5 ? "#f59e0b" : "#ef4444"));
+              (e.mostrarLabelsZapatas ?? 1) >= 0.5 && et.push(Oa(`${ut.tipo[0].toUpperCase()} ${rt.toFixed(2)}\xD7${ot.toFixed(2)}\xD7${It.toFixed(2)}m \u03C3/q=${ut.ratio.toFixed(2)}`, en, Kt, tn - 0.2, fn <= 1 ? "#4ade80" : fn <= 1.5 ? "#f59e0b" : "#ef4444"));
             }
             if (Math.round(e.sistemaCimentacion ?? 0) === 1) {
-              const ut = Math.round(e.vigaAmarre_pos ?? 0), rt = ut === 0 ? -Qe : -Qe / 2, ot = e.vigaAmarre_b ?? 0.25, bt = e.vigaAmarre_h ?? 0.4, Ut = /* @__PURE__ */ new Map(), $t = /* @__PURE__ */ new Map();
-              for (const Wt of ue) {
-                const Zt = Wt.y.toFixed(4), sn = Wt.x.toFixed(4);
-                Ut.has(Zt) || Ut.set(Zt, []), $t.has(sn) || $t.set(sn, []), Ut.get(Zt).push(Wt), $t.get(sn).push(Wt);
+              const ut = Math.round(e.vigaAmarre_pos ?? 0), rt = ut === 0 ? -Qe : -Qe / 2, ot = e.vigaAmarre_b ?? 0.25, It = e.vigaAmarre_h ?? 0.4, Ut = /* @__PURE__ */ new Map(), $t = /* @__PURE__ */ new Map();
+              for (const Kt of ue) {
+                const Zt = Kt.y.toFixed(4), nn = Kt.x.toFixed(4);
+                Ut.has(Zt) || Ut.set(Zt, []), $t.has(nn) || $t.set(nn, []), Ut.get(Zt).push(Kt), $t.get(nn).push(Kt);
               }
               const en = [];
-              for (const Wt of Ut.values()) {
-                Wt.sort((Zt, sn) => Zt.x - sn.x);
-                for (let Zt = 0; Zt < Wt.length - 1; Zt++) en.push(new kt(Wt[Zt].x, Wt[Zt].y, rt)), en.push(new kt(Wt[Zt + 1].x, Wt[Zt + 1].y, rt));
+              for (const Kt of Ut.values()) {
+                Kt.sort((Zt, nn) => Zt.x - nn.x);
+                for (let Zt = 0; Zt < Kt.length - 1; Zt++) en.push(new kt(Kt[Zt].x, Kt[Zt].y, rt)), en.push(new kt(Kt[Zt + 1].x, Kt[Zt + 1].y, rt));
               }
-              for (const Wt of $t.values()) {
-                Wt.sort((Zt, sn) => Zt.y - sn.y);
-                for (let Zt = 0; Zt < Wt.length - 1; Zt++) en.push(new kt(Wt[Zt].x, Wt[Zt].y, rt)), en.push(new kt(Wt[Zt + 1].x, Wt[Zt + 1].y, rt));
+              for (const Kt of $t.values()) {
+                Kt.sort((Zt, nn) => Zt.y - nn.y);
+                for (let Zt = 0; Zt < Kt.length - 1; Zt++) en.push(new kt(Kt[Zt].x, Kt[Zt].y, rt)), en.push(new kt(Kt[Zt + 1].x, Kt[Zt + 1].y, rt));
               }
               en.length > 0 && (et.push(new Un(new In().setFromPoints(en), new un({
                 color: 2282478,
                 linewidth: 3
-              }))), et.push(Oa(`Vigas amarre ${(ot * 100).toFixed(0)}\xD7${(bt * 100).toFixed(0)} cm @ ${ut === 0 ? "zapatas" : "pedestales"}`, he / 2, we / 2, rt + 0.2, "#22d3ee")));
+              }))), et.push(Oa(`Vigas amarre ${(ot * 100).toFixed(0)}\xD7${(It * 100).toFixed(0)} cm @ ${ut === 0 ? "zapatas" : "pedestales"}`, he / 2, we / 2, rt + 0.2, "#22d3ee")));
             }
             pe.push(...et);
           }
@@ -40370,9 +40370,9 @@ solve
               "esquinera"
             ];
             for (const Tt of ve) Re > 0 && (Tt.tipo = ct[Re - 1]), Tt.t = Ke;
-            const et = re[0] ?? e.colSize, Nt = K[0] ?? e.colSize, At = et * Nt, le = et * Nt ** 3 / 12, Ce = Nt * et ** 3 / 12, Be = 0.14 * Math.pow(Math.min(et, Nt), 4), He = e.matCol < 0.5 ? l : c, Je = e.matCol < 0.5 ? u : d, dt = e.matCol < 0.5 ? m : p, ut = [], rt = [], ot = /* @__PURE__ */ new Map(), bt = /* @__PURE__ */ new Map(), Ut = /* @__PURE__ */ new Map(), $t = /* @__PURE__ */ new Map(), en = /* @__PURE__ */ new Map(), Wt = /* @__PURE__ */ new Map(), Zt = /* @__PURE__ */ new Map(), sn = /* @__PURE__ */ new Map(), on = /* @__PURE__ */ new Map(), En = /* @__PURE__ */ new Map(), We = /* @__PURE__ */ new Map(), H = [], W = [], fe = (Tt, zt, jt) => `${Math.round(Tt * 1e4)},${Math.round(zt * 1e4)},${Math.round(jt * 1e4)}`, ge = /* @__PURE__ */ new Map(), Fe = (Tt, zt, jt) => {
-              const Ht = fe(Tt, zt, jt), an = ge.get(Ht);
-              if (an !== void 0) return an;
+            const et = re[0] ?? e.colSize, Nt = K[0] ?? e.colSize, At = et * Nt, le = et * Nt ** 3 / 12, Ce = Nt * et ** 3 / 12, Be = 0.14 * Math.pow(Math.min(et, Nt), 4), He = e.matCol < 0.5 ? l : c, qe = e.matCol < 0.5 ? u : d, dt = e.matCol < 0.5 ? m : p, ut = [], rt = [], ot = /* @__PURE__ */ new Map(), It = /* @__PURE__ */ new Map(), Ut = /* @__PURE__ */ new Map(), $t = /* @__PURE__ */ new Map(), en = /* @__PURE__ */ new Map(), Kt = /* @__PURE__ */ new Map(), Zt = /* @__PURE__ */ new Map(), nn = /* @__PURE__ */ new Map(), tn = /* @__PURE__ */ new Map(), fn = /* @__PURE__ */ new Map(), We = /* @__PURE__ */ new Map(), H = [], W = [], fe = (Tt, zt, jt) => `${Math.round(Tt * 1e4)},${Math.round(zt * 1e4)},${Math.round(jt * 1e4)}`, ge = /* @__PURE__ */ new Map(), Fe = (Tt, zt, jt) => {
+              const Ht = fe(Tt, zt, jt), sn = ge.get(Ht);
+              if (sn !== void 0) return sn;
               const bn = ut.length;
               return ut.push([
                 Tt,
@@ -40388,9 +40388,9 @@ solve
             });
             for (const Tt of ve) {
               const zt = Tt.Lz, jt = Tt.Bz, Ht = Tt.t;
-              let an = 0, bn = 0;
-              Tt.tipo === "esquinera" ? (an = Tt.x < we / 2 ? -(zt / 2 - xt) : zt / 2 - xt, bn = Tt.y < $e / 2 ? -(jt / 2 - xt) : jt / 2 - xt) : Tt.tipo === "lindero" && (Math.abs(Tt.x) < 1e-3 || Math.abs(Tt.x - we) < 1e-3 ? an = Tt.x < we / 2 ? -(zt / 2 - xt) : zt / 2 - xt : (Math.abs(Tt.y) < 1e-3 || Math.abs(Tt.y - $e) < 1e-3) && (bn = Tt.y < $e / 2 ? -(jt / 2 - xt) : jt / 2 - xt));
-              const wn = Tt.x - an, Bt = Tt.y - bn, mn = -Et, Sn = zt / at, so = jt / at, xn = [];
+              let sn = 0, bn = 0;
+              Tt.tipo === "esquinera" ? (sn = Tt.x < we / 2 ? -(zt / 2 - xt) : zt / 2 - xt, bn = Tt.y < $e / 2 ? -(jt / 2 - xt) : jt / 2 - xt) : Tt.tipo === "lindero" && (Math.abs(Tt.x) < 1e-3 || Math.abs(Tt.x - we) < 1e-3 ? sn = Tt.x < we / 2 ? -(zt / 2 - xt) : zt / 2 - xt : (Math.abs(Tt.y) < 1e-3 || Math.abs(Tt.y - $e) < 1e-3) && (bn = Tt.y < $e / 2 ? -(jt / 2 - xt) : jt / 2 - xt));
+              const wn = Tt.x - sn, Bt = Tt.y - bn, mn = -Et, Sn = zt / at, so = jt / at, xn = [];
               for (let Vn = 0; Vn <= at; Vn++) {
                 const mo = [];
                 for (let $o = 0; $o <= at; $o++) {
@@ -40406,7 +40406,7 @@ solve
                   xn[Vn][mo + 1],
                   xn[Vn + 1][mo + 1],
                   xn[Vn + 1][mo]
-                ]), on.set($o, Ht), ot.set($o, l), sn.set($o, m), bt.set($o, u), Zt.set($o, Si);
+                ]), tn.set($o, Ht), ot.set($o, l), nn.set($o, m), It.set($o, u), Zt.set($o, Si);
               }
               const Kn = 0.5;
               for (let Vn = 0; Vn <= at; Vn++) for (let mo = 0; mo <= at; mo++) {
@@ -40430,7 +40430,7 @@ solve
                 });
               }
               const Bn = xn[0][0];
-              En.set(Bn, [
+              fn.set(Bn, [
                 false,
                 false,
                 false,
@@ -40488,7 +40488,7 @@ solve
             }
             const gt = Math.round(e.sistemaCimentacion ?? 0);
             if (gt === 1) {
-              const Tt = Math.round(e.vigaAmarre_pos ?? 0), zt = e.vigaAmarre_h ?? 0.4, jt = e.vigaAmarre_b ?? 0.25, Ht = jt * zt, an = jt * zt ** 3 / 12, bn = zt * jt ** 3 / 12, wn = 0.21 * Math.pow(Math.min(jt, zt), 3) * Math.max(jt, zt), Bt = /* @__PURE__ */ new Map();
+              const Tt = Math.round(e.vigaAmarre_pos ?? 0), zt = e.vigaAmarre_h ?? 0.4, jt = e.vigaAmarre_b ?? 0.25, Ht = jt * zt, sn = jt * zt ** 3 / 12, bn = zt * jt ** 3 / 12, wn = 0.21 * Math.pow(Math.min(jt, zt), 3) * Math.max(jt, zt), Bt = /* @__PURE__ */ new Map();
               for (const Qt of ve) {
                 let Nn;
                 Tt === 0 ? Nn = -Et : Nn = -Et / 2;
@@ -40507,7 +40507,7 @@ solve
                 rt.push([
                   Qt,
                   Nn
-                ]), ot.set(Cn, He), bt.set(Cn, Je), sn.set(Cn, dt), Ut.set(Cn, Ht), $t.set(Cn, bn), en.set(Cn, an), Wt.set(Cn, wn), Zt.set(Cn, Si);
+                ]), ot.set(Cn, He), It.set(Cn, qe), nn.set(Cn, dt), Ut.set(Cn, Ht), $t.set(Cn, bn), en.set(Cn, sn), Kt.set(Cn, wn), Zt.set(Cn, Si);
               };
               let xn = 0;
               for (const Qt of mn.values()) {
@@ -40562,26 +40562,26 @@ solve
             if (Ct === 1) {
               const Tt = /* @__PURE__ */ new Map(), zt = /* @__PURE__ */ new Map();
               for (const Ht of he) {
-                const an = Ht.y.toFixed(4), bn = Ht.x.toFixed(4);
-                Tt.has(an) || Tt.set(an, []), zt.has(bn) || zt.set(bn, []), Tt.get(an).push(Ht), zt.get(bn).push(Ht);
+                const sn = Ht.y.toFixed(4), bn = Ht.x.toFixed(4);
+                Tt.has(sn) || Tt.set(sn, []), zt.has(bn) || zt.set(bn, []), Tt.get(sn).push(Ht), zt.get(bn).push(Ht);
               }
               const jt = (Ht) => Gt.set(Ht, (Gt.get(Ht) ?? 0) + 1);
               for (const Ht of Tt.values()) {
-                Ht.sort((an, bn) => an.x - bn.x);
-                for (let an = 0; an < Ht.length - 1; an++) jt(Ht[an].idx), jt(Ht[an + 1].idx);
+                Ht.sort((sn, bn) => sn.x - bn.x);
+                for (let sn = 0; sn < Ht.length - 1; sn++) jt(Ht[sn].idx), jt(Ht[sn + 1].idx);
               }
               for (const Ht of zt.values()) {
-                Ht.sort((an, bn) => an.y - bn.y);
-                for (let an = 0; an < Ht.length - 1; an++) jt(Ht[an].idx), jt(Ht[an + 1].idx);
+                Ht.sort((sn, bn) => sn.y - bn.y);
+                for (let sn = 0; sn < Ht.length - 1; sn++) jt(Ht[sn].idx), jt(Ht[sn + 1].idx);
               }
-              console.log(`[Cimentaci\xF3n] Vigas de amarre activas \u2014 momentos en zapatas reducidos por factor (1 - ${Lt} \xB7 n_vigas/4):`), Gt.forEach((Ht, an) => {
+              console.log(`[Cimentaci\xF3n] Vigas de amarre activas \u2014 momentos en zapatas reducidos por factor (1 - ${Lt} \xB7 n_vigas/4):`), Gt.forEach((Ht, sn) => {
                 const bn = (Lt * Ht / 4 * 100).toFixed(0);
-                console.log(`   Zapata ${an}: ${Ht} vigas conectadas \u2192 momento reducido ${bn}%`);
+                console.log(`   Zapata ${sn}: ${Ht} vigas conectadas \u2192 momento reducido ${bn}%`);
               }), Yt === 0 && console.log("   \u21B3 vigaAmarre_pos=0 (mismo nivel zapata) \u2192 en F2K se exportar\xE1 como cimentaci\xF3n corrida con ks\xB7b\xB7dL distribuido por nodo");
             }
             const Pt = /* @__PURE__ */ new Map(), wt = /* @__PURE__ */ new Map();
             for (const Tt of ve) {
-              const zt = he.find(($n) => $n.idx === Tt.idx), jt = Tt.Lz, Ht = Tt.Bz, an = Tt.t;
+              const zt = he.find(($n) => $n.idx === Tt.idx), jt = Tt.Lz, Ht = Tt.Bz, sn = Tt.t;
               let bn = 0, wn = 0;
               Tt.tipo === "esquinera" ? (bn = Tt.x < we / 2 ? -(jt / 2 - xt) : jt / 2 - xt, wn = Tt.y < $e / 2 ? -(Ht / 2 - xt) : Ht / 2 - xt) : Tt.tipo === "lindero" && (Math.abs(Tt.x) < 1e-3 || Math.abs(Tt.x - we) < 1e-3 ? bn = Tt.x < we / 2 ? -(jt / 2 - xt) : jt / 2 - xt : (Math.abs(Tt.y) < 1e-3 || Math.abs(Tt.y - $e) < 1e-3) && (wn = Tt.y < $e / 2 ? -(Ht / 2 - xt) : Ht / 2 - xt));
               const Bt = Tt.x - bn, mn = Tt.y - wn, Sn = [], so = [], xn = {
@@ -40612,7 +40612,7 @@ solve
                   Qt[$n][Eo + 1],
                   Qt[$n + 1][Eo + 1],
                   Qt[$n + 1][Eo]
-                ]), xn.thicknesses.set(Fo, an), xn.elasticities.set(Fo, l), xn.poissonsRatios.set(Fo, m), xn.shearModuli.set(Fo, u), xn.densities.set(Fo, Si);
+                ]), xn.thicknesses.set(Fo, sn), xn.elasticities.set(Fo, l), xn.poissonsRatios.set(Fo, m), xn.shearModuli.set(Fo, u), xn.densities.set(Fo, Si);
               }
               const Cn = [], ko = 0.5;
               for (let $n = 0; $n <= at; $n++) for (let Eo = 0; Eo <= at; Eo++) {
@@ -40702,7 +40702,7 @@ solve
                 0
               ]);
               try {
-                const Eo = Kt(Sn, so, {
+                const Eo = Wt(Sn, so, {
                   supports: /* @__PURE__ */ new Map(),
                   loads: $o
                 }, xn, Cn).deformations;
@@ -40724,25 +40724,25 @@ solve
               if (zt.length !== 4) continue;
               const jt = [];
               for (const Ht of zt) {
-                const an = Pt.get(Ht);
-                jt.push(Qe * (an ? an[2] : 0) / 9.80665);
+                const sn = Pt.get(Ht);
+                jt.push(Qe * (sn ? sn[2] : 0) / 9.80665);
               }
               wt.set(Tt, jt);
             }
             t.nodes.val = ut, t.elements.val = rt, t.nodeInputs.val = {
-              supports: En,
+              supports: fn,
               loads: We
             }, t.elementInputs.val = {
               etabsWallJoint: Math.round(e.comparar ?? 1) === 1,
               elasticities: ot,
-              shearModuli: bt,
+              shearModuli: It,
               areas: Ut,
               momentsOfInertiaY: $t,
               momentsOfInertiaZ: en,
-              torsionalConstants: Wt,
+              torsionalConstants: Kt,
               densities: Zt,
-              poissonsRatios: sn,
-              thicknesses: on
+              poissonsRatios: nn,
+              thicknesses: tn
             }, t.deformOutputs.val = {
               deformations: Pt,
               reactions: /* @__PURE__ */ new Map()
@@ -41269,8 +41269,8 @@ solve
         sectionShapes: w
       };
       try {
-        t.deformOutputs.val = Kt(t.nodes.val, t.elements.val, t.nodeInputs.val, t.elementInputs.val, ne);
-        const se = tn(t.nodes.val, t.elements.val, t.elementInputs.val, t.deformOutputs.val), Z = (te) => {
+        t.deformOutputs.val = Wt(t.nodes.val, t.elements.val, t.nodeInputs.val, t.elementInputs.val, ne);
+        const se = on(t.nodes.val, t.elements.val, t.elementInputs.val, t.deformOutputs.val), Z = (te) => {
           const q = /* @__PURE__ */ new Map();
           return t.elements.rawVal.forEach((Se, _e) => {
             if (Se.length !== 4) return;
@@ -41333,19 +41333,19 @@ solve
           ])
         };
         try {
-          const te = Kt(t.nodes.val, t.elements.val, ie, t.elementInputs.val, ne);
+          const te = Wt(t.nodes.val, t.elements.val, ie, t.elementInputs.val, ne);
           se.pressure_P = Z(te.deformations), se.deform_P = te.deformations;
         } catch (te) {
           console.error(`[zapata-aislada-validacion] deform(P) fallo: ${(te == null ? void 0 : te.message) ?? te}`);
         }
         try {
-          const te = Kt(t.nodes.val, t.elements.val, Me, t.elementInputs.val, ne);
+          const te = Wt(t.nodes.val, t.elements.val, Me, t.elementInputs.val, ne);
           se.pressure_Mx = Z(te.deformations), se.deform_Mx = te.deformations;
         } catch (te) {
           console.error(`[zapata-aislada-validacion] deform(Mx) fallo: ${(te == null ? void 0 : te.message) ?? te}`);
         }
         try {
-          const te = Kt(t.nodes.val, t.elements.val, be, t.elementInputs.val, ne);
+          const te = Wt(t.nodes.val, t.elements.val, be, t.elementInputs.val, ne);
           se.pressure_My = Z(te.deformations), se.deform_My = te.deformations;
         } catch (te) {
           console.error(`[zapata-aislada-validacion] deform(My) fallo: ${(te == null ? void 0 : te.message) ?? te}`);
@@ -41400,14 +41400,14 @@ solve
             ke.push(new kt(mt + Me * Math.cos(Dt), ft + Me * Math.sin(Dt), Ft));
           }
           ke.push(new kt(_e, Ie, De)), ye.push(new kn(new In().setFromPoints(ke), BC));
-          const Xe = be, qe = [
+          const Xe = be, Je = [
             new kt(Oe - Xe, Pe - Xe, J),
             new kt(Oe + Xe, Pe - Xe, J),
             new kt(Oe + Xe, Pe + Xe, J),
             new kt(Oe - Xe, Pe + Xe, J),
             new kt(Oe - Xe, Pe - Xe, J)
           ];
-          ye.push(new kn(new In().setFromPoints(qe), YC));
+          ye.push(new kn(new In().setFromPoints(Je), YC));
         }
         return ye;
       }, Ae = Gs.v;
@@ -41610,9 +41610,9 @@ solve
       };
       t.nodes.val = g, t.elements.val = x, t.nodeInputs.val = U, t.elementInputs.val = ne;
       try {
-        const G = Kt(g, x, U, ne, T);
+        const G = Wt(g, x, U, ne, T);
         t.deformOutputs.val = G;
-        const X = tn(g, x, ne, G), j = /* @__PURE__ */ new Map();
+        const X = on(g, x, ne, G), j = /* @__PURE__ */ new Map();
         for (let Q = b; Q < N; ++Q) {
           const ee = x[Q];
           if (ee.length !== 4) continue;
@@ -41876,9 +41876,9 @@ solve
       };
       t.nodes.val = I, t.elements.val = L, t.nodeInputs.val = me, t.elementInputs.val = Ae;
       try {
-        const Z = Kt(I, L, me, Ae, C);
+        const Z = Wt(I, L, me, Ae, C);
         t.deformOutputs.val = Z;
-        const re = tn(I, L, Ae, Z), K = /* @__PURE__ */ new Map();
+        const re = on(I, L, Ae, Z), K = /* @__PURE__ */ new Map();
         for (let J = O; J < v; ++J) {
           const ie = L[J];
           if (ie.length !== 4) continue;
@@ -45145,7 +45145,7 @@ solve
           const k = Math.min(s - 1, Math.max(0, Math.floor(R / r))), D = Math.min(i - 1, Math.max(0, Math.floor($ / l))), F = (R - k * r) / r, B = ($ - D * l) / l, P = D * (s + 1) + k, Y = D * (s + 1) + k + 1, U = (D + 1) * (s + 1) + k + 1, ne = (D + 1) * (s + 1) + k, G = ((_a2 = _.get(P)) == null ? void 0 : _a2[2]) ?? 0, X = ((_b3 = _.get(Y)) == null ? void 0 : _b3[2]) ?? 0, j = ((_c3 = _.get(U)) == null ? void 0 : _c3[2]) ?? 0, Q = ((_d2 = _.get(ne)) == null ? void 0 : _d2[2]) ?? 0;
           return (1 - F) * (1 - B) * G + F * (1 - B) * X + F * B * j + (1 - F) * B * Q;
         };
-        t.deformOutputs.val = Kt(t.nodes.val, t.elements.val, t.nodeInputs.val, t.elementInputs.val), t.analyzeOutputs.val = tn(t.nodes.val, t.elements.val, t.elementInputs.val, t.deformOutputs.val);
+        t.deformOutputs.val = Wt(t.nodes.val, t.elements.val, t.nodeInputs.val, t.elementInputs.val), t.analyzeOutputs.val = on(t.nodes.val, t.elements.val, t.elementInputs.val, t.deformOutputs.val);
         const _ = t.deformOutputs.val.deformations;
         console.log(`
 [SAFE Ex.4 \xB7 ${s}\xD7${i}]  Geom ${bf}'\xD7${xf}'\xD7${Nf}"  E=${(dc / 1e6).toFixed(1)} GPa  \u03BD=${C0}`), console.log(`  q = ${lM.toFixed(3)} kN/m\xB2 (= 100 psf)`), console.log(`  \u03BB = ${n} \u2192 Ib = ${(o * 1e6).toFixed(2)} \xD7 10\u207B\u2076 m\u2074 \u2192 viga ${(T * 100).toFixed(1)}cm \xD7 ${(L * 100).toFixed(0)}cm (J\u22480)`), console.log("  Punto                          X(in) Y(in) w_Hek(in)  w_Teor(in) \u0394%");
@@ -46285,9 +46285,9 @@ solve
       };
       t.nodes.val = I, t.elements.val = L, t.nodeInputs.val = me, t.elementInputs.val = Ae;
       try {
-        const Z = Kt(I, L, me, Ae, C);
+        const Z = Wt(I, L, me, Ae, C);
         t.deformOutputs.val = Z;
-        const re = tn(I, L, Ae, Z), K = /* @__PURE__ */ new Map();
+        const re = on(I, L, Ae, Z), K = /* @__PURE__ */ new Map();
         for (let J = O; J < v; ++J) {
           const ie = L[J];
           if (ie.length !== 4) continue;
@@ -46670,9 +46670,9 @@ solve
       };
       t.nodes.val = f, t.elements.val = x, t.nodeInputs.val = U, t.elementInputs.val = ne;
       try {
-        const X = Kt(f, x, U, ne, T);
+        const X = Wt(f, x, U, ne, T);
         t.deformOutputs.val = X;
-        const j = tn(f, x, ne, X);
+        const j = on(f, x, ne, X);
         t.analyzeOutputs.val = j;
       } catch (X) {
         console.error("viga-cim-guerra-tinv solver error:", X);
@@ -47374,7 +47374,7 @@ solve
         supports: /* @__PURE__ */ new Map(),
         loads: /* @__PURE__ */ new Map()
       };
-      const f = Kt(p, u, {
+      const f = Wt(p, u, {
         supports: d,
         loads: h
       }, S);
@@ -47480,7 +47480,7 @@ solve
         supports: /* @__PURE__ */ new Map(),
         loads: /* @__PURE__ */ new Map()
       };
-      const I = Kt(u, h, {
+      const I = Wt(u, h, {
         supports: f,
         loads: g
       }, M);
@@ -47654,7 +47654,7 @@ solve
         supports: c,
         loads: /* @__PURE__ */ new Map()
       };
-      const d = Kt(l, m1, {
+      const d = Wt(l, m1, {
         supports: c,
         groundDisplacements: m,
         loads: /* @__PURE__ */ new Map()
@@ -47662,7 +47662,7 @@ solve
       t.deformOutputs.val = d;
       let h = null;
       try {
-        h = tn(l, m1, u, d), t.analyzeOutputs.val = h;
+        h = on(l, m1, u, d), t.analyzeOutputs.val = h;
       } catch (g) {
         console.error("[SAP 2-001] analyze:", g);
       }
@@ -47798,13 +47798,13 @@ solve
         supports: d,
         loads: h
       };
-      const f = Kt(p, u, {
+      const f = Wt(p, u, {
         supports: d,
         loads: h
       }, S);
       t.deformOutputs.val = f;
       try {
-        t.analyzeOutputs.val = tn(p, u, S, f);
+        t.analyzeOutputs.val = on(p, u, S, f);
       } catch (M) {
         console.error("[SAP 2-007] analyze:", M);
       }
@@ -47995,10 +47995,10 @@ solve
         sectionShapes: x
       };
       try {
-        t.deformOutputs.val = Kt(i, r, {
+        t.deformOutputs.val = Wt(i, r, {
           supports: m,
           loads: u
-        }, t.elementInputs.val), t.analyzeOutputs.val = tn(i, r, t.elementInputs.val, t.deformOutputs.val);
+        }, t.elementInputs.val), t.analyzeOutputs.val = on(i, r, t.elementInputs.val, t.deformOutputs.val);
         const v = e.Lx < e.Ly, w = e.q * Math.min(e.Lx, e.Ly) / 2, C = e.q * Math.min(e.Lx, e.Ly) / 2, y = Math.max(...[
           ...t.deformOutputs.val.deformations.values()
         ].map((_) => Math.abs(_[2])));
@@ -48414,7 +48414,7 @@ solve
         loads: _
       };
       try {
-        t.deformOutputs.val = Kt(i, u, t.nodeInputs.val, t.elementInputs.val), t.analyzeOutputs.val = tn(i, u, t.elementInputs.val, t.deformOutputs.val);
+        t.deformOutputs.val = Wt(i, u, t.nodeInputs.val, t.elementInputs.val), t.analyzeOutputs.val = on(i, u, t.elementInputs.val, t.deformOutputs.val);
         const $ = t.deformOutputs.val.deformations;
         let k = 0;
         $ == null ? void 0 : $.forEach((B) => {
@@ -48717,7 +48717,7 @@ solve
         loads: U
       };
       try {
-        t.deformOutputs.val = Kt(l, A, t.nodeInputs.val, t.elementInputs.val), t.analyzeOutputs.val = tn(l, A, t.elementInputs.val, t.deformOutputs.val);
+        t.deformOutputs.val = Wt(l, A, t.nodeInputs.val, t.elementInputs.val), t.analyzeOutputs.val = on(l, A, t.elementInputs.val, t.deformOutputs.val);
         const G = t.deformOutputs.val.deformations;
         let X = 0;
         G == null ? void 0 : G.forEach((j) => {
@@ -49084,10 +49084,10 @@ solve
         densities: E
       };
       try {
-        t.deformOutputs.val = Kt(i, r, {
+        t.deformOutputs.val = Wt(i, r, {
           supports: l,
           loads: c
-        }, t.elementInputs.val), t.analyzeOutputs.val = tn(i, r, t.elementInputs.val, t.deformOutputs.val);
+        }, t.elementInputs.val), t.analyzeOutputs.val = on(i, r, t.elementInputs.val, t.deformOutputs.val);
         const S = e.t * Math.pow(e.W, 3) / 12, f = e.t * e.W, g = e.E / (2 * (1 + e.nu)), A = e.F * Math.pow(e.H, 3) / (3 * e.E * S), M = 1.2 * e.F * e.H / (g * f), I = A + M, x = m + Math.floor(n / 2), b = ((_b3 = (_a2 = t.deformOutputs.val.deformations) == null ? void 0 : _a2.get(x)) == null ? void 0 : _b3[0]) ?? 0;
         console.log(`[Muro Q4] W=${e.W}m H=${e.H}m F=${e.F}kN  \u2192  \u03B4_top FEM=${(b * 1e3).toFixed(3)} mm | te\xF3rico flex+shear=${(I * 1e3).toFixed(3)} mm (flex=${(A * 1e3).toFixed(3)}, shear=${(M * 1e3).toFixed(3)})`);
       } catch (S) {
@@ -49311,10 +49311,10 @@ solve
         sectionShapes: _
       };
       try {
-        t.deformOutputs.val = Kt(r, m, {
+        t.deformOutputs.val = Wt(r, m, {
           supports: A,
           loads: M
-        }, t.elementInputs.val), t.analyzeOutputs.val = tn(r, m, t.elementInputs.val, t.deformOutputs.val);
+        }, t.elementInputs.val), t.analyzeOutputs.val = on(r, m, t.elementInputs.val, t.deformOutputs.val);
         const D = ((_b3 = (_a2 = t.deformOutputs.val.deformations) == null ? void 0 : _a2.get(u[o][0])) == null ? void 0 : _b3[0]) ?? 0;
         console.log(`[Drilling DOF] 2 muros ${e.W}\xD7${e.H}m + viga acople ${R}\xD7${$}m  \u2192  \u03B4_top=${(D * 1e3).toFixed(3)} mm, nodos=${r.length}, elems=${m.length}`);
       } catch (D) {
@@ -49463,10 +49463,10 @@ solve
         plateFormulations: d
       };
       try {
-        t.deformOutputs.val = Kt(o, a, {
+        t.deformOutputs.val = Wt(o, a, {
           supports: i,
           loads: l
-        }, t.elementInputs.val), t.analyzeOutputs.val = tn(o, a, t.elementInputs.val, t.deformOutputs.val);
+        }, t.elementInputs.val), t.analyzeOutputs.val = on(o, a, t.elementInputs.val, t.deformOutputs.val);
         const h = Ev(e.A, e.E, e.nu, e.t, e.q), E = s(n / 2, n / 2), S = ((_b3 = (_a2 = t.deformOutputs.val.deformations) == null ? void 0 : _a2.get(E)) == null ? void 0 : _b3[2]) ?? 0, f = t.analyzeOutputs.val.bendingXX, g = [];
         a.forEach((M, I) => {
           var _a3;
@@ -49656,10 +49656,10 @@ solve
         loads: r
       }, t.elementInputs.val = Cd(a.length, e.t, e.E, e.nu);
       try {
-        t.deformOutputs.val = Kt(o, a, {
+        t.deformOutputs.val = Wt(o, a, {
           supports: i,
           loads: r
-        }, t.elementInputs.val), t.analyzeOutputs.val = tn(o, a, t.elementInputs.val, t.deformOutputs.val);
+        }, t.elementInputs.val), t.analyzeOutputs.val = on(o, a, t.elementInputs.val, t.deformOutputs.val);
         const c = t.deformOutputs.val.deformations, m = Math.round(n / 2), p = 0.5 * ((((_a2 = c == null ? void 0 : c.get(s[0][m])) == null ? void 0 : _a2[2]) ?? 0) + (((_b3 = c == null ? void 0 : c.get(s[1][m])) == null ? void 0 : _b3[2]) ?? 0)), u = 0.5 * ((((_c3 = c == null ? void 0 : c.get(s[0][n])) == null ? void 0 : _c3[4]) ?? 0) + (((_d2 = c == null ? void 0 : c.get(s[1][n])) == null ? void 0 : _d2[4]) ?? 0));
         console.log(`[ITW I] flecha centro = ${p.toFixed(6)} (exacto \xB11.5)  \xB7  giro extremo = ${u.toFixed(6)} (exacto \xB10.6)`);
       } catch (c) {
@@ -49780,10 +49780,10 @@ solve
         loads: l
       }, t.elementInputs.val = Cd(s.length, e.t, e.E, e.nu);
       try {
-        t.deformOutputs.val = Kt(a, s, {
+        t.deformOutputs.val = Wt(a, s, {
           supports: r,
           loads: l
-        }, t.elementInputs.val), t.analyzeOutputs.val = tn(a, s, t.elementInputs.val, t.deformOutputs.val);
+        }, t.elementInputs.val), t.analyzeOutputs.val = on(a, s, t.elementInputs.val, t.deformOutputs.val);
         const u = t.deformOutputs.val.deformations, d = 0.5 * ((((_a2 = u == null ? void 0 : u.get(i[0][n])) == null ? void 0 : _a2[2]) ?? 0) + (((_b3 = u == null ? void 0 : u.get(i[o][n])) == null ? void 0 : _b3[2]) ?? 0));
         console.log(`[ITW II] flecha punta = ${d.toFixed(6)} (exacto 0.3553, paper 16x4 = 0.3543)`);
       } catch (u) {
@@ -49883,10 +49883,10 @@ solve
         loads: r
       }, t.elementInputs.val = Cd(a.length, e.t, e.E, e.nu);
       try {
-        t.deformOutputs.val = Kt(o, a, {
+        t.deformOutputs.val = Wt(o, a, {
           supports: i,
           loads: r
-        }, t.elementInputs.val), t.analyzeOutputs.val = tn(o, a, t.elementInputs.val, t.deformOutputs.val);
+        }, t.elementInputs.val), t.analyzeOutputs.val = on(o, a, t.elementInputs.val, t.deformOutputs.val);
         const p = t.deformOutputs.val.deformations, u = n % 2 === 0 ? ((_a2 = p == null ? void 0 : p.get(s[n / 2][n])) == null ? void 0 : _a2[2]) ?? 0 : 0.5 * ((((_b3 = p == null ? void 0 : p.get(s[0][n])) == null ? void 0 : _b3[2]) ?? 0) + (((_c3 = p == null ? void 0 : p.get(s[n][n])) == null ? void 0 : _c3[2]) ?? 0));
         console.log(`[ITW III] flecha en C(48,52) = ${u.toFixed(4)} (referencia 23.91)`);
       } catch (p) {
@@ -50007,10 +50007,10 @@ solve
         loads: p
       }, t.elementInputs.val = Cd(l.length, e.t, e.E, e.nu, 0);
       try {
-        t.deformOutputs.val = Kt(r, l, {
+        t.deformOutputs.val = Wt(r, l, {
           supports: m,
           loads: p
-        }, t.elementInputs.val), t.analyzeOutputs.val = tn(r, l, t.elementInputs.val, t.deformOutputs.val);
+        }, t.elementInputs.val), t.analyzeOutputs.val = on(r, l, t.elementInputs.val, t.deformOutputs.val);
         const d = ((_b3 = (_a2 = t.deformOutputs.val.deformations) == null ? void 0 : _a2.get(c[n][0])) == null ? void 0 : _b3[0]) ?? 0;
         console.log(`[ITW IV] desplazamiento bajo la carga = ${d.toFixed(6)} (referencia 0.094)`);
       } catch (u) {
@@ -50132,10 +50132,10 @@ solve
         loads: s
       }, t.elementInputs.val = Cd(o.length, e.t, e.E, e.nu);
       try {
-        t.deformOutputs.val = Kt(n, o, {
+        t.deformOutputs.val = Wt(n, o, {
           supports: a,
           loads: s
-        }, t.elementInputs.val), t.analyzeOutputs.val = tn(n, o, t.elementInputs.val, t.deformOutputs.val);
+        }, t.elementInputs.val), t.analyzeOutputs.val = on(n, o, t.elementInputs.val, t.deformOutputs.val);
         const i = t.analyzeOutputs.val;
         console.log(`[ITW 4.1] Nx = ${(((_a2 = i.membraneXXcentro) == null ? void 0 : _a2.get(0)) ?? NaN).toFixed(6)} Ny = ${(((_b3 = i.membraneYYcentro) == null ? void 0 : _b3.get(0)) ?? NaN).toFixed(6)} Nxy = ${(((_c3 = i.membraneXYcentro) == null ? void 0 : _c3.get(0)) ?? NaN).toFixed(6)}  (exacto Nx = ${(2 * e.P / e.h).toFixed(6)})`);
       } catch (i) {
@@ -50314,10 +50314,10 @@ solve
         densities: u
       };
       try {
-        t.deformOutputs.val = Kt(a, s, {
+        t.deformOutputs.val = Wt(a, s, {
           supports: i,
           loads: l
-        }, t.elementInputs.val), t.analyzeOutputs.val = tn(a, s, t.elementInputs.val, t.deformOutputs.val);
+        }, t.elementInputs.val), t.analyzeOutputs.val = on(a, s, t.elementInputs.val, t.deformOutputs.val);
       } catch (d) {
         console.error("Shell thin solver error:", d);
       }
@@ -50732,10 +50732,10 @@ solve
         densities: _
       };
       try {
-        t.deformOutputs.val = Kt(S, M, {
+        t.deformOutputs.val = Wt(S, M, {
           supports: I,
           loads: x
-        }, t.elementInputs.val), t.analyzeOutputs.val = tn(S, M, t.elementInputs.val, t.deformOutputs.val);
+        }, t.elementInputs.val), t.analyzeOutputs.val = on(S, M, t.elementInputs.val, t.deformOutputs.val);
       } catch (P) {
         console.error(`Benchmark 3-way solver error (${a}/${s}):`, P.message);
       }
@@ -51130,10 +51130,10 @@ solve
         shearAreasZ: se
       };
       try {
-        t.deformOutputs.val = Kt(C, F, {
+        t.deformOutputs.val = Wt(C, F, {
           supports: B,
           loads: P
-        }, t.elementInputs.val), t.analyzeOutputs.val = tn(C, F, t.elementInputs.val, t.deformOutputs.val);
+        }, t.elementInputs.val), t.analyzeOutputs.val = on(C, F, t.elementInputs.val, t.deformOutputs.val);
       } catch (ye) {
         console.error(`[Benchmark CFT] solver error (${o}):`, ye.message);
       }
@@ -51299,10 +51299,10 @@ solve
       sectionInfo: D
     };
     try {
-      t.deformOutputs.val = Kt(l, c, {
+      t.deformOutputs.val = Wt(l, c, {
         supports: m,
         loads: p
-      }, t.elementInputs.val), t.analyzeOutputs.val = tn(l, c, t.elementInputs.val, t.deformOutputs.val);
+      }, t.elementInputs.val), t.analyzeOutputs.val = on(l, c, t.elementInputs.val, t.deformOutputs.val);
     } catch (F) {
       console.error(`[Cantilever ${a.materialType}] solver error:`, F.message);
     }
@@ -52265,10 +52265,10 @@ solve
       sectionInfo: C
     };
     try {
-      t.deformOutputs.val = Kt(u, d, {
+      t.deformOutputs.val = Wt(u, d, {
         supports: S,
         loads: f
-      }, t.elementInputs.val), t.analyzeOutputs.val = tn(u, d, t.elementInputs.val, t.deformOutputs.val);
+      }, t.elementInputs.val), t.analyzeOutputs.val = on(u, d, t.elementInputs.val, t.deformOutputs.val);
     } catch (k) {
       console.error("[ShearBuilding] solver error:", k.message);
     }
@@ -52362,10 +52362,10 @@ solve
       sectionInfo: d
     };
     try {
-      t.deformOutputs.val = Kt(e.nodes, e.elements, {
+      t.deformOutputs.val = Wt(e.nodes, e.elements, {
         supports: e.supports,
         loads: E
-      }, t.elementInputs.val), t.analyzeOutputs.val = tn(e.nodes, e.elements, t.elementInputs.val, t.deformOutputs.val);
+      }, t.elementInputs.val), t.analyzeOutputs.val = on(e.nodes, e.elements, t.elementInputs.val, t.deformOutputs.val);
     } catch (S) {
       console.error("[SpaceFrame] solver error:", S.message);
     }
@@ -54647,10 +54647,10 @@ solve
         sectionInfo: C
       };
       try {
-        t.deformOutputs.val = Kt(h, E, {
+        t.deformOutputs.val = Wt(h, E, {
           supports: S,
           loads: f
-        }, t.elementInputs.val), t.analyzeOutputs.val = tn(h, E, t.elementInputs.val, t.deformOutputs.val);
+        }, t.elementInputs.val), t.analyzeOutputs.val = on(h, E, t.elementInputs.val, t.deformOutputs.val);
       } catch (be) {
         console.error("[Paz 10.7]", be.message);
       }
@@ -56119,8 +56119,8 @@ solve
         supports: y,
         loads: R
       }, t.elementInputs.val = k, t.objects3D.val = [];
-      const D = Kt(i, p, t.nodeInputs.val, k);
-      t.deformOutputs.val = D, t.analyzeOutputs.val = tn(i, p, k, D);
+      const D = Wt(i, p, t.nodeInputs.val, k);
+      t.deformOutputs.val = D, t.analyzeOutputs.val = on(i, p, k, D);
     }
   }, dh = 64, aL = (e) => e * Math.PI / 180;
   function Wu(e, t = dh) {
@@ -57442,8 +57442,8 @@ solve
           jt && (ge.LIP = parseFloat(jt[1]));
           const Ht = H.match(/\bTWB\s+([\d.eE+-]+)/);
           Ht && (ge.TWB = parseFloat(Ht[1])), /IGNOREFLANGEAREA\s+"Yes"/i.test(H) && (ge.sinAla = true), /MIRROR2\s+"Yes"/i.test(H) && (ge.mirror2 = true), /MIRROR3\s+"Yes"/i.test(H) && (ge.mirror3 = true);
-          const an = H.match(/\bDIS\s+([\d.eE+-]+)/);
-          an && (ge.DIS = parseFloat(an[1]));
+          const sn = H.match(/\bDIS\s+([\d.eE+-]+)/);
+          sn && (ge.DIS = parseFloat(sn[1]));
         }
       }
       if (Y === "POINT COORDINATES") {
@@ -57840,19 +57840,19 @@ solve
           } : void 0, St = (_q = H.match(/SLABTYPE\s+"([^"]+)"/)) == null ? void 0 : _q[1];
           let gt;
           if (St === "Ribbed" || St === "Waffle") {
-            const zt = fe(/SLABTHICKNESS\s+([\d.eE+-]+)/) ?? 0, jt = fe(/OVERALLDEPTH\s+([\d.eE+-]+)/) ?? 0, Ht = ((fe(/SLABRIBWIDTHTOP\s+([\d.eE+-]+)/) ?? 0) + (fe(/SLABRIBWIDTHBOTTOM\s+([\d.eE+-]+)/) ?? 0)) / 2, an = fe(/SLABRIBSPACING1?\s+([\d.eE+-]+)/) ?? 0, bn = fe(/SLABRIBSPACING2\s+([\d.eE+-]+)/) ?? an, wn = St === "Ribbed" ? an > 0 ? Ht / an : 0 : an > 0 && bn > 0 ? Ht / an + Ht / bn - Ht * Ht / (an * bn) : 0;
+            const zt = fe(/SLABTHICKNESS\s+([\d.eE+-]+)/) ?? 0, jt = fe(/OVERALLDEPTH\s+([\d.eE+-]+)/) ?? 0, Ht = ((fe(/SLABRIBWIDTHTOP\s+([\d.eE+-]+)/) ?? 0) + (fe(/SLABRIBWIDTHBOTTOM\s+([\d.eE+-]+)/) ?? 0)) / 2, sn = fe(/SLABRIBSPACING1?\s+([\d.eE+-]+)/) ?? 0, bn = fe(/SLABRIBSPACING2\s+([\d.eE+-]+)/) ?? sn, wn = St === "Ribbed" ? sn > 0 ? Ht / sn : 0 : sn > 0 && bn > 0 ? Ht / sn + Ht / bn - Ht * Ht / (sn * bn) : 0;
             zt > 0 && jt > zt && (gt = (zt + (jt - zt) * wn) / zt);
           }
           let Ct, Lt;
           if (St === "Waffle") {
-            const zt = fe(/SLABTHICKNESS\s+([\d.eE+-]+)/) ?? 0, jt = fe(/OVERALLDEPTH\s+([\d.eE+-]+)/) ?? 0, Ht = fe(/SLABRIBWIDTHTOP\s+([\d.eE+-]+)/) ?? 0, an = fe(/SLABRIBWIDTHBOTTOM\s+([\d.eE+-]+)/) ?? Ht, bn = fe(/SLABRIBSPACING1?\s+([\d.eE+-]+)/) ?? 0, wn = fe(/SLABRIBSPACING2\s+([\d.eE+-]+)/) ?? bn, Bt = {
+            const zt = fe(/SLABTHICKNESS\s+([\d.eE+-]+)/) ?? 0, jt = fe(/OVERALLDEPTH\s+([\d.eE+-]+)/) ?? 0, Ht = fe(/SLABRIBWIDTHTOP\s+([\d.eE+-]+)/) ?? 0, sn = fe(/SLABRIBWIDTHBOTTOM\s+([\d.eE+-]+)/) ?? Ht, bn = fe(/SLABRIBSPACING1?\s+([\d.eE+-]+)/) ?? 0, wn = fe(/SLABRIBSPACING2\s+([\d.eE+-]+)/) ?? bn, Bt = {
               MM: 1e-3,
               CM: 0.01,
               M: 1,
               IN: 0.0254,
               FT: 0.3048
             }[(o.length || "M").toUpperCase()] ?? 1;
-            zt > 0 && jt > zt && Ht > 0 && bn > Ht && wn > Ht && (Ct = pL(jt * Bt, zt * Bt, Ht * Bt, an * Bt, bn * Bt, wn * Bt).mods, Lt = jt, gt = void 0);
+            zt > 0 && jt > zt && Ht > 0 && bn > Ht && wn > Ht && (Ct = pL(jt * Bt, zt * Bt, Ht * Bt, sn * Bt, bn * Bt, wn * Bt).mods, Lt = jt, gt = void 0);
           }
           const Gt = [
             "F11MOD",
@@ -58054,7 +58054,7 @@ solve
     }
     const Le = /* @__PURE__ */ new Map(), Ve = /* @__PURE__ */ new Map(), Ze = /* @__PURE__ */ new Map(), Mt = /* @__PURE__ */ new Map(), yt = /* @__PURE__ */ new Map(), Ye = /* @__PURE__ */ new Map(), Ee = /* @__PURE__ */ new Map(), Te = /* @__PURE__ */ new Map(), ke = /* @__PURE__ */ new Map();
     let Xe = 0;
-    const qe = /* @__PURE__ */ new Map(), st = /* @__PURE__ */ new Map(), tt = /* @__PURE__ */ new Map();
+    const Je = /* @__PURE__ */ new Map(), st = /* @__PURE__ */ new Map(), tt = /* @__PURE__ */ new Map();
     for (const [We, H] of ye) {
       const W = i.get(H);
       if (!W) continue;
@@ -58168,7 +58168,7 @@ solve
           }
           break;
       }
-      const an = W.mods ?? [
+      const sn = W.mods ?? [
         1,
         1,
         1,
@@ -58177,7 +58177,7 @@ solve
         W.modI3 ?? 1,
         1,
         1
-      ], bn = f.get(We), wn = an.map((Bt, mn) => Bt * ((bn == null ? void 0 : bn[mn]) ?? 1));
+      ], bn = f.get(We), wn = sn.map((Bt, mn) => Bt * ((bn == null ? void 0 : bn[mn]) ?? 1));
       gt *= wn[0], Pt *= wn[1], Gt *= wn[2], Yt *= wn[3], Lt *= wn[4], Ct *= wn[5], wn.some((Bt) => Math.abs(Bt - 1) > 1e-12) && g.set(We, wn), Ze.set(We, gt), Ye.set(We, Ct), Ee.set(We, Lt), Te.set(We, Yt), Gt > 0 && Mt.set(We, Gt), Pt > 0 && yt.set(We, Pt), ke.set(We, {
         type: wt,
         ...Tt > 0 ? {
@@ -58206,7 +58206,7 @@ solve
             } : void 0
           }
         } : {}
-      }), qe.set(We, {
+      }), Je.set(We, {
         name: H,
         shape: W.shape,
         D: W.D > 0 ? W.D : void 0,
@@ -58246,7 +58246,7 @@ solve
       ];
       for (let Fe = 0; Fe < 6; Fe++) ge[Fe] += W[Fe] ?? 0;
       fe.set(H, ge);
-    }, It = /* @__PURE__ */ new Map(), pt = {
+    }, bt = /* @__PURE__ */ new Map(), pt = {
       patrones: $,
       masaFuente: k,
       sismoEstatico: D,
@@ -58306,7 +58306,7 @@ solve
         const Pt = ft.get(Yt);
         for (let wt = 3; wt < 6; wt++) Pt[wt] += Ct[Gt + wt] - gt[Gt + wt];
       }
-      P0(Dt(We.lc), It, H, W, fe, Ct), pt.barras.push({
+      P0(Dt(We.lc), bt, H, W, fe, Ct), pt.barras.push({
         elem: H,
         lc: We.lc,
         dir: We.dir,
@@ -58487,13 +58487,13 @@ solve
               let zt = H.ang ?? 0;
               const jt = ge.map((Ht) => j[Ht]);
               if (jt.length >= 3 && jt.every((Ht) => Ht && Ht.length >= 3)) {
-                let Ht = 0, an = 0, bn = 0;
+                let Ht = 0, sn = 0, bn = 0;
                 for (let Bt = 0; Bt < jt.length; Bt++) {
                   const mn = jt[Bt], Sn = jt[(Bt + 1) % jt.length];
-                  Ht += mn[1] * Sn[2] - mn[2] * Sn[1], an += mn[2] * Sn[0] - mn[0] * Sn[2], bn += mn[0] * Sn[1] - mn[1] * Sn[0];
+                  Ht += mn[1] * Sn[2] - mn[2] * Sn[1], sn += mn[2] * Sn[0] - mn[0] * Sn[2], bn += mn[0] * Sn[1] - mn[1] * Sn[0];
                 }
-                const wn = Math.hypot(Ht, an, bn);
-                wn > 1e-12 && Math.acos(Math.min(1, Math.abs(bn) / wn)) * 180 / Math.PI > 20 + 1e-6 && (zt = Math.atan2(-an * Math.sign(bn || 1), -Ht * Math.sign(bn || 1)) * 180 / Math.PI);
+                const wn = Math.hypot(Ht, sn, bn);
+                wn > 1e-12 && Math.acos(Math.min(1, Math.abs(bn) / wn)) * 180 / Math.PI > 20 + 1e-6 && (zt = Math.atan2(-sn * Math.sign(bn || 1), -Ht * Math.sign(bn || 1)) * 180 / Math.PI);
               }
               $e.set(St, {
                 ang: zt,
@@ -58522,7 +58522,7 @@ solve
             }
             (gt.mods || Pt || Lt || Tt) && pe.set(St, wt);
           }
-          gt && qe.set(St, {
+          gt && Je.set(St, {
             name: H.section,
             shape: gt.modeling,
             t: gt.t > 0 ? gt.t : void 0,
@@ -58561,7 +58561,7 @@ solve
       });
     }
     _.length && console.log(`[e2kParser] cargas puntuales: ${_.length - le} aplicadas \xB7 ${le} sin nudo (punto@planta que no existe)`);
-    let Ce = 0, Be = 0, He = 0, Je = 0;
+    let Ce = 0, Be = 0, He = 0, qe = 0;
     for (const We of C) {
       const H = At.get(`${We.area}@${We.story}`) ?? At.get(`${We.area}@`), W = H !== void 0 ? H : (_z = [
         ...At
@@ -58576,8 +58576,8 @@ solve
         if (lt.length < 3) continue;
         let St = 0, gt = 0, Ct = 0;
         for (let Ht = 0; Ht < lt.length; Ht++) {
-          const an = lt[Ht], bn = lt[(Ht + 1) % lt.length];
-          St += an[1] * bn[2] - an[2] * bn[1], gt += an[2] * bn[0] - an[0] * bn[2], Ct += an[0] * bn[1] - an[1] * bn[0];
+          const sn = lt[Ht], bn = lt[(Ht + 1) % lt.length];
+          St += sn[1] * bn[2] - sn[2] * bn[1], gt += sn[2] * bn[0] - sn[0] * bn[2], Ct += sn[0] * bn[1] - sn[1] * bn[0];
         }
         const Lt = Math.hypot(St, gt, Ct) / 2;
         if (!(Lt > 0)) continue;
@@ -58599,7 +58599,7 @@ solve
           dir: We.dir,
           q: Ht.val
         });
-        fe || Je++, fe = true;
+        fe || qe++, fe = true;
         const Pt = Gt * Lt / lt.length;
         if (Ce += Gt * Lt, (We.dir === "GRAV" || We.dir === "GRAVITY" || We.dir === "Z") && $e.has(ge)) {
           for (const Ht of Yt) Ht.val && je.push({
@@ -58612,7 +58612,7 @@ solve
         let Tt = 0, zt = 0, jt = 0;
         We.dir === "GRAV" || We.dir === "GRAVITY" || We.dir === "Z" ? jt = -Pt : We.dir === "X" ? Tt = Pt : We.dir === "Y" && (zt = Pt);
         for (const Ht of Fe) {
-          const an = ft.get(Ht) || [
+          const sn = ft.get(Ht) || [
             0,
             0,
             0,
@@ -58620,20 +58620,20 @@ solve
             0,
             0
           ];
-          an[0] += Tt, an[1] += zt, an[2] += jt, ft.set(Ht, an);
+          sn[0] += Tt, sn[1] += zt, sn[2] += jt, ft.set(Ht, sn);
         }
         for (const Ht of Yt) {
-          const an = Ht.val * Lt / lt.length, bn = We.dir === "GRAV" || We.dir === "GRAVITY" || We.dir === "Z" ? [
+          const sn = Ht.val * Lt / lt.length, bn = We.dir === "GRAV" || We.dir === "GRAVITY" || We.dir === "Z" ? [
             0,
             0,
-            -an
+            -sn
           ] : We.dir === "X" ? [
-            an,
+            sn,
             0,
             0
           ] : We.dir === "Y" ? [
             0,
-            an,
+            sn,
             0
           ] : [
             0,
@@ -58644,7 +58644,7 @@ solve
         }
       }
     }
-    C.length && console.info(`[e2kParser] cargas de losa: ${Je} aplicadas \xB7 ${Be} sin area que las lleve \xB7 ${He} sin valor \xB7 total ${Ce.toFixed(0)} (unidades del fichero) \xB7 ${y.size} juegos con nombre`);
+    C.length && console.info(`[e2kParser] cargas de losa: ${qe} aplicadas \xB7 ${Be} sin area que las lleve \xB7 ${He} sin valor \xB7 total ${Ce.toFixed(0)} (unidades del fichero) \xB7 ${y.size} juegos con nombre`);
     const dt = ue.sinAssign + ue.sinNudo + ue.colapsada + ue.poligono;
     if (dt) {
       const We = [
@@ -58672,15 +58672,15 @@ solve
               Ee,
               Ye
             ]) {
-              const an = Ht.get(Lt);
-              an !== void 0 && Ht.set(Lt, an * 0.8);
+              const sn = Ht.get(Lt);
+              sn !== void 0 && Ht.set(Lt, sn * 0.8);
             }
             else if (St === "EA") for (const Ht of [
               Ee,
               Ye
             ]) {
-              const an = Ht.get(Lt);
-              an !== void 0 && Ht.set(Lt, an / 0.8);
+              const sn = Ht.get(Lt);
+              sn !== void 0 && Ht.set(Lt, sn / 0.8);
             }
             Ct++;
           }
@@ -58706,8 +58706,8 @@ solve
       TONF: 9.80665,
       LB: 444822e-8,
       KIP: 4.44822
-    }, ot = ut[(o.length || "M").toUpperCase()] ?? 1, bt = rt[(o.force || "KN").toUpperCase()] ?? 1;
-    if (ot !== 1 || bt !== 1) {
+    }, ot = ut[(o.length || "M").toUpperCase()] ?? 1, It = rt[(o.force || "KN").toUpperCase()] ?? 1;
+    if (ot !== 1 || It !== 1) {
       const We = (H, W) => {
         if (H) for (const [fe, ge] of H) H.set(fe, ge * W);
       };
@@ -58717,11 +58717,11 @@ solve
       for (const H of B) H.z *= ot;
       We(Ue, ot), We(Ze, ot * ot);
       for (const H of N.values()) {
-        const W = H.tipo === "point" ? bt / ot : H.tipo === "line" ? bt / (ot * ot) : bt / (ot * ot * ot);
-        for (let fe = 0; fe < 6; fe++) H.k[fe] *= fe < 3 ? W : H.tipo === "point" ? bt * ot : bt;
+        const W = H.tipo === "point" ? It / ot : H.tipo === "line" ? It / (ot * ot) : It / (ot * ot * ot);
+        for (let fe = 0; fe < 6; fe++) H.k[fe] *= fe < 3 ? W : H.tipo === "point" ? It * ot : It;
       }
-      We(Mt, ot * ot), We(yt, ot * ot), We(Ee, ot ** 4), We(Ye, ot ** 4), We(Te, ot ** 4), We(Le, bt / (ot * ot)), We(Ve, bt / (ot * ot)), We(ze, bt / ot ** 3);
-      for (const H of xe.values()) H.tc *= ot, H.hr *= ot, H.wrt *= ot, H.wrb *= ot, H.sr *= ot, H.w *= bt / (ot * ot);
+      We(Mt, ot * ot), We(yt, ot * ot), We(Ee, ot ** 4), We(Ye, ot ** 4), We(Te, ot ** 4), We(Le, It / (ot * ot)), We(Ve, It / (ot * ot)), We(ze, It / ot ** 3);
+      for (const H of xe.values()) H.tc *= ot, H.hr *= ot, H.wrt *= ot, H.wrb *= ot, H.sr *= ot, H.w *= It / (ot * ot);
       for (const [H, W] of Oe) Oe.set(H, [
         W[0] * ot,
         W[1] * ot
@@ -58732,18 +58732,18 @@ solve
         W[2]
       ]);
       for (const [H, W] of Se) Se.set(H, W.map((fe) => fe * ot));
-      for (const [H, W] of ft) ft.set(H, W.map((fe, ge) => fe * (ge < 3 ? bt : bt * ot)));
-      for (const [H, W] of _t) _t.set(H, W.map((fe, ge) => fe * (ge % 6 < 3 ? bt : bt * ot)));
-      for (const H of Ft.values()) for (const [W, fe] of H) H.set(W, fe.map((ge, Fe) => ge * (Fe < 3 ? bt : bt * ot)));
-      for (const H of je) H.kN || (H.q *= bt / (ot * ot), H.kN = true);
+      for (const [H, W] of ft) ft.set(H, W.map((fe, ge) => fe * (ge < 3 ? It : It * ot)));
+      for (const [H, W] of _t) _t.set(H, W.map((fe, ge) => fe * (ge % 6 < 3 ? It : It * ot)));
+      for (const H of Ft.values()) for (const [W, fe] of H) H.set(W, fe.map((ge, Fe) => ge * (Fe < 3 ? It : It * ot)));
+      for (const H of je) H.kN || (H.q *= It / (ot * ot), H.kN = true);
       for (const H of E.casosRS) H.sf *= ot;
       for (const H of Object.keys(E.orificios.areaPorSeccion)) E.orificios.areaPorSeccion[H] *= ot * ot;
-      for (const H of pt.barras) H.val *= bt / ot, H.fs !== void 0 && (H.fs *= bt / ot), H.fe !== void 0 && (H.fe *= bt / ot);
-      for (const H of pt.areas) H.q *= bt / (ot * ot);
-      for (const H of pt.puntuales) H.v = H.v.map((W, fe) => W * (fe < 3 ? bt : bt * ot));
+      for (const H of pt.barras) H.val *= It / ot, H.fs !== void 0 && (H.fs *= It / ot), H.fe !== void 0 && (H.fe *= It / ot);
+      for (const H of pt.areas) H.q *= It / (ot * ot);
+      for (const H of pt.puntuales) H.v = H.v.map((W, fe) => W * (fe < 3 ? It : It * ot));
       for (const [, H] of N) {
         const W = H.tipo === "point" ? 1 : H.tipo === "line" ? 2 : 3;
-        for (let fe = 0; fe < 6; fe++) H.k[fe] *= fe < 3 ? bt / ot ** W : bt * ot / ot ** (W - 1);
+        for (let fe = 0; fe < 6; fe++) H.k[fe] *= fe < 3 ? It / ot ** W : It * ot / ot ** (W - 1);
       }
       for (const [, H] of ke) {
         for (const fe of [
@@ -58764,13 +58764,13 @@ solve
           const ge = H;
           typeof ge[fe] == "number" && (ge[fe] *= ot);
         }
-        typeof H.fillE == "number" && (H.fillE *= bt / (ot * ot));
+        typeof H.fillE == "number" && (H.fillE *= It / (ot * ot));
         for (const fe of [
           "steelRho",
           "fillRho"
         ]) {
           const ge = H;
-          typeof ge[fe] == "number" && (ge[fe] *= bt / ot ** 3);
+          typeof ge[fe] == "number" && (ge[fe] *= It / ot ** 3);
         }
         const W = H.concretoL;
         W && typeof W.twb == "number" && (W.twb *= ot), (W == null ? void 0 : W.diseno) && (W.diseno.ct *= ot, W.diseno.cb *= ot);
@@ -58818,7 +58818,7 @@ solve
         if (!St) return;
         const gt = Fe;
         if (gt.length === 2) {
-          const Ct = Ze.get(lt) ?? 0, Lt = j[gt[0]], Yt = j[gt[1]], Gt = De.get(lt), Pt = Yt[0] - Lt[0], wt = Yt[1] - Lt[1], Tt = Yt[2] - Lt[2], zt = Math.hypot(Pt, wt), jt = zt > 1e-9 && Math.atan2(Math.abs(Tt), zt) * 180 / Math.PI < 20, Ht = Math.hypot(Pt, wt, Tt), an = Math.max(0, Ht - (Gt && (jt || oe.has(lt)) ? Gt[0] + Gt[1] : 0));
+          const Ct = Ze.get(lt) ?? 0, Lt = j[gt[0]], Yt = j[gt[1]], Gt = De.get(lt), Pt = Yt[0] - Lt[0], wt = Yt[1] - Lt[1], Tt = Yt[2] - Lt[2], zt = Math.hypot(Pt, wt), jt = zt > 1e-9 && Math.atan2(Math.abs(Tt), zt) * 180 / Math.PI < 20, Ht = Math.hypot(Pt, wt, Tt), sn = Math.max(0, Ht - (Gt && (jt || oe.has(lt)) ? Gt[0] + Gt[1] : 0));
           if (t.pesoBarrasAparte) {
             const mn = !!(Gt && (jt || oe.has(lt))), Sn = mn ? Gt[0] : 0, so = mn ? Ht - Gt[1] : Ht;
             so > Sn && (Ut.set(lt, {
@@ -58828,7 +58828,7 @@ solve
             }), We -= St * Ct * (so - Sn) * R);
             return;
           }
-          const bn = St * Ct, wn = Ht > 0 ? an / Ht : 0, Bt = Tc(Lt, Yt, 0, Ht, bn, bn, [
+          const bn = St * Ct, wn = Ht > 0 ? sn / Ht : 0, Bt = Tc(Lt, Yt, 0, Ht, bn, bn, [
             0,
             0,
             -1
@@ -58882,7 +58882,7 @@ solve
       });
       for (const Fe of ge) for (const [lt, St] of H) Xt(Fe.nombre, lt, St.map((gt) => gt * Fe.pesoPropio));
       return console.log(`[e2kParser] peso propio (SELFWEIGHT ${R}): ${We.toFixed(3)} kN repartidos a los nudos`), ft;
-    }, Wt = () => {
+    }, Kt = () => {
       const We = [];
       for (const [H, W] of Z) {
         const fe = N.get(W);
@@ -58895,7 +58895,7 @@ solve
         });
       }
       return We.length ? We : void 0;
-    }, Zt = en(), sn = yL(j, J, $e, je, he, Xt);
+    }, Zt = en(), nn = yL(j, J, $e, je, he, Xt);
     for (const We of E.patrones) {
       if (!We.nocional) continue;
       const H = Ft.get(We.nocional.base), W = Dt(We.nombre);
@@ -58927,7 +58927,7 @@ solve
     }
     {
       const We = /* @__PURE__ */ new Map();
-      for (const [H, W] of qe) We.has(W.name) || We.set(W.name, /* @__PURE__ */ new Set()), We.get(W.name).add(Me[H] ?? "?");
+      for (const [H, W] of Je) We.has(W.name) || We.set(W.name, /* @__PURE__ */ new Set()), We.get(W.name).add(Me[H] ?? "?");
       E.secciones = [];
       for (const [H, W] of i) {
         const fe = (((_A2 = s.get(W.material)) == null ? void 0 : _A2.type) ?? "?").toLowerCase(), ge = [
@@ -58950,12 +58950,12 @@ solve
       }
     }
     E.orificios.leidos && console.info(`[e2kParser] orificios: ${E.orificios.leidos} le\xEDdos (por planta) \xB7 ${E.orificios.recortes} recortados en las losas`);
-    const on = {
+    const tn = {
       ...t.pesoBarrasAparte ? {
         pesoBarras: Ut
       } : {},
       ...t.losaUnaDireccion ? {
-        cargasLosa: sn
+        cargasLosa: nn
       } : {},
       cargasPatron: Ft,
       diafragmas: he,
@@ -58977,7 +58977,7 @@ solve
         supports: mt,
         loads: Zt,
         springNames: Z,
-        springs: Wt(),
+        springs: Kt(),
         diaphragms: he.size ? he : void 0
       },
       elementInputs: {
@@ -59006,7 +59006,7 @@ solve
         plateFormulations: Ot,
         shellModifiers: pe,
         frameFixedEnd: _t,
-        sectionInfo: qe,
+        sectionInfo: Je,
         propertyModifiers: g,
         springNames: ce,
         mallaEnCruces: Ge,
@@ -59038,9 +59038,9 @@ solve
       },
       rawSections: U
     };
-    on.base = fL(on);
-    const En = AL(U, o);
-    return En && (on.elementInputs.e2kPreservado = En), on;
+    tn.base = fL(tn);
+    const fn = AL(U, o);
+    return fn && (tn.elementInputs.e2kPreservado = fn), tn;
   }
   function yL(e, t, n, o, a, s) {
     const i = /* @__PURE__ */ new Map();
@@ -63350,11 +63350,11 @@ $ LOAD CASES
       const { listo: p, informe: u } = kL(n, {
         cortarBajo: e.cimentacion ? 0 : void 0,
         vueltasMecanismo: 6
-      }, Kt);
+      }, Wt);
       t.nodes.val = p.nodes, t.elements.val = p.elements, t.nodeInputs.val = p.nodeInputs, t.elementInputs.val = p.elementInputs;
       try {
-        const d = Kt(p.nodes, p.elements, p.nodeInputs, p.elementInputs, p.muelles);
-        t.deformOutputs.val = d, t.analyzeOutputs.val = tn(p.nodes, p.elements, p.elementInputs, d);
+        const d = Wt(p.nodes, p.elements, p.nodeInputs, p.elementInputs, p.muelles);
+        t.deformOutputs.val = d, t.analyzeOutputs.val = on(p.nodes, p.elements, p.elementInputs, d);
         const h = $L(d, p.muelles), E = h.apoyos + h.muelles, S = Math.abs(E + u.cargaZ), f = Math.max(Math.abs(E), Math.abs(u.cargaZ), 1e-9);
         let g = 0;
         for (const [, A] of (d == null ? void 0 : d.deformations) ?? []) Math.abs(A[2]) > Math.abs(g) && (g = A[2]);
@@ -64674,10 +64674,10 @@ $ LOAD CASES
       for (const J of me) {
         const ie = de(J.sw, J.scp, J.live);
         try {
-          const Me = Kt(c, u, {
+          const Me = Wt(c, u, {
             supports: M,
             loads: ie
-          }, t.elementInputs.val), be = tn(c, u, t.elementInputs.val, Me);
+          }, t.elementInputs.val), be = on(c, u, t.elementInputs.val, Me);
           Ae[J.name] = {
             deform: Me,
             analyze: be
@@ -64927,10 +64927,10 @@ $ LOAD CASES
         densities: S
       };
       try {
-        t.deformOutputs.val = Kt(i, r, {
+        t.deformOutputs.val = Wt(i, r, {
           supports: l,
           loads: c
-        }, t.elementInputs.val), t.analyzeOutputs.val = tn(i, r, t.elementInputs.val, t.deformOutputs.val);
+        }, t.elementInputs.val), t.analyzeOutputs.val = on(i, r, t.elementInputs.val, t.deformOutputs.val);
         const f = e.t * Math.pow(e.W, 3) / 12, g = e.t * e.W, A = e.E / (2 * (1 + e.nu)), M = e.Fx * Math.pow(e.H, 3) / (3 * e.E * f), I = 1.2 * e.Fx * e.H / (A * g), x = m + Math.floor(n / 2), b = ((_b3 = (_a2 = t.deformOutputs.val.deformations) == null ? void 0 : _a2.get(x)) == null ? void 0 : _b3[0]) ?? 0;
         console.log(`[Muro MITC4] W=${e.W}m H=${e.H}m Fx=${e.Fx}kN Fz=${e.Fz}kN  \u2192  \u03B4_top FEM=${(b * 1e3).toFixed(3)} mm | cant. ideal flex+shear=${((M + I) * 1e3).toFixed(3)} mm`);
       } catch (f) {
@@ -65862,7 +65862,7 @@ $ LOAD CASES
         sectionShapes: D
       };
       try {
-        t.deformOutputs.val = Kt(t.nodes.val, t.elements.val, t.nodeInputs.val, t.elementInputs.val, []), t.analyzeOutputs.val = tn(t.nodes.val, t.elements.val, t.elementInputs.val, t.deformOutputs.val);
+        t.deformOutputs.val = Wt(t.nodes.val, t.elements.val, t.nodeInputs.val, t.elementInputs.val, []), t.analyzeOutputs.val = on(t.nodes.val, t.elements.val, t.elementInputs.val, t.deformOutputs.val);
       } catch (se) {
         console.error("[edificio-ladera] analysis failed:", se);
       }
@@ -66778,11 +66778,11 @@ $ LOAD CASES
       ]
     ];
     for (const [S, f] of s) {
-      const g = Kt(t.nodes, t.elements, {
+      const g = Wt(t.nodes, t.elements, {
         supports: t.supports,
         loads: f
       }, o);
-      a[S] = tn(t.nodes, t.elements, o, g).torsions ?? /* @__PURE__ */ new Map();
+      a[S] = on(t.nodes, t.elements, o, g).torsions ?? /* @__PURE__ */ new Map();
     }
     const i = e.bb * e.bh, r = 2 * (e.bb + e.bh), l = 0.75 * 0.083 * Math.sqrt(Pf) * (i * 1e6) ** 2 / (r * 1e3) / 1e6, c = 0.75 * 0.33 * Math.sqrt(Pf) * (i * 1e6) ** 2 / (r * 1e3) / 1e6;
     let m = 0, p = 0, u = "", d = 0, h = 0;
@@ -66868,8 +66868,8 @@ $ LOAD CASES
         supports: a.supports,
         loads: i
       }, t.elementInputs.val = s;
-      const r = Kt(a.nodes, a.elements, t.nodeInputs.val, t.elementInputs.val);
-      t.deformOutputs.val = r, t.analyzeOutputs.val = tn(a.nodes, a.elements, t.elementInputs.val, r), t.objects3D.val = [], ir = {
+      const r = Wt(a.nodes, a.elements, t.nodeInputs.val, t.elementInputs.val);
+      t.deformOutputs.val = r, t.analyzeOutputs.val = on(a.nodes, a.elements, t.elementInputs.val, r), t.objects3D.val = [], ir = {
         punto: o,
         id: n.id
       }, e.calcularTu && (ir.a = VM(n, a, 0), ir.b = o === 2 ? VM(n, a, 2) : ir.a);
@@ -67122,7 +67122,7 @@ $ LOAD CASES
         poissonsRatios: A
       };
       try {
-        t.deformOutputs.val = Kt(a, s, {
+        t.deformOutputs.val = Wt(a, s, {
           supports: c,
           loads: m
         }, t.elementInputs.val);
@@ -67416,7 +67416,7 @@ $ LOAD CASES
         ...a,
         elasticities: new Map(m)
       };
-      u = Kt(t, n, o, g), d = tn(t, n, g, u);
+      u = Wt(t, n, o, g), d = on(t, n, g, u);
       let A = false, M = 1;
       f = 0;
       const I = d.vonMises ?? /* @__PURE__ */ new Map();
@@ -68303,12 +68303,12 @@ $ LOAD CASES
             maxRatio: ze.maxRatio
           }, t.__ideaInfo = null;
         } else {
-          const ze = Kt(n, o, {
+          const ze = Wt(n, o, {
             supports: Ae,
             loads: Me
           }, t.elementInputs.val);
           t.deformOutputs.val = ze;
-          const xe = tn(n, o, t.elementInputs.val, ze), [Ue, ht] = fl(xe.vonMises, 90, e.Fy);
+          const xe = on(n, o, t.elementInputs.val, ze), [Ue, ht] = fl(xe.vonMises, 90, e.Fy);
           xe.colorMapRanges = {
             ...xe.colorMapRanges,
             vonMises: [
@@ -68440,7 +68440,7 @@ $ LOAD CASES
         R0: 15,
         cR1: 0.925,
         cR2: 0.15
-      }, qe = e.bf_beam * (1 - 2 * e.c_rbs), st = qe * e.tf_beam * (e.d_beam - e.tf_beam), tt = e.Fy * st, mt = [], ft = [];
+      }, Je = e.bf_beam * (1 - 2 * e.c_rbs), st = Je * e.tf_beam * (e.d_beam - e.tf_beam), tt = e.Fy * st, mt = [], ft = [];
       let Ft = oN(Xe);
       for (const Ne of Ee) {
         const ze = Ne * ke;
@@ -68464,7 +68464,7 @@ $ LOAD CASES
           0
         ],
         size: Dt
-      }), It = PO({
+      }), bt = PO({
         drifts: mt,
         center: [
           y + e.L_beam * 0.5 - Dt / 2,
@@ -68476,11 +68476,11 @@ $ LOAD CASES
       t.objects3D.val = [
         ...t.objects3D.val,
         ...Xt.objects,
-        ...It.objects
+        ...bt.objects
       ], window.__rbsCharts = {
         hyst: Xt,
-        prot: It
-      }, e.animate_k3 < 0.5 ? (Xt.setProgress(mt.length - 1), It.setProgress(mt.length - 1), Xt.moveCursor(mt.length - 1), It.moveCursor(mt.length - 1)) : (Xt.setProgress(0), It.setProgress(0));
+        prot: bt
+      }, e.animate_k3 < 0.5 ? (Xt.setProgress(mt.length - 1), bt.setProgress(mt.length - 1), Xt.moveCursor(mt.length - 1), bt.moveCursor(mt.length - 1)) : (Xt.setProgress(0), bt.setProgress(0));
       const pt = window.__rbsK3Anim;
       if (pt && (clearInterval(pt), window.__rbsK3Anim = null), e.animate_k3 > 0.5) {
         const Ne = e.animate_k3 < 1.5 ? 25 : 100, ze = Math.max(...mt.map((nt) => Math.abs(nt))), xe = e.anim_amp;
@@ -68508,7 +68508,7 @@ $ LOAD CASES
       for (let Ne = 0; Ne < mt.length; Ne++) Math.abs(mt[Ne] - Ye) < 5e-3 && Math.abs(ft[Ne]) > Math.abs(it) && (it = ft[Ne]);
       const _t = Math.abs(it) / tt;
       console.log(`[RBS AISC 358-22] Shells=${o.length}, Nodos=${n.length}
-  bf_rbs=${qe.toFixed(3)}m, Mp_rbs=${tt.toFixed(1)} kN\xB7m
+  bf_rbs=${Je.toFixed(3)}m, Mp_rbs=${tt.toFixed(1)} kN\xB7m
   M@${(Ye * 100).toFixed(1)}%=${it.toFixed(1)} kN\xB7m \xB7 Ratio=${_t.toFixed(3)} \u2192 ${_t >= 0.8 ? "PASA" : "FALLA"}`);
     },
     computedLabels(e, t) {
@@ -68936,12 +68936,12 @@ $ LOAD CASES
         shearModuli: u
       };
       try {
-        const re = Kt(n, o, {
+        const re = Wt(n, o, {
           supports: X,
           loads: ee
         }, t.elementInputs.val);
         t.deformOutputs.val = re;
-        const K = tn(n, o, t.elementInputs.val, re), [J, ie] = fl(K.vonMises, 85, e.Fy);
+        const K = on(n, o, t.elementInputs.val, re), [J, ie] = fl(K.vonMises, 85, e.Fy);
         K.colorMapRanges = {
           ...K.colorMapRanges,
           vonMises: [
@@ -69326,12 +69326,12 @@ $ LOAD CASES
         shearModuli: u
       };
       try {
-        const oe = Kt(n, o, {
+        const oe = Wt(n, o, {
           supports: X,
           loads: Q
         }, t.elementInputs.val);
         t.deformOutputs.val = oe;
-        const V = tn(n, o, t.elementInputs.val, oe), [te, q] = fl(V.vonMises, 85, e.Fy);
+        const V = on(n, o, t.elementInputs.val, oe), [te, q] = fl(V.vonMises, 85, e.Fy);
         V.colorMapRanges = {
           ...V.colorMapRanges,
           vonMises: [
@@ -69985,11 +69985,11 @@ $ LOAD CASES
             maxRatio: me.maxRatio
           }, console.log(`[placa-base NL] iter=${me.iterations}, converged=${me.converged}, yielded=${me.elementsYielded}, maxRatio=${me.maxRatio.toFixed(2)}`);
         } else {
-          t.deformOutputs.val = Kt(n, o, {
+          t.deformOutputs.val = Wt(n, o, {
             supports: k,
             loads: D
           }, t.elementInputs.val);
-          const me = tn(n, o, t.elementInputs.val, t.deformOutputs.val), [Ae, se] = fl(me.vonMises, 90, e.Fy_plate);
+          const me = on(n, o, t.elementInputs.val, t.deformOutputs.val), [Ae, se] = fl(me.vonMises, 90, e.Fy_plate);
           me.colorMapRanges = {
             ...me.colorMapRanges,
             vonMises: [
@@ -70327,8 +70327,8 @@ $ LOAD CASES
         densities: f,
         poissonsRatios: g
       };
-      const b = Kt(s, r, t.nodeInputs.val, t.elementInputs.val);
-      t.deformOutputs.val = b, t.analyzeOutputs.val = tn(s, r, t.elementInputs.val, b), t.objects3D.val = [];
+      const b = Wt(s, r, t.nodeInputs.val, t.elementInputs.val);
+      t.deformOutputs.val = b, t.analyzeOutputs.val = on(s, r, t.elementInputs.val, b), t.objects3D.val = [];
     },
     computedLabels: (e) => Eh(e),
     runModal(e, t, n) {
@@ -70445,8 +70445,8 @@ $ LOAD CASES
         densities: h,
         poissonsRatios: E
       };
-      const M = Kt(a, s, t.nodeInputs.val, t.elementInputs.val);
-      t.deformOutputs.val = M, t.analyzeOutputs.val = tn(a, s, t.elementInputs.val, M), t.objects3D.val = [];
+      const M = Wt(a, s, t.nodeInputs.val, t.elementInputs.val);
+      t.deformOutputs.val = M, t.analyzeOutputs.val = on(a, s, t.elementInputs.val, M), t.objects3D.val = [];
       const I = e.F * e.L / (xr(e).A * e.E), x = ((_b3 = (_a2 = M.deformations) == null ? void 0 : _a2.get(n)) == null ? void 0 : _b3[0]) ?? 0;
       console.log(`[Barra axial] \u03B4 te\xF3rico=${(I * 1e3).toFixed(4)} mm  FEM=${(x * 1e3).toFixed(4)} mm  ratio=${(x / I).toFixed(3)}`);
     },
@@ -70639,8 +70639,8 @@ $ LOAD CASES
         densities: f,
         poissonsRatios: g
       };
-      const M = Kt(s, i, t.nodeInputs.val, t.elementInputs.val);
-      t.deformOutputs.val = M, t.analyzeOutputs.val = tn(s, i, t.elementInputs.val, M), t.objects3D.val = [];
+      const M = Wt(s, i, t.nodeInputs.val, t.elementInputs.val);
+      t.deformOutputs.val = M, t.analyzeOutputs.val = on(s, i, t.elementInputs.val, M), t.objects3D.val = [];
       const I = e.Fx * e.L / (e.E * n.A), x = ((_b3 = (_a2 = M.deformations) == null ? void 0 : _a2.get(o)) == null ? void 0 : _b3[0]) ?? 0, b = 848e-7, N = I !== 0 ? (x - I) / I * 100 : 0;
       console.log(`[W2 Viga axial cantilever] L=${e.L}m  P=${e.Fx}kN  A=${(n.A * 1e4).toFixed(2)} cm\xB2
   u_x anal\xEDtico (P\xB7L/E\xB7A) = ${(I * 1e3).toFixed(5)} mm
@@ -70792,8 +70792,8 @@ $ LOAD CASES
         densities: I,
         poissonsRatios: x
       };
-      const b = Kt(c, m, t.nodeInputs.val, t.elementInputs.val);
-      t.deformOutputs.val = b, t.analyzeOutputs.val = tn(c, m, t.elementInputs.val, b), t.objects3D.val = [];
+      const b = Wt(c, m, t.nodeInputs.val, t.elementInputs.val);
+      t.deformOutputs.val = b, t.analyzeOutputs.val = on(c, m, t.elementInputs.val, b), t.objects3D.val = [];
       const N = e.Fx * e.L / (e.E * n), T = ((_b3 = (_a2 = b.deformations) == null ? void 0 : _a2.get(r)) == null ? void 0 : _b3[0]) ?? 0, L = N !== 0 ? (T - N) / N * 100 : 0;
       console.log(`[W2 Viga axial HORMIG\xD3N] L=${e.L}m  ${e.b * 100}\xD7${e.h * 100}cm  P=${e.Fx}kN
   u_x anal\xEDtico = ${(N * 1e3).toFixed(5)} mm
@@ -70985,8 +70985,8 @@ $ LOAD CASES
         densities: O,
         poissonsRatios: v
       };
-      const w = Kt(S, f, t.nodeInputs.val, t.elementInputs.val);
-      t.deformOutputs.val = w, t.analyzeOutputs.val = tn(S, f, t.elementInputs.val, w), t.objects3D.val = [];
+      const w = Wt(S, f, t.nodeInputs.val, t.elementInputs.val);
+      t.deformOutputs.val = w, t.analyzeOutputs.val = on(S, f, t.elementInputs.val, w), t.objects3D.val = [];
       const C = e.Fx * e.L / (e.E_s * i), y = ((_b3 = (_a2 = w.deformations) == null ? void 0 : _a2.get(h)) == null ? void 0 : _b3[0]) ?? 0, _ = C !== 0 ? (y - C) / C * 100 : 0;
       console.log(`[W2 Viga axial COMPUESTA] L=${e.L}m  IPE+losa  P=${e.Fx}kN
   A_s=${(o * 1e4).toFixed(2)} cm\xB2  A_slab_eq=${(s * 1e4).toFixed(2)} cm\xB2  A_comp=${(i * 1e4).toFixed(2)} cm\xB2 (steel-eq)
@@ -71180,8 +71180,8 @@ $ LOAD CASES
         densities: O,
         poissonsRatios: v
       };
-      const w = Kt(S, f, t.nodeInputs.val, t.elementInputs.val);
-      t.deformOutputs.val = w, t.analyzeOutputs.val = tn(S, f, t.elementInputs.val, w), t.objects3D.val = [];
+      const w = Wt(S, f, t.nodeInputs.val, t.elementInputs.val);
+      t.deformOutputs.val = w, t.analyzeOutputs.val = on(S, f, t.elementInputs.val, w), t.objects3D.val = [];
       const C = e.Fx * e.L / (e.E_s * r), y = ((_b3 = (_a2 = w.deformations) == null ? void 0 : _a2.get(h)) == null ? void 0 : _b3[0]) ?? 0, _ = C !== 0 ? (y - C) / C * 100 : 0;
       console.log(`[W2 Viga axial COMPUESTA SRC Encased] L=${e.L}m  outer=${e.D_out * 100}\xD7${e.B_out * 100}cm  P=${e.Fx}kN
   A_s=${(o * 1e4).toFixed(2)} cm\xB2  A_c=${(s * 1e4).toFixed(0)} cm\xB2  n=${i.toFixed(2)}
@@ -71336,8 +71336,8 @@ $ LOAD CASES
         densities: x,
         poissonsRatios: b
       };
-      const N = Kt(p, u, t.nodeInputs.val, t.elementInputs.val);
-      t.deformOutputs.val = N, t.analyzeOutputs.val = tn(p, u, t.elementInputs.val, N), t.objects3D.val = [];
+      const N = Wt(p, u, t.nodeInputs.val, t.elementInputs.val);
+      t.deformOutputs.val = N, t.analyzeOutputs.val = on(p, u, t.elementInputs.val, N), t.objects3D.val = [];
       const T = l * e.L ** 4 / (8 * e.E * o), L = l * e.L ** 2 / (2 * r * s), O = T + L, v = ((_b3 = (_a2 = N.deformations) == null ? void 0 : _a2.get(c)) == null ? void 0 : _b3[2]) ?? 0, w = Math.abs(O) > 1e-15 ? (Math.abs(v) - O) / O * 100 : 0;
       console.log(`[W2 Viga flexi\xF3n Hormig\xF3n] L=${e.L}m  ${e.b * 100}\xD7${e.h * 100}cm  q=${l.toFixed(3)} kN/m
   w_tip Euler-Bernoulli  = ${(T * 1e3).toFixed(5)} mm
@@ -71508,8 +71508,8 @@ $ LOAD CASES
         densities: L,
         poissonsRatios: O
       };
-      const v = Kt(h, E, t.nodeInputs.val, t.elementInputs.val);
-      t.deformOutputs.val = v, t.analyzeOutputs.val = tn(h, E, t.elementInputs.val, v), t.objects3D.val = [];
+      const v = Wt(h, E, t.nodeInputs.val, t.elementInputs.val);
+      t.deformOutputs.val = v, t.analyzeOutputs.val = on(h, E, t.elementInputs.val, v), t.objects3D.val = [];
       const w = p * e.L ** 4 / (8 * e.E * s), C = p * e.L ** 2 / (2 * m * l), y = w + C, _ = ((_b3 = (_a2 = v.deformations) == null ? void 0 : _a2.get(u)) == null ? void 0 : _b3[2]) ?? 0, R = Math.abs(y) > 1e-15 ? (Math.abs(_) - y) / y * 100 : 0;
       console.log(`[W2 Viga flexi\xF3n Acero IPE] L=${e.L}m  h=${e.h * 1e3}mm  q=${p.toFixed(4)} kN/m
   w_tip Euler-Bernoulli  = ${(w * 1e3).toFixed(5)} mm
@@ -71713,8 +71713,8 @@ $ LOAD CASES
         densities: R,
         poissonsRatios: $
       };
-      const k = Kt(I, x, t.nodeInputs.val, t.elementInputs.val);
-      t.deformOutputs.val = k, t.analyzeOutputs.val = tn(I, x, t.elementInputs.val, k), t.objects3D.val = [];
+      const k = Wt(I, x, t.nodeInputs.val, t.elementInputs.val);
+      t.deformOutputs.val = k, t.analyzeOutputs.val = on(I, x, t.elementInputs.val, k), t.objects3D.val = [];
       const D = g * e.L ** 4 / (8 * e.E_s * u), F = g * e.L ** 2 / (2 * E * h), B = D + F, P = ((_b3 = (_a2 = k.deformations) == null ? void 0 : _a2.get(A)) == null ? void 0 : _b3[2]) ?? 0, Y = Math.abs(B) > 1e-15 ? (Math.abs(P) - B) / B * 100 : 0;
       console.log(`[W2 Viga flexi\xF3n COMPUESTA Slab] L=${e.L}m  IPE+losa ${(e.b_eff * 100).toFixed(0)}\xD7${(e.t_slab * 100).toFixed(0)}cm  SWmult=${f}
   A_eq=${(i * 1e4).toFixed(2)} cm\xB2  I_eq=${(u * 1e8).toFixed(2)} cm\u2074  q=${g.toFixed(4)} kN/m
@@ -71921,8 +71921,8 @@ $ LOAD CASES
         densities: R,
         poissonsRatios: $
       };
-      const k = Kt(I, x, t.nodeInputs.val, t.elementInputs.val);
-      t.deformOutputs.val = k, t.analyzeOutputs.val = tn(I, x, t.elementInputs.val, k), t.objects3D.val = [];
+      const k = Wt(I, x, t.nodeInputs.val, t.elementInputs.val);
+      t.deformOutputs.val = k, t.analyzeOutputs.val = on(I, x, t.elementInputs.val, k), t.objects3D.val = [];
       const D = g * e.L ** 4 / (8 * e.E_s * u), F = g * e.L ** 2 / (2 * E * d), B = D + F, P = ((_b3 = (_a2 = k.deformations) == null ? void 0 : _a2.get(A)) == null ? void 0 : _b3[2]) ?? 0, Y = Math.abs(B) > 1e-15 ? (Math.abs(P) - B) / B * 100 : 0;
       console.log(`[W2 Viga flexi\xF3n COMPUESTA SRC Encased] L=${e.L}m  outer=${e.D_out * 100}\xD7${e.B_out * 100}cm  SWmult=${f}
   A_eq=${(r * 1e4).toFixed(2)} cm\xB2  I_eq=${(u * 1e8).toFixed(2)} cm\u2074  q=${g.toFixed(4)} kN/m
@@ -72101,8 +72101,8 @@ $ LOAD CASES
         densities: $,
         poissonsRatios: k
       };
-      const D = Kt(i, r, t.nodeInputs.val, t.elementInputs.val);
-      t.deformOutputs.val = D, t.analyzeOutputs.val = tn(i, r, t.elementInputs.val, D), t.objects3D.val = [];
+      const D = Wt(i, r, t.nodeInputs.val, t.elementInputs.val);
+      t.deformOutputs.val = D, t.analyzeOutputs.val = on(i, r, t.elementInputs.val, D), t.objects3D.val = [];
     },
     runModal(e, t, n) {
       var _a2, _b3;
@@ -72279,8 +72279,8 @@ $ LOAD CASES
         densities: R,
         poissonsRatios: _
       };
-      const B = Kt(r, m, t.nodeInputs.val, t.elementInputs.val);
-      t.deformOutputs.val = B, t.analyzeOutputs.val = tn(r, m, t.elementInputs.val, B);
+      const B = Wt(r, m, t.nodeInputs.val, t.elementInputs.val);
+      t.deformOutputs.val = B, t.analyzeOutputs.val = on(r, m, t.elementInputs.val, B);
       const P = [], Y = -0.8, U = -1.5, ne = -0.8;
       for (let Q = 0; Q < n; Q++) {
         const ee = i[Q], ae = i[Q + 1], de = ae - ee;
@@ -72542,8 +72542,8 @@ $ LOAD CASES
         densities: C,
         poissonsRatios: y
       };
-      const _ = Kt(l, c, t.nodeInputs.val, t.elementInputs.val);
-      t.deformOutputs.val = _, t.analyzeOutputs.val = tn(l, c, t.elementInputs.val, _), t.objects3D.val = [];
+      const _ = Wt(l, c, t.nodeInputs.val, t.elementInputs.val);
+      t.deformOutputs.val = _, t.analyzeOutputs.val = on(l, c, t.elementInputs.val, _), t.objects3D.val = [];
     },
     runModal(e, t, n) {
       var _a2, _b3;
@@ -72751,8 +72751,8 @@ $ LOAD CASES
         membraneModifiers: F,
         bendingModifiers: B
       };
-      const P = Kt(m, u, t.nodeInputs.val, t.elementInputs.val);
-      t.deformOutputs.val = P, t.analyzeOutputs.val = tn(m, u, t.elementInputs.val, P), t.objects3D.val = [];
+      const P = Wt(m, u, t.nodeInputs.val, t.elementInputs.val);
+      t.deformOutputs.val = P, t.analyzeOutputs.val = on(m, u, t.elementInputs.val, P), t.objects3D.val = [];
     },
     computedLabels: (e) => Eh(e),
     runModal(e, t, n) {
@@ -80422,8 +80422,8 @@ $ LOAD CASES
         poissonsRatios: S
       };
       try {
-        const f = Kt(n, o, t.nodeInputs.val, t.elementInputs.val);
-        t.deformOutputs.val = f, t.analyzeOutputs.val = tn(n, o, t.elementInputs.val, f), pp = ((_a2 = f == null ? void 0 : f.deformations) == null ? void 0 : _a2.size) ? "" : "deform() devolvio vacio";
+        const f = Wt(n, o, t.nodeInputs.val, t.elementInputs.val);
+        t.deformOutputs.val = f, t.analyzeOutputs.val = on(n, o, t.elementInputs.val, f), pp = ((_a2 = f == null ? void 0 : f.deformations) == null ? void 0 : _a2.size) ? "" : "deform() devolvio vacio";
       } catch (f) {
         pp = String((f == null ? void 0 : f.message) || f).slice(0, 90), console.error("galpon-bodega deform:", f);
       }
@@ -81030,8 +81030,8 @@ $ LOAD CASES
         densities: _,
         poissonsRatios: R
       };
-      const $ = Kt(c, m, t.nodeInputs.val, t.elementInputs.val);
-      t.deformOutputs.val = $, t.analyzeOutputs.val = tn(c, m, t.elementInputs.val, $), t.objects3D.val = [], console.log(`[Test M \xB7 edificio-frame-nec] V=${d.V.toFixed(1)} kN  W=${d.W} kN  Ta=${d.Ta.toFixed(3)}s  Sa(Ta)=${d.SaTa.toFixed(3)}g`);
+      const $ = Wt(c, m, t.nodeInputs.val, t.elementInputs.val);
+      t.deformOutputs.val = $, t.analyzeOutputs.val = on(c, m, t.elementInputs.val, $), t.objects3D.val = [], console.log(`[Test M \xB7 edificio-frame-nec] V=${d.V.toFixed(1)} kN  W=${d.W} kN  Ta=${d.Ta.toFixed(3)}s  Sa(Ta)=${d.SaTa.toFixed(3)}g`);
     },
     runModal(e, t, n) {
       var _a2;
@@ -81231,29 +81231,29 @@ $ LOAD CASES
         const Ee = o[Ye];
         if (s.has(Ye)) {
           const Te = p.length, Xe = (Ee.length > 1 && Ee[Ee.length - 1] === Ee[0] ? Ee.slice(0, -1) : Ee).slice(0, 4).map(m);
-          if (Xe.length !== 4 && Xe.length !== 3 || Xe.some((qe) => r[qe] === void 0)) continue;
+          if (Xe.length !== 4 && Xe.length !== 3 || Xe.some((Je) => r[Je] === void 0)) continue;
           if (Xe.length === 3) {
-            const qe = p.length;
-            p.push(Xe), h.add(qe), S.add(qe);
+            const Je = p.length;
+            p.push(Xe), h.add(Je), S.add(Je);
             for (const st of Xe) A.add(st);
-          } else if (E <= 1 || !Xe.every((qe) => Math.abs(r[qe][2] - g) < 1e-6)) {
-            const qe = p.length;
-            p.push(Xe), h.add(qe), S.add(qe);
+          } else if (E <= 1 || !Xe.every((Je) => Math.abs(r[Je][2] - g) < 1e-6)) {
+            const Je = p.length;
+            p.push(Xe), h.add(Je), S.add(Je);
             for (const st of Xe) A.add(st);
           } else {
-            const [qe, st, tt, mt] = Xe, ft = r[qe], Ft = r[st], Dt = r[tt], Xt = r[mt], It = (it, _t) => [
+            const [Je, st, tt, mt] = Xe, ft = r[Je], Ft = r[st], Dt = r[tt], Xt = r[mt], bt = (it, _t) => [
               (1 - it) * (1 - _t) * ft[0] + it * (1 - _t) * Ft[0] + it * _t * Dt[0] + (1 - it) * _t * Xt[0],
               (1 - it) * (1 - _t) * ft[1] + it * (1 - _t) * Ft[1] + it * _t * Dt[1] + (1 - it) * _t * Xt[1],
               (1 - it) * (1 - _t) * ft[2] + it * (1 - _t) * Ft[2] + it * _t * Dt[2] + (1 - it) * _t * Xt[2]
             ], pt = [];
             for (let it = 0; it <= E; it++) {
               const _t = [];
-              for (let Ne = 0; Ne <= E; Ne++) if (it === 0 && Ne === 0) _t.push(qe);
+              for (let Ne = 0; Ne <= E; Ne++) if (it === 0 && Ne === 0) _t.push(Je);
               else if (it === E && Ne === 0) _t.push(st);
               else if (it === E && Ne === E) _t.push(tt);
               else if (it === 0 && Ne === E) _t.push(mt);
               else {
-                const ze = It(it / E, Ne / E), xe = I(ze);
+                const ze = bt(it / E, Ne / E), xe = I(ze);
                 let Ue = x.get(xe);
                 Ue === void 0 && (Ue = r.length, r.push(ze), x.set(xe, Ue)), _t.push(Ue);
               }
@@ -81270,17 +81270,17 @@ $ LOAD CASES
               for (const xe of Ne) A.add(xe);
             }
           }
-          for (let qe = Te; qe < p.length; qe++) f.set(qe, Ye);
+          for (let Je = Te; Je < p.length; Je++) f.set(Je, Ye);
         } else for (let Te = 0; Te < Ee.length - 1; Te++) {
           const ke = m(Ee[Te]), Xe = m(Ee[Te + 1]);
           if (ke === Xe || r[ke] === void 0 || r[Xe] === void 0) continue;
-          const qe = p.length;
+          const Je = p.length;
           p.push([
             ke,
             Xe
-          ]), b.set(`${Ye}:${Te}`, qe);
+          ]), b.set(`${Ye}:${Te}`, Je);
           const st = r[Xe][0] - r[ke][0], tt = r[Xe][1] - r[ke][1], mt = r[Xe][2] - r[ke][2];
-          Math.abs(mt) > Math.max(Math.abs(st), Math.abs(tt)) ? u.add(qe) : d.add(qe);
+          Math.abs(mt) > Math.max(Math.abs(st), Math.abs(tt)) ? u.add(Je) : d.add(Je);
         }
       }
       const N = Math.round(e.mat ?? 0), T = N === 0 ? Df : Yf, L = N === 0 ? o3 : a3, O = N === 0 ? Bf : zf, v = N === 0 ? hp : s3, w = Math.round(e.matShell ?? 0), C = w === 0 ? Df : Yf, y = w === 0 ? o3 : a3, _ = w === 0 ? Bf : zf, R = w === 0 ? hp : s3, $ = /* @__PURE__ */ new Map(), k = /* @__PURE__ */ new Map(), D = /* @__PURE__ */ new Map(), F = /* @__PURE__ */ new Map(), B = /* @__PURE__ */ new Map(), P = /* @__PURE__ */ new Map(), Y = /* @__PURE__ */ new Map(), U = /* @__PURE__ */ new Map(), ne = /* @__PURE__ */ new Map(), G = /* @__PURE__ */ new Map(), X = /* @__PURE__ */ new Map(), j = /* @__PURE__ */ new Map(), Q = /* @__PURE__ */ new Map(), ee = Math.round(e.formaPlaca ?? M1) === 3, ae = {
@@ -81300,8 +81300,8 @@ $ LOAD CASES
         Ee === 2 ? (X.set(Ye, 1), j.set(Ye, 0)) : Te !== null && G.set(Ye, Te);
       }
       else {
-        const Ee = u.has(Ye), Te = Ee ? e.bCol : e.bViga, ke = Ee ? e.hCol : e.hViga, Xe = Te * ke, qe = ke * Math.pow(Te, 3) / 12, st = Te * Math.pow(ke, 3) / 12, tt = 0.14 * Math.pow(Math.min(Te, ke), 4);
-        $.set(Ye, T), k.set(Ye, L), D.set(Ye, Xe), F.set(Ye, qe), B.set(Ye, st), P.set(Ye, tt), Y.set(Ye, v), U.set(Ye, O);
+        const Ee = u.has(Ye), Te = Ee ? e.bCol : e.bViga, ke = Ee ? e.hCol : e.hViga, Xe = Te * ke, Je = ke * Math.pow(Te, 3) / 12, st = Te * Math.pow(ke, 3) / 12, tt = 0.14 * Math.pow(Math.min(Te, ke), 4);
+        $.set(Ye, T), k.set(Ye, L), D.set(Ye, Xe), F.set(Ye, Je), B.set(Ye, st), P.set(Ye, tt), Y.set(Ye, v), U.set(Ye, O);
       }
       const me = window.__hekatanManualArea;
       if (me && me.size > 0 && !ee) {
@@ -81351,8 +81351,8 @@ $ LOAD CASES
         ke != null && D.set(Te, ke * Ee.A);
         const Xe = F.get(Te);
         Xe != null && F.set(Te, Xe * Ee.Iz);
-        const qe = B.get(Te);
-        qe != null && B.set(Te, qe * Ee.Iy);
+        const Je = B.get(Te);
+        Je != null && B.set(Te, Je * Ee.Iy);
         const st = P.get(Te);
         st != null && P.set(Te, st * Ee.J);
       }
@@ -81435,10 +81435,10 @@ $ LOAD CASES
         for (const [Ee, Te] of V.entries()) {
           const ke = b.get(Ee);
           if (ke === void 0 || h.has(ke)) continue;
-          const Xe = p[ke], qe = r[Xe[0]], st = r[Xe[1]], tt = [
-            st[0] - qe[0],
-            st[1] - qe[1],
-            st[2] - qe[2]
+          const Xe = p[ke], Je = r[Xe[0]], st = r[Xe[1]], tt = [
+            st[0] - Je[0],
+            st[1] - Je[1],
+            st[2] - Je[2]
           ], mt = Math.hypot(tt[0], tt[1], tt[2]);
           if (mt < 1e-9) continue;
           const ft = [
@@ -81471,7 +81471,7 @@ $ LOAD CASES
           ]);
           const Xt = Math.hypot(Te[0], Te[1], Te[2]);
           if (Xt < 1e-9) continue;
-          const It = [
+          const bt = [
             Te[0] / Xt,
             Te[1] / Xt,
             Te[2] / Xt
@@ -81482,9 +81482,9 @@ $ LOAD CASES
             opacity: 0.95
           }), ze = [], xe = [];
           for (let Ot = 0; Ot < it; Ot++) {
-            const pe = Ot / (it - 1), z = new kt(qe[0] + tt[0] * pe, qe[1] + tt[1] * pe, qe[2] + tt[2] * pe), ue = new kt(z.x - It[0] * pt, z.y - It[1] * pt, z.z - It[2] * pt);
+            const pe = Ot / (it - 1), z = new kt(Je[0] + tt[0] * pe, Je[1] + tt[1] * pe, Je[2] + tt[2] * pe), ue = new kt(z.x - bt[0] * pt, z.y - bt[1] * pt, z.z - bt[2] * pt);
             ze.push(ue, z), xe.push(ue);
-            const he = new kt(ft[0], ft[1], ft[2]).multiplyScalar(pt * 0.18), we = new kt(It[0], It[1], It[2]).multiplyScalar(-pt * 0.3);
+            const he = new kt(ft[0], ft[1], ft[2]).multiplyScalar(pt * 0.18), we = new kt(bt[0], bt[1], bt[2]).multiplyScalar(-pt * 0.3);
             ze.push(z.clone(), z.clone().add(we).add(he), z.clone(), z.clone().add(we).sub(he));
           }
           const Ue = new In().setFromPoints(ze), ht = new Un(Ue, Ne);
@@ -81499,9 +81499,9 @@ $ LOAD CASES
         for (const [Ee, Te] of f) {
           const ke = _e.get(Te);
           if (!ke) continue;
-          const Xe = p[Ee], qe = i3(r, Xe);
-          if (!(qe > 0)) continue;
-          const st = ke * qe / Xe.length;
+          const Xe = p[Ee], Je = i3(r, Xe);
+          if (!(Je > 0)) continue;
+          const st = ke * Je / Xe.length;
           for (const Dt of Xe) {
             const Xt = te.get(Dt) ?? [
               0,
@@ -81528,7 +81528,7 @@ $ LOAD CASES
             0,
             0,
             0
-          ]), mt = Math.min(0.8, Math.max(0.25, Math.sqrt(qe) * 0.35)), ft = new kt(tt[0], tt[1], tt[2]), Ft = new kt(tt[0], tt[1], tt[2] + mt);
+          ]), mt = Math.min(0.8, Math.max(0.25, Math.sqrt(Je) * 0.35)), ft = new kt(tt[0], tt[1], tt[2]), Ft = new kt(tt[0], tt[1], tt[2] + mt);
           Ye.push(Ft, ft, ft.clone(), ft.clone().add(new kt(mt * 0.15, 0, mt * 0.3)), ft.clone(), ft.clone().add(new kt(-mt * 0.15, 0, mt * 0.3)));
         }
         if (Ye.length) {
@@ -81555,11 +81555,11 @@ $ LOAD CASES
         Ie = Td(r, p, (Ee) => h.has(Ee) ? null : u.has(Ee) ? "col" : d.has(Ee) ? "viga" : null, (Ee, Te, ke) => Ye(Ee, ke ? B : F), (Ee) => Ye(Ee, B), Math.min(1, Math.max(0, e.rz ?? 0)));
         for (const [Ee, [Te, ke]] of Ie) {
           if (!d.has(Ee)) continue;
-          const [Xe, qe] = p[Ee], st = Math.hypot(...[
+          const [Xe, Je] = p[Ee], st = Math.hypot(...[
             0,
             1,
             2
-          ].map((mt) => r[qe][mt] - r[Xe][mt])), tt = Y.get(Ee) ?? 0;
+          ].map((mt) => r[Je][mt] - r[Xe][mt])), tt = Y.get(Ee) ?? 0;
           st > 1e-9 && tt && (De.set(Ee, tt), Y.set(Ee, tt * Math.max(0, st - Te - ke) / st));
         }
       }
@@ -81598,23 +81598,23 @@ $ LOAD CASES
           "# Hekatan Struct \xB7 modelo dibujado (" + (/* @__PURE__ */ new Date()).toISOString().slice(0, 10) + ")",
           "# unidades: m, kN, kN/m"
         ];
-        r.forEach((Xe, qe) => ke.push(`node ${qe + 1} ${Ye(Xe[0])} ${Ye(Xe[1])} ${Ye(Xe[2])}`)), p.forEach((Xe, qe) => {
+        r.forEach((Xe, Je) => ke.push(`node ${Je + 1} ${Ye(Xe[0])} ${Ye(Xe[1])} ${Ye(Xe[2])}`)), p.forEach((Xe, Je) => {
           const st = Xe.map((tt) => tt + 1).join(" ");
-          h.has(qe) ? ke.push(`shell ${qe + 1} ${st} ${Ee(ne.get(qe))} ${Ee($.get(qe))} 0 ${Te(qe)}`) : ke.push(`frame ${qe + 1} ${st} ${Ee($.get(qe))} ${Ee(D.get(qe))} ${Ee(F.get(qe))} ${Ee(B.get(qe))} ${Ee(P.get(qe))} ${Ee(U.get(qe))} ${Te(qe)}`);
+          h.has(Je) ? ke.push(`shell ${Je + 1} ${st} ${Ee(ne.get(Je))} ${Ee($.get(Je))} 0 ${Te(Je)}`) : ke.push(`frame ${Je + 1} ${st} ${Ee($.get(Je))} ${Ee(D.get(Je))} ${Ee(F.get(Je))} ${Ee(B.get(Je))} ${Ee(P.get(Je))} ${Ee(U.get(Je))} ${Te(Je)}`);
         });
-        for (const [Xe, qe] of G) {
-          const st = am(qe);
-          st && qe !== 0 && ke.push(`shelltype ${Xe + 1} ${st.clave}`);
+        for (const [Xe, Je] of G) {
+          const st = am(Je);
+          st && Je !== 0 && ke.push(`shelltype ${Xe + 1} ${st.clave}`);
         }
-        for (const [Xe, qe] of j) qe === 0 && ke.push(`shellmod ${Xe + 1} ${Ee(X.get(Xe) ?? 1)} 0`);
+        for (const [Xe, Je] of j) Je === 0 && ke.push(`shellmod ${Xe + 1} ${Ee(X.get(Xe) ?? 1)} 0`);
         if (Q.size) {
-          for (const [Xe, qe] of Q) ke.push(`decksec ${Xe + 1} ${Ee(qe.tc)} ${Ee(qe.hr)} ${Ee(qe.wrt)} ${Ee(qe.wrb)} ${Ee(qe.sr)} ${Ee(qe.w)}`);
+          for (const [Xe, Je] of Q) ke.push(`decksec ${Xe + 1} ${Ee(Je.tc)} ${Ee(Je.hr)} ${Ee(Je.wrt)} ${Ee(Je.wrb)} ${Ee(Je.sr)} ${Ee(Je.w)}`);
           if (ke.push("deck etabs oneway"), Math.round(e.deckDir ?? 0) === 1) for (const Xe of Q.keys()) ke.push(`shellang ${Xe + 1} 90`);
         }
-        for (const [Xe, qe] of Me) ke.push(`support ${Xe + 1} ${qe.map((st) => st ? 1 : 0).join(" ")}`);
-        for (const [Xe, qe] of Pe) qe.some((st) => st !== 0) && ke.push(`load ${Xe + 1} ${qe.join(" ")}`);
-        for (const [Xe, qe] of q) ke.push(`frameload ${Xe + 1} ${qe.join(" ")}`);
-        if (Ie) for (const [Xe, [qe, st, tt]] of Ie) ke.push(`endoffset ${Xe + 1} ${Ye(qe)} ${Ye(st)} ${Ee(tt)}`);
+        for (const [Xe, Je] of Me) ke.push(`support ${Xe + 1} ${Je.map((st) => st ? 1 : 0).join(" ")}`);
+        for (const [Xe, Je] of Pe) Je.some((st) => st !== 0) && ke.push(`load ${Xe + 1} ${Je.join(" ")}`);
+        for (const [Xe, Je] of q) ke.push(`frameload ${Xe + 1} ${Je.join(" ")}`);
+        if (Ie) for (const [Xe, [Je, st, tt]] of Ie) ke.push(`endoffset ${Xe + 1} ${Ye(Je)} ${Ye(st)} ${Ee(tt)}`);
         for (const Xe of Le) ke.push(`spring ${Xe.node + 1} ${[
           "ux",
           "uy",
@@ -81662,24 +81662,24 @@ $ LOAD CASES
         }
       }
       if (Math.round(e.autoSolve ?? 1) === 1 && r.length > 0 && p.length > 0 && (Me.size > 0 || Le.length > 0) && te.size > 0) try {
-        if (t.deformOutputs.val = Kt(r, p, {
+        if (t.deformOutputs.val = Wt(r, p, {
           supports: Me,
           loads: te
-        }, t.elementInputs.val, Le.length > 0 ? Le : void 0), t.analyzeOutputs.val = tn(r, p, t.elementInputs.val, t.deformOutputs.rawVal), Ze > 0 && yt.size > 0) try {
+        }, t.elementInputs.val, Le.length > 0 ? Le : void 0), t.analyzeOutputs.val = on(r, p, t.elementInputs.val, t.deformOutputs.rawVal), Ze > 0 && yt.size > 0) try {
           const Ee = t.deformOutputs.rawVal.deformations, Te = t.analyzeOutputs.rawVal ?? {}, ke = /* @__PURE__ */ new Map();
-          let Xe = 0, qe = 0;
+          let Xe = 0, Je = 0;
           for (const st of yt) {
             const mt = p[st].map((ft) => {
               var _a3;
               const Ft = ((_a3 = Ee.get(ft)) == null ? void 0 : _a3[2]) ?? 0, Dt = Ze * Ft;
-              return Dt < Xe && (Xe = Dt), Dt > qe && (qe = Dt), Dt;
+              return Dt < Xe && (Xe = Dt), Dt > Je && (Je = Dt), Dt;
             });
             ke.set(st, mt);
           }
           Te.pressure = ke, Te.colorMapRanges = {
             ...Te.colorMapRanges ?? {},
             pressure: [
-              qe,
+              Je,
               Xe
             ]
           }, t.analyzeOutputs.val = Te;
@@ -82013,7 +82013,7 @@ ${A}
     const r = e.length, l = PI(e, t, o, i), c = n.supports, m = [], p = [], u = (x) => {
       const b = /* @__PURE__ */ new Map();
       for (let T = 0; T < r; T++) x[T].some((L) => L !== 0) && b.set(T, x[T].slice());
-      const N = Kt(e, t, {
+      const N = Wt(e, t, {
         supports: c,
         loads: b
       }, o).deformations;
@@ -82126,7 +82126,7 @@ ${A}
         B[3 * Y] = U / P.Mj, B[3 * Y + 1] = ne / P.Mj, B[3 * Y + 2] = G / P.Ij;
       }), B;
     }, f = (F) => {
-      const B = Kt(e, t, {
+      const B = Wt(e, t, {
         supports: r,
         loads: F
       }, o).deformations;
@@ -82397,7 +82397,7 @@ ${A}
       shearAreasY: Q,
       shearAreasZ: ee
     }, !(o == null ? void 0 : o.soloGeometria)) try {
-      t.deformOutputs.val = Kt(f, M, t.nodeInputs.val, t.elementInputs.val), t.analyzeOutputs.val = tn(f, M, t.elementInputs.val, t.deformOutputs.val);
+      t.deformOutputs.val = Wt(f, M, t.nodeInputs.val, t.elementInputs.val), t.analyzeOutputs.val = on(f, M, t.elementInputs.val, t.deformOutputs.val);
     } catch (K) {
       console.warn("[Test M] an\xE1lisis:", K == null ? void 0 : K.message);
     }
@@ -82593,7 +82593,7 @@ El an\xE1lisis va a tardar ~${Math.round(c)} s y la p\xE1gina queda sin responde
                 Te[0] += Ye, V.set(Ee, Te);
               });
             });
-            const q = Kt(m, p, {
+            const q = Wt(m, p, {
               supports: u.supports,
               loads: V
             }, d).deformations, Se = (Ze) => ((q.get ? q.get(Ze) : q[Ze]) || [
@@ -82605,7 +82605,7 @@ El an\xE1lisis va a tardar ~${Math.round(c)} s y la p\xE1gina queda sin responde
             x.push(`\u2500\u2500 DERIVAS Y CORTANTE POR PISO (${De}) \u2500\u2500`), x.push("Piso   z(m)  Fx(kN)  Vx(kN)   \u03B4(mm)  \u0394M(mm)  deriva%");
             let Ve = 0;
             for (let Ze = Oe.length - 1; Ze >= 0; Ze--) {
-              const Mt = Oe[Ze], yt = Ze > 0 ? Oe[Ze - 1] : 0, Ye = Ze > 0 ? _e2[Ze - 1] : 0, Ee = oe.slice(Ze).reduce((Xe, qe) => Xe + qe, 0), Te = Ie * (_e2[Ze] - Ye), ke = Math.abs(Te) / Math.max(Mt - yt, 1e-6);
+              const Mt = Oe[Ze], yt = Ze > 0 ? Oe[Ze - 1] : 0, Ye = Ze > 0 ? _e2[Ze - 1] : 0, Ee = oe.slice(Ze).reduce((Xe, Je) => Xe + Je, 0), Te = Ie * (_e2[Ze] - Ye), ke = Math.abs(Te) / Math.max(Mt - yt, 1e-6);
               Ve = Math.max(Ve, ke), ie.push({
                 piso: Ze + 1,
                 z: Mt,
@@ -83140,10 +83140,10 @@ El an\xE1lisis va a tardar ~${Math.round(c)} s y la p\xE1gina queda sin responde
     e.nodes.val = t, e.elements.val = n, e.nodeInputs.val = {
       supports: o,
       loads: a
-    }, e.elementInputs.val = s, e.objects3D.val = [], e.deformOutputs.val = Kt(t, n, {
+    }, e.elementInputs.val = s, e.objects3D.val = [], e.deformOutputs.val = Wt(t, n, {
       supports: o,
       loads: a
-    }, s), e.analyzeOutputs.val = tn(t, n, s, e.deformOutputs.val);
+    }, s), e.analyzeOutputs.val = on(t, n, s, e.deformOutputs.val);
   }
   const yr = (e, t, n) => {
     var _a2, _b3, _c3;
@@ -84849,7 +84849,7 @@ El an\xE1lisis va a tardar ~${Math.round(c)} s y la p\xE1gina queda sin responde
       vigas: I.map((se) => [
         ...se
       ])
-    }, typeof document < "u" && !e.__soloModelo && Zo(() => import("./cimentacionPlanta-D2sG-Wr6.js").then(async (m10) => {
+    }, typeof document < "u" && !e.__soloModelo && Zo(() => import("./cimentacionPlanta-DDLci8LE.js").then(async (m10) => {
       await m10.__tla;
       return m10;
     }), __vite__mapDeps([3,1,2,4])).then((se) => se.montarPanelPlanta(t)).catch(() => {
@@ -84994,7 +84994,7 @@ El an\xE1lisis va a tardar ~${Math.round(c)} s y la p\xE1gina queda sin responde
       plateFormulations: G
     }, t.objects3D.val = [], !e.__soloModelo) try {
       if (Math.round(e.suelo ?? 1) === 1) {
-        const re = jw(C, y, t.nodeInputs.val, t.elementInputs.val, de, Kt);
+        const re = jw(C, y, t.nodeInputs.val, t.elementInputs.val, de, Wt);
         t.deformOutputs.val = re.out;
         const K = de.filter((Me) => Me.dof !== 2 || re.activo.has(Me.node));
         t.nodeInputs.val = {
@@ -85011,8 +85011,8 @@ El an\xE1lisis va a tardar ~${Math.round(c)} s y la p\xE1gina queda sin responde
           despegados: ie,
           total: j.size
         }, console.info(`[Cimentaci\xF3n] contacto unilateral: ${re.iter} iteraci\xF3n(es), ${ie} de ${j.size} nudos despegados del terreno` + (re.convergio ? "" : " \u2014 \u26A0\uFE0F NO convergi\xF3") + (J.traccion || J.despegado ? ` \u2014 \u26A0\uFE0F ${J.traccion} traccionando, ${J.despegado} sin contacto` : ""));
-      } else t.deformOutputs.val = Kt(C, y, t.nodeInputs.val, t.elementInputs.val, de);
-      t.analyzeOutputs.val = tn(C, y, t.elementInputs.val, t.deformOutputs.val);
+      } else t.deformOutputs.val = Wt(C, y, t.nodeInputs.val, t.elementInputs.val, de);
+      t.analyzeOutputs.val = on(C, y, t.elementInputs.val, t.deformOutputs.val);
       const Z = (_b3 = t.deformOutputs.val) == null ? void 0 : _b3.deformations;
       if (Z) {
         const re = /* @__PURE__ */ new Map();
@@ -85583,32 +85583,32 @@ ${a} va a tardar ~${Math.round(t)} s y la p\xE1gina queda sin responder mientras
       if (o[n] !== void 0) return Jw(e, t, o[n]);
       const a = Ql(e.ejesX, e.nx, e.sx), s = n === _0 ? [
         0
-      ] : Ql(e.ejesY, e.ny, e.sy), i = S3(e.alturas, e.pisos, e.h, e.h1), r = n !== GI && n !== Hf, l = n === Xf, c = n === XI || n === Hf || n === Xf || n === Gf, m = n === Gf, p = n === KI, u = (It, pt, it) => {
+      ] : Ql(e.ejesY, e.ny, e.sy), i = S3(e.alturas, e.pisos, e.h, e.h1), r = n !== GI && n !== Hf, l = n === Xf, c = n === XI || n === Hf || n === Xf || n === Gf, m = n === Gf, p = n === KI, u = (bt, pt, it) => {
         const _t = [], Ne = [], ze = [];
-        for (let xe = 0; xe < It.length - 1; xe++) for (let Ue = 0; Ue < pt; Ue++) _t.push(It[xe] + (It[xe + 1] - It[xe]) * Ue / pt), Ne.push(Ue === 0), ze.push(!!(it && (Ue === 0 ? it[xe] : it[xe] || it[xe + 1])));
-        return _t.push(It[It.length - 1]), Ne.push(true), ze.push(!!(it && it[It.length - 1])), {
+        for (let xe = 0; xe < bt.length - 1; xe++) for (let Ue = 0; Ue < pt; Ue++) _t.push(bt[xe] + (bt[xe + 1] - bt[xe]) * Ue / pt), Ne.push(Ue === 0), ze.push(!!(it && (Ue === 0 ? it[xe] : it[xe] || it[xe + 1])));
+        return _t.push(bt[bt.length - 1]), Ne.push(true), ze.push(!!(it && it[bt.length - 1])), {
           c: _t,
           eje: Ne,
           vol: ze
         };
-      }, d = Math.min(...a.slice(1).map((It, pt) => It - a[pt]), ...s.length > 1 ? s.slice(1).map((It, pt) => It - s[pt]) : [
+      }, d = Math.min(...a.slice(1).map((bt, pt) => bt - a[pt]), ...s.length > 1 ? s.slice(1).map((bt, pt) => bt - s[pt]) : [
         1 / 0
-      ]), h = Math.max(1, Math.min(24, Math.ceil(d / Math.max(0.05, e.ms)))), E = c ? Math.max(0, e.volado || 0) : 0, S = (It) => {
-        const pt = e[It];
+      ]), h = Math.max(1, Math.min(24, Math.ceil(d / Math.max(0.05, e.ms)))), E = c ? Math.max(0, e.volado || 0) : 0, S = (bt) => {
+        const pt = e[bt];
         return c ? typeof pt == "number" && pt >= 0 ? pt : E : 0;
-      }, f = S("volXm"), g = S("volXp"), A = S("volYm"), M = S("volYp"), I = (It, pt, it) => [
+      }, f = S("volXm"), g = S("volXp"), A = S("volYm"), M = S("volYp"), I = (bt, pt, it) => [
         ...pt > 1e-6 ? [
-          It[0] - pt
+          bt[0] - pt
         ] : [],
-        ...It,
+        ...bt,
         ...it > 1e-6 ? [
-          g1(It) + it
+          g1(bt) + it
         ] : []
-      ], x = (It, pt, it) => [
+      ], x = (bt, pt, it) => [
         ...pt > 1e-6 ? [
           true
         ] : [],
-        ...It.map(() => false),
+        ...bt.map(() => false),
         ...it > 1e-6 ? [
           true
         ] : []
@@ -85622,83 +85622,83 @@ ${a} va a tardar ~${Math.round(t)} s y la p\xE1gina queda sin responder mientras
         vol: [
           false
         ]
-      }, w = O.c, C = v.c, y = (It) => It.eje.map((pt, it) => pt && !It.vol[it] ? it : -1).filter((pt) => pt >= 0), _ = y(O), R = y(v), $ = _[0] ?? 0, k = _[1] ?? w.length - 1, D = R[0] ?? 0, F = R[R.length - 1] ?? C.length - 1, B = c && C.length > 1, P = k, Y = h % 2 === 0 ? $ + h / 2 : -1, U = (It, pt, it) => pt !== D && pt !== F ? false : m ? It >= $ && It <= P : p ? It === $ || It === P ? true : Y > 0 && It === Y && it > 0 : false, ne = (It, pt, it) => O.eje[It] && v.eje[pt] ? it > 0 || !O.vol[It] && !v.vol[pt] : U(It, pt, it) ? true : it === 0 ? false : !!(B || r && (O.eje[It] || v.eje[pt])), G = [], X = /* @__PURE__ */ new Map();
-      for (let It = 0; It < i.length; It++) for (let pt = 0; pt < C.length; pt++) for (let it = 0; it < w.length; it++) ne(it, pt, It) && (X.set(`${it},${pt},${It}`, G.length), G.push([
+      }, w = O.c, C = v.c, y = (bt) => bt.eje.map((pt, it) => pt && !bt.vol[it] ? it : -1).filter((pt) => pt >= 0), _ = y(O), R = y(v), $ = _[0] ?? 0, k = _[1] ?? w.length - 1, D = R[0] ?? 0, F = R[R.length - 1] ?? C.length - 1, B = c && C.length > 1, P = k, Y = h % 2 === 0 ? $ + h / 2 : -1, U = (bt, pt, it) => pt !== D && pt !== F ? false : m ? bt >= $ && bt <= P : p ? bt === $ || bt === P ? true : Y > 0 && bt === Y && it > 0 : false, ne = (bt, pt, it) => O.eje[bt] && v.eje[pt] ? it > 0 || !O.vol[bt] && !v.vol[pt] : U(bt, pt, it) ? true : it === 0 ? false : !!(B || r && (O.eje[bt] || v.eje[pt])), G = [], X = /* @__PURE__ */ new Map();
+      for (let bt = 0; bt < i.length; bt++) for (let pt = 0; pt < C.length; pt++) for (let it = 0; it < w.length; it++) ne(it, pt, bt) && (X.set(`${it},${pt},${bt}`, G.length), G.push([
         w[it],
         C[pt],
-        i[It]
+        i[bt]
       ]));
-      const j = (It, pt, it) => X.get(`${It},${pt},${it}`), Q = [], ee = [], ae = (It, pt) => {
-        Q.push(It), ee.push(pt);
+      const j = (bt, pt, it) => X.get(`${bt},${pt},${it}`), Q = [], ee = [], ae = (bt, pt) => {
+        Q.push(bt), ee.push(pt);
       };
-      for (let It = 0; It < i.length - 1; It++) for (let pt = 0; pt < C.length; pt++) for (let it = 0; it < w.length; it++) O.eje[it] && v.eje[pt] && !O.vol[it] && !v.vol[pt] && ae([
-        j(it, pt, It),
-        j(it, pt, It + 1)
+      for (let bt = 0; bt < i.length - 1; bt++) for (let pt = 0; pt < C.length; pt++) for (let it = 0; it < w.length; it++) O.eje[it] && v.eje[pt] && !O.vol[it] && !v.vol[pt] && ae([
+        j(it, pt, bt),
+        j(it, pt, bt + 1)
       ], "col");
-      const de = (It) => It === 0 || It === C.length - 1, me = (It) => It === 0 || It === w.length - 1;
-      if (r) for (let It = 1; It < i.length; It++) {
+      const de = (bt) => bt === 0 || bt === C.length - 1, me = (bt) => bt === 0 || bt === w.length - 1;
+      if (r) for (let bt = 1; bt < i.length; bt++) {
         for (let pt = 0; pt < C.length; pt++) if (v.eje[pt] && !(l && !de(pt))) for (let it = 0; it < w.length - 1; it++) ae([
-          j(it, pt, It),
-          j(it + 1, pt, It)
+          j(it, pt, bt),
+          j(it + 1, pt, bt)
         ], "viga");
         if (C.length > 1) {
           for (let pt = 0; pt < w.length; pt++) if (O.eje[pt] && !(l && !me(pt))) for (let it = 0; it < C.length - 1; it++) ae([
-            j(pt, it, It),
-            j(pt, it + 1, It)
+            j(pt, it, bt),
+            j(pt, it + 1, bt)
           ], "viga");
         }
       }
-      if (c && C.length > 1) for (let It = 1; It < i.length; It++) for (let pt = 0; pt < C.length - 1; pt++) for (let it = 0; it < w.length - 1; it++) ae([
-        j(it, pt, It),
-        j(it + 1, pt, It),
-        j(it + 1, pt + 1, It),
-        j(it, pt + 1, It)
+      if (c && C.length > 1) for (let bt = 1; bt < i.length; bt++) for (let pt = 0; pt < C.length - 1; pt++) for (let it = 0; it < w.length - 1; it++) ae([
+        j(it, pt, bt),
+        j(it + 1, pt, bt),
+        j(it + 1, pt + 1, bt),
+        j(it, pt + 1, bt)
       ], "losa");
       if (p) {
-        const It = k, pt = Y;
+        const bt = k, pt = Y;
         for (let it = 0; it < C.length; it++) if (!(!v.eje[it] || v.vol[it])) for (let _t = 0; _t < i.length - 1; _t++) pt > 0 ? (ae([
           j($, it, _t),
           j(pt, it, _t + 1)
         ], "diag"), ae([
-          j(It, it, _t),
+          j(bt, it, _t),
           j(pt, it, _t + 1)
         ], "diag")) : ae([
           j($, it, _t),
-          j(It, it, _t + 1)
+          j(bt, it, _t + 1)
         ], "diag");
       }
-      if (m && C.length > 1) for (const It of [
+      if (m && C.length > 1) for (const bt of [
         D,
         F
       ]) for (let pt = 0; pt < i.length - 1; pt++) for (let it = $; it < k; it++) ae([
-        j(it, It, pt),
-        j(it + 1, It, pt),
-        j(it + 1, It, pt + 1),
-        j(it, It, pt + 1)
+        j(it, bt, pt),
+        j(it + 1, bt, pt),
+        j(it + 1, bt, pt + 1),
+        j(it, bt, pt + 1)
       ], "muro");
       const Ae = Math.round(e.material) === 1, se = Ae ? 2e8 : CE(e.fc), Z = Ae ? 0.3 : 0.2, re = se / (2 * (1 + Z)), K = (Ae ? 78.5 : 24) / h3;
       let J, ie, Me, be, ye, ce, Ge;
       if (Ae) {
-        const It = e.bcol, pt = It / 25, it = It - 2 * pt;
-        J = It * It - it * it, ie = (Math.pow(It, 4) - Math.pow(it, 4)) / 12;
-        const _t = Math.pow(It - pt, 2);
-        Me = 4 * _t * _t * pt / (4 * (It - pt));
+        const bt = e.bcol, pt = bt / 25, it = bt - 2 * pt;
+        J = bt * bt - it * it, ie = (Math.pow(bt, 4) - Math.pow(it, 4)) / 12;
+        const _t = Math.pow(bt - pt, 2);
+        Me = 4 * _t * _t * pt / (4 * (bt - pt));
         const Ne = e.hviga, ze = e.bviga, xe = Ne / 20, Ue = Ne / 40, ht = Ne - 2 * xe;
         be = 2 * ze * xe + ht * Ue, ye = (ze * Math.pow(Ne, 3) - (ze - Ue) * Math.pow(ht, 3)) / 12, ce = (2 * xe * Math.pow(ze, 3) + ht * Math.pow(Ue, 3)) / 12, Ge = (2 * ze * Math.pow(xe, 3) + ht * Math.pow(Ue, 3)) / 3;
       } else J = e.bcol * e.bcol, ie = Math.pow(e.bcol, 4) / 12, Me = 0.141 * Math.pow(e.bcol, 4), be = e.bviga * e.hviga, ye = e.bviga * Math.pow(e.hviga, 3) / 12, ce = e.hviga * Math.pow(e.bviga, 3) / 12, Ge = ye + ce;
       const Oe = () => /* @__PURE__ */ new Map(), Pe = Oe(), oe = Oe(), V = Oe(), te = Oe(), q = Oe(), Se = Oe(), _e = Oe(), Ie = Oe(), De = Oe(), Le = Oe(), Ve = Oe(), Ze = Oe(), Mt = Oe(), yt = /* @__PURE__ */ new Map(), Ye = /* @__PURE__ */ new Map(), Ee = CE(e.fc), Te = 0.2, ke = 24 / h3, Xe = /* @__PURE__ */ new Set();
-      ee.forEach((It, pt) => {
-        if (It === "col") for (const it of Q[pt]) Xe.add(it);
+      ee.forEach((bt, pt) => {
+        if (bt === "col") for (const it of Q[pt]) Xe.add(it);
       });
-      const qe = (It) => {
+      const Je = (bt) => {
         if (Math.round(e.offsets ?? 1) !== 1) return 1;
-        const [pt, it] = Q[It], _t = Math.hypot(G[it][0] - G[pt][0], G[it][1] - G[pt][1], G[it][2] - G[pt][2]), Ne = (Xe.has(pt) ? e.bcol / 2 : 0) + (Xe.has(it) ? e.bcol / 2 : 0);
+        const [pt, it] = Q[bt], _t = Math.hypot(G[it][0] - G[pt][0], G[it][1] - G[pt][1], G[it][2] - G[pt][2]), Ne = (Xe.has(pt) ? e.bcol / 2 : 0) + (Xe.has(it) ? e.bcol / 2 : 0);
         return _t > 1e-9 ? Math.max(0, _t - Ne) / _t : 1;
       };
-      ee.forEach((It, pt) => {
-        if (It === "losa" || It === "muro") {
-          Pe.set(pt, Ee), oe.set(pt, Te), V.set(pt, Ee / (2 * (1 + Te))), te.set(pt, ke), De.set(pt, It === "muro" ? e.tmuro : e.tlosa);
-          const _t = It === "muro" ? e.formMuro : e.formLosa, Ne = _t === 40 || _t === 41, ze = _t === 50 || _t === 51;
+      ee.forEach((bt, pt) => {
+        if (bt === "losa" || bt === "muro") {
+          Pe.set(pt, Ee), oe.set(pt, Te), V.set(pt, Ee / (2 * (1 + Te))), te.set(pt, ke), De.set(pt, bt === "muro" ? e.tmuro : e.tlosa);
+          const _t = bt === "muro" ? e.formMuro : e.formLosa, Ne = _t === 40 || _t === 41, ze = _t === 50 || _t === 51;
           Ze.set(pt, Ne ? _t === 40 ? 1 : 0 : ze ? 1 : _t), Ne && Mt.set(pt, 0), _t === 2 && yt.set(pt, [
             1,
             1,
@@ -85711,17 +85711,17 @@ ${a} va a tardar ~${Math.round(t)} s y la p\xE1gina queda sin responder mientras
           ]), ze && (yt.set(pt, Ww(e.tlosa, e.tLoseta, e.bNervio, e.sNervio, _t === 51)), te.set(pt, ke * Zw(e.tlosa, e.tLoseta, e.bNervio, e.sNervio, _t === 51)));
           return;
         }
-        if (Pe.set(pt, se), oe.set(pt, Z), V.set(pt, re), te.set(pt, K * (It === "viga" ? qe(pt) : 1)), It === "viga" && qe(pt) < 1 && Ye.set(pt, K), It === "diag") {
+        if (Pe.set(pt, se), oe.set(pt, Z), V.set(pt, re), te.set(pt, K * (bt === "viga" ? Je(pt) : 1)), bt === "viga" && Je(pt) < 1 && Ye.set(pt, K), bt === "diag") {
           const _t = e.bdiag, Ne = Ae ? _t / 20 : _t, ze = Ae ? _t - 2 * Ne : 0, xe = _t * _t - ze * ze, Ue = (Math.pow(_t, 4) - Math.pow(ze, 4)) / 12;
           q.set(pt, xe), _e.set(pt, Ue), Se.set(pt, Ue), Ie.set(pt, 2 * Ue), Le.set(pt, 5 / 6 * xe), Ve.set(pt, 5 / 6 * xe);
           return;
         }
-        const it = It === "col" ? J : be;
-        q.set(pt, it), _e.set(pt, It === "col" ? ie : ye), Se.set(pt, It === "col" ? ie : ce), Ie.set(pt, It === "col" ? Me : Ge), Le.set(pt, 5 / 6 * it), Ve.set(pt, 5 / 6 * it);
+        const it = bt === "col" ? J : be;
+        q.set(pt, it), _e.set(pt, bt === "col" ? ie : ye), Se.set(pt, bt === "col" ? ie : ce), Ie.set(pt, bt === "col" ? Me : Ge), Le.set(pt, 5 / 6 * it), Ve.set(pt, 5 / 6 * it);
       });
       const st = /* @__PURE__ */ new Map();
-      G.forEach((It, pt) => {
-        Math.abs(It[2]) < 1e-9 && st.set(pt, [
+      G.forEach((bt, pt) => {
+        Math.abs(bt[2]) < 1e-9 && st.set(pt, [
           true,
           true,
           true,
@@ -85730,8 +85730,8 @@ ${a} va a tardar ~${Math.round(t)} s y la p\xE1gina queda sin responder mientras
           true
         ]);
       });
-      const tt = /* @__PURE__ */ new Map(), mt = (It, pt) => {
-        const it = tt.get(It) ?? [
+      const tt = /* @__PURE__ */ new Map(), mt = (bt, pt) => {
+        const it = tt.get(bt) ?? [
           0,
           0,
           0,
@@ -85739,17 +85739,17 @@ ${a} va a tardar ~${Math.round(t)} s y la p\xE1gina queda sin responder mientras
           0,
           0
         ];
-        it[2] -= pt, tt.set(It, it);
+        it[2] -= pt, tt.set(bt, it);
       };
-      if (e.q > 0) if (c) ee.forEach((It, pt) => {
-        if (It !== "losa") return;
+      if (e.q > 0) if (c) ee.forEach((bt, pt) => {
+        if (bt !== "losa") return;
         const it = Q[pt].map((ze) => G[ze]), _t = Math.hypot(it[1][0] - it[0][0], it[1][1] - it[0][1]), Ne = Math.hypot(it[3][0] - it[0][0], it[3][1] - it[0][1]);
         for (const ze of Q[pt]) mt(ze, e.q * _t * Ne / 4);
       });
       else if (r) {
-        const It = [], pt = [];
+        const bt = [], pt = [];
         w.forEach((Ne, ze) => {
-          O.eje[ze] && It.push(ze);
+          O.eje[ze] && bt.push(ze);
         }), C.forEach((Ne, ze) => {
           v.eje[ze] && pt.push(ze);
         });
@@ -85760,32 +85760,32 @@ ${a} va a tardar ~${Math.round(t)} s y la p\xE1gina queda sin responder mientras
             mt(pe, nt / Rt / 2), mt(z, nt / Rt / 2);
           }
         }, _t = i.length - 1;
-        if (n !== _0) for (let Ne = 1; Ne <= _t; Ne++) for (let ze = 0; ze < pt.length - 1; ze++) for (let xe = 0; xe < It.length - 1; xe++) {
-          const Ue = It[xe], ht = It[xe + 1], nt = pt[ze], Rt = pt[ze + 1], Ot = (w[ht] - w[Ue]) * (C[Rt] - C[nt]), pe = e.q * Ot;
+        if (n !== _0) for (let Ne = 1; Ne <= _t; Ne++) for (let ze = 0; ze < pt.length - 1; ze++) for (let xe = 0; xe < bt.length - 1; xe++) {
+          const Ue = bt[xe], ht = bt[xe + 1], nt = pt[ze], Rt = pt[ze + 1], Ot = (w[ht] - w[Ue]) * (C[Rt] - C[nt]), pe = e.q * Ot;
           it(Ue, ht, Ne, nt, true, pe / 4), it(Ue, ht, Ne, Rt, true, pe / 4), it(nt, Rt, Ne, Ue, false, pe / 4), it(nt, Rt, Ne, ht, false, pe / 4);
         }
-        if (n === _0) for (let Ne = 1; Ne <= _t; Ne++) for (let ze = 0; ze < It.length - 1; ze++) {
-          const xe = It[ze], Ue = It[ze + 1];
+        if (n === _0) for (let Ne = 1; Ne <= _t; Ne++) for (let ze = 0; ze < bt.length - 1; ze++) {
+          const xe = bt[ze], Ue = bt[ze + 1];
           it(xe, Ue, Ne, 0, true, e.q * (w[Ue] - w[xe]) * e.sy);
         }
       } else {
-        const It = [], pt = [];
+        const bt = [], pt = [];
         w.forEach((it, _t) => {
-          O.eje[_t] && It.push(_t);
+          O.eje[_t] && bt.push(_t);
         }), C.forEach((it, _t) => {
           v.eje[_t] && pt.push(_t);
         });
-        for (let it = 1; it < i.length; it++) for (let _t = 0; _t < pt.length - 1; _t++) for (let Ne = 0; Ne < It.length - 1; Ne++) {
-          const ze = It[Ne], xe = It[Ne + 1], Ue = pt[_t], ht = pt[_t + 1], nt = e.q * (w[xe] - w[ze]) * (C[ht] - C[Ue]) / 4;
+        for (let it = 1; it < i.length; it++) for (let _t = 0; _t < pt.length - 1; _t++) for (let Ne = 0; Ne < bt.length - 1; Ne++) {
+          const ze = bt[Ne], xe = bt[Ne + 1], Ue = pt[_t], ht = pt[_t + 1], nt = e.q * (w[xe] - w[ze]) * (C[ht] - C[Ue]) / 4;
           mt(j(ze, Ue, it), nt), mt(j(xe, Ue, it), nt), mt(j(xe, ht, it), nt), mt(j(ze, ht, it), nt);
         }
       }
       t.nodes.val = G, t.elements.val = Q;
       const ft = /* @__PURE__ */ new Map(), Ft = Math.round(e.diafragma ?? 1);
       if (Ft >= 1) {
-        const It = /* @__PURE__ */ new Set();
+        const bt = /* @__PURE__ */ new Set();
         ee.forEach((it, _t) => {
-          if (it === "muro") for (const Ne of Q[_t]) It.add(Ne);
+          if (it === "muro") for (const Ne of Q[_t]) bt.add(Ne);
         });
         const pt = /* @__PURE__ */ new Set();
         for (const [it, _t] of X) {
@@ -85799,7 +85799,7 @@ ${a} va a tardar ~${Math.round(t)} s y la p\xE1gina queda sin responder mientras
               pt.has(_t) && ft.set(_t, Ne);
               return;
             }
-            It.has(_t) && Ft === 3 || ft.set(_t, Ne);
+            bt.has(_t) && Ft === 3 || ft.set(_t, Ne);
           }
         });
       }
@@ -85829,7 +85829,7 @@ ${a} va a tardar ~${Math.round(t)} s y la p\xE1gina queda sin responder mientras
           densidadesSinBrazos: Ye
         } : {},
         ...Math.round(e.offsets ?? 1) === 1 ? {
-          endOffsets: Td(G, Q, (It) => ee[It] === "col" ? "col" : ee[It] === "viga" ? "viga" : null, () => e.bcol, () => e.hviga, Math.min(1, Math.max(0, e.rz ?? 0)))
+          endOffsets: Td(G, Q, (bt) => ee[bt] === "col" ? "col" : ee[bt] === "viga" ? "viga" : null, () => e.bcol, () => e.hviga, Math.min(1, Math.max(0, e.rz ?? 0)))
         } : {}
       }, t.objects3D.val = [], e.__soloModelo) return;
       const Dt = globalThis.__hekatanActiveCase;
@@ -85843,9 +85843,9 @@ ${a} va a tardar ~${Math.round(t)} s y la p\xE1gina queda sin responder mientras
         return;
       }
       try {
-        t.deformOutputs.val = Kt(G, Q, t.nodeInputs.val, t.elementInputs.val), t.analyzeOutputs.val = tn(G, Q, t.elementInputs.val, t.deformOutputs.val);
-      } catch (It) {
-        console.error("[Plantillas] el solver no cerr\xF3:", It);
+        t.deformOutputs.val = Wt(G, Q, t.nodeInputs.val, t.elementInputs.val), t.analyzeOutputs.val = on(G, Q, t.elementInputs.val, t.deformOutputs.val);
+      } catch (bt) {
+        console.error("[Plantillas] el solver no cerr\xF3:", bt);
       }
     },
     runModal(e, t, n) {
@@ -86837,7 +86837,7 @@ ${a} va a tardar ~${Math.round(t)} s y la p\xE1gina queda sin responder mientras
     if (!a) return l;
     try {
       const c = o.nodes, m = o.elements;
-      l.deformOutputs = Kt(c, m, r, i, o.springs);
+      l.deformOutputs = Wt(c, m, r, i, o.springs);
       const p = l.deformOutputs.deformations;
       if (o.tipo === "solido") {
         const d = /* @__PURE__ */ new Map(), h = /* @__PURE__ */ new Map();
@@ -86859,7 +86859,7 @@ ${a} va a tardar ~${Math.round(t)} s y la p\xE1gina queda sin responder mientras
           solidStress: d,
           solidVonMises: h
         };
-      } else l.analyzeOutputs = tn(c, m, i, l.deformOutputs);
+      } else l.analyzeOutputs = on(c, m, i, l.deformOutputs);
       for (const d of o.springs) l.reaccion[d.dof] -= d.k * (((_a2 = p.get(d.node)) == null ? void 0 : _a2[d.dof]) ?? 0);
       const u = l.deformOutputs.reactions;
       if (u) for (const [d, h] of u) ((_b3 = o.supports.get(d)) == null ? void 0 : _b3[0]) && (l.reaccion[0] += h[0] ?? 0);
@@ -87521,7 +87521,7 @@ ${a} va a tardar ~${Math.round(t)} s y la p\xE1gina queda sin responder mientras
       solidVonMises: /* @__PURE__ */ new Map()
     };
     try {
-      t.deformOutputs = Kt(e.nodes, e.elements, e.nodeInputs, e.elementInputs), t.analyzeOutputs = tn(e.nodes, e.elements, e.elementInputs, t.deformOutputs);
+      t.deformOutputs = Wt(e.nodes, e.elements, e.nodeInputs, e.elementInputs), t.analyzeOutputs = on(e.nodes, e.elements, e.elementInputs, t.deformOutputs);
       const n = t.deformOutputs.deformations, o = e.shellElements.length;
       e.concH8.forEach((a, s) => {
         const i = o + s, r = a.map((m) => e.nodes[m]), l = a.flatMap((m) => {
@@ -87844,8 +87844,8 @@ ${a} va a tardar ~${Math.round(t)} s y la p\xE1gina queda sin responder mientras
     build(e, t) {
       const n = PR(e);
       t.nodes.val = n.nodes, t.elements.val = n.elements, t.nodeInputs.val = n.nodeInputs, t.elementInputs.val = n.elementInputs;
-      const o = Kt(n.nodes, n.elements, n.nodeInputs, n.elementInputs);
-      t.deformOutputs.val = o, t.analyzeOutputs.val = tn(n.nodes, n.elements, n.elementInputs, o), t.objects3D.val = [], b3 = n.masaTotal;
+      const o = Wt(n.nodes, n.elements, n.nodeInputs, n.elementInputs);
+      t.deformOutputs.val = o, t.analyzeOutputs.val = on(n.nodes, n.elements, n.elementInputs, o), t.objects3D.val = [], b3 = n.masaTotal;
     },
     computedLabels(e, t) {
       const n = t.nodes.val ?? [], o = t.elements.val ?? [];
@@ -88007,8 +88007,8 @@ ${a} va a tardar ~${Math.round(t)} s y la p\xE1gina queda sin responder mientras
     build(e, t) {
       const n = $R(e);
       t.nodes.val = n.nodes, t.elements.val = n.elements, t.nodeInputs.val = n.nodeInputs, t.elementInputs.val = n.elementInputs;
-      const o = Kt(n.nodes, n.elements, n.nodeInputs, n.elementInputs);
-      t.deformOutputs.val = o, t.analyzeOutputs.val = tn(n.nodes, n.elements, n.elementInputs, o), t.objects3D.val = [];
+      const o = Wt(n.nodes, n.elements, n.nodeInputs, n.elementInputs);
+      t.deformOutputs.val = o, t.analyzeOutputs.val = on(n.nodes, n.elements, n.elementInputs, o), t.objects3D.val = [];
     },
     computedLabels(e, t) {
       var _a2, _b3, _c3, _d2, _e, _f2;
@@ -88213,7 +88213,7 @@ ${a} va a tardar ~${Math.round(t)} s y la p\xE1gina queda sin responder mientras
       };
       let c = {}, m = {};
       try {
-        c = Kt(o, a, r, l), m = tn(o, a, l, c);
+        c = Wt(o, a, r, l), m = on(o, a, l, c);
       } catch (p) {
         console.warn("Gateway Arch deform/analyze:", (p == null ? void 0 : p.message) ?? p);
       }
@@ -88401,7 +88401,7 @@ ${a} va a tardar ~${Math.round(t)} s y la p\xE1gina queda sin responder mientras
       };
       let c = {}, m = {};
       try {
-        c = Kt(o, a, r, l), m = tn(o, a, l, c);
+        c = Wt(o, a, r, l), m = on(o, a, l, c);
       } catch (p) {
         console.warn("Twisted Tower deform/analyze:", (p == null ? void 0 : p.message) ?? p);
       }
@@ -88589,7 +88589,7 @@ ${a} va a tardar ~${Math.round(t)} s y la p\xE1gina queda sin responder mientras
       };
       let c = {}, m = {};
       try {
-        c = Kt(o, a, r, l), m = tn(o, a, l, c);
+        c = Wt(o, a, r, l), m = on(o, a, l, c);
       } catch (p) {
         console.warn("Burj Khalifa deform/analyze:", (p == null ? void 0 : p.message) ?? p);
       }
@@ -88853,7 +88853,7 @@ ${a} va a tardar ~${Math.round(t)} s y la p\xE1gina queda sin responder mientras
       };
       let m = {}, p = {};
       try {
-        m = Kt(o, a, l, c), p = tn(o, a, c, m);
+        m = Wt(o, a, l, c), p = on(o, a, c, m);
       } catch (u) {
         console.warn("Puente deform/analyze:", (u == null ? void 0 : u.message) ?? u);
       }
@@ -89020,8 +89020,8 @@ ${a} va a tardar ~${Math.round(t)} s y la p\xE1gina queda sin responder mientras
       };
       t.nodes.val = n.nodes, t.elements.val = n.elements, t.nodeInputs.val = a, t.elementInputs.val = s, Xr = null;
       try {
-        const i = Kt(n.nodes, n.elements, a, s);
-        t.deformOutputs.val = i, t.analyzeOutputs.val = tn(n.nodes, n.elements, s, i);
+        const i = Wt(n.nodes, n.elements, a, s);
+        t.deformOutputs.val = i, t.analyzeOutputs.val = on(n.nodes, n.elements, s, i);
         const r = i.deformations.get(n.topCenter), l = r ? r[0] : 0, c = Math.abs(l);
         Xr = {
           ux: c,
@@ -89188,8 +89188,8 @@ ${a} va a tardar ~${Math.round(t)} s y la p\xE1gina queda sin responder mientras
       };
       t.nodes.val = n.nodes, t.elements.val = n.elements, t.nodeInputs.val = a, t.elementInputs.val = s, Ti = null;
       try {
-        const i = Kt(n.nodes, n.elements, a, s);
-        t.deformOutputs.val = i, t.analyzeOutputs.val = tn(n.nodes, n.elements, s, i);
+        const i = Wt(n.nodes, n.elements, a, s);
+        t.deformOutputs.val = i, t.analyzeOutputs.val = on(n.nodes, n.elements, s, i);
         const r = i.deformations.get(n.tipMid), l = r ? r[2] : 0, c = e.t * e.h * e.h * e.h / 12, m = e.P * e.L * e.L * e.L / (3 * e.E * c), p = Math.abs(l) / m, u = Math.abs(p - 1) * 100, d = e.P * e.L * (e.h / 2) / c;
         Ti = {
           uzAn: -m,
@@ -89362,8 +89362,8 @@ ${a} va a tardar ~${Math.round(t)} s y la p\xE1gina queda sin responder mientras
       };
       t.nodes.val = n.nodes, t.elements.val = n.elements, t.nodeInputs.val = o, t.elementInputs.val = a;
       try {
-        const s = Kt(n.nodes, n.elements, o, a);
-        t.deformOutputs.val = s, t.analyzeOutputs.val = tn(n.nodes, n.elements, a, s);
+        const s = Wt(n.nodes, n.elements, o, a);
+        t.deformOutputs.val = s, t.analyzeOutputs.val = on(n.nodes, n.elements, a, s);
       } catch (s) {
         console.warn("sydney-opera deform/analyze:", s);
       }
@@ -89737,7 +89737,7 @@ ${a} va a tardar ~${Math.round(t)} s y la p\xE1gina queda sin responder mientras
       const n = EP(e);
       let o = {}, a = {};
       try {
-        o = Kt(n.nodes, n.elements, n.nodeInputs, n.elementInputs), a = tn(n.nodes, n.elements, n.elementInputs, o);
+        o = Wt(n.nodes, n.elements, n.nodeInputs, n.elementInputs), a = on(n.nodes, n.elements, n.elementInputs, o);
       } catch (s) {
         console.warn("Viga doble T asim deform/analyze:", (s == null ? void 0 : s.message) ?? s);
       }
@@ -89964,7 +89964,7 @@ ${a} va a tardar ~${Math.round(t)} s y la p\xE1gina queda sin responder mientras
       const n = MP(e);
       let o = {}, a = {};
       try {
-        o = Kt(n.nodes, n.elements, n.nodeInputs, n.elementInputs), a = tn(n.nodes, n.elements, n.elementInputs, o);
+        o = Wt(n.nodes, n.elements, n.nodeInputs, n.elementInputs), a = on(n.nodes, n.elements, n.elementInputs, o);
       } catch (s) {
         console.warn("Bolt-hole detail deform/analyze:", (s == null ? void 0 : s.message) ?? s);
       }
@@ -90188,7 +90188,7 @@ ${a} va a tardar ~${Math.round(t)} s y la p\xE1gina queda sin responder mientras
       const n = bP(e);
       let o = {}, a = {};
       try {
-        o = Kt(n.nodes, n.elements, n.nodeInputs, n.elementInputs), a = tn(n.nodes, n.elements, n.elementInputs, o), console.log(`Conexi\xF3n diafragma: ${n.nodes.length} nodos, ${n.elements.length} shells`);
+        o = Wt(n.nodes, n.elements, n.nodeInputs, n.elementInputs), a = on(n.nodes, n.elements, n.elementInputs, o), console.log(`Conexi\xF3n diafragma: ${n.nodes.length} nodos, ${n.elements.length} shells`);
       } catch (s) {
         console.warn("Conexi\xF3n diafragma:", (s == null ? void 0 : s.message) ?? s);
       }
@@ -90427,7 +90427,7 @@ ${a} va a tardar ~${Math.round(t)} s y la p\xE1gina queda sin responder mientras
       const n = _P(e);
       let o = {}, a = {};
       try {
-        o = Kt(n.nodes, n.elements, n.nodeInputs, n.elementInputs), a = tn(n.nodes, n.elements, n.elementInputs, o);
+        o = Wt(n.nodes, n.elements, n.nodeInputs, n.elementInputs), a = on(n.nodes, n.elements, n.elementInputs, o);
       } catch (s) {
         console.warn("tablero-puente:", (s == null ? void 0 : s.message) ?? s);
       }
@@ -90776,7 +90776,7 @@ ${a} va a tardar ~${Math.round(t)} s y la p\xE1gina queda sin responder mientras
       const n = e, o = wP(n), { nodes: a, elements: s, nodeInputs: i, elementInputs: r } = o;
       let l = {}, c = {};
       try {
-        l = Kt(a, s, i, r), c = tn(a, s, r, l);
+        l = Wt(a, s, i, r), c = on(a, s, r, l);
       } catch (p) {
         console.warn("Placa base deform/analyze:", (p == null ? void 0 : p.message) ?? p);
       }
@@ -91004,7 +91004,7 @@ ${a} va a tardar ~${Math.round(t)} s y la p\xE1gina queda sin responder mientras
     }
     const Le = [
       ..._e
-    ], Ve = ji(g / 1e3), Ze = 0.2, Mt = Ve / (2 * (1 + Ze)), yt = 10, Ye = 10, Ee = 6, Te = E / yt, ke = S / Ye, Xe = f / Ee, qe = [];
+    ], Ve = ji(g / 1e3), Ze = 0.2, Mt = Ve / (2 * (1 + Ze)), yt = 10, Ye = 10, Ee = 6, Te = E / yt, ke = S / Ye, Xe = f / Ee, Je = [];
     for (let Ne = 0; Ne <= Ee; Ne++) {
       const ze = [];
       for (let xe = 0; xe <= Ye; xe++) {
@@ -91012,7 +91012,7 @@ ${a} va a tardar ~${Math.round(t)} s y la p\xE1gina queda sin responder mientras
         for (let ht = 0; ht <= yt; ht++) Ue.push(F(-E / 2 + ht * Te, -S / 2 + xe * ke, -f + Ne * Xe));
         ze.push(Ue);
       }
-      qe.push(ze);
+      Je.push(ze);
     }
     function st(Ne, ze, xe, Ue) {
       L.push([
@@ -91024,19 +91024,19 @@ ${a} va a tardar ~${Math.round(t)} s y la p\xE1gina queda sin responder mientras
       const ht = L.length - 1;
       D.add(ht), O.set(ht, 1e-3), v.set(ht, Ve), w.set(ht, Ze), C.set(ht, 24 / 9.80665), y.set(ht, Mt), _.set(ht, 0), $.set(ht, 0), R.set(ht, 0), k.set(ht, 0);
     }
-    for (let Ne = 0; Ne < Ye; Ne++) for (let ze = 0; ze < yt; ze++) st(qe[0][Ne][ze], qe[0][Ne][ze + 1], qe[0][Ne + 1][ze + 1], qe[0][Ne + 1][ze]);
+    for (let Ne = 0; Ne < Ye; Ne++) for (let ze = 0; ze < yt; ze++) st(Je[0][Ne][ze], Je[0][Ne][ze + 1], Je[0][Ne + 1][ze + 1], Je[0][Ne + 1][ze]);
     function tt(Ne, ze) {
       for (const [xe, Ue] of _e) if (Math.hypot(Ne - xe, ze - Ue) < Te * 0.6) return true;
       return false;
     }
     for (let Ne = 0; Ne < Ye; Ne++) for (let ze = 0; ze < yt; ze++) {
       const xe = -E / 2 + (ze + 0.5) * Te, Ue = -S / 2 + (Ne + 0.5) * ke;
-      tt(xe, Ue) || st(qe[Ee][Ne][ze], qe[Ee][Ne][ze + 1], qe[Ee][Ne + 1][ze + 1], qe[Ee][Ne + 1][ze]);
+      tt(xe, Ue) || st(Je[Ee][Ne][ze], Je[Ee][Ne][ze + 1], Je[Ee][Ne + 1][ze + 1], Je[Ee][Ne + 1][ze]);
     }
-    for (let Ne = 0; Ne < Ee; Ne++) for (let ze = 0; ze < yt; ze++) st(qe[Ne][0][ze], qe[Ne][0][ze + 1], qe[Ne + 1][0][ze + 1], qe[Ne + 1][0][ze]);
-    for (let Ne = 0; Ne < Ee; Ne++) for (let ze = 0; ze < yt; ze++) st(qe[Ne][Ye][ze], qe[Ne][Ye][ze + 1], qe[Ne + 1][Ye][ze + 1], qe[Ne + 1][Ye][ze]);
-    for (let Ne = 0; Ne < Ee; Ne++) for (let ze = 0; ze < Ye; ze++) st(qe[Ne][ze][0], qe[Ne][ze + 1][0], qe[Ne + 1][ze + 1][0], qe[Ne + 1][ze][0]);
-    for (let Ne = 0; Ne < Ee; Ne++) for (let ze = 0; ze < Ye; ze++) st(qe[Ne][ze][yt], qe[Ne][ze + 1][yt], qe[Ne + 1][ze + 1][yt], qe[Ne + 1][ze][yt]);
+    for (let Ne = 0; Ne < Ee; Ne++) for (let ze = 0; ze < yt; ze++) st(Je[Ne][0][ze], Je[Ne][0][ze + 1], Je[Ne + 1][0][ze + 1], Je[Ne + 1][0][ze]);
+    for (let Ne = 0; Ne < Ee; Ne++) for (let ze = 0; ze < yt; ze++) st(Je[Ne][Ye][ze], Je[Ne][Ye][ze + 1], Je[Ne + 1][Ye][ze + 1], Je[Ne + 1][Ye][ze]);
+    for (let Ne = 0; Ne < Ee; Ne++) for (let ze = 0; ze < Ye; ze++) st(Je[Ne][ze][0], Je[Ne][ze + 1][0], Je[Ne + 1][ze + 1][0], Je[Ne + 1][ze][0]);
+    for (let Ne = 0; Ne < Ee; Ne++) for (let ze = 0; ze < Ye; ze++) st(Je[Ne][ze][yt], Je[Ne][ze + 1][yt], Je[Ne + 1][ze + 1][yt], Je[Ne + 1][ze][yt]);
     for (const [Ne, ze] of Le) {
       const xe = F(Ne, ze, Ns + h), Ue = G(Ne, ze), ht = F(Ne, ze, Ns - d);
       P(xe, Ue, te, q, Se), P(Ue, ht, te, q, Se);
@@ -91057,13 +91057,13 @@ ${a} va a tardar ~${Math.round(t)} s y la p\xE1gina queda sin responder mientras
     T.forEach((Ne, ze) => {
       Math.abs(Ne[2] - (Ns + r)) < 1e-6 && Math.abs(Ne[0]) <= a / 2 + 1e-6 && Math.abs(Ne[1]) <= s / 2 + 1e-6 && ft.push(ze);
     });
-    const Ft = Math.max(1, ft.length), Dt = -A / Ft, Xt = M / Ft, It = I / Ft, pt = /* @__PURE__ */ new Map();
+    const Ft = Math.max(1, ft.length), Dt = -A / Ft, Xt = M / Ft, bt = I / Ft, pt = /* @__PURE__ */ new Map();
     for (const Ne of ft) pt.set(Ne, [
       0,
       0,
       Dt,
       Xt,
-      It,
+      bt,
       0
     ]);
     return {
@@ -91188,7 +91188,7 @@ ${a} va a tardar ~${Math.round(t)} s y la p\xE1gina queda sin responder mientras
       const n = e, o = BP(n), { nodes: a, elements: s, nodeInputs: i, elementInputs: r, concreteShells: l } = o;
       let c = {}, m = {};
       try {
-        c = Kt(a, s, i, r), m = tn(a, s, r, c);
+        c = Wt(a, s, i, r), m = on(a, s, r, c);
         for (const h of Object.values(m)) if (h instanceof Map) for (const E of l) h.delete(E);
       } catch (h) {
         console.warn("placa-base-hueca:", (h == null ? void 0 : h.message) ?? h);
@@ -91342,8 +91342,8 @@ ${a} va a tardar ~${Math.round(t)} s y la p\xE1gina queda sin responder mientras
     for (let Re = 0; Re < Oe; Re++) for (let ve = 0; ve < Ge; ve++) Se(q[Re][ve][0], q[Re][ve + 1][0], q[Re + 1][ve + 1][0], q[Re + 1][ve][0]), Se(q[Re][ve][ce], q[Re][ve + 1][ce], q[Re + 1][ve + 1][ce], q[Re + 1][ve][ce]);
     const _e = Math.min(0.2, r * 0.4), Ie = Math.min(0.1, (t - a) / 2 * 0.7), De = Math.max(1, Math.round(_e / me));
     function Le(Re, ve, ct, et) {
-      const [Nt, At] = Re, [le, Ce] = ve, Be = ct[0][et], He = j(Nt + le * Ie, At + Ce * Ie), Je = ct[Math.min(De, ct.length - 1)][et];
-      Y(Be, He, Je, Je, i);
+      const [Nt, At] = Re, [le, Ce] = ve, Be = ct[0][et], He = j(Nt + le * Ie, At + Ce * Ie), qe = ct[Math.min(De, ct.length - 1)][et];
+      Y(Be, He, qe, qe, i);
     }
     const Ve = Math.max(1, Math.round(Q * 0.25)), Ze = Math.max(1, Math.round(ee * 0.25)), Mt = Math.round(Q / 2) - Ve, yt = Math.round(Q / 2) + Ve, Ye = Math.round(ee / 2) - Ze, Ee = Math.round(ee / 2) + Ze, Te = -a / 2 + Mt * ae, ke = -a / 2 + yt * ae;
     Le([
@@ -91371,7 +91371,7 @@ ${a} va a tardar ~${Math.round(t)} s y la p\xE1gina queda sin responder mientras
       0,
       -1
     ], Ae, yt);
-    const Xe = -s / 2 + Ye * de, qe = -s / 2 + Ee * de;
+    const Xe = -s / 2 + Ye * de, Je = -s / 2 + Ee * de;
     Le([
       a / 2,
       Xe
@@ -91380,7 +91380,7 @@ ${a} va a tardar ~${Math.round(t)} s y la p\xE1gina queda sin responder mientras
       0
     ], re, Ye), Le([
       a / 2,
-      qe
+      Je
     ], [
       1,
       0
@@ -91392,7 +91392,7 @@ ${a} va a tardar ~${Math.round(t)} s y la p\xE1gina queda sin responder mientras
       0
     ], Z, Ye), Le([
       -a / 2,
-      qe
+      Je
     ], [
       -1,
       0
@@ -91407,7 +91407,7 @@ ${a} va a tardar ~${Math.round(t)} s y la p\xE1gina queda sin responder mientras
     }
     const Xt = [
       ...ft
-    ], It = ji(M / 1e3), pt = 0.2, it = It / (2 * (1 + pt)), _t = 10, Ne = 10, ze = 6, xe = f / _t, Ue = g / Ne, ht = A / ze, nt = [];
+    ], bt = ji(M / 1e3), pt = 0.2, it = bt / (2 * (1 + pt)), _t = 10, Ne = 10, ze = 6, xe = f / _t, Ue = g / Ne, ht = A / ze, nt = [];
     for (let Re = 0; Re <= ze; Re++) {
       const ve = [];
       for (let ct = 0; ct <= Ne; ct++) {
@@ -91425,7 +91425,7 @@ ${a} va a tardar ~${Math.round(t)} s y la p\xE1gina queda sin responder mientras
         et
       ]);
       const Nt = v.length - 1;
-      B.add(Nt), w.set(Nt, 1e-3), C.set(Nt, It), y.set(Nt, pt), _.set(Nt, 24 / 9.80665), R.set(Nt, it), $.set(Nt, 0), D.set(Nt, 0), k.set(Nt, 0), F.set(Nt, 0);
+      B.add(Nt), w.set(Nt, 1e-3), C.set(Nt, bt), y.set(Nt, pt), _.set(Nt, 24 / 9.80665), R.set(Nt, it), $.set(Nt, 0), D.set(Nt, 0), k.set(Nt, 0), F.set(Nt, 0);
     }
     for (let Re = 0; Re < Ne; Re++) for (let ve = 0; ve < _t; ve++) Rt(nt[0][Re][ve], nt[0][Re][ve + 1], nt[0][Re + 1][ve + 1], nt[0][Re + 1][ve]);
     function Ot(Re, ve) {
@@ -91644,7 +91644,7 @@ ${a} va a tardar ~${Math.round(t)} s y la p\xE1gina queda sin responder mientras
       const n = e, o = jP(n), { nodes: a, elements: s, nodeInputs: i, elementInputs: r, concreteShells: l } = o;
       let c = {}, m = {};
       try {
-        c = Kt(a, s, i, r), m = tn(a, s, r, c);
+        c = Wt(a, s, i, r), m = on(a, s, r, c);
         for (const h of Object.values(m)) if (h instanceof Map) for (const E of l) h.delete(E);
       } catch (h) {
         console.warn("placa-base-cft:", (h == null ? void 0 : h.message) ?? h);
@@ -91751,9 +91751,9 @@ ${a} va a tardar ~${Math.round(t)} s y la p\xE1gina queda sin responder mientras
         }
         var w = typeof TextDecoder < "u" ? new TextDecoder("utf8") : void 0;
         function C(Ee, Te, ke) {
-          for (var Xe = Te + ke, qe = Te; Ee[qe] && !(qe >= Xe); ) ++qe;
-          if (qe - Te > 16 && Ee.subarray && w) return w.decode(Ee.subarray(Te, qe));
-          for (var st = ""; Te < qe; ) {
+          for (var Xe = Te + ke, Je = Te; Ee[Je] && !(Je >= Xe); ) ++Je;
+          if (Je - Te > 16 && Ee.subarray && w) return w.decode(Ee.subarray(Te, Je));
+          for (var st = ""; Te < Je; ) {
             var tt = Ee[Te++];
             if (!(tt & 128)) {
               st += String.fromCharCode(tt);
@@ -91778,7 +91778,7 @@ ${a} va a tardar ~${Math.round(t)} s y la p\xE1gina queda sin responder mientras
         }
         function _(Ee, Te, ke, Xe) {
           if (!(Xe > 0)) return 0;
-          for (var qe = ke, st = ke + Xe - 1, tt = 0; tt < Ee.length; ++tt) {
+          for (var Je = ke, st = ke + Xe - 1, tt = 0; tt < Ee.length; ++tt) {
             var mt = Ee.charCodeAt(tt);
             if (mt >= 55296 && mt <= 57343) {
               var ft = Ee.charCodeAt(++tt);
@@ -91798,7 +91798,7 @@ ${a} va a tardar ~${Math.round(t)} s y la p\xE1gina queda sin responder mientras
               Te[ke++] = 240 | mt >> 18, Te[ke++] = 128 | mt >> 12 & 63, Te[ke++] = 128 | mt >> 6 & 63, Te[ke++] = 128 | mt & 63;
             }
           }
-          return Te[ke] = 0, ke - qe;
+          return Te[ke] = 0, ke - Je;
         }
         function R(Ee, Te, ke) {
           return _(Ee, F, Te, ke);
@@ -91911,7 +91911,7 @@ ${a} va a tardar ~${Math.round(t)} s y la p\xE1gina queda sin responder mientras
               x("failed to asynchronously prepare wasm: " + mt), K(mt);
             });
           }
-          function qe() {
+          function Je() {
             if (!b && typeof WebAssembly.instantiateStreaming == "function" && !Me(ce) && !ye(ce) && typeof fetch == "function") fetch(ce, {
               credentials: "same-origin"
             }).then(function(tt) {
@@ -91928,7 +91928,7 @@ ${a} va a tardar ~${Math.round(t)} s y la p\xE1gina queda sin responder mientras
           } catch (tt) {
             return x("Module.instantiateWasm callback failed with error: " + tt), false;
           }
-          return qe(), {};
+          return Je(), {};
         }
         function oe(Ee) {
           for (; Ee.length > 0; ) {
@@ -91979,11 +91979,11 @@ ${a} va a tardar ~${Math.round(t)} s y la p\xE1gina queda sin responder mientras
           }
         };
         function Ie(Ee, Te, ke, Xe) {
-          for (var qe = 0, st = 0; st < ke; st++) {
+          for (var Je = 0, st = 0; st < ke; st++) {
             for (var tt = B[Te + st * 8 >> 2], mt = B[Te + (st * 8 + 4) >> 2], ft = 0; ft < mt; ft++) _e.printChar(Ee, F[tt + ft]);
-            qe += mt;
+            Je += mt;
           }
-          return B[Xe >> 2] = qe, 0;
+          return B[Xe >> 2] = Je, 0;
         }
         function De(Ee) {
           var Te = Date.now();
@@ -94406,8 +94406,8 @@ ${a} va a tardar ~${Math.round(t)} s y la p\xE1gina queda sin responder mientras
               let Lt = Math.hypot(Ct[0], Ct[1], Ct[2]);
               const Yt = W == null ? void 0 : W.get(ge);
               if (Yt) {
-                const an = Math.hypot(Ct[0], Ct[1]);
-                an > 1e-9 && Math.abs(Math.atan2(Math.abs(Ct[2]), an)) * 180 / Math.PI < 20 && (Lt = Math.max(Lt - Yt[0] - Yt[1], 0));
+                const sn = Math.hypot(Ct[0], Ct[1]);
+                sn > 1e-9 && Math.abs(Math.atan2(Math.abs(Ct[2]), sn)) * 180 / Math.PI < 20 && (Lt = Math.max(Lt - Yt[0] - Yt[1], 0));
               }
               const Gt = lt * Lt * Fe * 9.80665 * d, Pt = Math.hypot(Ct[0], Ct[1], Ct[2]) || 1, wt = [
                 Ct[0] / Pt,
@@ -94796,7 +94796,7 @@ ${a} va a tardar ~${Math.round(t)} s y la p\xE1gina queda sin responder mientras
       Yt <= 0 && W === "COLUMN" && wt ? b.push(`  LINE  "${H}"  COLUMN  "${Lt.pt}"  "${Ct.pt}"  0`) : Yt <= 0 ? b.push(`  LINE  "${H}"  BEAM  "${Lt.pt}"  "${Ct.pt}"  0`) : b.push(`  LINE  "${H}"  ${W}  "${Lt.pt}"  "${Ct.pt}"  ${Yt}`);
       const Tt = a.meshAtIntersections === false;
       Ee.push(`  LINEASSIGN  "${H}"  "${Ct.story}"  SECTION "${Fe}" ${lt} MINNUMSTA ${St} AUTOMESH "${Tt ? "NO" : "YES"}"  MESHATINTERSECTIONS "${Tt ? "NO" : "YES"}"  `);
-    }, qe = /* @__PURE__ */ new Map();
+    }, Je = /* @__PURE__ */ new Map();
     Mt.forEach((H, W) => {
       const fe = [];
       let ge = [];
@@ -94811,9 +94811,9 @@ ${a} va a tardar ~${Math.round(t)} s y la p\xE1gina queda sin responder mientras
         for (let wt = 1; ; wt++) {
           const Tt = b.length;
           Xe(Pt, H.type, Ct, Gt, H.secName, lt, Fe.length);
-          const zt = b[Tt], jt = qe.get(Pt);
+          const zt = b[Tt], jt = Je.get(Pt);
           if (jt === void 0) {
-            qe.set(Pt, zt);
+            Je.set(Pt, zt);
             break;
           }
           if (b.splice(Tt, b.length - Tt), jt === zt) break;
@@ -94857,7 +94857,7 @@ ${a} va a tardar ~${Math.round(t)} s y la p\xE1gina queda sin responder mientras
       const lt = Ve(W), St = `${lt.pt}@${lt.story}`;
       tt.has(St) || (b.push(`  POINTASSIGN  "${lt.pt}"  "${lt.story}"  DIAPH "DISCONNECTED"  `), tt.add(St));
     }), b.push(""), b.push("$ LINE ASSIGNS"), Ee.forEach((H) => b.push(H)), b.push("");
-    const Xt = [], It = a.tipoAreaE2k, pt = a.areaObjects, it = /* @__PURE__ */ new Set(), _t = /* @__PURE__ */ new Map(), Ne = /* @__PURE__ */ new Map();
+    const Xt = [], bt = a.tipoAreaE2k, pt = a.areaObjects, it = /* @__PURE__ */ new Set(), _t = /* @__PURE__ */ new Map(), Ne = /* @__PURE__ */ new Map();
     pt == null ? void 0 : pt.forEach((H) => H.cells.forEach((W) => it.add(W))), n.forEach((H, W) => {
       if (H.length === 4 || H.length === 3) {
         const fe = t[H[0]], ge = t[H[1]], Fe = t[H[2]], lt = [
@@ -94868,7 +94868,7 @@ ${a} va a tardar ~${Math.round(t)} s y la p\xE1gina queda sin responder mientras
           Fe[0] - fe[0],
           Fe[1] - fe[1],
           Fe[2] - fe[2]
-        ], gt = lt[1] * St[2] - lt[2] * St[1], Ct = lt[2] * St[0] - lt[0] * St[2], Lt = lt[0] * St[1] - lt[1] * St[0], Yt = Math.sqrt(gt * gt + Ct * Ct + Lt * Lt), Gt = Yt > 1e-10 && Math.abs(Lt) / Yt < 0.5, Pt = It == null ? void 0 : It.get(W);
+        ], gt = lt[1] * St[2] - lt[2] * St[1], Ct = lt[2] * St[0] - lt[0] * St[2], Lt = lt[0] * St[1] - lt[1] * St[0], Yt = Math.sqrt(gt * gt + Ct * Ct + Lt * Lt), Gt = Yt > 1e-10 && Math.abs(Lt) / Yt < 0.5, Pt = bt == null ? void 0 : bt.get(W);
         Xt.push({
           idx: W,
           el: H,
@@ -95068,10 +95068,10 @@ ${a} va a tardar ~${Math.round(t)} s y la p\xE1gina queda sin responder mientras
     const Be = st === "manual" ? 0 : d ?? 1;
     b.push("$ LOAD PATTERNS");
     let He = a.cargasPorPatron;
-    const Je = o.patronesFinales, dt = Je && st !== "manual" && o.deadSinPeso ? {
-      ...Je,
+    const qe = o.patronesFinales, dt = qe && st !== "manual" && o.deadSinPeso ? {
+      ...qe,
       Dead: o.deadSinPeso
-    } : Je;
+    } : qe;
     if (!(He == null ? void 0 : He.patrones.length) && dt && Object.keys(dt).some((H) => {
       var _a3;
       return !/^dead$/i.test(H) && (((_a3 = dt[H]) == null ? void 0 : _a3.size) ?? 0) > 0;
@@ -95119,7 +95119,7 @@ ${a} va a tardar ~${Math.round(t)} s y la p\xE1gina queda sin responder mientras
       H.type === "Dead" ? W = st === "manual" ? 0 : H.selfWeightMultiplier ?? d ?? 1 : (W = 0, (H.selfWeightMultiplier ?? 0) !== 0 && console.warn(`[e2k] El patron "${H.name}" (tipo ${H.type ?? "Other"}) pedia SELFWEIGHT ${H.selfWeightMultiplier}. Se exporta 0: el peso propio va solo en Dead.`)), b.push(`  LOADPATTERN "${H.name}"  TYPE  "${H.type ?? "Other"}"  SELFWEIGHT  ${W}`);
     }
     ut && (ae == null ? void 0 : ae.length) && ((_h2 = He.sismoEstatico) == null ? void 0 : _h2.forEach((H) => b.push(`  ${H}`))), b.push("");
-    const ot = e.loadPatternDestino && rt.some((H) => H.name === e.loadPatternDestino) ? e.loadPatternDestino : ((_i2 = rt.find((H) => H.type === "Dead")) == null ? void 0 : _i2.name) ?? rt[0].name, bt = [], Ut = /* @__PURE__ */ new Map(), $t = (H, W) => {
+    const ot = e.loadPatternDestino && rt.some((H) => H.name === e.loadPatternDestino) ? e.loadPatternDestino : ((_i2 = rt.find((H) => H.type === "Dead")) == null ? void 0 : _i2.name) ?? rt[0].name, It = [], Ut = /* @__PURE__ */ new Map(), $t = (H, W) => {
       const fe = Ut.get(H) ?? [
         0,
         0,
@@ -95130,7 +95130,7 @@ ${a} va a tardar ~${Math.round(t)} s y la p\xE1gina queda sin responder mientras
       ];
       for (let ge = 0; ge < 6; ge++) fe[ge] += W[ge] ?? 0;
       Ut.set(H, fe);
-    }, en = ot === (((_j = rt.find((H) => H.type === "Dead")) == null ? void 0 : _j.name) ?? rt[0].name), Wt = st === "manual" || !en || E;
+    }, en = ot === (((_j = rt.find((H) => H.type === "Dead")) == null ? void 0 : _j.name) ?? rt[0].name), Kt = st === "manual" || !en || E;
     if (ut) {
       const H = /* @__PURE__ */ new Map();
       for (const W of He.puntuales) {
@@ -95153,14 +95153,14 @@ ${a} va a tardar ~${Math.round(t)} s y la p\xE1gina queda sin responder mientras
       for (const { node: W, lc: fe, v: ge } of H.values()) {
         if (ge.every((lt) => Math.abs(lt) <= 1e-10)) continue;
         const Fe = Ve(W);
-        bt.push(`  POINTLOAD  "${Fe.pt}"  "${Fe.story}"  TYPE "FORCE"  LC "${fe}"  FX ${T(C(ge[0]))}  FY ${T(C(ge[1]))}  FZ ${T(C(ge[2]))}  MX ${T(y(ge[3]))}  MY ${T(y(ge[4]))}  MZ ${T(y(ge[5]))}`);
+        It.push(`  POINTLOAD  "${Fe.pt}"  "${Fe.story}"  TYPE "FORCE"  LC "${fe}"  FX ${T(C(ge[0]))}  FY ${T(C(ge[1]))}  FZ ${T(C(ge[2]))}  MX ${T(y(ge[3]))}  MY ${T(y(ge[4]))}  MZ ${T(y(ge[5]))}`);
       }
     } else o.loads && o.loads.size > 0 && o.loads.forEach((H, W) => {
       const [fe, ge, Fe] = A(W, H), [lt, St, gt] = M(W, H);
       $t(W, [
         fe,
         ge,
-        Wt ? Fe : 0,
+        Kt ? Fe : 0,
         lt,
         St,
         gt
@@ -95178,8 +95178,8 @@ ${a} va a tardar ~${Math.round(t)} s y la p\xE1gina queda sin responder mientras
     }), Ut.forEach((H, W) => {
       if (H.every((ge) => Math.abs(ge) <= 1e-10)) return;
       const fe = Ve(W);
-      bt.push(`  POINTLOAD  "${fe.pt}"  "${fe.story}"  TYPE "FORCE"  LC "${ot}"  FX ${T(C(H[0]))}  FY ${T(C(H[1]))}  FZ ${T(C(H[2]))}  MX ${T(y(H[3]))}  MY ${T(y(H[4]))}  MZ ${T(y(H[5]))}`);
-    }), bt.length > 0 && (b.push("$ POINT OBJECT LOADS"), bt.forEach((H) => b.push(H)), b.push("")), ut) {
+      It.push(`  POINTLOAD  "${fe.pt}"  "${fe.story}"  TYPE "FORCE"  LC "${ot}"  FX ${T(C(H[0]))}  FY ${T(C(H[1]))}  FZ ${T(C(H[2]))}  MX ${T(y(H[3]))}  MY ${T(y(H[4]))}  MZ ${T(y(H[5]))}`);
+    }), It.length > 0 && (b.push("$ POINT OBJECT LOADS"), It.forEach((H) => b.push(H)), b.push("")), ut) {
       const H = (ge) => T(w(ge) / O), W = [];
       let fe = 0;
       for (const ge of He.barras) {
@@ -95247,7 +95247,7 @@ ${a} va a tardar ~${Math.round(t)} s y la p\xE1gina queda sin responder mientras
       (H == null ? void 0 : H.length) && (b.push("$ FUNCTIONS"), H.forEach((W) => b.push(`  ${W}`)), b.push(""));
     }
     b.push("$ LOAD CASES");
-    const sn = ((_l = e.loadCases) == null ? void 0 : _l.length) ? e.loadCases : rt.map((H) => ({
+    const nn = ((_l = e.loadCases) == null ? void 0 : _l.length) ? e.loadCases : rt.map((H) => ({
       name: H.name,
       type: "Linear Static",
       patterns: [
@@ -95257,14 +95257,14 @@ ${a} va a tardar ~${Math.round(t)} s y la p\xE1gina queda sin responder mientras
         }
       ]
     }));
-    for (const H of sn) {
+    for (const H of nn) {
       b.push(`  LOADCASE "${H.name}"  TYPE  "${H.type ?? "Linear Static"}"  INITCOND  "PRESET"  `);
       for (const W of H.patterns ?? []) b.push(`  LOADCASE "${H.name}"  LOADPAT  "${W.pattern}"  SF ${W.scaleFactor} `);
     }
-    const on = e.modalModes ?? 12;
-    b.push('  LOADCASE "Modal"  TYPE  "Modal - Eigen"  INITCOND  "PRESET"  '), b.push(`  LOADCASE "Modal"  MAXMODES ${on}  MINMODES 1  EIGENSHIFTFREQ 0  EIGENCUTOFFFREQ 0  EIGENTOL 1E-09  ALLOWAUTOFREQSHIFT "Yes"  `);
-    const En = a.e2kPaso;
-    if (En == null ? void 0 : En.casos.length) for (const H of En.casos) b.push(`  ${H.replace(/(ACCEL\s+"U[123]"\s+FUNC\s+"[^"]+"\s+SF\s+)([-\d.eE+]+)/, (W, fe, ge) => fe + N(v(parseFloat(ge))))}`);
+    const tn = e.modalModes ?? 12;
+    b.push('  LOADCASE "Modal"  TYPE  "Modal - Eigen"  INITCOND  "PRESET"  '), b.push(`  LOADCASE "Modal"  MAXMODES ${tn}  MINMODES 1  EIGENSHIFTFREQ 0  EIGENCUTOFFFREQ 0  EIGENTOL 1E-09  ALLOWAUTOFREQSHIFT "Yes"  `);
+    const fn = a.e2kPaso;
+    if (fn == null ? void 0 : fn.casos.length) for (const H of fn.casos) b.push(`  ${H.replace(/(ACCEL\s+"U[123]"\s+FUNC\s+"[^"]+"\s+SF\s+)([-\d.eE+]+)/, (W, fe, ge) => fe + N(v(parseFloat(ge))))}`);
     b.push("");
     const We = e.loadCombinations;
     if (We && We.length) {
@@ -102990,18 +102990,18 @@ No hay datos para esta viga.`;
   let Bb = null;
   window.__hekatanMallaOn = () => {
     var _a2, _b3;
-    return !!((_b3 = (_a2 = nn == null ? void 0 : nn.__settings) == null ? void 0 : _a2.malla) == null ? void 0 : _b3.val);
+    return !!((_b3 = (_a2 = an == null ? void 0 : an.__settings) == null ? void 0 : _a2.malla) == null ? void 0 : _b3.val);
   };
   window.__hekatanToggleMalla = (e) => {
     var _a2;
-    const t = nn == null ? void 0 : nn.__settings;
+    const t = an == null ? void 0 : an.__settings;
     if (!(t == null ? void 0 : t.malla)) return;
     t.malla.val = e ?? !t.malla.val, Bb = t.malla.val;
     try {
       (_a2 = window.__hekatanPintarMalla) == null ? void 0 : _a2.call(window);
     } catch {
     }
-    const n = nn == null ? void 0 : nn.__ctx;
+    const n = an == null ? void 0 : an.__ctx;
     [
       0,
       60,
@@ -103334,7 +103334,7 @@ No hay datos para esta viga.`;
   const Bc = "hk-ejemplo-embebido";
   function W7() {
     const e = document.getElementById(Bc);
-    e && e.remove(), nn && (nn.style.display = ""), document.body.classList.remove("hk-embebido");
+    e && e.remove(), an && (an.style.display = ""), document.body.classList.remove("hk-embebido");
   }
   function K1() {
     const e = document.getElementById(Bc);
@@ -103350,7 +103350,7 @@ No hay datos para esta viga.`;
   });
   function zb(e, t) {
     let n = document.getElementById(Bc);
-    n || (n = document.createElement("iframe"), n.id = Bc, n.style.cssText = "position:fixed;left:0;top:0;bottom:0;width:calc(100% - 352px);height:100%;border:0;z-index:1;background:var(--cad-bg,#15161a)", document.body.appendChild(n)), n.title = t, n.getAttribute("src") !== e && n.setAttribute("src", e), K1(), document.body.classList.add("hk-embebido"), nn && (nn.style.display = "none"), setTimeout(K1, 600), setTimeout(K1, 2e3);
+    n || (n = document.createElement("iframe"), n.id = Bc, n.style.cssText = "position:fixed;left:0;top:0;bottom:0;width:calc(100% - 352px);height:100%;border:0;z-index:1;background:var(--cad-bg,#15161a)", document.body.appendChild(n)), n.title = t, n.getAttribute("src") !== e && n.setAttribute("src", e), K1(), document.body.classList.add("hk-embebido"), an && (an.style.display = "none"), setTimeout(K1, 600), setTimeout(K1, 2e3);
   }
   function ia(e) {
     var _a2, _b3, _c3, _d2, _e, _f2, _g2, _h2, _i2;
@@ -103590,7 +103590,7 @@ No hay datos para esta viga.`;
           Vt.nodes.val = r.nodes, Vt.elements.val = r.elements, Vt.elementInputs.val = {
             ...r.elementInputs
           };
-          const u = Kt(r.nodes, r.elements, Vt.nodeInputs.rawVal, r.elementInputs), d = tn(r.nodes, r.elements, r.elementInputs, u);
+          const u = Wt(r.nodes, r.elements, Vt.nodeInputs.rawVal, r.elementInputs), d = on(r.nodes, r.elements, r.elementInputs, u);
           _m(Cm("automesh"), u, d), Vt.deformOutputs.val = u, Vt.analyzeOutputs.val = d;
         }
       }
@@ -103599,7 +103599,7 @@ No hay datos para esta viga.`;
     }
     const o = () => {
       var _a3, _b4, _c4, _d3, _e2, _f3, _g3, _h3, _i3, _j, _k2, _l;
-      const s = nn.__settings;
+      const s = an.__settings;
       if (s) {
         if (((_a3 = s.elements) == null ? void 0 : _a3.val) !== void 0 && (s.elements.val = true), ((_b4 = s.malla) == null ? void 0 : _b4.val) !== void 0) {
           const i = (Vt.elements.rawVal ?? []).filter((r) => r.length === 3 || r.length === 4).length;
@@ -103618,15 +103618,15 @@ No hay datos para esta viga.`;
       500,
       1e3
     ].forEach((s) => setTimeout(o, s)), ((_i2 = e.id) == null ? void 0 : _i2.startsWith("conexion-")) || e.id === "placa-base") {
-      const s = nn.__settings;
+      const s = an.__settings;
       (s == null ? void 0 : s.displayScale) && (s.displayScale.val = -6);
     }
     {
-      const s = nn.__settings;
+      const s = an.__settings;
       (s == null ? void 0 : s.solidResults) && (s.solidResults.val = e.defaultSolidResult ?? "none"), e.defaultSolidResult && ((s == null ? void 0 : s.shellResults) && !e.defaultShellResult && (s.shellResults.val = "none"), (s == null ? void 0 : s.loads) && (s.loads.val = true), (s == null ? void 0 : s.supports) && (s.supports.val = true));
     }
     if (window.__hekatanHoverExtra = e.hoverFields ?? [], e.defaultShellResult || e.defaultFrameResult) {
-      const s = nn.__settings;
+      const s = an.__settings;
       (s == null ? void 0 : s.shellResults) && (s.shellResults.val = e.defaultShellResult ?? "none"), (s == null ? void 0 : s.frameResults) && e.defaultFrameResult && (s.frameResults.val = e.defaultFrameResult), (s == null ? void 0 : s.loads) && (s.loads.val = true), (s == null ? void 0 : s.supports) && (s.supports.val = true);
     }
     e.availableShellResults, y2 = "", Gb(), mu(), Al(), Ar(), bl(), v7(), gl(), e.id !== "new-blank" && (window.__hekatanModeloAHeks = () => w5(Vt, {
@@ -103662,7 +103662,7 @@ No hay datos para esta viga.`;
   let S0 = null;
   function sg(e) {
     try {
-      const t = nn == null ? void 0 : nn.__settings;
+      const t = an == null ? void 0 : an.__settings;
       if (!(t == null ? void 0 : t.loads)) return;
       e ? (S0 === null && (S0 = !!t.loads.val), t.loads.val = false) : S0 !== null && (t.loads.val = S0, S0 = null);
     } catch {
@@ -103901,7 +103901,7 @@ No hay datos para esta viga.`;
       const h = () => {
         var _a3;
         try {
-          const M = nn.__settings ?? ((_a3 = nn.__ctx) == null ? void 0 : _a3.settings);
+          const M = an.__settings ?? ((_a3 = an.__ctx) == null ? void 0 : _a3.settings);
           (M == null ? void 0 : M.shellResults) && M.shellResults.val !== "none" && (M.shellResults.val = "none"), (M == null ? void 0 : M.solidResults) && M.solidResults.val !== "none" && (M.solidResults.val = "none");
         } catch (M) {
           console.warn("colormap modal", M);
@@ -104040,7 +104040,7 @@ No hay datos para esta viga.`;
   let Q1 = null;
   function Al() {
     var _a2, _b3, _c3, _d2;
-    const e = nn.__settings;
+    const e = an.__settings;
     if (!(e == null ? void 0 : e.deformScale)) return;
     const t = Vt.nodes.rawVal, n = (_a2 = Vt.deformOutputs.rawVal) == null ? void 0 : _a2.deformations;
     if (!(t == null ? void 0 : t.length) || !n) {
@@ -104098,9 +104098,9 @@ No hay datos para esta viga.`;
   }
   function T2() {
     var _a2;
-    const e = nn.__ctx;
+    const e = an.__ctx;
     if (!e) return;
-    const { camera: t, controls: n, render: o, perspCamera: a, orthoCamera: s } = e, i = nn.__settings, r = ((_a2 = i == null ? void 0 : i.gridSize) == null ? void 0 : _a2.rawVal) ?? 10, l = (() => {
+    const { camera: t, controls: n, render: o, perspCamera: a, orthoCamera: s } = e, i = an.__settings, r = ((_a2 = i == null ? void 0 : i.gridSize) == null ? void 0 : _a2.rawVal) ?? 10, l = (() => {
       const v = window.__hekatanDrawingPoints;
       return (v == null ? void 0 : v.rawVal) ?? (v == null ? void 0 : v.val) ?? [];
     })(), c = [
@@ -104115,7 +104115,7 @@ No hay datos para esta viga.`;
     b && (S = 0, f = 0, g = 0);
     const N = b ? Math.max(r, 2) : Math.max(x, 0.3);
     if (n.target.set(S, f, g), s && t === s) {
-      const v = nn.clientWidth || window.innerWidth, w = nn.clientHeight || window.innerHeight, C = v / w, y = Math.max(N * 0.6, b ? 5 : 0.2);
+      const v = an.clientWidth || window.innerWidth, w = an.clientHeight || window.innerHeight, C = v / w, y = Math.max(N * 0.6, b ? 5 : 0.2);
       if (s.left = -y * C, s.right = y * C, s.top = y, s.bottom = -y, s.zoom = 1, s.updateProjectionMatrix(), !b) {
         const _ = new kt();
         s.getWorldDirection(_);
@@ -104163,7 +104163,7 @@ No hay datos para esta viga.`;
     Uz: "displacementZ"
   }, Q7 = (e) => K7[e] ?? e;
   function mu() {
-    const e = Vt.elements.rawVal ?? [], t = e.filter((c) => c.length === 3 || c.length === 4).length, n = e.filter((c) => c.length === 2).length, o = e.filter((c) => c.length === 8).length, a = Array.from(nn.querySelectorAll("select")), s = (c, m, p) => {
+    const e = Vt.elements.rawVal ?? [], t = e.filter((c) => c.length === 3 || c.length === 4).length, n = e.filter((c) => c.length === 2).length, o = e.filter((c) => c.length === 8).length, a = Array.from(an.querySelectorAll("select")), s = (c, m, p) => {
       var _a2, _b3;
       if (!c) return;
       for (const d of Array.from(c.options)) d.value !== "none" && (d.disabled = !m, d.style.color = m ? "" : "#64748b");
@@ -104218,7 +104218,7 @@ No hay datos para esta viga.`;
   window.__hekatanAjustarResultados = mu;
   let y2 = "";
   function Gb() {
-    const e = nn.__settings;
+    const e = an.__settings;
     if (!e || !Jt) return;
     const t = Vt.elements.rawVal ?? [], n = t.some((r) => r.length === 8), o = t.some((r) => r.length === 3 || r.length === 4), a = Vt.analyzeOutputs.rawVal ?? {}, s = Object.keys(a).filter((r) => a[r] instanceof Map && a[r].size > 0).sort().join(","), i = `${Jt.id}|${n}|${o}|${s}`;
     if (i !== y2) {
@@ -104304,7 +104304,7 @@ No hay datos para esta viga.`;
       gl();
     } catch {
     }
-    const c = nn.__settings;
+    const c = an.__settings;
     (c == null ? void 0 : c.shellResults) && (c.shellResults.val = l);
   }
   function jb(e) {
@@ -104365,7 +104365,7 @@ No hay datos para esta viga.`;
       console.warn(`[active case dispatcher] ${(s == null ? void 0 : s.message) ?? s}`);
     }
     {
-      const s = nn.__settings;
+      const s = an.__settings;
       if (Q1 && (s == null ? void 0 : s.deformScale) && Math.abs(s.deformScale.val - Q1.xy) <= 0.051 && Math.abs((((_d2 = s.deformScaleZ) == null ? void 0 : _d2.val) ?? 1) - Q1.z) <= 51e-4) try {
         Al();
       } catch {
@@ -104484,9 +104484,9 @@ No hay datos para esta viga.`;
   }
   window.__hekatanParams = () => gn;
   window.__hekatanExample = () => (Jt == null ? void 0 : Jt.id) ?? null;
-  window.__hekatanSettings = () => nn.__settings;
-  window.__hekatanViewerCtx = () => nn.__ctx;
-  window.__hekatanViewerElm = () => nn;
+  window.__hekatanSettings = () => an.__settings;
+  window.__hekatanViewerCtx = () => an.__ctx;
+  window.__hekatanViewerElm = () => an;
   window.__hekatanSetParam = (e, t) => {
     var _a2, _b3;
     gn[e] = t;
@@ -105764,7 +105764,7 @@ No hay datos para esta viga.`;
             ...a
           ]);
           try {
-            const r = nn.__settings;
+            const r = an.__settings;
             (r == null ? void 0 : r.supports) && (r.supports.val = true);
           } catch {
           }
@@ -105774,7 +105774,7 @@ No hay datos para esta viga.`;
             ...a
           ]);
           try {
-            const r = nn.__settings;
+            const r = an.__settings;
             (r == null ? void 0 : r.loads) && (r.loads.val = true);
           } catch {
           }
@@ -105840,7 +105840,7 @@ No hay datos para esta viga.`;
             r[2] ?? 0
           ]) : i.delete(l);
           try {
-            const l = nn.__settings;
+            const l = an.__settings;
             (l == null ? void 0 : l.loads) && (l.loads.val = true);
           } catch {
           }
@@ -106576,7 +106576,7 @@ Ojo: el modelo queda congelado con los valores de ahora; los sliders de la plant
   }
   function Zh(e, t, n, o, a) {
     var _a2;
-    const s = nn.querySelector("canvas"), i = nn.clientWidth || window.innerWidth, r = nn.clientHeight || window.innerHeight;
+    const s = an.querySelector("canvas"), i = an.clientWidth || window.innerWidth, r = an.clientHeight || window.innerHeight;
     let l = 0, c = 0, m = 0, p = 0;
     if (s) {
       const b = s.getBoundingClientRect(), N = (y, _) => document.elementFromPoint(y, _) === s, T = b.left + b.width / 2, L = b.top + b.height / 2, O = (y, _) => y < _ * 0.42 ? y : 0;
@@ -106618,7 +106618,7 @@ Ojo: el modelo queda congelado con los valores de ahora; los sliders de la plant
   }
   function s9(e) {
     var _a2, _b3, _c3;
-    const t = nn.__ctx;
+    const t = an.__ctx;
     if (!t || !e) return;
     const { camera: n, orthoCamera: o, controls: a } = t;
     if (!o || n !== o) return;
@@ -106629,7 +106629,7 @@ Ojo: el modelo queda congelado con los valores de ahora; los sliders de la plant
     if (!s.length) return;
     let i = 1 / 0, r = 1 / 0, l = 1 / 0, c = -1 / 0, m = -1 / 0, p = -1 / 0;
     for (const C of s) C && (i = Math.min(i, C[0]), c = Math.max(c, C[0]), r = Math.min(r, C[1]), m = Math.max(m, C[1]), l = Math.min(l, C[2]), p = Math.max(p, C[2]));
-    const u = nn.querySelector("canvas");
+    const u = an.querySelector("canvas");
     if (!u) return;
     const d = u.getBoundingClientRect(), h = e.getBoundingClientRect();
     if (!h.width || !h.height) return;
@@ -106748,7 +106748,7 @@ Ojo: el modelo queda congelado con los valores de ahora; los sliders de la plant
       }
     }
     console.log(`[Vista \u2194 CAD] preset=${e}, workPlane=${(t == null ? void 0 : t.workPlane) ?? "n/a"}`);
-    const a = nn.__ctx;
+    const a = an.__ctx;
     if (!a) {
       console.warn("[setView] viewer __ctx no disponible");
       return;
@@ -106771,7 +106771,7 @@ Ojo: el modelo queda congelado con los valores de ahora; los sliders de la plant
       const I = h * 1.2;
       s.position.set(p + I * 0.6, u - I * 0.6, d + I * 0.6), s.up.set(0, 0, 1), s.updateProjectionMatrix(), s.lookAt(p, u, d), c(s);
     } else {
-      const I = nn.clientWidth || window.innerWidth, x = nn.clientHeight || window.innerHeight, b = I / x, N = Math.max(h * 0.6, 5), T = N * b;
+      const I = an.clientWidth || window.innerWidth, x = an.clientHeight || window.innerHeight, b = I / x, N = Math.max(h * 0.6, 5), T = N * b;
       i.left = -T, i.right = T, i.top = N, i.bottom = -N;
       const L = 1e3;
       if (e === "plan" ? (i.position.set(p, u, d + L), i.up.set(0, 1, 0)) : e === "elevX" ? (i.position.set(p, u - L, d), i.up.set(0, 0, 1)) : e === "elevY" && (i.position.set(p + L, u, d), i.up.set(0, 0, 1)), i.updateProjectionMatrix(), i.lookAt(p, u, d), c(i), isFinite(E)) {
@@ -107016,7 +107016,7 @@ Ojo: el modelo queda congelado con los valores de ahora; los sliders de la plant
   };
   function l9(e) {
     var _a2, _b3, _c3;
-    const t = nn;
+    const t = an;
     if (!t || t.__menuPuesto) return;
     t.__menuPuesto = true;
     const n = document.createElement("div");
@@ -107042,7 +107042,7 @@ Ojo: el modelo queda congelado con los valores de ahora; los sliders de la plant
       r.key === "Escape" && o();
     }, true), window.addEventListener("wheel", o, true), window.addEventListener("blur", o);
     try {
-      (_c3 = (_b3 = (_a2 = nn.__ctx) == null ? void 0 : _a2.controls) == null ? void 0 : _b3.addEventListener) == null ? void 0 : _c3.call(_b3, "change", o);
+      (_c3 = (_b3 = (_a2 = an.__ctx) == null ? void 0 : _a2.controls) == null ? void 0 : _b3.addEventListener) == null ? void 0 : _c3.call(_b3, "change", o);
     } catch {
     }
     window.__hekatanMenuCerrar = o, window.__hekatanMenuVisible = () => n.style.display !== "none";
@@ -107365,7 +107365,7 @@ Ojo: el modelo queda congelado con los valores de ahora; los sliders de la plant
     });
     v.on("click", async () => {
       v.title = "\u{1F4F7} guardando\u2026";
-      const oe = await ay(nn, "hekatan_struct.png");
+      const oe = await ay(an, "hekatan_struct.png");
       v.title = oe ? "\u{1F4F7} PNG de la vista" : "\u{1F4F7} PNG \u2014 fall\xF3";
     });
     const w = {
@@ -107388,7 +107388,7 @@ Ojo: el modelo queda congelado con los valores de ahora; los sliders de la plant
       title: "\u{1F39E} GIF orbitando"
     });
     C.on("click", async () => {
-      const oe = await uS(nn, {
+      const oe = await uS(an, {
         frames: w.frames,
         vueltas: w.vueltas,
         delayMs: w.ms,
@@ -107430,14 +107430,14 @@ Ojo: el modelo queda congelado con los valores de ahora; los sliders de la plant
         };
       },
       pngDataUrl: async () => {
-        const oe = await fA(nn);
+        const oe = await fA(an);
         return oe ? await new Promise((V) => {
           const te = new FileReader();
           te.onload = () => V(String(te.result)), te.readAsDataURL(oe);
         }) : null;
       },
       gifDataUrl: async (oe = 12) => {
-        const V = await uS(nn, {
+        const V = await uS(an, {
           frames: oe,
           filename: ""
         });
@@ -107454,15 +107454,15 @@ Ojo: el modelo queda congelado con los valores de ahora; los sliders de la plant
       enabled: false,
       secondary: 0
     }, R = (oe) => {
-      nn.__ctx;
-      const V = nn.clientWidth || window.innerWidth, te = nn.clientHeight || window.innerHeight, q = V / 2 / te, Se = Vt.nodes.rawVal ?? [];
+      an.__ctx;
+      const V = an.clientWidth || window.innerWidth, te = an.clientHeight || window.innerHeight, q = V / 2 / te, Se = Vt.nodes.rawVal ?? [];
       let _e = 0, Ie = 0, De = 0, Le = Qb();
       if (Se.length) {
         let yt = 1 / 0, Ye = 1 / 0, Ee = 1 / 0, Te = -1 / 0, ke = -1 / 0, Xe = -1 / 0;
         for (const mt of Se) mt[0] < yt && (yt = mt[0]), mt[0] > Te && (Te = mt[0]), mt[1] < Ye && (Ye = mt[1]), mt[1] > ke && (ke = mt[1]), mt[2] < Ee && (Ee = mt[2]), mt[2] > Xe && (Xe = mt[2]);
         _e = (yt + Te) / 2, Ie = (Ye + ke) / 2, De = (Ee + Xe) / 2;
-        const qe = Te - yt || 1, st = ke - Ye || 1, tt = Xe - Ee || 1;
-        Le = Math.sqrt(qe * qe + st * st + tt * tt) || 5;
+        const Je = Te - yt || 1, st = ke - Ye || 1, tt = Xe - Ee || 1;
+        Le = Math.sqrt(Je * Je + st * st + tt * tt) || 5;
       }
       if (oe === 0) {
         const yt = new Tx(45, q, 0.1, 1e5), Ye = Le * 1.2;
@@ -107474,7 +107474,7 @@ Ojo: el modelo queda congelado con los valores de ahora; los sliders de la plant
     let $ = null, k = false;
     const D = () => {
       var _a3, _b4, _c3, _d2, _e, _f2;
-      const oe = nn.__ctx;
+      const oe = an.__ctx;
       if (oe == null ? void 0 : oe.setSplitMode) if (_.enabled) {
         if (!k) {
           const V = oe.camera;
@@ -107496,7 +107496,7 @@ Ojo: el modelo queda congelado con los valores de ahora; los sliders de la plant
         if (k && V) {
           const te = V.cam;
           if (te.position.copy(V.pos), te.up.copy(V.up), oe.controls.target.copy(V.target), te.isOrthographicCamera) {
-            const Se = nn.clientWidth || 1, _e2 = nn.clientHeight || 1;
+            const Se = an.clientWidth || 1, _e2 = an.clientHeight || 1;
             te.top = V.t, te.bottom = V.b, te.left = -V.t * (Se / _e2), te.right = V.t * (Se / _e2);
           }
           te.zoom = V.zoom, te.updateProjectionMatrix(), te.lookAt(V.target), oe.setActiveCamera(te), oe.controls.update();
@@ -107553,7 +107553,7 @@ Ojo: el modelo queda congelado con los valores de ahora; los sliders de la plant
         }).on("click", () => {
           var _a4, _b4, _c3, _d2;
           ja("elevX");
-          const Ie = nn.__ctx;
+          const Ie = an.__ctx;
           ((_a4 = Ie == null ? void 0 : Ie.controls) == null ? void 0 : _a4.target) && (Ie.controls.target.x = q, Ie.camera.position.x = q + 25, (_c3 = (_b4 = Ie.controls).update) == null ? void 0 : _c3.call(_b4), (_d2 = Ie.render) == null ? void 0 : _d2.call(Ie));
         });
       }), te.forEach((q, Se) => {
@@ -107562,7 +107562,7 @@ Ojo: el modelo queda congelado con los valores de ahora; los sliders de la plant
         }).on("click", () => {
           var _a4, _b4, _c3, _d2;
           ja("elevY");
-          const _e = nn.__ctx;
+          const _e = an.__ctx;
           ((_a4 = _e == null ? void 0 : _e.controls) == null ? void 0 : _a4.target) && (_e.controls.target.y = q, _e.camera.position.y = q - 25, (_c3 = (_b4 = _e.controls).update) == null ? void 0 : _c3.call(_b4), (_d2 = _e.render) == null ? void 0 : _d2.call(_e));
         });
       });
@@ -107587,7 +107587,7 @@ Ojo: el modelo queda congelado con los valores de ahora; los sliders de la plant
     if (Jt && (e4({
       parentPane: a,
       expanded: !!U,
-      viewerElm: nn,
+      viewerElm: an,
       drawing: {
         points: Pa,
         polylines: Us,
@@ -107608,7 +107608,7 @@ Ojo: el modelo queda congelado con los valores de ahora; los sliders de la plant
         }
       }
     }), new URLSearchParams(location.search).get("ribbon") !== "0" && !document.getElementById("hk-ribbon"))) {
-      const oe = nn.parentElement ?? nn;
+      const oe = an.parentElement ?? an;
       l4(oe, {
         plegadoPorDefecto: Vb(Jt == null ? void 0 : Jt.id),
         setTool: (V) => {
@@ -107683,7 +107683,7 @@ Ojo: el modelo queda congelado con los valores de ahora; los sliders de la plant
           var _a3;
           Pa.val = [], Us.val = [], mi.val = [], (_a3 = window.__hekatanRebuild) == null ? void 0 : _a3.call(window);
         }
-      }), document.getElementById("hk-statusbar") || p4(), c4(nn, oe, {
+      }), document.getElementById("hk-statusbar") || p4(), c4(an, oe, {
         setView: ja,
         setPlane: (V) => {
           var _a3, _b4;
@@ -107883,7 +107883,7 @@ solve`, q.value = window.__hekatanCliScript ?? "";
                 leerPlano: _t,
                 docAGeometria: Ne
               };
-            }, []), It = await Dt(Ft, "/hekatan-struct-lineal/"), pt = Xt(It, {
+            }, []), bt = await Dt(Ft, "/hekatan-struct-lineal/"), pt = Xt(bt, {
               plano: tt
             });
             if (!pt.nodes.length) {
@@ -107970,9 +107970,9 @@ Capas saltadas (ejes, cotas, textos\u2026): ${pt.capasSaltadas.join(", ")}` : ""
           window.__hekatanHeksNombre = it;
           const _t = document.querySelector("#hk-cad-tit .doc");
           _t && (_t.textContent = it);
-        }, It = window;
-        if (tt && typeof It.showSaveFilePicker == "function") try {
-          const it = await It.showSaveFilePicker({
+        }, bt = window;
+        if (tt && typeof bt.showSaveFilePicker == "function") try {
+          const it = await bt.showSaveFilePicker({
             suggestedName: Dt,
             types: [
               {
@@ -108021,8 +108021,8 @@ Capas saltadas (ejes, cotas, textos\u2026): ${pt.capasSaltadas.join(", ")}` : ""
             headers: {
               "Content-Type": "text/plain"
             }
-          }), It = Xt.ok ? (_a3 = await Xt.json()) == null ? void 0 : _a3.id : null;
-          if (It) return ft.searchParams.set("k", It), ft.hash = "", ft.toString();
+          }), bt = Xt.ok ? (_a3 = await Xt.json()) == null ? void 0 : _a3.id : null;
+          if (bt) return ft.searchParams.set("k", bt), ft.hash = "", ft.toString();
         } catch {
         }
         return ft.hash = "h=" + Dt, ft.toString();
@@ -108048,11 +108048,11 @@ Quien lo abra ve el modelo y lo calcula en su navegador.` + mt);
         const tt = (Dt) => document.querySelector(`#hk-cad-tit button[title="${Dt}"]`), mt = tt("Abrir"), ft = tt("Guardar"), Ft = tt("Guardar como");
         mt && (mt.onclick = () => yt.click(), mt.title = "Abrir .heks"), ft && (ft.onclick = () => ke(false)), Ft && (Ft.onclick = () => ke(true));
       }
-      const qe = Xi;
-      qe && (qe === kb ? ag(cu) : qe === Fb ? fetch(`${og}/${encodeURIComponent($b)}`).then((tt) => {
+      const Je = Xi;
+      Je && (Je === kb ? ag(cu) : Je === Fb ? fetch(`${og}/${encodeURIComponent($b)}`).then((tt) => {
         if (!tt.ok) throw new Error(tt.status === 404 ? "el enlace no existe o caduc\xF3" : tt.status + " " + tt.statusText);
         return tt.text();
-      }).then(ag) : fetch(qe).then((tt) => {
+      }).then(ag) : fetch(Je).then((tt) => {
         if (!tt.ok) throw new Error(tt.status + " " + tt.statusText);
         return tt.text();
       })).then((tt) => {
@@ -108100,12 +108100,12 @@ Quien lo abra ve el modelo y lo calcula en su navegador.` + mt);
         try {
           const mt = (_b4 = (_a3 = window.__hekatanCadState) == null ? void 0 : _a3.get) == null ? void 0 : _b4.call(_a3);
           mt && (mt.showPlanes = false);
-          const ft = nn.__settings;
+          const ft = an.__settings;
           ft && "custom3D" in ft && (ft.custom3D = true);
         } catch {
         }
       }).catch((tt) => {
-        g2(), alert("No se pudo abrir \xAB" + qe + "\xBB: " + tt.message);
+        g2(), alert("No se pudo abrir \xAB" + Je + "\xBB: " + tt.message);
       }), V.addButton({
         title: "\u{1F4BE} Guardar .heks"
       }).on("click", () => ke(false));
@@ -108443,7 +108443,7 @@ Los sliders del Tweakpane se actualizaron a estos valores.`);
               return;
             }
             const Mt = gn, yt = Mt.q_adm_zapata ?? 10, Ye = Mt.ks_zapata ?? 1030, Ee = Mt.t_zapata ?? 0.3, Te = Mt.colSize ?? 0.4, ke = Mt.Hf_pedestal ?? 0.5, Xe = [];
-            let qe = 0, st = 0;
+            let Je = 0, st = 0;
             if (Ve.forEach((nt, Rt) => {
               const Ot = Ze[Rt];
               !Ot || Math.abs(Ot[2]) > 1e-6 || (Xe.push({
@@ -108453,7 +108453,7 @@ Los sliders del Tweakpane se actualizaron a estos valores.`);
                 P_kN: Math.abs(nt[2]),
                 Mx_kN: nt[3],
                 My_kN: nt[4]
-              }), Ot[0] > qe && (qe = Ot[0]), Ot[1] > st && (st = Ot[1]));
+              }), Ot[0] > Je && (Je = Ot[0]), Ot[1] > st && (st = Ot[1]));
             }), !Xe.length) {
               alert("No hay apoyos en z=0.");
               return;
@@ -108463,9 +108463,9 @@ Los sliders del Tweakpane se actualizaron a estos valores.`);
               return {
                 designAllFootings: nt
               };
-            }, void 0), mt = tt(Xe, qe, st, yt, Ye);
+            }, void 0), mt = tt(Xe, Je, st, yt, Ye);
             for (const nt of mt) nt.t = Ee;
-            const ft = await Zo(() => import("./aiAgent-DqxJeWuS.js").then(async (m10) => {
+            const ft = await Zo(() => import("./aiAgent-DX1yFwAV.js").then(async (m10) => {
               await m10.__tla;
               return m10;
             }).then((nt) => nt.ax), __vite__mapDeps([1,2])), Ft = Math.max(2, Math.round(Mt.nSubZapata ?? 4)), Dt = new ft.MeshStandardMaterial({
@@ -108478,7 +108478,7 @@ Los sliders del Tweakpane se actualizaron a estos valores.`);
               color: 2046559,
               transparent: true,
               opacity: 0.85
-            }), It = new ft.LineBasicMaterial({
+            }), bt = new ft.LineBasicMaterial({
               color: 0,
               linewidth: 2
             }), pt = new ft.MeshStandardMaterial({
@@ -108493,16 +108493,16 @@ Los sliders del Tweakpane se actualizaron a estos valores.`);
               let z = 0, ue = 0;
               const he = Te / 2, we = Ie.cardinal ?? 10;
               let $e = 0, je = 0;
-              we === 1 || we === 4 || we === 7 ? $e = +he : (we === 3 || we === 6 || we === 9) && ($e = -he), we === 1 || we === 2 || we === 3 ? je = +he : (we === 7 || we === 8 || we === 9) && (je = -he), nt.tipo === "esquinera" ? (nt.x < qe / 2 ? z = -(Rt / 2 + ($e - he)) : z = Rt / 2 - ($e + he), nt.y < st / 2 ? ue = -(Ot / 2 + (je - he)) : ue = Ot / 2 - (je + he)) : nt.tipo === "lindero" && (Math.abs(nt.x) < 1e-3 || Math.abs(nt.x - qe) < 1e-3 ? nt.x < qe / 2 ? z = -(Rt / 2 + ($e - he)) : z = Rt / 2 - ($e + he) : (Math.abs(nt.y) < 1e-3 || Math.abs(nt.y - st) < 1e-3) && (nt.y < st / 2 ? ue = -(Ot / 2 + (je - he)) : ue = Ot / 2 - (je + he)));
+              we === 1 || we === 4 || we === 7 ? $e = +he : (we === 3 || we === 6 || we === 9) && ($e = -he), we === 1 || we === 2 || we === 3 ? je = +he : (we === 7 || we === 8 || we === 9) && (je = -he), nt.tipo === "esquinera" ? (nt.x < Je / 2 ? z = -(Rt / 2 + ($e - he)) : z = Rt / 2 - ($e + he), nt.y < st / 2 ? ue = -(Ot / 2 + (je - he)) : ue = Ot / 2 - (je + he)) : nt.tipo === "lindero" && (Math.abs(nt.x) < 1e-3 || Math.abs(nt.x - Je) < 1e-3 ? nt.x < Je / 2 ? z = -(Rt / 2 + ($e - he)) : z = Rt / 2 - ($e + he) : (Math.abs(nt.y) < 1e-3 || Math.abs(nt.y - st) < 1e-3) && (nt.y < st / 2 ? ue = -(Ot / 2 + (je - he)) : ue = Ot / 2 - (je + he)));
               const Qe = nt.x - z, Et = nt.y - ue, Ke = nt.x + $e, at = nt.y + je, xt = -ke, Re = new ft.Mesh(new ft.PlaneGeometry(Rt, Ot), Dt.clone());
               Re.position.set(Qe, Et, xt), it.push(Re);
               const ve = Rt / Ft, ct = Ot / Ft, et = [];
-              for (let Wt = 0; Wt <= Ft; Wt++) {
-                const Zt = -Rt / 2 + Wt * ve;
+              for (let Kt = 0; Kt <= Ft; Kt++) {
+                const Zt = -Rt / 2 + Kt * ve;
                 et.push(new ft.Vector3(Qe + Zt, Et - Ot / 2, xt), new ft.Vector3(Qe + Zt, Et + Ot / 2, xt));
               }
-              for (let Wt = 0; Wt <= Ft; Wt++) {
-                const Zt = -Ot / 2 + Wt * ct;
+              for (let Kt = 0; Kt <= Ft; Kt++) {
+                const Zt = -Ot / 2 + Kt * ct;
                 et.push(new ft.Vector3(Qe - Rt / 2, Et + Zt, xt), new ft.Vector3(Qe + Rt / 2, Et + Zt, xt));
               }
               it.push(new ft.LineSegments(new ft.BufferGeometry().setFromPoints(et), Xt));
@@ -108524,27 +108524,27 @@ Los sliders del Tweakpane se actualizaron a estos valores.`);
                   Ot / 2
                 ]
               ], At = [];
-              for (let Wt = 0; Wt < 4; Wt++) {
-                const [Zt, sn] = Nt[Wt], [on, En] = Nt[(Wt + 1) % 4];
-                At.push(new ft.Vector3(Qe + Zt, Et + sn, xt), new ft.Vector3(Qe + on, Et + En, xt));
+              for (let Kt = 0; Kt < 4; Kt++) {
+                const [Zt, nn] = Nt[Kt], [tn, fn] = Nt[(Kt + 1) % 4];
+                At.push(new ft.Vector3(Qe + Zt, Et + nn, xt), new ft.Vector3(Qe + tn, Et + fn, xt));
               }
-              it.push(new ft.LineSegments(new ft.BufferGeometry().setFromPoints(At), It));
+              it.push(new ft.LineSegments(new ft.BufferGeometry().setFromPoints(At), bt));
               const le = new ft.BoxGeometry(Te, Te, ke), Ce = new ft.Mesh(le, pt.clone());
               Ce.position.set(Ke, at, -ke / 2), it.push(Ce);
-              const Be = new ft.LineSegments(new ft.EdgesGeometry(le), It.clone());
+              const Be = new ft.LineSegments(new ft.EdgesGeometry(le), bt.clone());
               Be.position.copy(Ce.position), it.push(Be);
               const He = [
                 new ft.Vector3(nt.x, nt.y, 0),
                 new ft.Vector3(nt.x, nt.y, -ke)
-              ], Je = new ft.BufferGeometry().setFromPoints(He), dt = new ft.LineBasicMaterial({
+              ], qe = new ft.BufferGeometry().setFromPoints(He), dt = new ft.LineBasicMaterial({
                 color: 16763904,
                 linewidth: 3
-              }), ut = new ft.Line(Je, dt);
+              }), ut = new ft.Line(qe, dt);
               it.push(ut);
               const rt = new ft.SphereGeometry(0.05, 8, 8), ot = new ft.MeshBasicMaterial({
                 color: 1096065
-              }), bt = new ft.Mesh(rt, ot);
-              bt.position.set(nt.x, nt.y, -ke), it.push(bt);
+              }), It = new ft.Mesh(rt, ot);
+              It.position.set(nt.x, nt.y, -ke), it.push(It);
               const Ut = new ft.SphereGeometry(0.04, 8, 8), $t = new ft.MeshBasicMaterial({
                 color: 16763904
               }), en = new ft.Mesh(Ut, $t);
@@ -108577,7 +108577,7 @@ Los sliders del Tweakpane se actualizaron a estos valores.`);
               }
             }
             if (_t >= 2) {
-              const nt = Mt.voladoExtra ?? 0.3, Rt = 0 - nt, Ot = qe + nt, pe = 0 - nt, z = st + nt, ue = Ot - Rt, he = z - pe, we = (Rt + Ot) / 2, $e = (pe + z) / 2, je = Mt.t_zapata ?? 0.3, Qe = -ke - je / 2, Et = new ft.MeshStandardMaterial({
+              const nt = Mt.voladoExtra ?? 0.3, Rt = 0 - nt, Ot = Je + nt, pe = 0 - nt, z = st + nt, ue = Ot - Rt, he = z - pe, we = (Rt + Ot) / 2, $e = (pe + z) / 2, je = Mt.t_zapata ?? 0.3, Qe = -ke - je / 2, Et = new ft.MeshStandardMaterial({
                 color: 15357964,
                 transparent: true,
                 opacity: 0.4,
@@ -108616,16 +108616,16 @@ Los sliders del Tweakpane se actualizaron a estos valores.`);
                 ]
               ], At = [];
               for (let le = 0; le < 4; le++) {
-                const [Ce, Be] = Nt[le], [He, Je] = Nt[(le + 1) % 4];
-                At.push(new ft.Vector3(Ce, Be, Qe), new ft.Vector3(He, Je, Qe));
+                const [Ce, Be] = Nt[le], [He, qe] = Nt[(le + 1) % 4];
+                At.push(new ft.Vector3(Ce, Be, Qe), new ft.Vector3(He, qe, Qe));
               }
-              it.push(new ft.LineSegments(new ft.BufferGeometry().setFromPoints(At), It.clone()));
+              it.push(new ft.LineSegments(new ft.BufferGeometry().setFromPoints(At), bt.clone()));
             }
             Vt.objects3D.val = [
               ...Vt.objects3D.val ?? [],
               ...it
             ];
-            const Ne = nn.__settings;
+            const Ne = an.__settings;
             if (Ne) {
               const nt = window.__hekatanSavedSettings = window.__hekatanSavedSettings ?? {}, Rt = [
                 "elements",
@@ -108650,7 +108650,7 @@ Los sliders del Tweakpane se actualizaron a estos valores.`);
             window.__hekatanCimentacionDesigned = {
               zapatasD: mt,
               baseRows: Xe,
-              xMax: qe,
+              xMax: Je,
               yMax: st,
               q_adm: yt,
               ks: Ye,
@@ -108671,7 +108671,7 @@ Us\xE1 el bot\xF3n "\u{1F3E2} Volver a vista superestructura" para restaurar.`),
           }), _e.addButton({
             title: "\u{1F3E2} Volver a vista superestructura"
           }).on("click", () => {
-            const Le = nn.__settings, Ve = window.__hekatanSavedSettings;
+            const Le = an.__settings, Ve = window.__hekatanSavedSettings;
             if (!Le || !Ve) {
               alert("No hay vista isolada activa.");
               return;
@@ -108687,7 +108687,7 @@ Us\xE1 el bot\xF3n "\u{1F3E2} Volver a vista superestructura" para restaurar.`),
               alert("Sin reacciones a\xFAn \u2014 corre primero el an\xE1lisis del edificio.");
               return;
             }
-            const Ze = gn, Mt = Ze.q_adm_zapata ?? 10, yt = Ze.ks_zapata ?? 1030, Ye = Ze.t_zapata ?? 0.3, Ee = Ze.Hf_pedestal ?? 0.5, Te = Ze.voladoExtra ?? 0.3, ke = Ze.colSize ?? 0.4, Xe = Math.max(2, Math.round(Ze.nSubZapata ?? 4)), qe = 25e6, st = 0.2, tt = qe / (2 * (1 + st)), mt = 24, ft = [];
+            const Ze = gn, Mt = Ze.q_adm_zapata ?? 10, yt = Ze.ks_zapata ?? 1030, Ye = Ze.t_zapata ?? 0.3, Ee = Ze.Hf_pedestal ?? 0.5, Te = Ze.voladoExtra ?? 0.3, ke = Ze.colSize ?? 0.4, Xe = Math.max(2, Math.round(Ze.nSubZapata ?? 4)), Je = 25e6, st = 0.2, tt = Je / (2 * (1 + st)), mt = 24, ft = [];
             let Ft = 0, Dt = 0;
             if (Le.forEach((Ke, at) => {
               const xt = Ve[at];
@@ -108708,8 +108708,8 @@ Us\xE1 el bot\xF3n "\u{1F3E2} Volver a vista superestructura" para restaurar.`),
               return {
                 designAllFootings: Ke
               };
-            }, void 0), It = Xt(ft, Ft, Dt, Mt, yt);
-            for (const Ke of It) Ke.t = Ye;
+            }, void 0), bt = Xt(ft, Ft, Dt, Mt, yt);
+            for (const Ke of bt) Ke.t = Ye;
             const pt = [], it = [], _t = /* @__PURE__ */ new Map(), Ne = /* @__PURE__ */ new Map(), ze = /* @__PURE__ */ new Map(), xe = /* @__PURE__ */ new Map(), Ue = /* @__PURE__ */ new Map(), ht = /* @__PURE__ */ new Map(), nt = /* @__PURE__ */ new Map(), Rt = /* @__PURE__ */ new Map(), Ot = /* @__PURE__ */ new Map(), pe = /* @__PURE__ */ new Map(), z = /* @__PURE__ */ new Map(), ue = [], he = /* @__PURE__ */ new Map(), we = (Ke, at, xt) => {
               const Re = `${Math.round(Ke * 1e4)},${Math.round(at * 1e4)},${Math.round(xt * 1e4)}`, ve = he.get(Re);
               if (ve !== void 0) return ve;
@@ -108720,42 +108720,42 @@ Us\xE1 el bot\xF3n "\u{1F3E2} Volver a vista superestructura" para restaurar.`),
                 xt
               ]), he.set(Re, ct), ct;
             };
-            for (const Ke of It) {
+            for (const Ke of bt) {
               const at = Ke.Lz, xt = Ke.Bz, Re = Ke.t;
               let ve = 0, ct = 0;
               const et = ke / 2;
               Ke.tipo === "esquinera" ? (ve = Ke.x < Ft / 2 ? -(at / 2 - et) : at / 2 - et, ct = Ke.y < Dt / 2 ? -(xt / 2 - et) : xt / 2 - et) : Ke.tipo === "lindero" && (Math.abs(Ke.x) < 1e-3 || Math.abs(Ke.x - Ft) < 1e-3 ? ve = Ke.x < Ft / 2 ? -(at / 2 - et) : at / 2 - et : (Math.abs(Ke.y) < 1e-3 || Math.abs(Ke.y - Dt) < 1e-3) && (ct = Ke.y < Dt / 2 ? -(xt / 2 - et) : xt / 2 - et));
               const Nt = Ke.x - ve, At = Ke.y - ct, le = -Ee, Ce = at / Xe, Be = xt / Xe, He = [];
               for (let ot = 0; ot <= Xe; ot++) {
-                const bt = [];
-                for (let Ut = 0; Ut <= Xe; Ut++) bt.push(we(Nt - at / 2 + Ut * Ce, At - xt / 2 + ot * Be, le));
-                He.push(bt);
+                const It = [];
+                for (let Ut = 0; Ut <= Xe; Ut++) It.push(we(Nt - at / 2 + Ut * Ce, At - xt / 2 + ot * Be, le));
+                He.push(It);
               }
-              for (let ot = 0; ot < Xe; ot++) for (let bt = 0; bt < Xe; bt++) {
+              for (let ot = 0; ot < Xe; ot++) for (let It = 0; It < Xe; It++) {
                 const Ut = it.length;
                 it.push([
-                  He[ot][bt],
-                  He[ot][bt + 1],
-                  He[ot + 1][bt + 1],
-                  He[ot + 1][bt]
-                ]), Ot.set(Ut, Re), _t.set(Ut, qe), Rt.set(Ut, st), Ne.set(Ut, tt), nt.set(Ut, mt);
+                  He[ot][It],
+                  He[ot][It + 1],
+                  He[ot + 1][It + 1],
+                  He[ot + 1][It]
+                ]), Ot.set(Ut, Re), _t.set(Ut, Je), Rt.set(Ut, st), Ne.set(Ut, tt), nt.set(Ut, mt);
               }
-              for (let ot = 0; ot <= Xe; ot++) for (let bt = 0; bt <= Xe; bt++) {
-                const Ut = Ce * Be * (bt === 0 || bt === Xe ? 0.5 : 1) * (ot === 0 || ot === Xe ? 0.5 : 1), $t = yt * Ut, en = $t * 0.5, Wt = He[ot][bt];
+              for (let ot = 0; ot <= Xe; ot++) for (let It = 0; It <= Xe; It++) {
+                const Ut = Ce * Be * (It === 0 || It === Xe ? 0.5 : 1) * (ot === 0 || ot === Xe ? 0.5 : 1), $t = yt * Ut, en = $t * 0.5, Kt = He[ot][It];
                 ue.push({
-                  node: Wt,
+                  node: Kt,
                   dof: 0,
                   k: en
                 }), ue.push({
-                  node: Wt,
+                  node: Kt,
                   dof: 1,
                   k: en
                 }), ue.push({
-                  node: Wt,
+                  node: Kt,
                   dof: 2,
                   k: $t
                 }), ue.push({
-                  node: Wt,
+                  node: Kt,
                   dof: 5,
                   k: $t * 0.1
                 });
@@ -108768,25 +108768,25 @@ Us\xE1 el bot\xF3n "\u{1F3E2} Volver a vista superestructura" para restaurar.`),
                 true,
                 true
               ]);
-              let Je = 0, dt = 0, ut = 1 / 0;
-              for (let ot = 0; ot <= Xe; ot++) for (let bt = 0; bt <= Xe; bt++) {
-                const Ut = He[ot][bt], $t = Math.hypot(pt[Ut][0] - Ke.x, pt[Ut][1] - Ke.y);
-                $t < ut && (ut = $t, Je = ot, dt = bt);
+              let qe = 0, dt = 0, ut = 1 / 0;
+              for (let ot = 0; ot <= Xe; ot++) for (let It = 0; It <= Xe; It++) {
+                const Ut = He[ot][It], $t = Math.hypot(pt[Ut][0] - Ke.x, pt[Ut][1] - Ke.y);
+                $t < ut && (ut = $t, qe = ot, dt = It);
               }
               const rt = ft.find((ot) => ot.idx === Ke.idx);
-              z.set(He[Je][dt], [
+              z.set(He[qe][dt], [
                 0,
                 0,
                 -rt.P_kN,
                 rt.Mx_kN,
                 rt.My_kN,
                 0
-              ]), Ke._nFootCol = He[Je][dt], Ke._zMid = le;
+              ]), Ke._nFootCol = He[qe][dt], Ke._zMid = le;
             }
             const $e = Math.round(Ze.sistemaCimentacion ?? 0);
             if ($e === 1) {
               const Ke = Ze.vigaAmarre_h ?? 0.4, at = Ze.vigaAmarre_b ?? 0.25, xt = at * Ke, Re = at * Ke ** 3 / 12, ve = Ke * at ** 3 / 12, ct = 0.21 * Math.pow(Math.min(at, Ke), 3) * Math.max(at, Ke), et = /* @__PURE__ */ new Map(), Nt = /* @__PURE__ */ new Map();
-              for (const le of It) {
+              for (const le of bt) {
                 const Ce = le.y.toFixed(4), Be = le.x.toFixed(4);
                 et.has(Ce) || et.set(Ce, []), Nt.has(Be) || Nt.set(Be, []), et.get(Ce).push(le), Nt.get(Be).push(le);
               }
@@ -108796,7 +108796,7 @@ Us\xE1 el bot\xF3n "\u{1F3E2} Volver a vista superestructura" para restaurar.`),
                 it.push([
                   le._nFootCol,
                   Ce._nFootCol
-                ]), _t.set(Be, qe), Ne.set(Be, tt), Rt.set(Be, st), nt.set(Be, mt), ze.set(Be, xt), Ue.set(Be, Re), xe.set(Be, ve), ht.set(Be, ct);
+                ]), _t.set(Be, Je), Ne.set(Be, tt), Rt.set(Be, st), nt.set(Be, mt), ze.set(Be, xt), Ue.set(Be, Re), xe.set(Be, ve), ht.set(Be, ct);
               };
               for (const le of et.values()) {
                 le.sort((Ce, Be) => Ce.x - Be.x);
@@ -108807,14 +108807,14 @@ Us\xE1 el bot\xF3n "\u{1F3E2} Volver a vista superestructura" para restaurar.`),
                 for (let Ce = 0; Ce < le.length - 1; Ce++) At(le[Ce], le[Ce + 1]);
               }
             }
-            const je = await Zo(() => import("./aiAgent-DqxJeWuS.js").then(async (m10) => {
+            const je = await Zo(() => import("./aiAgent-DX1yFwAV.js").then(async (m10) => {
               await m10.__tla;
               return m10;
             }).then((Ke) => Ke.ax), __vite__mapDeps([1,2])), Qe = new je.LineBasicMaterial({
               color: 6333946,
               linewidth: 4
             }), Et = [];
-            for (const Ke of It) {
+            for (const Ke of bt) {
               const at = new je.BufferGeometry().setFromPoints([
                 new je.Vector3(Ke.x, Ke.y, 0),
                 new je.Vector3(Ke.x, Ke.y, -Ee)
@@ -108826,7 +108826,7 @@ Us\xE1 el bot\xF3n "\u{1F3E2} Volver a vista superestructura" para restaurar.`),
                 color: 2282478,
                 linewidth: 3
               }), at = [], xt = /* @__PURE__ */ new Map(), Re = /* @__PURE__ */ new Map();
-              for (const ct of It) {
+              for (const ct of bt) {
                 const et = ct.y.toFixed(4), Nt = ct.x.toFixed(4);
                 xt.has(et) || xt.set(et, []), Re.has(Nt) || Re.set(Nt, []), xt.get(et).push(ct), Re.get(Nt).push(ct);
               }
@@ -108856,14 +108856,14 @@ Us\xE1 el bot\xF3n "\u{1F3E2} Volver a vista superestructura" para restaurar.`),
               thicknesses: Ot
             }, Vt.objects3D.val = Et;
             try {
-              const Ke = Kt(pt, it, Vt.nodeInputs.val, Vt.elementInputs.val, ue), at = tn(pt, it, Vt.elementInputs.val, Ke);
+              const Ke = Wt(pt, it, Vt.nodeInputs.val, Vt.elementInputs.val, ue), at = on(pt, it, Vt.elementInputs.val, Ke);
               _m(Cm("cimentacion"), Ke, at), Vt.deformOutputs.val = Ke;
               const xt = Mt * 9.80665;
               at.colorMapRanges == null && (at.colorMapRanges = {}), at.colorMapRanges.pressure = [
                 -xt,
                 0
               ], Vt.analyzeOutputs.val = at;
-              const Re = nn.__settings;
+              const Re = an.__settings;
               Re ? (((_b4 = Re.elements) == null ? void 0 : _b4.val) !== void 0 && (Re.elements.val = true), ((_c3 = Re.nodes) == null ? void 0 : _c3.val) !== void 0 && (Re.nodes.val = true), ((_d2 = Re.elemColumns) == null ? void 0 : _d2.val) !== void 0 && (Re.elemColumns.val = false), ((_e2 = Re.elemBeams) == null ? void 0 : _e2.val) !== void 0 && (Re.elemBeams.val = false), ((_f2 = Re.sections) == null ? void 0 : _f2.val) !== void 0 && (Re.sections.val = false), ((_g2 = Re.secColumns) == null ? void 0 : _g2.val) !== void 0 && (Re.secColumns.val = false), ((_h2 = Re.secBeams) == null ? void 0 : _h2.val) !== void 0 && (Re.secBeams.val = false), ((_i2 = Re.secFloor) == null ? void 0 : _i2.val) !== void 0 && (Re.secFloor.val = false), ((_j = Re.supports) == null ? void 0 : _j.val) !== void 0 && (Re.supports.val = true), ((_k2 = Re.loads) == null ? void 0 : _k2.val) !== void 0 && (Re.loads.val = true), ((_l = Re.shellResults) == null ? void 0 : _l.val) !== void 0 && (Re.shellResults.val = "pressure"), ((_m2 = Re.deformedShape) == null ? void 0 : _m2.val) !== void 0 && (Re.deformedShape.val = true), ((_n2 = Re.custom3D) == null ? void 0 : _n2.val) !== void 0 && (Re.custom3D.val = true)) : console.warn("[FEM Cim] viewerElm.__settings no disponible \u2014 shell results no auto-activado");
               const ve = [
                 "pressure",
@@ -108886,13 +108886,13 @@ Us\xE1 el bot\xF3n "\u{1F3E2} Volver a vista superestructura" para restaurar.`),
               } catch {
               }
               alert(`\u2705 An\xE1lisis FEM cimentaci\xF3n completo:
-\u2022 ${It.length} zapatas Q4 ShellThick
+\u2022 ${bt.length} zapatas Q4 ShellThick
 \u2022 ${it.length} elementos shell, ${pt.length} nodos
 \u2022 Winkler ks=${yt} kN/m\xB3 + anclaje rot esquina
 \u2022 Cargas P,Mx,My aplicadas
 
 Viewer: shell results = pressure (rango 0 a -${xt.toFixed(0)} kPa)
-Activ\xE1 Deformed shape para ver la deformaci\xF3n.`), console.log(`[FEM Cim] ${It.length} zapatas, ${it.length} Q4, ${pt.length} nodos, ${ue.length} springs`);
+Activ\xE1 Deformed shape para ver la deformaci\xF3n.`), console.log(`[FEM Cim] ${bt.length} zapatas, ${it.length} Q4, ${pt.length} nodos, ${ue.length} springs`);
             } catch (Ke) {
               alert(`\u274C Error en an\xE1lisis FEM: ${Ke.message}`), console.error(Ke);
             }
@@ -108905,7 +108905,7 @@ Activ\xE1 Deformed shape para ver la deformaci\xF3n.`), console.log(`[FEM Cim] $
               alert("Sin reacciones a\xFAn \u2014 corre primero el an\xE1lisis del edificio (modo 'Edificio completo').");
               return;
             }
-            const Ze = gn, Mt = Ze.q_adm_zapata ?? 10, yt = Ze.ks_zapata ?? 1030, Ye = Ze.t_zapata ?? 0.3, Ee = Ze.colSize ?? 0.4, Te = Ze.Hf_pedestal ?? 0.5, ke = Ze.voladoExtra ?? 0.3, Xe = Math.round(Ze.sistemaCimentacion ?? 0), qe = Math.round(Ze.vigaAmarre_pos ?? 0), st = Ze.vigaAmarre_h ?? 0.4, tt = Ze.vigaAmarre_b ?? 0.25, mt = [];
+            const Ze = gn, Mt = Ze.q_adm_zapata ?? 10, yt = Ze.ks_zapata ?? 1030, Ye = Ze.t_zapata ?? 0.3, Ee = Ze.colSize ?? 0.4, Te = Ze.Hf_pedestal ?? 0.5, ke = Ze.voladoExtra ?? 0.3, Xe = Math.round(Ze.sistemaCimentacion ?? 0), Je = Math.round(Ze.vigaAmarre_pos ?? 0), st = Ze.vigaAmarre_h ?? 0.4, tt = Ze.vigaAmarre_b ?? 0.25, mt = [];
             let ft = 0, Ft = 0;
             if (Le.forEach((Ne, ze) => {
               const xe = Ve[ze];
@@ -108931,9 +108931,9 @@ Activ\xE1 Deformed shape para ver la deformaci\xF3n.`), console.log(`[FEM Cim] $
               return {
                 downloadEdificioCimentacionF2k: Ne
               };
-            }, void 0), It = Dt(mt, ft, Ft, Mt, yt);
-            for (const Ne of It) Ne.t = Ye;
-            const pt = Ee / 2, it = It.map((Ne) => {
+            }, void 0), bt = Dt(mt, ft, Ft, Mt, yt);
+            for (const Ne of bt) Ne.t = Ye;
+            const pt = Ee / 2, it = bt.map((Ne) => {
               let ze = 0, xe = 0;
               Ne.tipo === "esquinera" ? (ze = Ne.x < ft / 2 ? -(Ne.Lz / 2 - pt) : Ne.Lz / 2 - pt, xe = Ne.y < Ft / 2 ? -(Ne.Bz / 2 - pt) : Ne.Bz / 2 - pt) : Ne.tipo === "lindero" && (Math.abs(Ne.x) < 1e-3 || Math.abs(Ne.x - ft) < 1e-3 ? ze = Ne.x < ft / 2 ? -(Ne.Lz / 2 - pt) : Ne.Lz / 2 - pt : (Math.abs(Ne.y) < 1e-3 || Math.abs(Ne.y - Ft) < 1e-3) && (xe = Ne.y < Ft / 2 ? -(Ne.Bz / 2 - pt) : Ne.Bz / 2 - pt));
               const Ue = mt.find((ht) => ht.idx === Ne.idx);
@@ -108953,7 +108953,7 @@ Activ\xE1 Deformed shape para ver la deformaci\xF3n.`), console.log(`[FEM Cim] $
               };
             }), _t = [];
             if (Xe === 1) {
-              const Ne = qe === 0 ? -Te : -Te / 2, ze = /* @__PURE__ */ new Map(), xe = /* @__PURE__ */ new Map();
+              const Ne = Je === 0 ? -Te : -Te / 2, ze = /* @__PURE__ */ new Map(), xe = /* @__PURE__ */ new Map();
               for (const Ue of mt) {
                 const ht = Ue.y.toFixed(4), nt = Ue.x.toFixed(4);
                 ze.has(ht) || ze.set(ht, []), xe.has(nt) || xe.set(nt, []), ze.get(ht).push(Ue), xe.get(nt).push(Ue);
@@ -109232,8 +109232,8 @@ Datos en window.__hekatanImportedCim. Para re-exportar el mismo modelo: window._
             ]);
             const Mt = Ve.elements.map((Te) => {
               if (Te.length !== 2) return "AREA";
-              const ke = Ve.nodes[Te[0]], Xe = Ve.nodes[Te[1]], qe = Math.hypot(Xe[0] - ke[0], Xe[1] - ke[1]), st = Math.abs(Xe[2] - ke[2]);
-              return qe < 1e-6 ? "COLUMN" : st < 1e-6 ? "BEAM" : "BRACE";
+              const ke = Ve.nodes[Te[0]], Xe = Ve.nodes[Te[1]], Je = Math.hypot(Xe[0] - ke[0], Xe[1] - ke[1]), st = Math.abs(Xe[2] - ke[2]);
+              return Je < 1e-6 ? "COLUMN" : st < 1e-6 ? "BEAM" : "BRACE";
             }), yt = ((_b4 = Ve.nodeInputs) == null ? void 0 : _b4.loads) ?? /* @__PURE__ */ new Map();
             window.__hekatanImportedModel = {
               fuente: "S2K",
@@ -109491,7 +109491,7 @@ Datos en window.__hekatanImportedCim. Para re-exportar el mismo modelo: window._
         };
         Ye !== void 0 && (Te.min = De ? Ye * De.k : Ye), Ee !== void 0 && (Te.max = De ? Ee * De.k : Ee), Te.min !== void 0 && Le[oe] < Te.min && (Le[oe] = Te.min), Te.max !== void 0 && Le[oe] > Te.max && (Le[oe] = Te.max);
         const ke = Te.step, Xe = Le[oe];
-        let qe = false;
+        let Je = false;
         const st = ke && ke > 0 && typeof Xe == "number" ? (() => {
           const tt = {};
           return Object.defineProperty(tt, oe, {
@@ -109502,11 +109502,11 @@ Datos en window.__hekatanImportedCim. Para re-exportar el mismo modelo: window._
               if (typeof ft == "number" && typeof mt == "number" && mt !== ft) {
                 const Ft = Xe % ke, Dt = Ft + Math.round((ft - Ft) / ke) * ke;
                 if (Math.abs(mt - Dt) <= 1e-9 * Math.max(Math.abs(ke), Math.abs(mt))) {
-                  qe = true;
+                  Je = true;
                   return;
                 }
               }
-              qe = false, Le[oe] = mt;
+              Je = false, Le[oe] = mt;
             }
           }), tt;
         })() : Le;
@@ -109518,8 +109518,8 @@ Datos en window.__hekatanImportedCim. Para re-exportar el mismo modelo: window._
         } catch {
         }
         Ze.on("change", (tt) => {
-          if (qe) {
-            qe = false;
+          if (Je) {
+            Je = false;
             return;
           }
           (Jt == null ? void 0 : Jt.onParamChange) && (Jt.onParamChange(oe, gn), a.refresh()), w1(), V.regenOnChange ? (tt == null ? void 0 : tt.last) === false ? (q0 = true, K()) : (q0 = false, window.setTimeout(() => {
@@ -109626,7 +109626,7 @@ Datos en window.__hekatanImportedCim. Para re-exportar el mismo modelo: window._
           deformOutputs: Hs,
           analyzeOutputs: Dc
         },
-        viewerElm: nn,
+        viewerElm: an,
         onStatusChange: () => {
           const Le = Hn.getStatus();
           Le.mode, Le.frequency, Le.period, Le.dominant, Le.state;
@@ -109795,7 +109795,7 @@ Datos en window.__hekatanImportedCim. Para re-exportar el mismo modelo: window._
         }).on("change", () => Ye());
       }
       try {
-        const Le = AN(V, Vt, nn, () => {
+        const Le = AN(V, Vt, an, () => {
           try {
             Hn.stop();
           } catch {
@@ -109853,14 +109853,14 @@ Datos en window.__hekatanImportedCim. Para re-exportar el mismo modelo: window._
         oe[V] = null;
       }
       try {
-        const V = bN(oe.__hekatanOutputsFolder ?? a, Vt, nn, () => {
+        const V = bN(oe.__hekatanOutputsFolder ?? a, Vt, an, () => {
           try {
             Hn.stop();
           } catch {
           }
         });
         oe.__hekatanPandeo = V, oe.__hekatanPandeoFolder = V.folder;
-        const te = TN(oe.__hekatanOutputsFolder ?? a, Vt, nn, () => {
+        const te = TN(oe.__hekatanOutputsFolder ?? a, Vt, an, () => {
           try {
             Hn.stop();
           } catch {
@@ -109908,9 +109908,9 @@ Datos en window.__hekatanImportedCim. Para re-exportar el mismo modelo: window._
     gridSize: 30,
     showCotas: true
   };
-  let nn;
+  let an;
   try {
-    nn = xx({
+    an = xx({
       mesh: {
         nodes: hs,
         elements: Gi,
@@ -109941,10 +109941,10 @@ Datos en window.__hekatanImportedCim. Para re-exportar el mismo modelo: window._
     <div style="margin-top:12px; color:#9aa1ad">Suele ser la aceleraci\xF3n por hardware del
     navegador. Mir\xE1 <code>edge://gpu</code> o <code>chrome://gpu</code> \u2192 \xABProblems Detected\xBB.</div>
     <div style="margin-top:10px; color:#6b7280; font-size:12px">${String((e == null ? void 0 : e.message) || e).slice(0, 160)}</div>
-  </div>`, nn = t;
+  </div>`, an = t;
   }
   {
-    const e = nn.__ctx;
+    const e = an.__ctx;
     (e == null ? void 0 : e.controls) && e.controls.addEventListener("start", () => {
       hd = true;
     });
@@ -109965,7 +109965,7 @@ Datos en window.__hekatanImportedCim. Para re-exportar el mismo modelo: window._
     ], s = 20;
     const i = () => {
       var _a2;
-      const r = nn.__ctx;
+      const r = an.__ctx;
       (r == null ? void 0 : r.scene) && (r.scene.traverse((l) => {
         (l.isLine || l.isLineSegments) && l.material && Math.abs((l.material.opacity ?? 0) - 0.55) < 0.02 && (l.material.opacity = o, l.material.needsUpdate = true);
       }), (_a2 = r.render) == null ? void 0 : _a2.call(r));
@@ -109980,7 +109980,7 @@ Datos en window.__hekatanImportedCim. Para re-exportar el mismo modelo: window._
   })();
   (() => {
     var _a2, _b3, _c3, _d2;
-    const e = nn.__ctx;
+    const e = an.__ctx;
     if (!(e == null ? void 0 : e.scene) || !(e == null ? void 0 : e.camera)) {
       console.warn("[gridHL] __ctx no disponible");
       return;
@@ -109999,7 +109999,7 @@ Datos en window.__hekatanImportedCim. Para re-exportar el mismo modelo: window._
       depthTest: false
     }));
     o.add(a, s), o.renderOrder = 9999, o.frustumCulled = false, o.visible = false, t.add(o);
-    const i = new bd(), r = new Yc(), l = new kt(), c = () => nn.querySelector("canvas"), m = 0.062, p = 3, u = new kt(), d = new kt(), h = new kt(), E = () => {
+    const i = new bd(), r = new Yc(), l = new kt(), c = () => an.querySelector("canvas"), m = 0.062, p = 3, u = new kt(), d = new kt(), h = new kt(), E = () => {
       const C = e.camera, y = c(), _ = (y == null ? void 0 : y.clientWidth) || 800, R = (y == null ? void 0 : y.clientHeight) || 600;
       h.set(1, 0, 0).applyQuaternion(C.quaternion), u.copy(o.position).project(C), d.copy(o.position).add(h).project(C);
       const $ = (u.x * 0.5 + 0.5) * _, k = (-u.y * 0.5 + 0.5) * R, D = (d.x * 0.5 + 0.5) * _, F = (-d.y * 0.5 + 0.5) * R, Y = 1 / (Math.hypot(D - $, F - k) || 1) * p / m;
@@ -110038,18 +110038,18 @@ Datos en window.__hekatanImportedCim. Para re-exportar el mismo modelo: window._
     }, x = () => {
       o.visible && (o.visible = false, n());
     };
-    nn.addEventListener("pointermove", I), nn.addEventListener("pointerleave", x), (_b3 = (_a2 = e.controls) == null ? void 0 : _a2.addEventListener) == null ? void 0 : _b3.call(_a2, "change", () => {
+    an.addEventListener("pointermove", I), an.addEventListener("pointerleave", x), (_b3 = (_a2 = e.controls) == null ? void 0 : _a2.addEventListener) == null ? void 0 : _b3.call(_a2, "change", () => {
       o.visible && (E(), n());
     });
     let b = 0, N = 0;
-    nn.addEventListener("pointerdown", (C) => {
+    an.addEventListener("pointerdown", (C) => {
       b = C.clientX, N = C.clientY;
-    }), nn.addEventListener("pointerup", (C) => {
+    }), an.addEventListener("pointerup", (C) => {
       var _a3;
       Math.hypot(C.clientX - b, C.clientY - N) > 5 || window.__hekatanRefPlanesOn && o.visible && ((_a3 = window.__hekatanRecenterRefPlanes) == null ? void 0 : _a3.call(window, o.position.x, o.position.y));
     });
     const T = 4, L = new kt(), O = new kt(), v = () => {
-      const C = nn.__ctx, y = C == null ? void 0 : C.scene, _ = C == null ? void 0 : C.camera;
+      const C = an.__ctx, y = C == null ? void 0 : C.scene, _ = C == null ? void 0 : C.camera;
       if (!y || !_) return;
       const R = c(), $ = (R == null ? void 0 : R.clientWidth) || 800, k = (R == null ? void 0 : R.clientHeight) || 600;
       let D = false;
@@ -110070,13 +110070,13 @@ Datos en window.__hekatanImportedCim. Para re-exportar el mismo modelo: window._
         X > 0 && isFinite(X) && Math.abs(F.scale.x - X) > 1e-6 && (F.scale.setScalar(X), D = true);
       }), D && n();
     };
-    nn.addEventListener("pointermove", () => {
+    an.addEventListener("pointermove", () => {
       v();
     });
     const w = () => {
       window.__hekatanGridPlaneXZ = false, window.__hekatanGridPlaneYZ = false, window.__hekatanOrthoRaycast = false;
     };
-    w(), nn.addEventListener("pointermove", w, true), nn.addEventListener("pointerdown", w, true), (_d2 = (_c3 = e.controls) == null ? void 0 : _c3.addEventListener) == null ? void 0 : _d2.call(_c3, "change", v), window.addEventListener("resize", v);
+    w(), an.addEventListener("pointermove", w, true), an.addEventListener("pointerdown", w, true), (_d2 = (_c3 = e.controls) == null ? void 0 : _c3.addEventListener) == null ? void 0 : _d2.call(_c3, "change", v), window.addEventListener("resize", v);
   })();
   (() => {
     const e = {
@@ -110962,20 +110962,20 @@ Datos en window.__hekatanImportedCim. Para re-exportar el mismo modelo: window._
             return;
           }
           let Xe = null;
-          const qe = (yt[0] || "").toLowerCase(), st = +yt[1];
-          if (qe === "r" || qe === "f" || qe === "a" || qe === "radio" || qe === "flecha" || qe === "angulo" || qe === "\xE1ngulo") {
+          const Je = (yt[0] || "").toLowerCase(), st = +yt[1];
+          if (Je === "r" || Je === "f" || Je === "a" || Je === "radio" || Je === "flecha" || Je === "angulo" || Je === "\xE1ngulo") {
             if (!isFinite(st) || Math.abs(st) < 1e-12) {
-              T(`\u2715 ARCO: \xAB${qe.toUpperCase()}\xBB necesita una medida.`, false);
+              T(`\u2715 ARCO: \xAB${Je.toUpperCase()}\xBB necesita una medida.`, false);
               return;
             }
             let tt;
-            if (qe === "r" || qe === "radio") {
+            if (Je === "r" || Je === "radio") {
               if (Math.abs(st) < ke / 2 - 1e-9) {
                 T(`\u2715 ARCO: con una cuerda de ${ke.toFixed(3)} m el radio no puede bajar de ${(ke / 2).toFixed(3)} m (media cuerda).`, false);
                 return;
               }
               tt = Math.sign(st) * (Math.abs(st) - Math.sqrt(Math.max(0, st * st - ke * ke / 4)));
-            } else if (qe === "a" || qe === "angulo" || qe === "\xE1ngulo") {
+            } else if (Je === "a" || Je === "angulo" || Je === "\xE1ngulo") {
               const ze = Math.abs(st) * Math.PI / 180;
               if (ze <= 1e-9 || ze >= 2 * Math.PI - 1e-9) {
                 T("\u2715 ARCO: el \xE1ngulo abarcado va entre 0\xB0 y 360\xB0.", false);
@@ -110998,12 +110998,12 @@ Datos en window.__hekatanImportedCim. Para re-exportar el mismo modelo: window._
               1
             ];
             let Ft = ft[1] * Te - ft[2] * Ee, Dt = ft[2] * Ye - ft[0] * Te, Xt = ft[0] * Ee - ft[1] * Ye;
-            const It = Math.hypot(Ft, Dt, Xt);
-            if (It < 1e-9) {
+            const bt = Math.hypot(Ft, Dt, Xt);
+            if (bt < 1e-9) {
               T("\u2715 ARCO: la cuerda es perpendicular al plano de trabajo. Cambie de plano (Planta / Frente XZ / Lado YZ).", false);
               return;
             }
-            Ft /= It, Dt /= It, Xt /= It;
+            Ft /= bt, Dt /= bt, Xt /= bt;
             const it = (mt === "xy" ? Dt : Xt) < 0 ? -1 : 1;
             Xe = [
               (Le[0] + Ve[0]) / 2 + it * Ft * tt,
@@ -111075,18 +111075,18 @@ Datos en window.__hekatanImportedCim. Para re-exportar el mismo modelo: window._
         if (De === "cercha" || De === "cerchacurva" || De === "truss") {
           const Le = {};
           for (let Xe = 1; Xe < Ie.length; Xe++) {
-            const qe = Ie[Xe].toLowerCase();
-            if (qe === "correas" || qe === "correa") {
+            const Je = Ie[Xe].toLowerCase();
+            if (Je === "correas" || Je === "correa") {
               Le.correas = "1";
               continue;
             }
-            Xe + 1 < Ie.length && (Le[qe] = Ie[Xe + 1], Xe++);
+            Xe + 1 < Ie.length && (Le[Je] = Ie[Xe + 1], Xe++);
           }
-          const Ve = (Xe, qe) => {
+          const Ve = (Xe, Je) => {
             const st = Le[Xe];
-            if (st === void 0) return qe;
+            if (st === void 0) return Je;
             const tt = Number(st.replace(",", "."));
-            return isFinite(tt) ? tt : qe;
+            return isFinite(tt) ? tt : Je;
           }, Ze = Ve("luz") ?? Ve("l"), Mt = Ve("flecha") ?? Ve("f"), yt = Ve("canto") ?? Ve("h") ?? 0.6, Ye = Ve("panos") ?? Ve("pa\xF1os") ?? Ve("n") ?? 10;
           if (Ze === void 0 || Mt === void 0) {
             T("\u2715 CERCHA: hacen falta al menos \xABluz\xBB y \xABflecha\xBB. Ej: CERCHA luz 20 flecha 2.5 canto 0.6 panos 10 tipo warren", false);
@@ -111367,7 +111367,7 @@ Datos en window.__hekatanImportedCim. Para re-exportar el mismo modelo: window._
       const V = document.getElementById("hk-rubber-label");
       return !!(V && V.style.display === "block");
     }, oe = (V) => V.pointerType === "touch" || V.pointerType === "pen";
-    nn == null ? void 0 : nn.addEventListener("pointermove", (V) => {
+    an == null ? void 0 : an.addEventListener("pointermove", (V) => {
       if (oe(V)) {
         j.style.display = "none";
         return;
@@ -111407,7 +111407,7 @@ Datos en window.__hekatanImportedCim. Para re-exportar el mismo modelo: window._
         });
       } catch {
       }
-    }), nn == null ? void 0 : nn.addEventListener("pointerleave", (V) => {
+    }), an == null ? void 0 : an.addEventListener("pointerleave", (V) => {
       const te = V.relatedTarget;
       if (!(te && j.contains(te)) && !x.length && (j.style.display = "none"), !oe(V) && !Ge()) try {
         h.focus({
@@ -111458,7 +111458,7 @@ Datos en window.__hekatanImportedCim. Para re-exportar el mismo modelo: window._
     } catch {
     }
   });
-  document.body.append(nn, Nx({
+  document.body.append(an, Nx({
     sourceCode: "https://github.com/GiorgioBurbanelli89/hekatan-struct-lineal",
     author: "https://www.linkedin.com/in/jorge-burbano-037444113/"
   }));
@@ -111528,12 +111528,12 @@ Datos en window.__hekatanImportedCim. Para re-exportar el mismo modelo: window._
       ];
     }, r = (c) => {
       var _a2, _b3, _c3, _d2, _e, _f2, _g2, _h2, _i2, _j, _k2, _l, _m2;
-      const m = nn.__ctx, p = nn.__settings;
+      const m = an.__ctx, p = an.__settings;
       if (!(m == null ? void 0 : m.scene) || !(m == null ? void 0 : m.camera)) {
         t.style.display = "none";
         return;
       }
-      const u = ((_a2 = p == null ? void 0 : p.shellResults) == null ? void 0 : _a2.val) ?? "none", d = nn.querySelector("canvas");
+      const u = ((_a2 = p == null ? void 0 : p.shellResults) == null ? void 0 : _a2.val) ?? "none", d = an.querySelector("canvas");
       if (!d) {
         t.style.display = "none";
         return;
@@ -111720,7 +111720,7 @@ Datos en window.__hekatanImportedCim. Para re-exportar el mismo modelo: window._
     }, l = () => {
       t.style.display = "none", window.__hekatanShellTooltipVisible = false;
     };
-    nn.addEventListener("pointermove", r), nn.addEventListener("pointerleave", l), window.__hekatan_hover_tooltip = t;
+    an.addEventListener("pointermove", r), an.addEventListener("pointerleave", l), window.__hekatan_hover_tooltip = t;
   })();
   Hn = gA({
     mesh: {
@@ -111729,7 +111729,7 @@ Datos en window.__hekatanImportedCim. Para re-exportar el mismo modelo: window._
       deformOutputs: Hs,
       analyzeOutputs: Dc
     },
-    viewerElm: nn
+    viewerElm: an
   });
   try {
     const e = sessionStorage.getItem("__hekatan_modelo_importado__");
