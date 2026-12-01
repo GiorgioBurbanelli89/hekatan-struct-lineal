@@ -95,7 +95,41 @@
     return out.filter((p) => isFinite(p[0]) && isFinite(p[1]));
   };
   const enIso = () => { const c = ctx(); return !!(c && c.camera && !c.camera.isOrthographicCamera); };
-  const puntosEncuadre = () => (enIso() ? [...puntosModelo(), ...puntosReticula()] : puntosModelo());
+  // LIENZO VACÍO (ni modelo ni ejes): se encaja la PLATAFORMA, la rejilla de dibujo entera (su borde, en el mundo).
+  // Jorge (1-dic-2026): «cuando está dividida la pantalla la plataforma debe verse completa del lado de arriba» — al abrir,
+  // con la hoja «¿Con qué vas a trabajar?» abajo, la rejilla iso quedaba cortada por ella (el origen pegado a su borde).
+  const puntosRejilla = () => {
+    const c = ctx(); if (!c || !c.scene || !c.camera) return [];
+    const g = c.scene.getObjectByName('hekatan-grid'); if (!g || !g.visible) return [];
+    g.updateMatrixWorld(true); const out = [];
+    g.traverse((o) => {
+      if (!/border/.test(o.name || '') || !o.geometry || !o.geometry.attributes || !o.geometry.attributes.position) return;
+      const P = o.geometry.attributes.position;
+      for (let i = 0; i < P.count; i++) { const v = c.camera.position.clone().set(P.getX(i), P.getY(i), P.getZ(i)).applyMatrix4(o.matrixWorld); out.push([v.x, v.y, v.z]); }
+    });
+    return out.filter((p) => isFinite(p[0]) && isFinite(p[1]) && isFinite(p[2]));
+  };
+  // las LÍNEAS de los ejes (llegan hasta el borde de la rejilla y un poco más: ahí va la burbuja) y de los niveles
+  const puntosLineas = (nombre) => {
+    const c = ctx(); if (!c || !c.scene || !c.camera) return [];
+    const g = c.scene.getObjectByName(nombre); if (!g || !g.visible) return [];
+    g.updateMatrixWorld(true); const out = [];
+    g.traverse((o) => {
+      if (!o.isLine || !o.visible || !o.geometry || !o.geometry.attributes || !o.geometry.attributes.position) return;
+      const P = o.geometry.attributes.position;
+      for (let i = 0; i < P.count; i++) { const v = c.camera.position.clone().set(P.getX(i), P.getY(i), P.getZ(i)).applyMatrix4(o.matrixWorld); out.push([v.x, v.y, v.z]); }
+    });
+    return out.filter((p) => isFinite(p[0]) && isFinite(p[1]) && isFinite(p[2]));
+  };
+  // ISO 3D: la PLATAFORMA ENTERA = modelo + retícula + la rejilla de dibujo + las líneas de ejes con sus burbujas (Jorge,
+  // 1-dic-2026: antes solo modelo + retícula, y la rejilla y las burbujas de los ejes quedaban cortadas a los lados).
+  // PLANTA: el modelo (lo que se dibuja con precisión); sin modelo, la retícula; sin nada, la rejilla.
+  const puntosEncuadre = () => {
+    const m = puntosModelo();
+    if (enIso()) return [...m, ...puntosReticula(), ...puntosRejilla(), ...puntosLineas('axis-grids'), ...puntosLineas('levels')];
+    const t = [...m, ...(m.length ? [] : puntosReticula())];
+    return t.length ? t : puntosRejilla();
+  };
   const estadoCad = () => { try { return (window.__hekatanCadState && window.__hekatanCadState.get && window.__hekatanCadState.get()) || {}; } catch (e) { return {}; } };
   // = nudoEnCurso() de drawing.ts: último nudo de la polilínea abierta
   const nudoEnCurso = () => {
@@ -272,7 +306,11 @@
     const pts = puntosEncuadre(); if (!pts.length) return null;
     let bot = R.bottom; const sb = $('hk-statusbar'); if (sb && vis(sb)) bot = Math.min(bot, sb.getBoundingClientRect().top);
     const top = R.top + 2;
-    const obs = [...['hkm-fab', 'hk-nav-camara', 'hk-acceso-boton', 'hk-tactil-botones', 'hkm-cruceta'].map($),
+    bot = Math.min(bot, fondoVisible());          // teclado del teléfono (Chrome: solo se encoge el visualViewport)
+    // + las HOJAS que dividen la pantalla (📁 ejemplos y modelo, ☰ vista, ⌨ línea de comandos, 📈 barra): la plataforma va
+    // en el hueco que dejan (arriba en vertical, a la izquierda en horizontal), no detrás de ellas (1-dic-2026)
+    const obs = [...['hkm-fab', 'hk-nav-camara', 'hk-acceso-boton', 'hk-tactil-botones', 'hkm-cruceta', 'hk3-cmdline', 'hk-diagrama-barra'].map($),
+      document.body.classList.contains('hkm-pane') ? $('hk-pane-host') : null, document.body.classList.contains('hkm-panel') ? $('settings') : null, document.body.classList.contains('hk-ed-hoja') ? $('hk-ed-props') : null,
       document.querySelector('#hk-revit .rv-nav'), document.querySelector('#hk-revit .rv-op')].filter(vis)
       .map((e) => e.getBoundingClientRect()).filter((q) => q.bottom > top && q.top < bot && q.right > R.left && q.left < R.right)
       .map((q) => ({ x0: q.left - 4, y0: q.top - 4, x1: q.right + 4, y1: q.bottom + 4 }));
@@ -335,10 +373,34 @@
     // con el teclado: fuera lo que flota abajo (botones ☰ 📁 ⌨, cruceta, acceso rápido, barra de estado); la caja, en una línea
     'body.hkm-teclado #hkm-fab, body.hkm-teclado #hk-nav-camara, body.hkm-teclado #hk-acceso-boton, body.hkm-teclado #hk-statusbar { display: none !important; }' +
     'body.hkm-teclado #hk-cota-tactil { flex-wrap: nowrap !important; white-space: nowrap; max-width: calc(100vw - 8px) !important; box-sizing: border-box; border-width: 2px !important; }';
+  // ── RE-ENCUADRE cuando una hoja o el teclado DIVIDE la pantalla (se abre, se cierra, cambia de alto, se gira) ──
+  // firma = lo que tapa el lienzo; si cambia y se queda quieta 350 ms, la plataforma se encaja en el hueco nuevo.
+  // Con una herramienta de dibujo puesta solo si se salió o quedó chica (que no salte el dibujo al cambiar de herramienta).
+  const firmaHueco = () => {
+    const b = document.body.classList, r = (e) => { if (!vis(e)) return ''; const q = e.getBoundingClientRect(); return [q.left, q.top, q.right, q.bottom].map((v) => Math.round(v / 8)).join(','); };
+    return [innerWidth, innerHeight, Math.round(fondoVisible() / 8), ['hkm-pane', 'hkm-panel', 'hkm-cmd', 'hkm-diag', 'hkm-barra', 'hkm-op', 'hk-ed-hoja'].filter((k) => b.contains(k)).join(),
+      r($('hk-pane-host')), r($('settings')), b.contains('hk-ed-hoja') ? r($('hk-ed-props')) : '', r($('hk3-cmdline')), r(document.querySelector('#hk-revit .rv-op')), r($('hkm-fab'))].join('|');
+  };
+  let fHueco = '', tHueco = 0;
+  const vigilarHueco = () => {
+    if (innerWidth > 600 && innerHeight > 500) { fHueco = ''; return; }          // solo con la interfaz de celular (struct_movil.css)
+    const f = firmaHueco(); if (f === fHueco) return;
+    const primera = !fHueco; fHueco = f; clearTimeout(tHueco); if (primera) return;
+    tHueco = setTimeout(() => {
+      if (abiertoAhora || dedos > 0 || !puntosEncuadre().length) return;
+      if (window.__hkEditar && window.__hkEditar.arrastrando && window.__hkEditar.arrastrando()) return;
+      const t = (window.__hekatanModoRevit && window.__hekatanModoRevit.estado && window.__hekatanModoRevit.estado()) || {};
+      const herr = t.encendido && t.herr && t.herr !== 'modificar' ? t.herr : (estadoCad().tool || 'select');
+      const dibujando = herr !== 'select' && herr !== 'none' && herr !== 'modificar';
+      const hoja = /hkm-(pane|panel|cmd)|hk-ed-hoja/.test(document.body.className) || innerHeight < (alto0[ori()] || innerHeight) - 120;
+      if (dibujando && !hoja && bienEncuadrado()) return;
+      centraEnHueco(); setTimeout(centraEnHueco, 500);
+    }, 350);
+  };
   const arranca = () => {
     document.head.appendChild(css);
     let fUlt = '';
-    setInterval(() => { envolver(); tick(); const f = firmaModelo(); if (f !== fUlt) { fUlt = f; tModelo = Date.now(); } }, 100);
+    setInterval(() => { envolver(); tick(); vigilarHueco(); const f = firmaModelo(); if (f !== fUlt) { fUlt = f; tModelo = Date.now(); } }, 100);
     setInterval(vigilarModelo, 400);
     window.addEventListener('resize', () => setTimeout(tick, 30));
     if (window.visualViewport) window.visualViewport.addEventListener('resize', () => setTimeout(tick, 30));
