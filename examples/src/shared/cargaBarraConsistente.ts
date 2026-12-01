@@ -86,7 +86,8 @@ export function acumularCargaBarra(
  * Ejes locales de CSI: e1 = i→j; e2 en el plano vertical hacia arriba (barra vertical: +X); e3 = e1×e2; `angDeg` gira e2/e3 sobre e1.
  * `rel` lleva 12 banderas [P V2 V3 T M2 M3] de I y de J.
  */
-export function condensarCargaPorLiberaciones(eq: number[], a: number[], b: number[], rel: boolean[] | undefined, angDeg = 0): number[] {
+export function condensarCargaPorLiberaciones(eq: number[], a: number[], b: number[], rel: boolean[] | undefined, angDeg = 0,
+                                              phi12 = 0, phi13 = 0): number[] {
   if (!rel || !(rel[4] || rel[5] || rel[10] || rel[11])) return eq;
   const d = [b[0] - a[0], b[1] - a[1], b[2] - a[2]];
   const L = Math.hypot(d[0], d[1], d[2]);
@@ -106,11 +107,14 @@ export function condensarCargaPorLiberaciones(eq: number[], a: number[], b: numb
   const FI = loc(eq, 0), MI = loc(eq, 3), FJ = loc(eq, 6), MJ = loc(eq, 9);
   const L2 = L * L, L3 = L2 * L;
   // plano 1-2: [v2_i, θ3_i, v2_j, θ3_j]; plano 1-3: [v3_i, θ2_i, v3_j, θ2_j] (θ2 = −dw/dx → signo cruzado en los términos v·θ)
-  const kBase = (sg: number) => [
+  // Timoshenko (1-dic-2026): φ = 12EI/(G·As·L²) del plano; el 1/(1+φ) común se cancela y quedan (4+φ)/L y (2−φ)/L.
+  // Con φ = 0, Euler–Bernoulli (lo de antes). Medido: viga empotrada-articulada con peso propio, ETABS 22 da
+  // M_i = wL²/(2(4+φ)) = 18.9278 (V30x60, L = 6, φ = 0.0288) y Euler–Bernoulli wL²/8 = 19.0641.
+  const kBase = (sg: number, ph = 0) => [
     [12 / L3, sg * 6 / L2, -12 / L3, sg * 6 / L2],
-    [sg * 6 / L2, 4 / L, -sg * 6 / L2, 2 / L],
+    [sg * 6 / L2, (4 + ph) / L, -sg * 6 / L2, (2 - ph) / L],
     [-12 / L3, -sg * 6 / L2, 12 / L3, -sg * 6 / L2],
-    [sg * 6 / L2, 2 / L, -sg * 6 / L2, 4 / L],
+    [sg * 6 / L2, (2 - ph) / L, -sg * 6 / L2, (4 + ph) / L],
   ];
   const cond = (f: number[], K: number[][], R: number[]): number[] => {
     if (!R.length) return f;
@@ -132,10 +136,10 @@ export function condensarCargaPorLiberaciones(eq: number[], a: number[], b: numb
   };
   // plano 1-2
   const R12 = [rel[5] ? 1 : -1, rel[11] ? 3 : -1].filter((v) => v >= 0);
-  const f12 = cond([FI[1], MI[2], FJ[1], MJ[2]], kBase(1), R12);
+  const f12 = cond([FI[1], MI[2], FJ[1], MJ[2]], kBase(1, phi12), R12);
   // plano 1-3
   const R13 = [rel[4] ? 1 : -1, rel[10] ? 3 : -1].filter((v) => v >= 0);
-  const f13 = cond([FI[2], MI[1], FJ[2], MJ[1]], kBase(-1), R13);
+  const f13 = cond([FI[2], MI[1], FJ[2], MJ[1]], kBase(-1, phi13), R13);
   const FIn = [FI[0], f12[0], f13[0]], MIn = [MI[0], f13[1], f12[1]];
   const FJn = [FJ[0], f12[2], f13[2]], MJn = [MJ[0], f13[3], f12[3]];
   const glob = (v: number[]) => [0, 1, 2].map((k) => v[0] * e1[k] + v[1] * e2[k] + v[2] * e3[k]);

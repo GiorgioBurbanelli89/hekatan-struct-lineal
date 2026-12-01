@@ -4,7 +4,8 @@ import { AnalyzeOutputs, Node } from "hekatan-fem";
 import { Mesh } from "hekatan-fem";
 import { Settings } from "../settings/getSettings";
 
-import { ejesCSI, diagramaCSI, ladoPositivo } from "./utils/diagramaCSI";
+import { ejesCSI, diagramaCSI, ladoPositivo, valorEnX, esCurvo } from "./utils/diagramaCSI";
+import { CurvaResult } from "./resultObjects/CurvaResult";
 import { ConstantResult } from "./resultObjects/ConstantResult";
 import { unidades, num } from "../../unidades";
 import { LinearResult } from "./resultObjects/LinearResult";
@@ -76,6 +77,8 @@ export function frameResults(
     const U = unidades();
     const esMomento = resultType === ResultType.torsions || resultType === ResultType.bendingsY || resultType === ResultType.bendingsZ;
     const etiqueta = (v: number) => esMomento ? `${num(U.momento(v))} ${U.uM}` : `${num(U.fuerza(v))} ${U.uF}`;
+    // escala común: el mayor |valor| del diagrama, también DENTRO de las barras (el centro de una viga cargada)
+    const maxDiagrama = maxConVano(mesh, resultType);
     mesh.analyzeOutputs?.rawVal[resultType]?.forEach((result, index) => {
       const element = mesh.elements?.rawVal[index] ?? [0, 1]; // TODO: improve this
       const node1 = derivedNodes.rawVal[element[0]];
@@ -89,7 +92,6 @@ export function frameResults(
       const length = new THREE.Vector3(...node2).distanceTo(
         new THREE.Vector3(...node1)
       );
-      const maxResult = findMax(mesh.analyzeOutputs?.rawVal[resultType]);
       // Los ejes y el signo de ETABS (ver utils/diagramaCSI.ts). Antes iba la tríada
       // vieja con un `flipAxis` por tipo: V2 y M3 salían en HORIZONTAL, fuera
       // del plano del pórtico, y el momento con el signo cambiado.
@@ -100,11 +102,26 @@ export function frameResults(
       // la figura se dibuja en su plano x-y: x a lo largo de la barra, y hacia el lado
       // donde va un valor positivo
       const rotation = new THREE.Matrix4().makeBasis(ex, ey, ex.clone().cross(ey));
+      // CON CARGA DE VANO (peso propio, frameload): el momento es una parábola y el cortante cambia de signo dentro;
+      // se dibuja por estaciones (1-dic-2026). Antes: recta entre extremos y el cortante como una constante.
+      const q = (mesh.analyzeOutputs?.rawVal as any)?.cargaVano?.get?.(index);
+      const planoCargado = esCurvo(resultType, q) ||
+        (resultType === ResultType.shearsY && Math.abs(q?.[1] ?? 0) > 1e-12) ||
+        (resultType === ResultType.shearsZ && Math.abs(q?.[2] ?? 0) > 1e-12) ||
+        (resultType === ResultType.normals && Math.abs(q?.[0] ?? 0) > 1e-12);
+      if (planoCargado) {
+        const NE = 16, xs = Array.from({ length: NE + 1 }, (_, k) => (k / NE) * length);
+        const vals = xs.map((x) => valorEnX(resultType, result, q, length, x));
+        const obj = new CurvaResult(node1, rotation, ex, ey, xs, vals, maxDiagrama, etiqueta);
+        obj.updateScale(tamañoBase() * deridedDisplayScale.rawVal);
+        group.add(obj);
+        return;
+      }
       const [di, dj] = diagramaCSI(resultType, result);
       // LinearResult escribe result[0] en el nudo i y −result[1] en el j;
       // ConstantResult escribe result[1]
       const res: [number, number] = resultObjects[resultType] === LinearResult ? [di, -dj] : [di, dj];
-      const normalizedResult = res.map((n) => n / (maxResult === 0 ? 1 : maxResult));
+      const normalizedResult = res.map((n) => n / (maxDiagrama === 0 ? 1 : maxDiagrama));
       const resultObject = new resultObjects[resultType](
         node1,
         node2,
@@ -141,6 +158,21 @@ export function frameResults(
   });
 
   return group;
+}
+
+function maxConVano(mesh: Mesh, clave: string): number {
+  const A: any = mesh.analyzeOutputs?.rawVal ?? {};
+  let max = findMax(A[clave]);
+  const N = mesh.nodes?.rawVal ?? [], E = mesh.elements?.rawVal ?? [];
+  A.cargaVano?.forEach?.((q: number[], e: number) => {
+    const r = A[clave]?.get?.(e), el = E[e];
+    if (!r || !el || el.length !== 2 || !esCurvo(clave, q)) return;
+    const a = N[el[0]], b = N[el[1]];
+    if (!a || !b) return;
+    const L = Math.hypot(b[0] - a[0], b[1] - a[1], b[2] - a[2]);
+    for (let k = 1; k < 16; k++) max = Math.max(max, Math.abs(valorEnX(clave, r, q, L, (k / 16) * L)));
+  });
+  return max;
 }
 
 function findMax(nodeOutputs: AnalyzeOutputs[ResultType]): number {

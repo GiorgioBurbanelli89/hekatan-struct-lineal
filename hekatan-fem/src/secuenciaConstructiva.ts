@@ -117,6 +117,14 @@ export function cargasDeLosElementos(nodes: Node[], elements: Element[], ei: Ele
       const rho = x.densities?.get(i) ?? 0;
       if (!rho) return;
       if (e.length === 2) {
+        // el MISMO vector que cliModeler puso en el Dead (condensado por releases); su opuesto va en frameFixedEnd
+        const eqPP = (x.pesoPropioEq as Map<number, number[]> | undefined)?.get(i);
+        if (eqPP) {
+          const k = Number(fct("Dead"));
+          add(i, e[0], eqPP.slice(0, 6).map((v) => k * v));
+          add(i, e[1], eqPP.slice(6, 12).map((v) => k * v));
+          return;
+        }
         const A = x.areas?.get(i) ?? 0;
         const p0 = nodes[e[0]], p1 = nodes[e[1]];
         const d = [p1[0] - p0[0], p1[1] - p0[1], p1[2] - p0[2]];

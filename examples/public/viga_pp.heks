@@ -1,0 +1,33 @@
+# PESO PROPIO en los esfuerzos de barra (1-dic-2026). V30x60: A = 0.18 m2, I33 = 0.0054 m4, rho = 2.4 t/m3
+#   w = rho*g*A = 2.4*9.80665*0.18 = 4.2364728 kN/m  (patron Dead, selfweight 1)
+# barra 1: biempotrada L = 6 en UNA barra     -> M = -wL2/12 extremos, +wL2/24 centro (diagrama), V = wL/2
+# barra 3: voladizo L = 3                      -> M = -wL2/2 en el empotramiento, V = wL
+# barras 5+6: biempotrada L = 6 partida al centro (el centro sale como extremo de barra)
+# barra 7: empotrada en i, ARTICULADA (release) en j, L = 6 -> M_i = -wL2/8, R_i = 5wL/8, M(L/2) = +wL2/16
+selfweight 1
+rigidzone off
+node 1 0 0 0
+node 2 6 0 0
+node 11 0 5 0
+node 12 3 5 0
+node 21 0 10 0
+node 22 3 10 0
+node 23 6 10 0
+node 31 0 15 0
+node 32 6 15 0
+support 1 fixed
+support 2 fixed
+support 11 fixed
+support 21 fixed
+support 23 fixed
+support 31 fixed
+support 32 fixed
+frame 1 1 2 2.5e+07 0.18 0.00135 0.0054 0.003 0.2 2.4  # V30x60
+frame 3 11 12 2.5e+07 0.18 0.00135 0.0054 0.003 0.2 2.4  # V30x60
+frame 5 21 22 2.5e+07 0.18 0.00135 0.0054 0.003 0.2 2.4  # V30x60
+frame 6 22 23 2.5e+07 0.18 0.00135 0.0054 0.003 0.2 2.4  # V30x60
+frame 7 31 32 2.5e+07 0.18 0.00135 0.0054 0.003 0.2 2.4  # V30x60
+release 7 fix pin
+combo U1 Dead 1.4
+combo U2 Dead 1.2 Live 1.6
+solve

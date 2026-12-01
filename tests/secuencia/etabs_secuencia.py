@@ -5,7 +5,7 @@ As = 5/6 A de la sección rectangular) con dos casos:
    SECCONS  Nonlinear Staged Construction, SIN no linealidad geométrica: etapa k = agregar el grupo del piso k y
             cargarlo con Dead 1 + SDL 1 (= lo que arma «Auto Construction Sequence» por pisos)
 Escribe tests/datos/secuencia_etabs.json en el formato del juez (F = [N_i,V_i,M_i,N_j,V_j,M_j], U = [ux, uz, θ]).
-Uso:  python etabs_secuencia.py      (deja el .edb en tests/secuencia/etabs/ y CIERRA ETABS)
+Uso:  python etabs_secuencia.py [--pp]   (--pp: CON peso propio → secuencia_etabs_pp.json; deja el .edb en tests/secuencia/etabs/ y CIERRA ETABS)
 """
 import json, os, sys, time
 AQUI = os.path.dirname(os.path.abspath(__file__))
@@ -41,7 +41,8 @@ def main():
     sm.File.NewGridOnly(MS.NP, MS.H, MS.H, 3, 2, MS.L, MS.L)
     sm.PropMaterial.SetMaterial("C25", 2)
     sm.PropMaterial.SetMPIsotropic("C25", MS.E, 0.2, 1e-5)
-    sm.PropMaterial.SetWeightAndMass("C25", 1, 0.0)
+    # --pp (1-dic-2026): CON peso propio, γ = ρ·g = 2.4·9.80665 kN/m³ en el patrón Dead (multiplicador 1)
+    sm.PropMaterial.SetWeightAndMass("C25", 1, MS.RHO * MS.G0)
     for s, (b, h) in MS.SEC.items():
         # columnas: eje local 2 = +X → T3 (canto en el plano XZ) = h; vigas: eje 2 = +Z → T3 = h
         sm.PropFrame.SetRectangle(s, "C25", h, b)
@@ -61,7 +62,7 @@ def main():
         k = max(1, int(round(z / MS.H))); sm.PointObj.SetGroupAssign(pn[n], f"P{k:02d}")
     # patrones y cargas
     sm.LoadPatterns.Add("Dead", 1, 0.0, True) if "Dead" not in [str(x) for x in sm.LoadPatterns.GetNameList()[1]] else None
-    sm.LoadPatterns.SetSelfWTMultiplier("Dead", 0.0)
+    sm.LoadPatterns.SetSelfWTMultiplier("Dead", 1.0 if MS.PP else 0.0)
     sm.LoadPatterns.Add("SDL", 2, 0.0, True)
     sm.LoadPatterns.Add("Live", 3, 0.0, True)
     for (i, a, b, s, t) in barras:
@@ -82,7 +83,7 @@ def main():
         r = st.SetStageData_2("SECCONS", k, 3, [1, 4, 4], ["Group"] * 3, [g] * 3, [0.0] * 3, ["", "Load", "Load"], ["", "Dead", "SDL"], [0.0, 1.0, 1.0])
         if k == 1: print("stage", r)
     ruta = os.path.join(AQUI, "etabs"); os.makedirs(ruta, exist_ok=True)
-    sm.File.Save(os.path.join(ruta, "edificio15_secuencia.edb"))
+    sm.File.Save(os.path.join(ruta, f"edificio15_secuencia{MS.SUF}.edb"))
     for c in [str(x) for x in sm.LoadCases.GetNameList()[1]]:
         sm.Analyze.SetRunCaseFlag(c, c in ("DEADSDL", "SECCONS"))
     t0 = time.time(); print("run", sm.Analyze.RunAnalysis(), f"{time.time()-t0:.1f}s")
@@ -111,11 +112,13 @@ def main():
             crudoF[str(i)] = {"P": [P0, P1], "V2": [V0, V1], "M3": [M0, M1], "sta": [f["ObjSta"][q0], f["ObjSta"][q1]]}
             sg = 1 if t == "viga" else -1
             F[str(i)] = [-P0, 0.0, sg * M0, P1, 0.0, -sg * M1]
+            if MS.PP:   # estaciones de la viga (con peso propio el centro no es la recta de los extremos)
+                crudoF[str(i)]["estaciones"] = {"sta": [f["ObjSta"][q] for q in filas], "M3": [f["M3"][q] for q in filas], "V2": [f["V2"][q] for q in filas]}
         out["casos"][nombre] = {"U": U, "F": F}
         out["crudo"][nombre] = crudoF
-    json.dump(out, open(os.path.join(RAIZ, "hekatan-struct", "tests", "datos", "secuencia_etabs.json"), "w"), indent=1)
+    json.dump(out, open(os.path.join(RAIZ, "hekatan-struct", "tests", "datos", f"secuencia_etabs{MS.SUF}.json"), "w"), indent=1)
     print("ok", {k: len(v["F"]) for k, v in out["casos"].items()})
-    sm.File.Save(os.path.join(ruta, "edificio15_secuencia.edb"))
+    sm.File.Save(os.path.join(ruta, f"edificio15_secuencia{MS.SUF}.edb"))
     if nuevo:
         try: obj.ApplicationExit(False)
         except Exception: pass

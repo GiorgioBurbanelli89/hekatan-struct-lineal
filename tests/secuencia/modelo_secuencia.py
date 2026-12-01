@@ -25,6 +25,10 @@ SEC = {  # nombre: (b, h_en_el_plano) -> A, I33 (en el plano XZ), I22
     "MURO30x200": (0.30, 2.00), "C40x40": (0.40, 0.40), "C50x50": (0.50, 0.50), "V30x60": (0.30, 0.60)}
 COLS = ["MURO30x200", "C40x40", "C50x50"]
 CARGA = {"Dead": 30.0, "SDL": 10.0, "Live": 15.0}   # kN/m hacia abajo en todas las vigas
+# --pp (1-dic-2026): CON PESO PROPIO (selfweight 1, patrón Dead) en TODAS las barras: w = ρ·g·A, ρ = 2.4 t/m³
+PP = "--pp" in sys.argv
+RHO, G0 = (2.4 if PP else 0.0), 9.80665
+SUF = "_pp" if PP else ""
 NODAL_DEAD_TECHO = -50.0                             # kN en el nudo de techo del eje B
 
 def props(s):
@@ -43,13 +47,14 @@ def modelo():
 
 def escribir_heks(nodos, barras, ruta):
     L_ = ["# Secuencia constructiva: portico 15 pisos x 2 vanos (XZ). Muro A, columna B chica, columna C.",
-          "# Generado por tests/secuencia/modelo_secuencia.py (juez: oraculo_secuencia.json)", "selfweight 0", "rigidzone off"]
+          f"# Generado por tests/secuencia/modelo_secuencia.py{' --pp' if PP else ''} (juez: oraculo_secuencia{SUF}.json)",
+          f"selfweight {1 if PP else 0}", "rigidzone off"]
     for n, (x, y, z) in nodos.items(): L_.append(f"node {n} {x:g} {y:g} {z:g}")
     for j in range(3): L_.append(f"support {nid(0, j)} fixed")
     for (i, a, b, s, t) in barras:
         A, I33, I22 = props(s)
         # frame ID nI nJ E A I22 I33 J nu rho   (convencion CSI: token 6 = I22, token 7 = I33)
-        L_.append(f"frame {i} {a} {b} {E:g} {A:.6g} {I22:.8g} {I33:.8g} {0.1:g} 0.2 0  # {s}")
+        L_.append(f"frame {i} {a} {b} {E:g} {A:.6g} {I22:.8g} {I33:.8g} {0.1:g} 0.2 {RHO:g}  # {s}")
     for (i, a, b, s, t) in barras:
         if t != "viga": continue
         for pat, w in CARGA.items():
@@ -83,7 +88,7 @@ def T_mat(p, q):
     T = np.zeros((6, 6)); T[:3, :3] = R; T[3:, 3:] = R
     return T, Lb
 
-def resolver(nodos, barras, activos_b, cargas_barra, nodales, fijos):
+def resolver(nodos, barras, activos_b, cargas_barra, nodales, fijos, pp=None):
     """activos_b: ids de barra; cargas_barra: {id: w (kN/m, global z)}; nodales: {nudo: (Fx,Fz,My)}."""
     act_n = sorted({n for (i, a, b, s, t) in barras if i in activos_b for n in (a, b)})
     pos = {n: k for k, n in enumerate(act_n)}
@@ -98,10 +103,16 @@ def resolver(nodos, barras, activos_b, cargas_barra, nodales, fijos):
         dofs = [3 * pos[a] + q for q in range(3)] + [3 * pos[b] + q for q in range(3)]
         K[np.ix_(dofs, dofs)] += kg
         w = cargas_barra.get(i, 0.0)
+        wp = (pp or {}).get(i, 0.0)     # peso propio (global z, kN/m), cualquier orientación: viga o columna
+        if wp:
+            cx = (nodos[b][0] - nodos[a][0]) / Lb
+            f0g = np.array([0, wp * Lb / 2, -wp * Lb**2 / 12 * cx, 0, wp * Lb / 2, wp * Lb**2 / 12 * cx])
+            fe[i] = fe.get(i, 0) - T @ f0g
+            F[dofs] += f0g
         if w:
             # viga horizontal en +x con w global z (negativo = hacia abajo): empotramiento en locales
             f0 = np.array([0, w * Lb / 2, -w * Lb**2 / 12, 0, w * Lb / 2, w * Lb**2 / 12])   # fuerzas equivalentes (local = global aquí)
-            fe[i] = -f0
+            fe[i] = fe.get(i, 0) - f0
             F[dofs] += T.T @ f0
     for n, v in nodales.items():
         if n in pos: F[3 * pos[n]:3 * pos[n] + 3] += v
@@ -129,22 +140,23 @@ def caso(nodos, barras, factores, secuencial):
     for (i, a, b, s, t) in barras:
         if t == "viga": cb[i] = -sum(f * CARGA[p] for p, f in factores.items())
     nod = {nid(NP, 1): np.array([0, factores.get("Dead", 0) * NODAL_DEAD_TECHO, 0])}
+    pp = {i: -factores.get("Dead", 0) * RHO * G0 * props(s)[0] for (i, a, b, s, t) in barras} if RHO else {}
     if not secuencial:
-        return resolver(nodos, barras, {b[0] for b in barras}, cb, nod, fijos)
+        return resolver(nodos, barras, {b[0] for b in barras}, cb, nod, fijos, pp)
     Ut = {n: np.zeros(3) for n in nodos}; Ft = {b[0]: np.zeros(6) for b in barras}
     for k in range(1, NP + 1):
         act = {b[0] for b in barras if nivel_de(b, nodos) <= k}
         nuevas = {b[0] for b in barras if nivel_de(b, nodos) == k}
         cbk = {i: w for i, w in cb.items() if i in nuevas}
         nodk = {n: v for n, v in nod.items() if int(round(nodos[n][2] / H)) == k}
-        U, fz = resolver(nodos, barras, act, cbk, nodk, fijos)
+        U, fz = resolver(nodos, barras, act, cbk, nodk, fijos, {i: w for i, w in pp.items() if i in nuevas})
         for n, v in U.items(): Ut[n] += v
         for i, f in fz.items(): Ft[i] += f
     return Ut, Ft
 
 def main():
     nodos, barras = modelo()
-    escribir_heks(nodos, barras, os.path.join(AQUI, "edificio15_secuencia.heks"))
+    escribir_heks(nodos, barras, os.path.join(AQUI, f"edificio15_secuencia{SUF}.heks"))
     out = {"descripcion": __doc__.strip().splitlines()[0], "nodos": {str(n): v for n, v in nodos.items()},
            "barras": [{"id": i, "ni": a, "nj": b, "sec": s, "tipo": t} for (i, a, b, s, t) in barras], "casos": {}}
     # local: f = [N_i, V_i, M_i, N_j, V_j, M_j] (fuerzas del NUDO sobre la barra, ejes locales, θ = mano derecha +y)
@@ -153,7 +165,7 @@ def main():
         U, Fz = caso(nodos, barras, fac, sec)
         out["casos"][nombre] = {"U": {str(n): [float(x) for x in v] for n, v in U.items()},
                                 "F": {str(i): [float(x) for x in f] for i, f in Fz.items()}}
-    json.dump(out, open(os.path.join(AQUI, "oraculo_secuencia.json"), "w"), indent=1)
+    json.dump(out, open(os.path.join(AQUI, f"oraculo_secuencia{SUF}.json"), "w"), indent=1)
     # resumen: momento en el apoyo B (extremo j de la viga A-B) por piso
     print("piso  M_B(una vez)  M_B(secuencial)  [kN·m, extremo j de la viga A-B]   dUz(B-A) una vez")
     for k in range(1, NP + 1):

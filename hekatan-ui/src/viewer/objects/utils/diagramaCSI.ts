@@ -69,3 +69,31 @@ export function ladoPositivo(clave: string, ejes: { e2: V3; e3: V3 }): V3 {
     default: return ejes.e2;                   // P, T, V2: en el plano 1-2
   }
 }
+
+/**
+ * Valor del DIAGRAMA en la estación x (0 … L desde el nudo i), con el signo de ETABS (1-dic-2026).
+ * `q` = carga de vano equivalente en locales (`analyzeOutputs.cargaVano`, sentido de la carga, kN/m).
+ *   P, V2, V3, T : lineales entre los extremos (con q uniforme son rectas: exacto).
+ *   M3 : M(x) = M_i + (M_j − M_i)·x/L − (q2/2)·x·(L − x)     (q2 < 0, gravedad en una viga → sagging +)
+ *   M2 : M(x) = M_i + (M_j − M_i)·x/L − (q3/2)·x·(L − x)     (M2 + tracciona la cara −3, igual que M3 la −2)
+ * Biempotrada con w: −wL²/12 en los extremos y +wL²/24 al centro; voladizo: −wL²/2 → 0.
+ */
+export function valorEnX(clave: string, r: ArrayLike<number> | null | undefined,
+                         q: ArrayLike<number> | null | undefined, L: number, x: number): number {
+  const [a, b] = diagramaCSI(clave, r);
+  const t = L > 0 ? x / L : 0;
+  let v = a + (b - a) * t;
+  if (q && L > 0) {
+    if (clave === "bendingsZ") v -= (Number(q[1] ?? 0) / 2) * x * (L - x);
+    else if (clave === "bendingsY") v -= (Number(q[2] ?? 0) / 2) * x * (L - x);
+  }
+  return v;
+}
+
+/** ¿El diagrama de esa barra es CURVO (momento con carga de vano en su plano)? */
+export function esCurvo(clave: string, q: ArrayLike<number> | null | undefined): boolean {
+  if (!q) return false;
+  if (clave === "bendingsZ") return Math.abs(Number(q[1] ?? 0)) > 1e-12;
+  if (clave === "bendingsY") return Math.abs(Number(q[2] ?? 0)) > 1e-12;
+  return false;
+}

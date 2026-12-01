@@ -29,6 +29,7 @@ export function analyze(
     torsions: new Map(),
     bendingsY: new Map(),
     bendingsZ: new Map(),
+    cargaVano: new Map(),
     bendingXX: new Map(),
     bendingYY: new Map(),
     bendingXY: new Map(),
@@ -111,6 +112,7 @@ export function analyze(
       // Signo: la carga nodal EQUIVALENTE que se aplica a la estructura es
       // -f_empotramiento. Aqui se arma f_empotramiento directamente, o sea con
       // el signo contrario al del reparto a los nudos.
+      const feVano = new Array(12).fill(0);   // empotramiento total (locales) de la carga de vano
       const w = elementInputs?.frameLoads?.get(i);
       if (w && (w[0] || w[1] || w[2])) {
         // las mismas fuerzas equivalentes que carga `cliModeler` (con los brazos rigidos de
@@ -120,6 +122,7 @@ export function analyze(
         if (eq) {
           const feLocal = multiply(T, eq.map((v) => -v));
           fLocal = fLocal.map((v: number, k: number) => v + feLocal[k]);
+          for (let k = 0; k < 12; k++) feVano[k] += feLocal[k];
         }
       }
       // Empotramiento GENERAL (12, globales): cargas parciales / trapeciales / peso propio
@@ -129,6 +132,14 @@ export function analyze(
       if (feG) {
         const feLocal = multiply(T, feG) as unknown as number[];
         fLocal = fLocal.map((v: number, k: number) => v + feLocal[k]);
+        for (let k = 0; k < 12; k++) feVano[k] += feLocal[k];
+      }
+      // CARGA DE VANO equivalente (locales, por metro): q = −(fe_i + fe_j)/L. Exacta para carga uniforme (peso propio,
+      // frameload); para una parcial da la resultante. La usan los diagramas a lo largo de la barra (M parabólico).
+      {
+        const Lb = Math.hypot(elmNodes[1][0] - elmNodes[0][0], elmNodes[1][1] - elmNodes[0][1], elmNodes[1][2] - elmNodes[0][2]);
+        const q = [0, 1, 2].map((k) => -(feVano[k] + feVano[6 + k]) / (Lb || 1));
+        if (q.some((v) => Math.abs(v) > 1e-12)) analyzeOutputs.cargaVano!.set(i, q as [number, number, number]);
       }
 
       analyzeOutputs.normals!.set(i, [fLocal[0], fLocal[6]]);

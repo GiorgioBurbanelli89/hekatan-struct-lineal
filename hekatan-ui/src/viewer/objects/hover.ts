@@ -18,6 +18,7 @@ import van, { State } from "vanjs-core";
 import { Mesh, Element, Node, DeformOutputs, AnalyzeOutputs } from "hekatan-fem";
 import { Settings } from "../settings/getSettings";
 import { unidades } from "../../unidades";
+import { valorEnX } from "./utils/diagramaCSI";
 
 // Lectura de unidades globales del workspace. Estos states se persisten en
 // localStorage y se actualizan via el folder "Unidades" de Tweakpane.
@@ -338,6 +339,7 @@ export function setupHover(ctx: HoverContext): THREE.Group {
     let bestElem = -1;
     let bestElemDist = ELEM_TOL;
     let bestElemType: "frame" | "shell" | "solid" = "frame";
+    let bestT = 0;
     for (let i = 0; i < elements.length; i++) {
       const el = elements[i] as Element;
       if (!el || el.length < 2) continue;
@@ -354,6 +356,17 @@ export function setupHover(ctx: HoverContext): THREE.Group {
           bestElemDist = d;
           bestElem = i;
           bestElemType = "frame";
+          // dónde cae el cursor a lo largo de la barra (0 = nudo i, 1 = nudo j), para el valor del diagrama ahí
+          const sx = p2.x - p1.x, sy = p2.y - p1.y, s2 = sx * sx + sy * sy;
+          bestT = s2 > 0 ? Math.min(1, Math.max(0, ((mx - p1.x) * sx + (my - p1.y) * sy) / s2)) : 0;
+          // en PERSPECTIVA lo que es lineal en pantalla es 1/z, no x: t_mundo = (t/z2) / ((1−t)/z1 + t/z2)
+          if ((camera as any).isPerspectiveCamera) {
+            const a = nodePos(el[0]), b = nodePos(el[1]);
+            if (a && b) {
+              const z1 = -a.clone().applyMatrix4(camera.matrixWorldInverse).z, z2 = -b.clone().applyMatrix4(camera.matrixWorldInverse).z;
+              if (z1 > 0 && z2 > 0) bestT = (bestT / z2) / ((1 - bestT) / z1 + bestT / z2);
+            }
+          }
         }
       } else if (el.length === 3 || el.length === 4) {
         // SHELL Q4 o triangle: chequear si el punto está dentro del polígono
@@ -642,6 +655,29 @@ export function setupHover(ctx: HoverContext): THREE.Group {
         }
       }
 
+      // DIAGRAMA en el punto del cursor (1-dic-2026): P, V2, M3 (y V3, M2, T si hay) en la estación x, con el signo de
+      // ETABS y la parábola de la carga de vano (peso propio, frameload): el centro de una biempotrada da +wL²/24.
+      if (bestElemType === "frame" && el.length === 2 && ctx.mesh?.analyzeOutputs) {
+        const A = ctx.mesh.analyzeOutputs.rawVal as any;
+        const nO = (ctx.mesh.nodes?.rawVal ?? nodes) as number[][];
+        const a = nO[el[0]], b = nO[el[1]];
+        if (A?.bendingsZ?.get?.(bestElem) && a && b) {
+          const Lb = Math.hypot(b[0] - a[0], b[1] - a[1], b[2] - a[2]), x = bestT * Lb;
+          const q = A.cargaVano?.get?.(bestElem);
+          const val = (c: string) => valorEnX(c, A[c]?.get?.(bestElem), q, Lb, x);
+          const lin: string[] = [];
+          const fz = (c: string, nom: string, mom: boolean) => {
+            if (!A[c]?.get?.(bestElem)) return;
+            const v = val(c);
+            if (Math.abs(v) < 1e-9 && (c === "shearsZ" || c === "bendingsY" || c === "torsions")) return;
+            lin.push(`${nom} = ${mom ? fmt(U.momento(v)) + " " + U.uM : fmt(U.fuerza(v)) + " " + U.uF}`);
+          };
+          fz("normals", "P", false); fz("shearsY", "V2", false); fz("shearsZ", "V3", false);
+          fz("torsions", "T", true); fz("bendingsY", "M2", true); fz("bendingsZ", "M3", true);
+          info += `\n──── diagrama en x = ${fmt(U.longitud(x), 3)} ${U.uL} de ${fmt(U.longitud(Lb), 3)} ────\n` + lin.join("\n");
+        }
+      }
+
       // Agregar fuerzas internas para frames (axial, cortante, momento)
       if (bestElemType === "frame" && ctx.mesh?.deformOutputs && ctx.mesh.elementInputs) {
         const dout = ctx.mesh.deformOutputs.rawVal as any;
@@ -893,7 +929,7 @@ export function setupHover(ctx: HoverContext): THREE.Group {
       } else if (hover) {
         // Mismo objeto pero mover tooltip al cursor. En una cáscara el VALOR cambia dentro de la cara (lineal entre
         // los 4 nudos, como SAP2000): se reescribe el texto en cada movimiento.
-        if (hover.type === "shell" && tooltip.style.display === "block") tooltip.textContent = hover.info;
+        if ((hover.type === "shell" || hover.type === "frame") && tooltip.style.display === "block") tooltip.textContent = hover.info;
         const parentRect = ctx.rendererElm.parentElement?.getBoundingClientRect()
           ?? ctx.rendererElm.getBoundingClientRect();
         colocarTip(e.clientX, e.clientY, parentRect);

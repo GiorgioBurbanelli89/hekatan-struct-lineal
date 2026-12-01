@@ -1,0 +1,19 @@
+# biempotrada L=6 con carga en -z (plano 1-2, M3) y en +y (plano 1-3, M2); barras 1 entera y 2+3 partida al centro
+selfweight 0
+rigidzone off
+node 1 0 0 0
+node 2 6 0 0
+node 11 0 4 0
+node 12 3 4 0
+node 13 6 4 0
+support 1 fixed
+support 2 fixed
+support 11 fixed
+support 13 fixed
+frame 1 1 2 2.5e+07 0.18 0.00135 0.0054 0.003 0.2 0
+frame 2 11 12 2.5e+07 0.18 0.00135 0.0054 0.003 0.2 0
+frame 3 12 13 2.5e+07 0.18 0.00135 0.0054 0.003 0.2 0
+frameload 1 0 5 -10
+frameload 2 0 5 -10
+frameload 3 0 5 -10
+solve

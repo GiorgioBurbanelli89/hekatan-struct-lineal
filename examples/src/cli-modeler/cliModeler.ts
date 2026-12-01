@@ -2347,6 +2347,16 @@ export const cliModeler: ExampleDef = {
     // horizontal); columna y diagonal por la longitud entera.
     // Dead SIN el peso propio (usuario + cargas de barra): para exportar en modo «auto», donde el peso lo pone CSI.
     const deadSinPeso = new Map([...loads].map(([k, v]) => [k, [...v]]));
+    // vector nodal equivalente del peso propio de cada BARRA (globales, 12): la secuencia constructiva lo pone en su etapa
+    const pesoPropioEq = new Map<number, number[]>();
+    const fctSW = m.selfWeight ? factoresDelCaso() : null;
+    // φ = 12EI/(G·As·L²) de cada plano (1-2: I33 con As2; 1-3: I22 con As3; As = 5/6·A si no se da), para condensar la
+    // carga por los releases con la MISMA viga de Timoshenko que el solver
+    const phiTimoshenko = (i: number, Lb: number): [number, number] => {
+      const E0 = elasticities.get(i) ?? 0, G0e = shearModuli.get(i) ?? E0 / 2.4, A0 = areas.get(i) ?? 0;
+      const ph = (I: number, As: number) => (G0e > 0 && As > 0 && Lb > 0 ? (12 * E0 * I) / (G0e * As * Lb * Lb) : 0);
+      return [ph(I33.get(i) ?? 0, shearAreasZ.get(i) ?? (5 / 6) * A0), ph(I22.get(i) ?? 0, shearAreasY.get(i) ?? (5 / 6) * A0)];
+    };
     if (m.selfWeight) {
       const G = 9.80665;
       const swSkip = new Set<number>();   // `deck etabs`: membranas cuyo peso ya fue a las barras
@@ -2385,8 +2395,22 @@ export const cliModeler: ExampleDef = {
             loads.set(k, [prev[0]+v[0], prev[1]+v[1], prev[2]+v[2], prev[3]+v[3], prev[4]+v[4], prev[5]+v[5]] as
                       [number,number,number,number,number,number]);
           };
-          acumSW(e[0], [0, 0, wz * L / 2,  c * txw[0],  c * txw[1], 0]);
-          acumSW(e[1], [0, 0, wz * L / 2, -c * txw[0], -c * txw[1], 0]);
+          // condensado por los releases (una barra articulada no lleva wL²/12 al nudo), como `deck` y e2kAHeks, con la
+          // MISMA viga de Timoshenko que el solver (φ de su sección)
+          const eq = condensarCargaPorLiberaciones(
+            [0, 0, wz * L / 2, c * txw[0], c * txw[1], 0, 0, 0, wz * L / 2, -c * txw[0], -c * txw[1], 0],
+            p0, p1, momentReleases.get(i), localAngles.get(i) ?? 0, ...phiTimoshenko(i, Lfull));
+          acumSW(e[0], eq.slice(0, 6));
+          acumSW(e[1], eq.slice(6, 12));
+          // (1-dic-2026) ...y su EMPOTRAMIENTO (−eq) para analyze(), en el patrón Dead. Antes solo iban las fuerzas
+          // nodales: reacciones y desplazamientos exactos, pero la barra salía sin su wL²/12 (biempotrada: M = 0 en los
+          // extremos; voladizo 15.89 en vez de wL²/2 = 19.06). Mismo criterio que `fixedend` del e2k.
+          pesoPropioEq.set(i, eq);
+          const fe = eq.map((x) => -x);
+          const mpD = fixedEndPorPatron.get("Dead") ?? (fixedEndPorPatron.set("Dead", new Map()), fixedEndPorPatron.get("Dead")!);
+          const aD = mpD.get(i); mpD.set(i, aD ? aD.map((x, q) => x + fe[q]) : fe);
+          const kD = fctSW ? (fctSW.Dead ?? 0) : 1;
+          if (kD) { const a = frameFixedEnd.get(i) ?? new Array(12).fill(0); frameFixedEnd.set(i, a.map((x, q) => x + kD * fe[q])); }
         } else if (e.length === 4 || e.length === 3) {
           const t = thicknesses.get(i) ?? 0;
           const P = e.map(n => nodes[n]);
@@ -2655,6 +2679,8 @@ export const cliModeler: ExampleDef = {
       deckSections,
       frameLoads: frameLoadsElem,
       ...(frameFixedEnd.size ? { frameFixedEnd } : {}),
+      // vector nodal del peso propio de cada barra (con su `selfweight` y sus releases): la secuencia constructiva lo usa
+      ...(pesoPropioEq.size ? { pesoPropioEq } : {}),
       // por patron y por indice de elemento, para exportar cada patron (s2k/f2k)
       frameLoadsPorPatron: (() => {
         const out: Record<string, Map<number, [number, number, number]>> = { Dead: frameLoadsElem };

@@ -21,7 +21,7 @@
  *   window.__hekatanDiagrama2D({ plano: "XZ", en: 0 })
  */
 import type { State } from "vanjs-core";
-import { ejesCSI, diagramaCSI, ladoPositivo } from "./objects/utils/diagramaCSI";
+import { ejesCSI, diagramaCSI, ladoPositivo, valorEnX } from "./objects/utils/diagramaCSI";
 import { scriptKLocalBarra, kLocalBarra } from "./klocalMatlab";
 import { kPano } from "hekatan-fem";
 
@@ -251,10 +251,15 @@ export function iniciarDiagrama2D(mesh: Malla, settings: any) {
     const fuera = barras.filter((b) => !ladoEn.get(b.i)).length;
     // el máximo del plano: fija la escala del diagrama (el mayor, al 12 % del lado)
     let vmaxAbs = 0;
+    const cargaV = (mesh.analyzeOutputs?.rawVal as any)?.cargaVano as Map<number, number[]> | undefined, NE2 = 16;
+    const Lde = (i: number) => { const a = N[E[i][0]], c = N[E[i][1]]; return Math.hypot(c[0] - a[0], c[1] - a[1], c[2] - a[2]); };
     if (R) for (const b of barras) {
       if (!ladoEn.get(b.i)) continue;
       const r = R instanceof Map ? R.get(b.i) : R[b.i];
       if (r) vmaxAbs = Math.max(vmaxAbs, Math.abs(r[0] ?? 0), Math.abs(r[1] ?? 0));
+      // con carga de vano el pico puede estar DENTRO (centro de la viga): 1-dic-2026
+      const qv = cargaV?.get?.(b.i);
+      if (r && qv) for (let s2 = 1; s2 < NE2; s2++) vmaxAbs = Math.max(vmaxAbs, Math.abs(valorEnX(clave!, r, qv, Lde(b.i), (s2 / NE2) * Lde(b.i))));
     }
     const altoDiag = 0.12 * Math.max(du, dv) * esc;
     const k = vmaxAbs > 0 ? altoDiag / vmaxAbs : 0;
@@ -279,9 +284,20 @@ export function iniciarDiagrama2D(mesh: Malla, settings: any) {
         const p1 = [x1 + nx * v1 * k * s, y1 + ny * v1 * k * s];
         const p2 = [x2 + nx * v2 * k * s, y2 + ny * v2 * k * s];
         const colorPos = "#3fa7d6", colorNeg = "#d9534f";
-        const color = (v1 + v2) >= 0 ? colorPos : colorNeg;
-        el("polygon", { points: `${x1},${y1} ${p1[0]},${p1[1]} ${p2[0]},${p2[1]} ${x2},${y2}`,
+        const qv = cargaV?.get?.(b.i);
+        // estaciones a lo largo de la barra: con carga de vano el momento es una PARÁBOLA (peso propio, frameload)
+        const nS = qv ? NE2 : 1, Lr = Lde(b.i);
+        const vS = Array.from({ length: nS + 1 }, (_, s2) => s2 === 0 ? v1 : s2 === nS ? v2 : valorEnX(clave!, r, qv, Lr, (s2 / nS) * Lr));
+        const xyS = vS.map((v, s2) => [x1 + (x2 - x1) * s2 / nS + nx * v * k * s, y1 + (y2 - y1) * s2 / nS + ny * v * k * s]);
+        const vMed = vS.reduce((a2, b2) => a2 + b2, 0);
+        const color = vMed >= 0 ? colorPos : colorNeg;
+        el("polygon", { points: `${x1},${y1} ` + xyS.map((q2) => `${q2[0]},${q2[1]}`).join(" ") + ` ${x2},${y2}`,
           fill: color, "fill-opacity": 0.38, stroke: color, "stroke-width": 1.2 });
+        if (qv) {   // el pico interior, rotulado
+          let kM = 1; for (let s2 = 1; s2 < nS; s2++) if (Math.abs(vS[s2]) > Math.abs(vS[kM])) kM = s2;
+          if (Math.abs(vS[kM]) > Math.max(Math.abs(v1), Math.abs(v2)) * 0.2)
+            rotulos.push({ x: xyS[kM][0] + nx * 12, y: xyS[kM][1] + ny * 12, t: fmt(vS[kM]), peso: Math.abs(vS[kM]) });
+        }
         rotulos.push({ x: p1[0] + nx * 12, y: p1[1] + ny * 12, t: fmt(v1), peso: Math.abs(v1) });
         rotulos.push({ x: p2[0] + nx * 12, y: p2[1] + ny * 12, t: fmt(v2), peso: Math.abs(v2) });
       }
@@ -447,7 +463,7 @@ export function iniciarDiagrama2D(mesh: Malla, settings: any) {
     if (!E[barraActual]) return;
     const cad = cadenaDe(barraActual);
     // estaciones a lo largo de la barra: x desde su primer nudo
-    const pts: { x: number; e: number; fin: 0 | 1 }[] = [];
+    const pts: { x: number; e: number; fin: 0 | 1; xl?: number; L?: number }[] = [];
     let x = 0, nudoPrev = -1;
     cad.forEach((i, k) => {
       const [a, b] = E[i];
@@ -456,6 +472,9 @@ export function iniciarDiagrama2D(mesh: Malla, settings: any) {
       const ini = alReves ? b : a, fin = alReves ? a : b;
       const L = Math.hypot(N[fin][0] - N[ini][0], N[fin][1] - N[ini][1], N[fin][2] - N[ini][2]);
       pts.push({ x, e: i, fin: alReves ? 1 : 0 });
+      // estaciones interiores (1-dic-2026): con carga de vano M es una parábola; xl = distancia desde el nudo i de la barra
+      const conVano = !!(A as any)?.cargaVano?.get?.(i);
+      if (conVano) for (let s2 = 1; s2 < 16; s2++) pts.push({ x: x + (s2 / 16) * L, e: i, fin: 0, xl: alReves ? L - (s2 / 16) * L : (s2 / 16) * L, L });
       x += L;
       pts.push({ x, e: i, fin: alReves ? 0 : 1 });
       nudoPrev = fin;
@@ -463,9 +482,10 @@ export function iniciarDiagrama2D(mesh: Malla, settings: any) {
     const Ltot = x;
     // el valor del DIAGRAMA en un extremo de tramo, con el signo de ETABS
     // (el par del cálculo son fuerzas de extremo: `diagramaCSI`, igual que el 3D)
-    const valor = (clave: string, p: { e: number; fin: 0 | 1 }) => {
+    const valor = (clave: string, p: { e: number; fin: 0 | 1; xl?: number; L?: number }) => {
       const R = (A as any)[clave];
       const r = R ? (R instanceof Map ? R.get(p.e) : R[p.e]) : null;
+      if (r && p.xl !== undefined) return valorEnX(clave, r, (A as any).cargaVano?.get?.(p.e), p.L ?? 0, p.xl);
       return r ? diagramaCSI(clave, r)[p.fin] : 0;
     };
     const a0 = N[E[cad[0]][0]], z = (v: number) => v.toFixed(2);

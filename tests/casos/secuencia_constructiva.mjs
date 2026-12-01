@@ -24,7 +24,7 @@ async function correrCaso(fLin, fSC) {
 }
 
 /** extrae de Struct, por id de barra/nudo del .heks: M (convención del juez: −Mz), N, Uz */
-function extraer(r, O) {
+export function extraer(r, O) {
   const idx = new Map();   // id de nudo -> índice
   for (const [id, p] of Object.entries(O.nodos)) {
     const k = r.nodes.findIndex((q) => Math.abs(q[0] - p[0]) < 1e-9 && Math.abs(q[1] - p[1]) < 1e-9 && Math.abs(q[2] - p[2]) < 1e-9);
@@ -43,7 +43,7 @@ function extraer(r, O) {
   return { barras, U };
 }
 
-function comparar(filas, que, S, ref, lim = 1e-4) {
+export function comparar(filas, que, S, ref, lim = 1e-4) {
   // ref = { F: {id: [N_i,V_i,M_i,N_j,V_j,M_j]}, U: {id: [ux,uz,θ]} } ; diferencias ABSOLUTAS (kN·m, kN, mm)
   let dM = 0, dN = 0, dU = 0, wM = "", wN = "", wU = "";
   for (const [id, f] of Object.entries(ref.F)) {

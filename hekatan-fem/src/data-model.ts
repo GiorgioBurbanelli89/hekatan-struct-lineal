@@ -255,6 +255,10 @@ export type AnalyzeOutputs = {
   torsions?: Map<number, [number, number]>;
   bendingsY?: Map<number, [number, number]>;
   bendingsZ?: Map<number, [number, number]>;
+  /** Carga de vano equivalente de cada barra, [q1, q2, q3] en LOCALES (kN/m, sentido de la carga): −(fe_i + fe_j)/L.
+   *  Exacta en carga uniforme (peso propio, frameload). Con ella el diagrama de M a lo largo de la barra es la
+   *  parábola M(x) = M_i + (M_j − M_i)·x/L − (q/2)·x·(L − x) (ver diagramaCSI.ts). */
+  cargaVano?: Map<number, [number, number, number]>;
   bendingXX?: Map<number, number[]>;
   bendingYY?: Map<number, number[]>;
   bendingXY?: Map<number, number[]>;
