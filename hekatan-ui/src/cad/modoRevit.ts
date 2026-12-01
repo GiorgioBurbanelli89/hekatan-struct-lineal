@@ -67,6 +67,11 @@ export function addModoRevit(viewerElm: HTMLElement, host: HTMLElement, hooks: M
     const ar = nivelArriba(z); return ar != null ? [z, ar] : null;
   };
 
+  /** UN paso de deshacer para una acción que hace varias ediciones (foto ANTES, se tiran las intermedias) */
+  const unPaso = <T,>(fn: () => T): T => {
+    const w = W(); const m = w.__hekatanUndoMarca?.() ?? 0; w.__hekatanPushUndo?.();
+    try { return fn(); } finally { w.__hekatanUndoUnir?.(m); }
+  };
   // ── escribir en el dibujo (una sola asignación por operación) ───────────
   const editar = (fn: (e: { punto: (p: V3) => number; barra: (a: V3, b: V3) => boolean; area: (ps: V3[]) => boolean; P: number[][] }) => void) => {
     const Pw = W().__hekatanDrawingPoints, PLw = W().__hekatanDrawingPolylines, Aw = W().__hekatanDrawingAreas;
@@ -140,6 +145,10 @@ export function addModoRevit(viewerElm: HTMLElement, host: HTMLElement, hooks: M
   #hk-revit .rv-niv .rv-x{margin-left:4px;opacity:.35;cursor:pointer;padding:0 3px;border-radius:3px}
   #hk-revit .rv-niv:hover .rv-x{opacity:.9}
   #hk-revit .rv-niv .rv-x:hover{background:#7f1d1d;color:#fff;opacity:1}
+  #hk-revit .rv-ed{cursor:text;border-bottom:1px dashed #38bdf8;padding:1px 3px;border-radius:3px;color:#bae6fd!important}
+  #hk-revit .rv-ed:hover{background:#0e7490;color:#fff!important}
+  #hk-revit .rv-pisos{display:flex;gap:4px;margin:4px 0 2px}
+  #hk-revit .rv-pisos button{flex:1;height:26px;border-radius:5px;border:1px solid #22d3ee;background:#0a1622;color:#cdeefb;cursor:pointer;font:700 13px system-ui,sans-serif}
   #hk-revit .rv-nav .rv-add{display:flex;gap:4px;margin-top:6px}
   #hk-revit .rv-nav .rv-add input{width:46px;height:18px;background:#0a1622;border:1px solid #1e3a4a;border-radius:5px;color:#cdeefb;text-align:center;font:10px Consolas,monospace}
   #hk-revit .rv-nav .rv-add button{flex:1;height:18px;border-radius:5px;border:1px solid #22d3ee;background:#0e7490;color:#ecfeff;cursor:pointer;font:600 10px system-ui,sans-serif}
@@ -191,7 +200,8 @@ export function addModoRevit(viewerElm: HTMLElement, host: HTMLElement, hooks: M
   // están en esa cota, y mover un eje mueve los nudos que están sobre él. Sin pegado, solo la referencia.
   let pegado = true;
   try { pegado = localStorage.getItem("hk_revit_pegado") !== "0"; } catch {}
-  const moverNivel = (zViejo: number, zNuevo: number): string | null => {
+  const moverNivel = (zViejo: number, zNuevo: number): string | null => unPaso(() => moverNivel0(zViejo, zNuevo));
+  const moverNivel0 = (zViejo: number, zNuevo: number): string | null => {
     if (!isFinite(zNuevo)) return "Cota no válida.";
     const N = niveles(); const i = N.findIndex((l) => Math.abs(l.z - zViejo) < 1e-6);
     if (i < 0) return "No encuentro el nivel.";
@@ -206,7 +216,8 @@ export function addModoRevit(viewerElm: HTMLElement, host: HTMLElement, hooks: M
     if (Math.abs(zAct - zViejo) < 1e-6) activarNivel(zNuevo); else pintarNav();
     return null;
   };
-  const moverEje = (label: string, nuevo: number): string | null => {
+  const moverEje = (label: string, nuevo: number): string | null => unPaso(() => moverEje0(label, nuevo));
+  const moverEje0 = (label: string, nuevo: number): string | null => {
     if (!isFinite(nuevo)) return "Posición no válida.";
     const A = (W().__hekatanAxisGrids ?? []) as { label: string; start: number[]; end: number[] }[];
     const ax = A.find((a) => a.label === label); if (!ax) return "No encuentro el eje.";
@@ -226,14 +237,15 @@ export function addModoRevit(viewerElm: HTMLElement, host: HTMLElement, hooks: M
   };
   /** casilla que se vuelve editable con doble clic; Enter aplica, Esc cancela */
   const editable = (span: HTMLElement, valor: number, aplicar: (v: number) => string | null) => {
-    span.title = "Doble clic para cambiar";
-    // el clic sobre el NÚMERO no activa la fila: si no, la fila se redibuja con el primer clic y el doble
-    // clic cae en un elemento que ya no existe (medido en el tutorial con el ratón: no editaba)
-    span.addEventListener("click", (ev) => ev.stopPropagation());
-    span.addEventListener("dblclick", (ev) => {
+    span.title = "Clic (o toque) para cambiar la cifra";
+    // UN clic/toque abre la casilla (antes doble clic sobre 10 px: en la auditoría del 1-dic-2026 no se logró
+    // en 6 intentos). La casilla es grande (≥ 28 px de alto) y el número queda seleccionado: se escribe encima.
+    span.classList.add("rv-ed");
+    span.addEventListener("pointerdown", (ev) => ev.stopPropagation());
+    span.addEventListener("click", (ev) => {
       ev.stopPropagation();
       const i = document.createElement("input"); i.type = "text"; i.value = valor.toFixed(2);
-      i.style.cssText = "width:58px;height:20px;background:#0a1622;border:1px solid #22d3ee;border-radius:4px;color:#ecfeff;font:12px Consolas,monospace;text-align:right";
+      i.style.cssText = "width:64px;height:28px;background:#0a1622;border:1px solid #22d3ee;border-radius:4px;color:#ecfeff;font:13px Consolas,monospace;text-align:right";
       span.replaceWith(i); i.focus(); i.select();
       const fin = (ok: boolean) => {
         if (ok) { const e = aplicar(parseFloat(i.value.replace(",", "."))); if (e) { decir(e); pintarNav(); } }
@@ -247,6 +259,13 @@ export function addModoRevit(viewerElm: HTMLElement, host: HTMLElement, hooks: M
   };
   const pintarNav = () => {
     nav.innerHTML = "<h4>PLANTAS</h4>";
+    // ▲ ▼: cambiar de nivel con UN toque, también en la vista 3D (se dibuja en el nivel activo sin salir de la iso)
+    { const fila = document.createElement("div"); fila.className = "rv-pisos";
+      for (const [t, d, ti] of [["▼", -1, "Nivel de abajo"], ["▲", 1, "Nivel de arriba"]] as const) {
+        const b = document.createElement("button"); b.type = "button"; b.textContent = t; b.title = ti; b.dataset.rvPiso = String(d);
+        b.onclick = () => cambiarNivel(d); fila.appendChild(b);
+      }
+      nav.appendChild(fila); }
     const N = [...niveles()].reverse();
     for (const l of N) {
       const d = document.createElement("div"); d.className = "rv-niv" + (Math.abs(l.z - zAct) < 1e-6 ? " on" : "");
@@ -301,6 +320,7 @@ export function addModoRevit(viewerElm: HTMLElement, host: HTMLElement, hooks: M
     const top = Math.max(0, ...niveles().map((l) => l.z));
     const z = zAbs !== undefined ? +zAbs.toFixed(4) : +(top + h).toFixed(4);
     if (niveles().some((l) => Math.abs(l.z - z) < 1e-6)) { decir(`Ya existe un nivel a ${z.toFixed(2)} m.`); return; }
+    W().__hekatanPushUndo?.();
     L.push({ label: `N${z >= 0 ? "+" : "-"}${Math.abs(z).toFixed(2)}`, z });
     L.sort((p, q) => p.z - q.z);
     W().__hekatanRefreshLevels?.(); pintarNav(); activarNivel(z);
@@ -311,13 +331,14 @@ export function addModoRevit(viewerElm: HTMLElement, host: HTMLElement, hooks: M
     const top = zQuitar === undefined ? N[N.length - 1] : (N.find((l) => Math.abs(l.z - zQuitar) < 1e-6) ?? N[N.length - 1]);
     const usado = ((W().__hekatanDrawingPoints?.rawVal ?? []) as number[][]).some((p) => Math.abs(p[2] - top.z) < 1e-6);
     if (usado) { decir(`${top.label} tiene elementos: bórralos antes de quitar el nivel.`); return; }
+    W().__hekatanPushUndo?.();
     L.splice(L.indexOf(top as any), 1); W().__hekatanRefreshLevels?.();
     if (Math.abs(zAct - top.z) < 1e-6) activarNivel((N.filter((l) => l !== top).pop() ?? N[0]).z); else pintarNav();
   };
   let vista: "planta" | "alzado" | "3d" = "planta";
   let dirAlz: "S" | "N" | "O" | "E" = "S";
   const activarNivel = (z: number) => {
-    zAct = z; vista = "planta"; quitarCotas(); limpiarDatos();
+    zAct = z; vista = "planta"; quitarCotas(); limpiarDatos(); quitarPlano3D();
     const st = W().__hekatanCadState?.get?.(); if (st) st.workZ = z;
     hooks.setPlane("xy");
     const inZ = document.getElementById("hk-dist-plano") as HTMLInputElement | null; if (inZ) inZ.value = String(z);
@@ -326,6 +347,45 @@ export function addModoRevit(viewerElm: HTMLElement, host: HTMLElement, hooks: M
     pintarNav();
     decir(`Planta ${niveles().find((l) => Math.abs(l.z - z) < 1e-6)?.label ?? z} — elige Columna, Viga, Losa o Muro.`);
   };
+  /** ▲▼: nivel de arriba / abajo. En planta cambia de planta; en 3D sube/baja el PLANO DE TRABAJO (la rejilla
+   *  donde caen los clics) sin mover la cámara, como el «Active Work Plane» de Revit en una vista 3D. */
+  const cambiarNivel = (d: number) => {
+    const N = niveles(); if (!N.length) return;
+    let i = N.findIndex((l) => Math.abs(l.z - zAct) < 1e-6); if (i < 0) i = 0;
+    const j = Math.max(0, Math.min(N.length - 1, i + d)); const z = N[j].z;
+    if (vista === "planta") { activarNivel(z); return; }
+    if (vista === "alzado") { zAct = z; pintarNav(); return; }
+    ponerPlano3D(z);
+  };
+  // el PLANO DE TRABAJO activo se VE en 3D: un paño cian tenue con borde a la cota del nivel, sobre la retícula
+  const planoG = new THREE.Group(); planoG.name = "hk-revit-plano-activo";
+  const quitarPlano3D = () => { while (planoG.children.length) { const o = planoG.children.pop() as any; o.geometry?.dispose?.(); o.material?.dispose?.(); } ctx()?.render?.(); };
+  const pintarPlano3D = (z: number) => {
+    quitarPlano3D(); const c = ctx(); if (!c) return;
+    if (!c.scene.children.includes(planoG)) c.scene.add(planoG);
+    const { xs, ys } = ejes(); if (!xs.length || !ys.length) return;
+    const m = 1, x0 = Math.min(...xs) - m, x1 = Math.max(...xs) + m, y0 = Math.min(...ys) - m, y1 = Math.max(...ys) + m;
+    const v = [new THREE.Vector3(x0, y0, z), new THREE.Vector3(x1, y0, z), new THREE.Vector3(x1, y1, z), new THREE.Vector3(x0, y1, z)];
+    const g = new THREE.BufferGeometry().setFromPoints([v[0], v[1], v[2], v[0], v[2], v[3]]);
+    const pm = new THREE.Mesh(g, new THREE.MeshBasicMaterial({ color: 0x22d3ee, transparent: true, opacity: 0.07, side: THREE.DoubleSide, depthWrite: false }));
+    const bl = new THREE.LineLoop(new THREE.BufferGeometry().setFromPoints(v), new THREE.LineBasicMaterial({ color: 0x22d3ee, transparent: true, opacity: 0.7 }));
+    // los ejes del nivel activo, para ver los CRUCES donde se engancha el clic
+    const pts: THREE.Vector3[] = [];
+    for (const x of xs) pts.push(new THREE.Vector3(x, y0, z), new THREE.Vector3(x, y1, z));
+    for (const y of ys) pts.push(new THREE.Vector3(x0, y, z), new THREE.Vector3(x1, y, z));
+    const ej = new THREE.LineSegments(new THREE.BufferGeometry().setFromPoints(pts), new THREE.LineBasicMaterial({ color: 0x67e8f9, transparent: true, opacity: 0.45 }));
+    pm.renderOrder = 1; planoG.add(pm, bl, ej); c.render();
+  };
+  const ponerPlano3D = (z: number) => {
+    zAct = z; pintarPlano3D(z);
+    const st = W().__hekatanCadState?.get?.(); if (st) st.workZ = z;
+    const inZ = document.getElementById("hk-dist-plano") as HTMLInputElement | null; if (inZ) inZ.value = String(z);
+    const gt = W().__hekatanDrawingGridTarget; if (gt) gt.val = { position: [0, 0, z], rotation: [Math.PI / 2, 0, 0] };
+    try { W().__hekatanAjustarRejilla?.(); } catch {}
+    pintarNav(); ctx()?.render?.();
+    decir(`3D · dibujando en ${N_label(z)} (▲▼ cambia de nivel). Columna: un clic en un cruce; Viga: clic-clic; Losa: clic en el vano.`);
+  };
+  const N_label = (z: number) => niveles().find((l) => Math.abs(l.z - z) < 1e-6)?.label ?? `z = ${z}`;
   // En 3D la rejilla (el plano de trabajo) va al SUELO: a media altura cortaba el edificio (Jorge,
   // 17-oct-2026). En planta vuelve al nivel activo (activarNivel). Revit tampoco la pone a media altura.
   const ver3D = () => {
@@ -343,6 +403,7 @@ export function addModoRevit(viewerElm: HTMLElement, host: HTMLElement, hooks: M
     const horizontal = Math.abs((rot0[0] ?? 0) - Math.PI / 2) < 1e-6 && Math.abs(rot0[1] ?? 0) < 1e-6 && Math.abs(rot0[2] ?? 0) < 1e-6;
     if (gt && wp === "xy" && !horizontal) gt.val = { position: [0, 0, z0], rotation: [Math.PI / 2, 0, 0] };
     encuadrar("iso"); setTimeout(() => encuadrar("iso"), 150);
+    cotaEn3D(); pintarPlano3D(zAct);
   };
   // Encuadre por la RETÍCULA (ejes + niveles + lo dibujado), no por los nudos del modelo: con el
   // lienzo recién hecho no hay nudos y la planta salía centrada en el origen, sin los ejes a la vista.
@@ -367,7 +428,7 @@ export function addModoRevit(viewerElm: HTMLElement, host: HTMLElement, hooks: M
     return p.length >= 2 ? (p[0] + p[1]) / 2 : fa.u0 + 0.2 * (fa.u1 - fa.u0);
   };
   const activarAlzado = (k: "S" | "N" | "O" | "E") => {
-    dirAlz = k; vista = "alzado"; quitarCotas();
+    dirAlz = k; vista = "alzado"; quitarCotas(); quitarPlano3D();
     hooks.setView(k === "S" || k === "N" ? "elevX" : "elevY");
     encuadrar("alzado"); setTimeout(() => { encuadrar("alzado"); pintarDatos(); }, 150);
     pintarNav(); pintarDatos();
@@ -399,7 +460,12 @@ export function addModoRevit(viewerElm: HTMLElement, host: HTMLElement, hooks: M
       // la barra de opciones aparece al elegir herramienta: su sitio se reserva siempre
       arriba = Math.max(arriba, (parseFloat(opc.style.top) || 74) + 40 - (r.top - host.getBoundingClientRect().top));
       if (!encendido) arriba += 56;   // cinta clásica: el rótulo «Dibujando en PLANTA» sale bajo ella, sobre el borde del modelo
-      const der = (nav.getBoundingClientRect().width || 150) + 24, izq = 24;
+      // la LEYENDA de tipos de barra (pointer-events:none, elementFromPoint no la ve) queda FUERA del modelo: encima
+      { const ley = document.getElementById("hk-leyenda-tipos"); const q = ley?.getBoundingClientRect();
+        if (ley && q && q.height && getComputedStyle(ley).display !== "none") arriba = Math.max(arriba, q.bottom - r.top + 8); }
+      // lo que tapa a la DERECHA: el navegador (si se ve; en el celular va oculto) y el panel que tenga a su izquierda
+      const qn = nav.getBoundingClientRect();
+      const der = qn.width > 0 ? Math.max(24, r.right - qn.left + 16) : 24, izq = 24;
       const fa = fachada();
       // en planta se encaja la REJILLA entera (las burbujas van fuera de ella) más el sitio de las burbujas
       const R = (W().__hekatanGridConfig ?? {}).rect;
@@ -427,10 +493,21 @@ export function addModoRevit(viewerElm: HTMLElement, host: HTMLElement, hooks: M
       }
       o.updateProjectionMatrix();
     } else if (c.perspCamera) {
-      const cz = (z0 + z1) / 2, d = Math.hypot(x1 - x0, y1 - y0, z1 - z0) * 1.7 + 5;
+      // la esfera que envuelve el modelo Y las burbujas de los ejes (≈ 2.5 m fuera de la rejilla) entra entera en el
+      // campo de visión (antes 1.7·diagonal: la burbuja «1» y la fila A-B-C quedaban fuera, Fase 1 1-dic-2026)
+      // (la rejilla de dibujo `__hekatanGridConfig.rect` NO: mide 40 m y el edificio quedaba diminuto)
+      const mb = Math.max(2, 0.15 * Math.max(x1 - x0, y1 - y0));
+      const bx0 = x0 - mb, bx1 = x1 + mb, by0 = y0 - mb, by1 = y1 + mb;
+      const ccx = (bx0 + bx1) / 2, ccy = (by0 + by1) / 2, cz = (z0 + z1) / 2;
+      const rad = 0.5 * Math.hypot(bx1 - bx0, by1 - by0, z1 - z0) + 0.5;
       const pc = c.perspCamera;
-      pc.position.set(cx + d * 0.6, cy - d * 0.7, cz + d * 0.55); pc.up.set(0, 0, 1); pc.lookAt(cx, cy, cz); pc.updateProjectionMatrix();
-      c.controls?.target?.set(cx, cy, cz);
+      const fov = ((pc.fov ?? 50) * Math.PI) / 180, asp = w / h;
+      const fovMin = Math.min(fov, 2 * Math.atan(Math.tan(fov / 2) * asp));
+      const d = (rad / Math.sin(fovMin / 2)) * 0.95;
+      const u = new THREE.Vector3(0.6, -0.7, 0.55).normalize();
+      pc.position.set(ccx + d * u.x, ccy + d * u.y, cz + d * u.z); pc.up.set(0, 0, 1); pc.lookAt(ccx, ccy, cz); pc.updateProjectionMatrix();
+      c.controls?.target?.set(ccx, ccy, cz);
+      void cx; void cy;
     }
     c.controls?.update?.(); c.render?.();
   };
@@ -526,21 +603,109 @@ export function addModoRevit(viewerElm: HTMLElement, host: HTMLElement, hooks: M
   };
 
   // ── ejes (rejilla) ──────────────────────────────────────────────────────
+  // REJILLA = el «New Model» de ETABS / el «2D Frame» de SAP2000 en UN formulario (Fase 1, 1-dic-2026):
+  // vanos X · vanos Y (0 = PÓRTICO 2D en XZ) · pisos · apoyos de la base · carga en vigas · losas.
+  // Con «Estructura» puesto sale el modelo ENTERO y analizable de un golpe (columnas, vigas, losas, apoyos y
+  // carga) y en UN solo paso de deshacer; sin él, solo ejes y niveles como antes. Tab = siguiente, Enter = Crear.
+  const LS_REJ = "hk_revit_rejilla";
   const abrirEjes = () => {
     usar("modificar"); botones.get("ejes")!.classList.add("on");
-    opc.innerHTML = ""; opc.style.display = "flex";
-    const campo = (v: string, t: string) => { const i = document.createElement("input"); i.type = "text"; i.value = v; i.title = t; opc.appendChild(i); return i; };
-    const tx = (t: string) => { const s = document.createElement("span"); s.textContent = t; opc.appendChild(s); };
-    tx("Vanos X"); const ix = campo("4x6", "4 vanos de 6 m (o 5,6,5)");
-    tx("Vanos Y"); const iy = campo("3x5", "3 vanos de 5 m");
-    tx("Pisos"); const iz = campo("4x3", "4 pisos de 3 m");
-    const b = document.createElement("button"); b.textContent = "Crear ejes y niveles"; opc.appendChild(b);
-    b.onclick = () => {
-      W().__hekatanGenerarRejilla?.(ix.value, iy.value, iz.value, false);
-      setTimeout(() => W().__hekatanAjustarRejilla?.(), 50);
-      setTimeout(() => { pintarNav(); activarNivel(nivelArriba(0) ?? 0); usar("columna"); }, 400);
+    opc.innerHTML = ""; opc.style.display = "flex"; opc.dataset.hkForm = "rejilla";
+    let g: any = {}; try { g = JSON.parse(localStorage.getItem(LS_REJ) || "{}"); } catch {}
+    const campo = (v: string, t: string, w = 46) => { const i = document.createElement("input"); i.type = "text"; i.value = v; i.title = t; i.style.width = w + "px"; opc.appendChild(i); return i; };
+    const tx = (t: string) => { const s = document.createElement("span"); s.textContent = t; opc.appendChild(s); return s; };
+    tx("Vanos X"); const ix = campo(g.x ?? "3x5", "Vanos en X: «3x5» = 3 vanos de 5 m, o «5,6,5»", 52);
+    tx("Vanos Y"); const iy = campo(g.y ?? "0", "Vanos en Y: «2x5»… · 0 = PÓRTICO 2D (plano XZ)", 52);
+    tx("Pisos"); const iz = campo(g.z ?? "2x3", "Pisos: «2x3» = 2 pisos de 3 m, o «3.5,3,3»", 52);
+    tx("Malla"); const im = campo(g.m ?? "0", "Malla de las losas: tamaño máximo de celda (m). 0 = un paño por vano. Las vigas se parten en los mismos nudos", 34); tx("m");
+    tx("q losa"); const ia = campo(g.a ?? "5", "Carga de área en las losas (kN/m², hacia abajo). 0 = sin carga", 34); tx("kN/m²");
+    tx("Base");
+    const ib = document.createElement("select"); ib.title = "Apoyos en los nudos de la base";
+    for (const [v, t] of [["emp", "Empotrada"], ["art", "Articulada"], ["no", "Sin apoyos"]]) { const o = document.createElement("option"); o.value = v; o.textContent = t; ib.appendChild(o); }
+    ib.value = g.b ?? "emp";
+    ib.style.cssText = "height:24px;background:#0a1622;border:1px solid #1e3a4a;border-radius:5px;color:#cdeefb;font:12px system-ui"; opc.appendChild(ib);
+    tx("q vigas"); const iq = campo(g.q ?? "10", "Carga vertical en TODAS las vigas (kN/m, hacia abajo). 0 = sin carga", 40); tx("kN/m");
+    const est = document.createElement("label"); est.title = "Columnas, vigas y (en 3D) losas en todos los niveles";
+    est.innerHTML = `<input type="checkbox" ${g.e === false ? "" : "checked"}> Estructura`; opc.appendChild(est);
+    const los = document.createElement("label"); los.title = "Losa en cada vano (solo en 3D)";
+    los.innerHTML = `<input type="checkbox" ${g.l === false ? "" : "checked"}> Losas`; opc.appendChild(los);
+    const b = document.createElement("button"); b.textContent = "Crear ⏎"; b.dataset.hkAceptar = "1"; opc.appendChild(b);
+    const cE = est.firstChild as HTMLInputElement, cL = los.firstChild as HTMLInputElement;
+    // Enter / Tab también sin el instalador global (la cinta se usa en otras páginas)
+    opc.onkeydown = (e) => {
+      const t = e.target as HTMLElement;
+      if (e.key === "Enter" && t.tagName !== "BUTTON") { e.preventDefault(); e.stopPropagation(); b.click(); }
     };
-    decir("EJES: escribe los vanos y pulsa «Crear ejes y niveles». Después: Columna → En ejes.");
+    b.onclick = () => {
+      try { localStorage.setItem(LS_REJ, JSON.stringify({ x: ix.value, y: iy.value, z: iz.value, m: im.value, a: ia.value, b: ib.value, q: iq.value, e: cE.checked, l: cL.checked })); } catch {}
+      const num = (i: HTMLInputElement) => parseFloat(i.value.replace(",", ".")) || 0;
+      crearRejilla(ix.value, iy.value, iz.value, { estructura: cE.checked, losas: cL.checked, base: ib.value as any, q: num(iq), malla: num(im), qLosa: num(ia) });
+    };
+    setTimeout(() => { ix.focus(); ix.select(); }, 30);
+    decir("REJILLA: vanos X, vanos Y (0 = pórtico 2D), pisos, base y carga · Tab = siguiente · Enter = Crear.");
+  };
+  /** Losas MALLADAS en celdas ≤ `t` m en todos los niveles con nivel debajo, y las vigas de los ejes partidas en los
+   *  MISMOS nudos (si no, la losa solo tocaría la viga en las esquinas, como avisa CLAUDE.md «losa COSIDA a las vigas»). */
+  const losasMalladas = (t: number) => {
+    const { xs, ys } = ejes(); if (xs.length < 2 || ys.length < 2) return 0;
+    const parte = (v: number[]) => { const o: number[] = [v[0]]; for (let i = 0; i + 1 < v.length; i++) { const n = Math.max(1, Math.ceil((v[i + 1] - v[i]) / t - 1e-9)); for (let k = 1; k <= n; k++) o.push(+(v[i] + (v[i + 1] - v[i]) * k / n).toFixed(6)); } return o; };
+    const X = parte(xs), Y = parte(ys);
+    const zs = niveles().map((l) => l.z).filter((z) => nivelAbajo(z) != null);
+    return editar(({ barra, area }) => {
+      for (const z of zs) {
+        for (const y of ys) for (let i = 0; i + 1 < X.length; i++) barra([X[i], y, z], [X[i + 1], y, z]);
+        for (const x of xs) for (let j = 0; j + 1 < Y.length; j++) barra([x, Y[j], z], [x, Y[j + 1], z]);
+        for (let i = 0; i + 1 < X.length; i++) for (let j = 0; j + 1 < Y.length; j++)
+          area([[X[i], Y[j], z], [X[i + 1], Y[j], z], [X[i + 1], Y[j + 1], z], [X[i], Y[j + 1], z]]);
+      }
+    });
+  };
+  /** Crea la rejilla y, con `estructura`, el modelo entero; UN paso de deshacer y vista encuadrada. */
+  const crearRejilla = (vx: string, vy: string, vz: string,
+                        o: { estructura?: boolean; losas?: boolean; base?: "emp" | "art" | "no"; q?: number; malla?: number; qLosa?: number } = {}) => {
+    const w = W();
+    const marca = w.__hekatanUndoMarca?.() ?? 0;
+    const dosD = !/[1-9]/.test(vy.replace(/^\s*0+([.,]0*)?\s*$/, ""));
+    w.__hekatanGenerarRejilla?.(vx, dosD ? "" : vy, vz, false);
+    w.__hekatanAjustarRejilla?.();
+    if (o.estructura !== false) {
+      columnasEnEjes(true);
+      const malla = !dosD && o.losas !== false && o.malla && o.malla > 0 ? o.malla : 0;
+      if (!malla) { vigasEnEjes(true); if (!dosD && o.losas !== false) losasTodas(true); }
+      else losasMalladas(malla);
+      // carga de ÁREA en las losas (kN/m², hacia abajo): la lee newBlank por índice de polilínea
+      if (!dosD && o.losas !== false && o.qLosa) {
+        const AQ: Map<number, number> = (w.__hekatanManualAreaLoads ??= new Map());
+        for (const pi of (w.__hekatanDrawingAreas?.rawVal ?? []) as number[]) AQ.set(pi, -Math.abs(o.qLosa));
+      }
+      // apoyos y carga: por ÍNDICE de nudo / «polilínea:tramo», lo que lee newBlank
+      const P = (w.__hekatanDrawingPoints?.rawVal ?? []) as number[][], L = (w.__hekatanDrawingPolylines?.rawVal ?? []) as number[][];
+      const A = new Set<number>((w.__hekatanDrawingAreas?.rawVal ?? []) as number[]);
+      const z0 = niveles()[0]?.z ?? 0;
+      const sup: Map<number, boolean[]> | undefined = w.__hekatanManualSupports;
+      if (sup && o.base !== "no") {
+        // articulada en 2D: se impide el giro FUERA del plano (Rx, Rz) para que el pórtico no sea un mecanismo
+        const d = o.base === "art" ? (dosD ? [true, true, true, true, false, true] : [true, true, true, false, false, false]) : [true, true, true, true, true, true];
+        P.forEach((p, i) => { if (p && Math.abs(p[2] - z0) < 1e-6 && L.some((pl) => pl.includes(i))) sup.set(i, [...d]); });
+      }
+      const dl: Map<string, number[]> | undefined = w.__hekatanManualDistLoads;
+      if (dl && o.q) L.forEach((pl, pi) => {
+        if (A.has(pi) || pl.length < 2) return;
+        for (let s = 0; s + 1 < pl.length; s++) { const a = P[pl[s]], c = P[pl[s + 1]]; if (a && c && Math.abs(a[2] - c[2]) < 1e-6 && a[2] > z0 + 1e-6) dl.set(`${pi}:${s}`, [0, 0, -Math.abs(o.q!)]); }
+      });
+      try { w.__hekatanRebuild?.(); } catch {}
+    }
+    w.__hekatanUndoUnir?.(marca);
+    pintarNav();
+    const N = niveles(); zAct = N.length ? N[N.length - 1].z : 0;
+    usar("modificar");
+    // ENCUADRE: 2D en el alzado Sur (el plano del pórtico), 3D en la isométrica; las dos veces (al pintar el visor cambia)
+    // (el rebuild del modelo reencuadra la cámara en iso hacia los 400 ms: se repite después)
+    const enc = () => { if (dosD) activarAlzado("S"); else { ver3D(); const M = niveles(); ponerPlano3D((M[1] ?? M[0])?.z ?? 0); } };
+    enc(); setTimeout(enc, 450); setTimeout(enc, 1000);
+    const nB = ((w.__hekatanDrawingPolylines?.rawVal ?? []) as number[][]).filter((pl) => pl.length >= 2).length;
+    const nA = ((w.__hekatanDrawingAreas?.rawVal ?? []) as number[]).length;
+    decir(`${dosD ? "Pórtico 2D" : "Edificio"} creado: ${nB} elementos${nA ? ` (${nA} celdas de losa${o.qLosa ? `, q = ${o.qLosa} kN/m²` : ""})` : ""}${o.base !== "no" && o.estructura !== false ? ", base " + (o.base === "art" ? "articulada" : "empotrada") : ""}${o.q ? `, q = ${o.q} kN/m en vigas` : ""}. Ctrl+Z lo deshace entero.`);
   };
 
   // ── clic en el lienzo: enganche a cruces de ejes y nudos del nivel ──────
@@ -880,6 +1045,7 @@ export function addModoRevit(viewerElm: HTMLElement, host: HTMLElement, hooks: M
     const k = vertical ? 0 : 1;
     if (listaEjes().some((e) => kEje(e) === k && Math.abs(e.start[k] - a[k]) < 1e-6)) { decir("Ya hay un eje ahí."); return; }
     const label = siguienteEtiqueta(vertical);
+    W().__hekatanPushUndo?.();
     listaEjes().push({ label, start: [a[0], a[1], 0], end: [b[0], b[1], 0] });
     W().__hekatanRefreshAxes?.(); W().__hekatanAjustarRejilla?.(); pintarNav(); limpiarFantasma();
     datoSel = { tipo: "eje", id: label }; ponerCotas(cotasDeEje(label, true));
@@ -887,7 +1053,8 @@ export function addModoRevit(viewerElm: HTMLElement, host: HTMLElement, hooks: M
   }
 
   // ── REPLICAR (como copiar un eje o un nivel en Revit): n copias a una distancia, y la cota azul de la última se edita ──
-  function replicarEje(n: number, d: number) {
+  function replicarEje(n: number, d: number) { unPaso(() => replicarEje0(n, d)); }
+  function replicarEje0(n: number, d: number) {
     const A = listaEjes(); const base = (datoSel?.tipo === "eje" ? A.find((a) => a.label === datoSel!.id) : undefined) ?? A[A.length - 1];
     if (!base) { decir("REPLICAR: primero un eje (dibújalo o pulsa uno con Modificar)."); return; }
     const k = kEje(base); if (k < 0) { decir("REPLICAR: solo ejes horizontales o verticales."); return; }
@@ -903,7 +1070,8 @@ export function addModoRevit(viewerElm: HTMLElement, host: HTMLElement, hooks: M
     datoSel = { tipo: "eje", id: ultimo }; ponerCotas(cotasDeEje(ultimo, true));
     decir(`Replicado: ${n} eje(s) cada ${d} m. Pulsa la cota azul de «${ultimo}» para ajustar la distancia.`);
   }
-  function replicarNivel(n: number, h: number, conLoDibujado = false) {
+  function replicarNivel(n: number, h: number, conLoDibujado = false) { unPaso(() => replicarNivel0(n, h, conLoDibujado)); }
+  function replicarNivel0(n: number, h: number, conLoDibujado = false) {
     const N = niveles(); if (!N.length) { decir("REPLICAR: no hay niveles."); return; }
     if (!(n >= 1) || !(h !== 0) || !isFinite(h)) { decir("REPLICAR: copias ≥ 1 y altura distinta de 0."); return; }
     const z0 = datoSel?.tipo === "nivel" ? +datoSel.id : (N.some((l) => Math.abs(l.z - zAct) < 1e-6) ? zAct : N[N.length - 1].z); let ultimo = z0;
@@ -959,6 +1127,7 @@ export function addModoRevit(viewerElm: HTMLElement, host: HTMLElement, hooks: M
   /** Crea un nivel a la cota z (usado por el clic y por la cota editable). Devuelve un error o null. */
   function crearNivel(z: number): string | null {
     if (niveles().some((l) => Math.abs(l.z - z) < 1e-6)) return "Ya hay un nivel a esa cota.";
+    W().__hekatanPushUndo?.();
     asegurarNiveles();
     (W().__hekatanLevels as { label: string; z: number }[]).push({ label: `N${z >= 0 ? "+" : "-"}${Math.abs(z).toFixed(2)}`, z });
     (W().__hekatanLevels as { label: string; z: number }[]).sort((p, q) => p.z - q.z);
@@ -1045,7 +1214,7 @@ export function addModoRevit(viewerElm: HTMLElement, host: HTMLElement, hooks: M
     // aunque estuviera apagado. Ahora el Modo Revit no toca ese ajuste: manda el casillero de la vista.)
     if (v) { try { W().__hekatanAccesoRapido?.(false); } catch {} asegurarNiveles(); pintarNav(); usar("modificar"); }
     else {
-      limpiarFantasma();
+      limpiarFantasma(); quitarPlano3D();
       // la cinta clásica es más alta que la barra de Revit: sin reencuadrar, tapaba la fila de arriba de la
       // planta (test ctl_edificio_revit: 5 de 20 apoyos caían sobre la cinta). encuadrar() mide lo que tapa.
       const m = vista === "alzado" ? "alzado" : vista === "3d" ? "iso" : "plan";
@@ -1066,6 +1235,35 @@ export function addModoRevit(viewerElm: HTMLElement, host: HTMLElement, hooks: M
     tog.style.top = `${tope + 8}px`; nav.style.top = `${tope + 48}px`;
   };
   window.addEventListener("resize", colocar);
+  // SIN COLISIONES (Fase 1, 1-dic-2026, medido con tests/fase1/colisiones_fase1.mjs):
+  //  · el navegador PLANTAS/EJES quedaba DEBAJO del panel derecho abierto → se corre a su izquierda;
+  //  · el aviso de abajo pisaba la línea de órdenes → sube por encima de ella;
+  //  · la leyenda de tipos (top 122) pisaba el formulario de Rejilla → baja bajo la barra de opciones.
+  // Sondeo cada 400 ms y escribe SOLO si cambia (nada de MutationObserver sobre estilos: el 30-nov eso fue un bucle infinito).
+  const fijar = (el: HTMLElement, prop: "right" | "bottom" | "top", v: string) => { if (el.style[prop] !== v) el.style[prop] = v; };
+  const visible = (e: Element | null) => { if (!e) return null; const q = e.getBoundingClientRect(); const cs = getComputedStyle(e);
+    return q.width > 0 && q.height > 0 && cs.display !== "none" && cs.visibility !== "hidden" && q.left < innerWidth ? q : null; };
+  const evitarChoques = () => {
+    if (!encendido) return;
+    const hr = host.getBoundingClientRect();
+    const pane = visible(document.getElementById("hk-pane-host"));
+    fijar(nav, "right", pane && pane.left < hr.right - 20 && pane.left > hr.left + 200 ? `${Math.round(hr.right - pane.left + 8)}px` : "8px");
+    const cmd = document.getElementById("hk3-cmd-input");
+    let barra: HTMLElement | null = cmd; for (let k = 0; k < 6 && barra && barra.getBoundingClientRect().width < innerWidth * 0.6; k++) barra = barra.parentElement;
+    // la franja de órdenes incluye el eco de arriba: el aviso va sobre lo más alto de esa franja
+    let topCmd = barra ? barra.getBoundingClientRect().top : hr.bottom;
+    for (const id of ["hk3-cmd-echo", "hk3-cmd-hist", "hk-cad-cmdlog"]) { const q = visible(document.getElementById(id)); if (q) topCmd = Math.min(topCmd, q.top); }
+    fijar(msg, "bottom", `${Math.max(10, Math.round(hr.bottom - topCmd + 6))}px`);
+    // y a la IZQUIERDA, antes de los botones flotantes de abajo a la derecha (💬 Explícame, 🤖, 📋…)
+    { const mq = msg.getBoundingClientRect(); let lim = innerWidth;
+      for (const b of document.querySelectorAll("button")) { const q = visible(b); if (q && q.left > innerWidth * 0.35 && q.top < mq.bottom + 4 && q.bottom > mq.top - 4 && !raiz.contains(b)) lim = Math.min(lim, q.left); }
+      const izq = 16; if (msg.style.left !== izq + "px") { msg.style.left = izq + "px"; msg.style.transform = "none"; }
+      const mw = `${Math.max(160, Math.round(lim - hr.left - izq - 12))}px`; if (msg.style.maxWidth !== mw) msg.style.maxWidth = mw; }
+    const ley = document.getElementById("hk-leyenda-tipos");
+    if (ley) { const qo = opc.style.display !== "none" ? visible(opc) : null; const vt = ley.parentElement?.getBoundingClientRect().top ?? 0;
+      fijar(ley, "top", qo ? `${Math.round(qo.bottom - vt + 6)}px` : "122px"); }
+  };
+  setInterval(evitarChoques, 400);
   if (getComputedStyle(host).position === "static") host.style.position = "relative";
   host.append(raiz, tog);
   let ini = !!hooks.encendidoPorDefecto;
@@ -1075,7 +1273,7 @@ export function addModoRevit(viewerElm: HTMLElement, host: HTMLElement, hooks: M
   else { setTimeout(ubicarToggle, 300); setTimeout(ubicarToggle, 1500); }   // la cinta puede crearse después
 
   (window as any).__hekatanModoRevit = {
-    poner, usar, activarNivel, activarFrente, activarAlzado, ver3D, vista: () => ({ vista, dirAlz }), nuevoNivel, cotas: () => cotas.map((c) => ({ valor: c.valor, editable: !!c.aplicar })), moverNivel, moverEje, pegado: (v?: boolean) => (v === undefined ? pegado : (pegado = v)), columnasEnEjes, vigasEnEjes, losasTodas, abrirEjes,
+    poner, usar, activarNivel, activarFrente, activarAlzado, ver3D, vista: () => ({ vista, dirAlz }), nuevoNivel, cotas: () => cotas.map((c) => ({ valor: c.valor, editable: !!c.aplicar })), moverNivel, moverEje, pegado: (v?: boolean) => (v === undefined ? pegado : (pegado = v)), columnasEnEjes, vigasEnEjes, losasTodas, abrirEjes, crearRejilla, cambiarNivel, ponerPlano3D,
     estado: () => ({ encendido, herr, zAct, niveles: niveles(), ejes: ejes() }),
     /** repinta el navegador (Plantas/Alzados/Ejes) tras reponer niveles y ejes guardados */
     refrescar: () => { pintarNav(); },

@@ -918,11 +918,14 @@ export function addCadPanel(opts: CadPanelOptions): { fCad: any } {
   fGrid.addButton({ title: "🏗 Generar rejilla" }).on("click", () => {
     const vx = leerVanos(proxyGrid.vanosX), vy = leerVanos(proxyGrid.vanosY);
     const vz = leerVanos(proxyGrid.pisos);
-    if (!vx.length || !vy.length) {
-      alert("Escribí los vanos, por ejemplo  6,6,5  o  4x6  (4 vanos de 6 m).");
+    if (!vx.length) {
+      const st = document.getElementById("hk-cad-status");
+      if (st) st.textContent = "Rejilla: escribe los vanos en X, por ejemplo 6,6,5 o 4x6 (4 vanos de 6 m).";
       return;
     }
-    const X = cotas(vx), Y = cotas(vy), Z = cotas(vz.length ? vz : [3]);
+    // Vanos Y vacío o 0 → PÓRTICO 2D en el plano XZ (un solo eje «1» en y = 0), como la plantilla 2D
+    // Frame de SAP2000. Antes salía un alert y el 2D solo se podía por plantilla (Fase 1, 1-dic-2026).
+    const X = cotas(vx), Y = vy.length ? cotas(vy) : [0], Z = cotas(vz.length ? vz : [3]);
     // Los ejes se estiran a TODA la retícula, como el Maximize3DExtents de
     // Revit: un eje que no cruza la planta entera no sirve para acotar.
     const x0 = X[0], x1 = X[X.length - 1], y0 = Y[0], y1 = Y[Y.length - 1];

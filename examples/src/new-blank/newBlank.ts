@@ -616,6 +616,30 @@ export const newBlank: ExampleDef = {
         flechasDist.push(flechas, linea);
       }
     }
+    // ── Carga de ÁREA (kN/m², vertical, con signo de Z: −5 = hacia abajo) por paño dibujado: __hekatanManualAreaLoads
+    //    Map<polilínea, q>. Antes el «⬇ Carga superficial» del panel se disparaba y nadie la leía (auditoría
+    //    1-dic-2026: «la carga no se dibuja… afecta el análisis» y NO lo afectaba). Reparto q·A/4 por esquina de
+    //    cada celda (exacto para la resultante; lo mismo que el `areaload` uniforme en un Q4 rectangular). Se dibuja
+    //    con una flecha por celda. ──
+    const flechasArea: THREE.Object3D[] = [];
+    const manualAreaQ = (window as any).__hekatanManualAreaLoads as Map<number, number> | undefined;
+    if (cargasActivas && manualAreaQ && manualAreaQ.size > 0) {
+      const pf: THREE.Vector3[] = [];
+      for (const [e, pi] of shellPolyOf) {
+        const q = manualAreaQ.get(pi); if (!q) continue;
+        const el = elements[e] as number[]; const A = quadArea(nodes, el); if (!(A > 0)) continue;
+        const f = q * A / el.length;                       // q con signo de Z: −5 = 5 kN/m² hacia abajo
+        for (const n of el) { const a = loadsSolver.get(n) ?? [0, 0, 0, 0, 0, 0]; loadsSolver.set(n, [a[0], a[1], a[2] + f, a[3], a[4], a[5]]); }
+        const c = el.reduce((s, n) => [s[0] + nodes[n][0] / el.length, s[1] + nodes[n][1] / el.length, s[2] + nodes[n][2] / el.length], [0, 0, 0]);
+        const h = Math.min(0.8, Math.max(0.25, Math.sqrt(A) * 0.35));
+        const P = new THREE.Vector3(c[0], c[1], c[2]), C = new THREE.Vector3(c[0], c[1], c[2] + h);
+        pf.push(C, P, P.clone(), P.clone().add(new THREE.Vector3(h * 0.15, 0, h * 0.3)), P.clone(), P.clone().add(new THREE.Vector3(-h * 0.15, 0, h * 0.3)));
+      }
+      if (pf.length) {
+        const ls = new THREE.LineSegments(new THREE.BufferGeometry().setFromPoints(pf), new THREE.LineBasicMaterial({ color: 0xf472b6, depthTest: false, transparent: true, opacity: 0.9 }));
+        ls.renderOrder = 998; ls.frustumCulled = false; ls.name = "hk-cargas-area"; flechasArea.push(ls);
+      }
+    }
 
     // Con modelo por ENLACE (?heks= / ?m=) el lienzo tiene que quedarse VACIO.
     // `new-blank` dibuja un modelo de demostracion (4 nodos, 2 columnas, 1
@@ -666,7 +690,7 @@ export const newBlank: ExampleDef = {
       ...(momentReleases.size ? { momentReleases } : {}),
     } as any;
     // las flechas de las cargas distribuidas las dibuja el visor (objects/loads.ts) sobre la geometría deformada
-    states.objects3D.val = [...referenciaIfc(p)];
+    states.objects3D.val = [...referenciaIfc(p), ...flechasArea];
 
     // ── El modelo dibujado, en texto .heks (lo que «💾 Guardar .heks» descarga cuando el cuadro
     //    CLI está vacío). Nudos, barras (E A I22 I33 J ν ρ), cáscaras, apoyos, cargas nodales

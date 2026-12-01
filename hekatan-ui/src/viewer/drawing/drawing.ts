@@ -5691,6 +5691,8 @@ export function drawing({
   // Ignora si: hay un input enfocado (Tweakpane editing), o sin selección.
   const deleteSelectedItems = () => {
     if (selection.size === 0) return false;
+    // Borrar ENTRA en deshacer (antes no: ↩ tras borrar una viga deshacía lo ANTERIOR, p. ej. las 12 losas)
+    pushUndo();
     const ids = [...selection];
     const pts = drawingObj.points?.rawVal ?? [];
     const polys = drawingObj.polylines?.rawVal ?? [];
@@ -5715,11 +5717,15 @@ export function drawing({
     }
 
     let deletedCount = 0;
+    let remapNudos: Map<number, number> | null = null;
 
     // 1) Borrar polilíneas completas marcadas + propagar borrado a sus pts huérfanos
     let newPolys: number[][] = [];
     let newAreas: number[] = [];
     const polyIdxRemap = new Map<number, number>();
+    // origen de cada polilínea nueva (índice viejo) y si quedó ENTERA: sirve para mover lo asignado
+    // por «polilínea:tramo» (cargas de barra, secciones…) a su índice nuevo
+    let origen: { o: number; entera: boolean }[] = [];
     for (let i = 0; i < polys.length; i++) {
       if (polysToDelete.has(i)) {
         deletedCount++;
@@ -5728,6 +5734,7 @@ export function drawing({
       polyIdxRemap.set(i, newPolys.length);
       // Si tiene segs marcados para borrar, partir la polilínea
       const segDel = segsToDelete.get(i);
+      const n0 = newPolys.length;
       if (segDel && segDel.size > 0) {
         // Reconstruir polilínea sin los segmentos borrados.
         // Cada segmento k es entre poly[k] y poly[k+1]. Si k está en segDel,
@@ -5750,6 +5757,8 @@ export function drawing({
       } else {
         newPolys.push([...polys[i]]);
       }
+      const entera = !(segDel && segDel.size > 0);
+      for (let q = n0; q < newPolys.length; q++) origen.push({ o: i, entera });
     }
 
     // 1b) Los PUNTOS de las polilíneas borradas que ya no usa nadie se van con ellas.
@@ -5785,28 +5794,60 @@ export function drawing({
       }
       // Recorrer polylines y reemplazar índices, cortando donde hay borrados
       const polysAfterPtDel: number[][] = [];
-      for (const poly of newPolys) {
+      const origen2: { o: number; entera: boolean }[] = [];
+      newPolys.forEach((poly, pi) => {
         let cur: number[] = [];
+        let cortada = false;
+        const salen: number[][] = [];
         for (const oldIdx of poly) {
           const newIdx = ptRemap.get(oldIdx);
           if (newIdx === undefined) {
             // pt borrado → cortar polilínea aquí
-            if (cur.length >= 2) polysAfterPtDel.push(cur);
+            cortada = true;
+            if (cur.length >= 2) salen.push(cur);
             cur = [];
           } else {
             cur.push(newIdx);
           }
         }
-        if (cur.length >= 2) polysAfterPtDel.push(cur);
-      }
+        if (cur.length >= 2) salen.push(cur);
+        for (const c of salen) { polysAfterPtDel.push(c); origen2.push({ o: origen[pi]?.o ?? -1, entera: !cortada && (origen[pi]?.entera ?? false) }); }
+      });
       newPolys = polysAfterPtDel;
+      origen = origen2;
       drawingObj.points.val = newPts;
+      remapNudos = ptRemap;
     }
 
-    // 3) Filtrar y remapear areas
+    // 3) Filtrar y remapear areas (por el ORIGEN real: un área no se parte)
+    const finalDe = new Map<number, number>();
+    origen.forEach((g, k) => { if (g.entera && !finalDe.has(g.o)) finalDe.set(g.o, k); });
     for (const a of areas) {
-      const newIdx = polyIdxRemap.get(a);
+      const newIdx = finalDe.get(a);
       if (newIdx !== undefined && newIdx < newPolys.length) newAreas.push(newIdx);
+    }
+    void polyIdxRemap;
+    // 3b) Lo ASIGNADO sigue a su nudo / su tramo con el índice nuevo; lo de lo borrado se va
+    {
+      const W: any = window;
+      if (remapNudos) for (const k of ["__hekatanManualSupports", "__hekatanManualLoads", "__hekatanManualMass", "__hekatanManualSprings", "__hekatanManualDiaphragm"]) {
+        const m = W[k]; if (!(m instanceof Map)) continue;
+        const nuevo = new Map(); for (const [i, v] of m) { const j = remapNudos.get(+i); if (j !== undefined) nuevo.set(j, v); }
+        m.clear(); for (const [i, v] of nuevo) m.set(i, v);
+      }
+      for (const k of ["__hekatanManualSections", "__hekatanManualModifiers", "__hekatanManualMaterial", "__hekatanManualReleases", "__hekatanManualMassPerM",
+                       "__hekatanManualHinges", "__hekatanManualInsertionPoint", "__hekatanManualBeta", "__hekatanManualLineSprings", "__hekatanManualDistLoads"]) {
+        const m = W[k]; if (!(m instanceof Map) || !m.size) continue;
+        const nuevo = new Map();
+        for (const [key, v] of m) { const [P, S] = String(key).split(":"); const j = finalDe.get(+P); if (j !== undefined) nuevo.set(`${j}:${S}`, v); }
+        m.clear(); for (const [i, v] of nuevo) m.set(i, v);
+      }
+      // lo que va por PAÑO (índice de polilínea): carga de área y propiedades del área
+      for (const k of ["__hekatanManualAreaLoads", "__hekatanManualArea"]) {
+        const m = W[k]; if (!(m instanceof Map) || !m.size) continue;
+        const nuevo = new Map(); for (const [pi, v] of m) { const j = finalDe.get(+pi); if (j !== undefined) nuevo.set(j, v); }
+        m.clear(); for (const [i, v] of nuevo) m.set(i, v);
+      }
     }
     if (drawingObj.polylines) drawingObj.polylines.val = newPolys;
     if (drawingObj.areas) drawingObj.areas.val = newAreas;
@@ -6056,6 +6097,17 @@ export function drawing({
     }
     // Sin nada designado, Supr es del texto: no se toca.
   });
+  // Ctrl+A = DESIGNAR TODO cuando la línea de órdenes está VACÍA (o el foco está en el lienzo): antes
+  // seleccionaba el texto de la página o de la caja y el modelo no se enteraba (Fase 1, 1-dic-2026).
+  window.addEventListener("keydown", (ev: KeyboardEvent) => {
+    if (!(ev.ctrlKey || ev.metaKey) || ev.altKey || ev.key.toLowerCase() !== "a") return;
+    const ae = document.activeElement as HTMLInputElement | null;
+    const esBarra = !!ae && (ae.id === "hk3-cmd-input" || ae.id === "hk-dyn-input");
+    if (esBarra && (ae!.value ?? "").trim().length > 0) return;              // escribiendo una orden: Ctrl+A del texto
+    if (ae && !esBarra && (ae.tagName === "INPUT" || ae.tagName === "TEXTAREA" || ae.isContentEditable)) return;
+    ev.preventDefault(); ev.stopPropagation();
+    (window as any).__hekatanSelectAll?.();
+  }, true);
 
   // ════════════════════════════════════════════════════════════════════
   // PROPERTIES PANE — Tweakpane real, auto-aparece al seleccionar
@@ -6197,7 +6249,13 @@ export function drawing({
   const editState = { dx: 0, dy: 0, dz: 3, copias: 1 };
   let propsPaneInstance: Pane | null = null;
 
+  // Asignar (apoyo, carga, sección…) también se deshace: UNA foto por pulsación de «Aplicar» (las varias
+  // propiedades que dispara el mismo clic caen dentro de 400 ms y comparten la foto). Fase 1, 1-dic-2026.
+  let ultFotoProp = 0;
   const fireProp = (kind: string, ids: string[], prop: string, value: any) => {
+    const ahora = performance.now();
+    if (ahora - ultFotoProp > 400) { try { pushUndo(); } catch {} }
+    ultFotoProp = ahora;
     window.dispatchEvent(new CustomEvent("hk:property-applied", {
       detail: { kind, ids, prop, value },
     }));
@@ -6981,10 +7039,29 @@ export function drawing({
     // Una cota por tramo se pisaba entera (12 etiquetas sobre un arco). Una curva lleva UNA
     // sola cota (su longitud total) y marcadores solo en los extremos.
     const MIN_TRAMOS_CURVA = 4;
+    // ¿Es una CURVA de verdad? Antes bastaba con ≥ 4 tramos y un rectángulo o una fila de vigas salían
+    // como «curva 20 m». Curva = ABIERTA, todos los tramos GIRAN (ni rectos en fila ni a escuadra) y
+    // hacia el MISMO lado (la normal de cada giro apunta igual).
+    const esCurva = (cad: [number, number][]): boolean => {
+      if (cad[0][0] === cad[cad.length - 1][1]) return false;                 // cerrada: rectángulo/polígono
+      let n0: number[] | null = null;
+      for (let i = 0; i + 1 < cad.length; i++) {
+        const A = pts[cad[i][0]], B = pts[cad[i][1]], C = pts[cad[i + 1][1]];
+        const u = [B[0] - A[0], B[1] - A[1], B[2] - A[2]], v = [C[0] - B[0], C[1] - B[1], C[2] - B[2]];
+        const lu = Math.hypot(u[0], u[1], u[2]), lv = Math.hypot(v[0], v[1], v[2]); if (lu < 1e-9 || lv < 1e-9) return false;
+        const cos = (u[0] * v[0] + u[1] * v[1] + u[2] * v[2]) / (lu * lv);
+        const ang = Math.acos(Math.max(-1, Math.min(1, cos))) * 180 / Math.PI;
+        if (ang < 0.5 || ang > 60) return false;                              // en fila o a escuadra: no es curva
+        const n = [u[1] * v[2] - u[2] * v[1], u[2] * v[0] - u[0] * v[2], u[0] * v[1] - u[1] * v[0]];
+        if (n0 && n[0] * n0[0] + n[1] * n0[1] + n[2] * n0[2] <= 0) return false;   // cambia de lado: zigzag
+        n0 = n0 ?? n;
+      }
+      return true;
+    };
     for (const poly of polys) {
       const cadena: [number, number][] = [];
       for (let i = 0; i + 1 < poly.length; i++) { const a = poly[i], b = poly[i + 1]; if (a === b || !pts[a] || !pts[b]) continue; cadena.push([a, b]); }
-      if (cadena.length >= MIN_TRAMOS_CURVA) {
+      if (cadena.length >= MIN_TRAMOS_CURVA && esCurva(cadena)) {
         let Ltot = 0; for (const [a, b] of cadena) Ltot += Math.hypot(pts[b][0] - pts[a][0], pts[b][1] - pts[a][1], pts[b][2] - pts[a][2]);
         const ini = cadena[0][0], fin = cadena[cadena.length - 1][1];
         poner(NODO_CSS, pts[ini], ""); poner(NODO_CSS, pts[fin], "");
@@ -7661,6 +7738,24 @@ export function drawing({
   const ejesSnap = () => JSON.parse(JSON.stringify((window as any).__hekatanAxisGrids ?? []));
   const nivSnap = () => JSON.parse(JSON.stringify((window as any).__hekatanLevels ?? []));
   const auxPlanosSnap = () => JSON.parse(JSON.stringify((window as any).__hekatanPlanosAux ?? []));
+  // Y lo ASIGNADO (apoyos, cargas, secciones, releases… indexados por nudo o por «polilínea:tramo»):
+  // sin esto, deshacer un borrado devolvía la viga pero sus cargas quedaban colgadas de OTRO índice,
+  // y deshacer «apoyos en la base» no quitaba los apoyos (Fase 1, 1-dic-2026).
+  const MAPAS_ASIGNADOS = ["__hekatanManualSupports", "__hekatanManualLoads", "__hekatanManualMass", "__hekatanManualSprings",
+    "__hekatanManualSections", "__hekatanManualModifiers", "__hekatanManualMaterial", "__hekatanManualReleases",
+    "__hekatanManualMassPerM", "__hekatanManualDiaphragm", "__hekatanManualHinges", "__hekatanManualInsertionPoint",
+    "__hekatanManualBeta", "__hekatanManualLineSprings", "__hekatanManualDistLoads", "__hekatanManualAreaLoads", "__hekatanManualArea"];
+  const mapasSnap = () => {
+    const o: Record<string, [any, any][]> = {};
+    for (const k of MAPAS_ASIGNADOS) { const m = (window as any)[k]; if (m instanceof Map) o[k] = JSON.parse(JSON.stringify([...m.entries()])); }
+    const cs = (window as any).__hekatanCadSupports; if (cs && typeof cs === "object") o.__cad = JSON.parse(JSON.stringify(Object.entries(cs)));
+    return o;
+  };
+  const mapasRestore = (o: Record<string, [any, any][]> | undefined) => {
+    if (!o) return;
+    for (const k of MAPAS_ASIGNADOS) { const m = (window as any)[k]; if (m instanceof Map && o[k]) { m.clear(); for (const [a, b] of o[k]) m.set(a, b); } }
+    if (o.__cad) (window as any).__hekatanCadSupports = Object.fromEntries(o.__cad);
+  };
   const snapshot = () => ({
     p: JSON.parse(JSON.stringify(drawingObj.points.rawVal ?? [])),
     l: JSON.parse(JSON.stringify(drawingObj.polylines?.rawVal ?? [])),
@@ -7669,8 +7764,12 @@ export function drawing({
     e: ejesSnap(),
     n: nivSnap(),
     g: auxPlanosSnap(),
+    m: mapasSnap(),
   });
-  const restore = (s: { p: any; l: any; a: any; x?: any; e?: any; n?: any; g?: any }) => {
+  const restore = (s: { p: any; l: any; a: any; x?: any; e?: any; n?: any; g?: any; m?: any }) => {
+    mapasRestore(s.m);
+    // la selección apunta a índices que pueden no existir tras restaurar
+    try { selection.clear(); refreshSelectionGroup(); } catch {}
     drawingObj.points.val = s.p;
     if (drawingObj.polylines) drawingObj.polylines.val = s.l;
     if (drawingObj.areas) drawingObj.areas.val = s.a;
@@ -7717,6 +7816,12 @@ export function drawing({
     updateStatus(`↷ Rehacer — quedan ${redoStack.length}`);
   };
   (window as any).__hekatanPushUndo = pushUndo;
+  // UNA acción del usuario = UN paso de deshacer, aunque por dentro haga varias ediciones (Rejilla →
+  // ejes + columnas + vigas + apoyos + cargas). marca() antes, unir(marca) después: se queda la
+  // PRIMERA foto (el estado de antes) y se tiran las intermedias.
+  (window as any).__hekatanUndoMarca = () => undoStack.length;
+  (window as any).__hekatanUndoUnir = (m: number) => { if (undoStack.length > m + 1) undoStack.splice(m + 1); };
+  (window as any).__hekatanUndoInfo = () => ({ deshacer: undoStack.length, rehacer: redoStack.length });
   (window as any).__hekatanUndo = undo;
   (window as any).__hekatanRedo = redo;
   document.addEventListener("keydown", (ev: KeyboardEvent) => {
@@ -9125,16 +9230,17 @@ export function drawing({
         const polyIdx = hoveredPolyIndex;
         const segIdx = hoveredSegIndex;
         const isArea = drawingObj.areas?.rawVal?.includes(polyIdx) ?? false;
-        if (isArea) {
-          deletePoly(polyIdx);
-          updateStatus(`🗑 Área #${polyIdx + 1} (shell Q4) borrada`);
-        } else if (segIdx >= 0) {
-          deleteSeg(polyIdx, segIdx);
-          updateStatus(`🗑 Segmento ${segIdx + 1} de polilínea #${polyIdx + 1} borrado`);
-        } else {
-          deletePoly(polyIdx);
-          updateStatus(`🗑 Polilínea #${polyIdx + 1} borrada`);
-        }
+        // La PAPELERA va por el mismo borrado que Supr (deleteSelectedItems): foto para deshacer y apoyos/cargas
+        // remapeados. Antes iba por deletePoly/deleteSeg, que no hacían foto: ↩ tras borrar una viga quitaba las
+        // 12 losas dibujadas antes (auditoría 1-dic-2026, pc_28 → pc_29).
+        const npl = drawingObj.polylines?.rawVal?.[polyIdx]?.length ?? 0;
+        selection.clear();
+        selection.add(isArea || segIdx < 0 || npl <= 2 ? `poly:${polyIdx}` : `seg:${polyIdx}:${segIdx}`);
+        deleteSelectedItems();
+        deleteHover.visible = false; hoveredPolyIndex = -1; hoveredSegIndex = -1;
+        updateStatus(isArea ? `🗑 Área #${polyIdx + 1} (shell Q4) borrada · Ctrl+Z la devuelve`
+          : `🗑 ${npl <= 2 || segIdx < 0 ? "Barra" : "Tramo"} borrado · Ctrl+Z lo devuelve`);
+        void deletePoly; void deleteSeg;
       } else {
         updateStatus(`🗑 Acercá el cursor a una línea/área/aux para borrarla`);
       }

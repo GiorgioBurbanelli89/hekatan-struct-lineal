@@ -268,6 +268,12 @@ import {
 // ni en la automatizacion, asi que al ensenar la app no se ve donde se pulsa.
 import "./cursorAux";
 import { convertirEtiqueta, pasoRedondo } from "./unidadEtiqueta";
+// Campos numéricos: al enfocar se selecciona todo; Tab / Enter en formularios (Fase 1 de dibujo, 1-dic-2026)
+import { instalarCamposNumericos } from "./camposNumericos";
+instalarCamposNumericos();
+// Dedo y lápiz: 1 dedo dibuja (punto de mira desplazado + lupa, el nudo al levantar), 2 dedos pan/zoom, ⟳ y 🔒
+import { instalarTactil } from "hekatan-ui";
+instalarTactil();
 
 /** Catálogo del manual de verificación de SAP2000 24 (Manuals\Verification\Analysis): familias y numeración del manual. */
 const SAP_CAT = "✅ Verificación SAP2000";
@@ -2427,6 +2433,8 @@ type FrameReleases = { i: [boolean, boolean, boolean]; j: [boolean, boolean, boo
 // Carga distribuida por barra (kN/m, ejes globales), por clave de segmento "P:S".
 (window as any).__hekatanManualDistLoads = (window as any).__hekatanManualDistLoads
   ?? new Map<string, [number, number, number]>();
+// Carga de ÁREA por paño dibujado (kN/m², con signo de Z), clave = índice de polilínea (Fase 1, 1-dic-2026).
+(window as any).__hekatanManualAreaLoads = (window as any).__hekatanManualAreaLoads ?? new Map<number, number>();
 // ── Material database completo — estilo ETABS Material Property Data ──
 // Cada material tiene todos los campos del ETABS dialog: General, Weight/Mass,
 // Mechanical (E, ν, α, G), Design (Fy/Fu/fc según tipo), región/standard/grado.
@@ -3248,6 +3256,8 @@ window.addEventListener("hk:property-applied", (ev: any) => {
       else if (prop === "material") a.material = String(value);
       else if (prop === "shellType") a.shellType = String(value);
       m.set(pi, a);
+      // carga de ÁREA (kN/m², con signo de Z): la lee newBlank (antes nadie la escuchaba)
+      if (prop === "surfLoad") { const q: Map<number, number> = (W.__hekatanManualAreaLoads ??= new Map()); if (+value) q.set(pi, +value); else q.delete(pi); }
     }
   }
   // ── Cartel de confirmación visible (muchas props NO cambian el dibujo:
