@@ -1,0 +1,154 @@
+/* Hekatan Struct en el CELULAR (web pública: workspace/index.html → ../struct_movil.css; el APK la toma de ahí).
+   Antes: pantalla partida a la mitad (vertical: modelo abajo y paneles arriba; horizontal: modelo a la izquierda) → el modelo nunca se veía completo.
+   Ahora, como Excalidraw / tldraw: el modelo ocupa TODA la pantalla; los paneles salen como hoja inferior (☰) y la línea de comandos (⌨) solo si se piden.
+   27-nov-2026 (Jorge: «sobresale y no se ve», A15 412×915): medido con getBoundingClientRect en vertical y horizontal → barra de arriba con
+   7 botones fuera de la pantalla (Diseño…Franjas), barra de estado con SNAP/ORTO/POLAR/OSNAP fuera, línea de comandos con la caja de texto
+   en x = 576 (fuera), botonera de cámara en x = −20, menús 4 px fuera, y el panel ☰ NO salía abajo: la hoja «hk-cad-hoja» de Struct
+   (body.hk-cad #settings {top:30px!important}) tiene la MISMA especificidad y va después → ganaba. Por eso aquí todo va con «html body». */
+@media (max-width: 600px) and (orientation: portrait), (max-height: 500px) and (orientation: landscape) {
+  html, body { overflow: hidden !important; max-width: 100vw !important; overscroll-behavior: none; }
+  /* ── barra de arriba: 40 px (dedo) y se DESLIZA en horizontal, nada queda fuera ── */
+  html body #hk-cad-tit { height: 40px !important; overflow-x: auto !important; overflow-y: hidden !important; flex-wrap: nowrap !important;
+    gap: 6px !important; padding: 0 6px !important; padding-left: max(6px, env(safe-area-inset-left)) !important; padding-right: max(6px, env(safe-area-inset-right)) !important;
+    scrollbar-width: none; -webkit-overflow-scrolling: touch; touch-action: pan-x; }
+  html body #hk-cad-tit::-webkit-scrollbar { display: none; }
+  html body #hk-cad-tit > *, html body #hk-cad-tit .qa, html body #hk-cad-tit #hk-menus, html body #hk-cad-tit .der { flex: none !important; }
+  html body #hk-cad-tit .der { margin-left: 4px !important; }
+  html body #hk-cad-tit .qa button { width: 34px !important; height: 34px !important; font-size: 16px !important; }
+  html body #hk-cad-tit button.piel, html body #hk-cad-tit #hk-menus button { min-height: 34px !important; font-size: 13px !important; }
+  html body #hk-cad-tit .doc { display: none !important; }
+  /* menús de la barra (Análisis, Diseño, Exportar, Fundamentos): dentro de la pantalla y con scroll propio */
+  html body [id^="hk-"][id$="-menu"] { max-width: calc(100vw - 8px) !important; max-height: calc(100dvh - 48px) !important; overflow-y: auto !important; box-sizing: border-box !important; }
+
+  /* ── el modelo, a pantalla completa debajo de la barra de 40 px ── */
+  /* «html body» le gana también a la regla de Struct para modelos abiertos por enlace (html.hk-enlace #viewer { height: 50vh − 31px !important }) */
+  html body #viewer, html.hk-enlace body #viewer { position: fixed !important; top: 40px !important; bottom: 0 !important; left: 0 !important; right: 0 !important; width: 100vw !important; height: calc(100dvh - 40px) !important; }
+  html body #hk-ribbon-abrir { top: 46px !important; }
+
+  /* ── barra de DIBUJO (selección, nudo, línea, polilínea, rectángulo…): Struct la ESCONDE en ≤ 600 px
+     (barraRapida.ts: @media (max-width:600px){#hk-barra{display:none!important}}) → en vertical no se podía dibujar
+     sin teclear (Jorge, 27-nov-2026: «ajústala a la pantalla del móvil»). Aquí va como tira deslizable de 44 px bajo la
+     barra de arriba, a todo lo ancho, con botones de 36 px (dedo). En horizontal estaba en x = 545 con 196 px de ancho. */
+  html body #hk-barra.visible, html body.hk-revit-on #hk-barra.visible { display: flex !important; position: fixed !important; top: 40px !important; left: 0 !important; right: 0 !important;
+    width: 100vw !important; max-width: 100vw !important; height: 44px !important; box-sizing: border-box !important; padding: 4px 6px !important; gap: 4px !important;
+    overflow-x: auto !important; overflow-y: hidden !important; flex-wrap: nowrap !important; touch-action: pan-x; border-radius: 0 !important; z-index: 96 !important;
+    background: #0b1220 !important; border: none !important; border-bottom: 1px solid #1e293b !important; scrollbar-width: none; }
+  html body #hk-barra::-webkit-scrollbar { display: none; }
+  html body #hk-barra button { width: 36px !important; height: 36px !important; flex: none !important; border-radius: 8px !important; font-size: 12px !important; }
+  html body #hk-barra button svg { width: 20px !important; height: 20px !important; }
+  html body #hk-barra .sep { height: 26px !important; }
+  /* UNA SOLA FILA arriba (30-nov-2026, Jorge: «en el celular manda el DIBUJO, no los menús»): struct_movil.js mete la barra de
+     dibujo DENTRO de la barra de arriba (#hk-cad-tit) → una tira de 40 px que se desliza: herramientas primero, luego archivo/Menú/Análisis.
+     Antes eran dos barras (40 + 44 px). */
+  html body #hk-cad-tit > #hk-barra, html body.hk-revit-on #hk-cad-tit > #hk-barra { position: static !important; display: flex !important; flex: none !important;
+    width: auto !important; max-width: none !important; height: 38px !important; padding: 0 4px 0 0 !important; margin: 0 !important; gap: 2px !important;
+    overflow: visible !important; background: transparent !important; border: none !important; border-right: 1px solid #1e293b !important; border-radius: 0 !important;
+    box-shadow: none !important; transform: none !important; z-index: auto !important; }
+  html body #hk-cad-tit > #hk-barra button { width: 34px !important; height: 34px !important; }
+  html body #hk-cad-tit > #hk-barra button svg { width: 18px !important; height: 18px !important; }
+  /* «⚡ Acceso rápido»: tapaba la cruceta de la cámara (horizontal) → encima de ella */
+  html body #hk-acceso-boton { left: 8px !important; right: auto !important; top: auto !important; bottom: 186px !important; font-size: 13px !important; padding: 6px 10px !important; }
+  html body.hkm-cmd #hk-acceso-boton, html body.hkm-panel #hk-acceso-boton { display: none !important; }
+  /* leyenda columna / viga / diagonal: en horizontal (> 700 px) salía grande EN MEDIO del modelo → fuera en el celular */
+  html body #hk-leyenda-tipos { display: none !important; }
+
+  /* ── panel ☰: hoja inferior en vertical, hoja lateral en horizontal; con scroll interno ── */
+  html body:not(.hkm-panel) #settings, html body:not(.hkm-panel) #hk-pane-host { display: none !important; }
+  html body.hkm-panel #hk-pane-host { display: none !important; }
+  /* 📁 la hoja de EJEMPLOS Y MODELO (#hk-pane-host: menú «¿Con qué vas a trabajar?», ejemplos, parámetros), igual que la de ☰ */
+  html body.hkm-pane.hkm-pane #hk-pane-host { display: block !important; position: fixed !important; top: auto !important; bottom: 26px !important; left: 0 !important;
+    right: 0 !important; width: auto !important; max-width: 100vw !important; min-width: 0 !important; height: 40dvh !important; max-height: 40dvh !important;
+    overflow-y: auto !important; overflow-x: hidden !important; overscroll-behavior: contain; transform: none !important; z-index: 450 !important;
+    opacity: 1 !important; pointer-events: auto !important; border-radius: 14px 14px 0 0 !important; box-shadow: 0 -6px 24px #0008 !important;
+    box-sizing: border-box !important; font-size: 13px !important; }
+  html body.hkm-pane #hk-pane-host .tp-rotv, html body.hkm-pane #hk-pane-host .tp-dfwv { width: auto !important; max-width: 100% !important; }
+  html body.hkm-pane #hk-nav-camara { display: none !important; }
+  body.hkm-pane #hkm-fab { bottom: calc(40dvh + 36px); }
+  html body.hkm-panel #settings { position: fixed !important; top: auto !important; bottom: 26px !important; left: 0 !important; right: 0 !important;
+    width: auto !important; max-width: 100vw !important; min-width: 0 !important; height: 40dvh !important; max-height: 40dvh !important;
+    overflow-y: auto !important; overflow-x: hidden !important; overscroll-behavior: contain; transform: none !important; z-index: 450 !important;
+    opacity: 1 !important; pointer-events: auto !important;          /* en horizontal Struct lo «esconde» con estilo en línea: translateX(−115%), opacity 0, sin toques */
+    border-radius: 14px 14px 0 0 !important; box-shadow: 0 -6px 24px #0008 !important; box-sizing: border-box !important;
+    padding-bottom: env(safe-area-inset-bottom) !important; }
+  /* con la línea de comandos abierta, la hoja termina ENCIMA de ella (si no, le tapaba las últimas filas) */
+  html body.hkm-panel.hkm-cmd #settings { bottom: var(--hk-cmd-hueco, 66px) !important; height: calc(40dvh - 40px) !important; max-height: calc(40dvh - 40px) !important; }
+  html body #settings .tp-rotv, html body #settings .tp-dfwv { width: auto !important; max-width: 100% !important; }
+
+  /* ── línea de comandos: a todo lo ancho, el aviso largo ENVUELVE y la caja de texto queda en pantalla ── */
+  html body:not(.hkm-cmd) #hk3-cmdline { display: none !important; }
+  html body #hk3-cmdline { left: 0 !important; right: 0 !important; width: auto !important; max-width: 100vw !important; transform: none !important; box-sizing: border-box !important; }
+  html body #hk3-cmdline > div:last-child { flex-wrap: wrap !important; row-gap: 3px !important; }
+  html body #hk3-cmd-prompt { white-space: normal !important; flex: 1 1 calc(100% - 40px) !important; min-width: 0 !important; font-size: 11.5px !important; line-height: 1.25 !important; }
+  html body #hk3-cmd-ops { white-space: normal !important; min-width: 0 !important; }
+  html body #hk3-cmd-wrap { flex: 1 1 100% !important; min-width: 0 !important; }
+  html body #hk3-cmd-input { width: 100% !important; height: 34px !important; font-size: 16px !important; }          /* 16 px: Android no hace zoom al enfocar */
+  html body #hk3-cmd-hist { max-height: 40px !important; }
+
+  /* ── barra de estado: se DESLIZA en horizontal (SNAP/ORTO/POLAR/OSNAP quedaban fuera) ── */
+  html body #hk-statusbar { overflow-x: auto !important; overflow-y: hidden !important; flex-wrap: nowrap !important; scrollbar-width: none; max-width: 100vw !important; box-sizing: border-box !important; }
+  html body #hk-statusbar::-webkit-scrollbar { display: none; }
+  html body #hk-statusbar > * { flex: none !important; }
+  html body #hk-statusbar-xyz { min-width: 0 !important; }
+  html body #hk-statusbar-msg { flex: none !important; max-width: 60vw; }
+
+  /* ── botonera de la cámara: Struct la pone a right:332px (sitio del panel derecho de escritorio) → en 412 px quedaba en x = −20 ── */
+  html body #hk-nav-camara { left: 8px !important; right: auto !important; top: auto !important; bottom: 40px !important; }
+  html body.hkm-cmd #hk-nav-camara { bottom: calc(var(--hk-cmd-hueco, 66px) + 10px) !important; }
+  html body.hkm-panel #hk-nav-camara { display: none !important; }
+
+  /* en el celular se DIBUJA en el Croquis; Struct queda para calcular y ver resultados → fuera lo que se encimaba sobre el modelo:
+     cinta de Revit + panel Plantas/Alzados + burbuja «Modificar» (#hk-revit), «Cinta clásica», agente IA, grabar, gif, caja negra, secciones;
+     y la ayuda de bienvenida, que habla de botones ⚙/🛠 que aquí no existen y tapaba el panel */
+  #hk-revit, #hk-revit-toggle, #hk-agente-lanzador, #hk-agente-explicar, #hk-caja-negra-btn, #hk-grabar-btn, #hk-gif-btn, #hk-sec-btn, #hk-mobile-help,
+  #hk-settings-toggle, #hk-pane-toggle { display: none !important; }          /* pestañas ⟩ ⟨ de los paneles de escritorio: aquí los abre ☰ */
+  body:not(.hkm-panel) #hk-acceso { display: none !important; }          /* acceso rápido (Cargas, Dimensiones, Resultados): va con los paneles */
+  html body.hkm-panel #hk-acceso { display: none !important; }           /* …y con el panel abierto se encimaba sobre él (en horizontal tapaba sus filas) */
+  /* el aviso de estado del CAD tapaba la cruceta: arriba, bajo la barra de dibujo, y sin captar toques */
+  html body #hk-cad-status { max-width: calc(100vw - 16px) !important; font-size: 11px !important; top: 46px !important; bottom: auto !important; left: 8px !important; right: auto !important; pointer-events: none !important; }
+  /* leyendas, tablas y ventanas flotantes de Struct: nunca más anchas ni más altas que la pantalla */
+  html body #legend { max-width: calc(100vw - 16px) !important; }
+  html body #modal-results { max-width: 100vw !important; max-height: calc(100dvh - 50px) !important; box-sizing: border-box !important; }
+  html body #hk-cota-tactil { max-width: calc(100vw - 8px) !important; }
+
+  /* cotas automáticas (6 m, 3 m) y sus círculos: #hk-cotas-auto (z 120, en body) quedaba ENCIMA de la hoja ☰ porque #settings
+     vive dentro de #viewer (z 1) → sus etiquetas y nudos se pintaban sobre las filas del panel (30-nov-2026, emulador) */
+  html body.hkm-panel #hk-cotas-auto, html body.hkm-pane #hk-cotas-auto { display: none !important; }
+
+  /* «📐 Diagrama 2D» (M, V, N del pórtico con sus valores): en el celular era una ventana de 381×562 con la cabecera más ancha
+     que ella (el ✕ en x = 493, fuera) y con ☰/📁/⌨ y la hoja de ajustes encima. Jorge: «los RESULTADOS grandes, no los menús»
+     → a pantalla completa bajo la barra de arriba, cabecera que envuelve, sin botones flotantes ni hojas (hkm-diag en struct_movil.js) */
+  html body #hk-diagrama-2d { left: 0 !important; right: 0 !important; top: 40px !important; bottom: 26px !important; transform: none !important;
+    width: 100vw !important; height: auto !important; max-height: none !important; border-radius: 0 !important; box-sizing: border-box !important; }
+  html body #hk-diagrama-2d > div:first-child { flex-wrap: wrap !important; row-gap: 4px !important; gap: 6px !important; padding: 5px 8px !important; cursor: default !important; }
+  html body #hk-diagrama-2d > div:first-child button { min-width: 36px !important; min-height: 32px !important; font-size: 15px !important; }
+  html body #hk-diagrama-2d > svg { flex: 1 1 auto !important; height: auto !important; min-height: 0 !important; }
+  /* «📈 Barra» (P, V2, M3 de la barra tocada): 165 px de ancho con gráficos de ~330 → medio fuera de la pantalla. Hoja inferior
+     a todo lo ancho; el diagrama 2D se encoge arriba (hkm-barra) y sigue entero a la vista */
+  html body #hk-diagrama-barra { left: 0 !important; right: 0 !important; width: 100vw !important; top: auto !important; bottom: 26px !important;
+    max-height: 56dvh !important; overflow-y: auto !important; overflow-x: hidden !important; box-sizing: border-box !important; border-radius: 12px 12px 0 0 !important; }
+  html body.hkm-barra #hk-diagrama-2d { bottom: calc(56dvh + 26px) !important; }
+  body.hkm-diag #hkm-fab, body.hkm-diag #hk-nav-camara, body.hkm-diag #hk-acceso-boton { display: none !important; }
+
+  /* ── botones flotantes ☰ y ⌨, abajo a la derecha, por encima de la barra de estado ── */
+  #hkm-fab { position: fixed; right: max(10px, env(safe-area-inset-right)); bottom: calc(36px + env(safe-area-inset-bottom));
+             z-index: 100000; display: flex; flex-direction: column; gap: 10px; }
+  #hkm-fab button { width: 48px; height: 48px; border-radius: 50%; border: none; background: #1f3864; color: #fff; font-size: 22px; box-shadow: 0 3px 10px #0007; }
+  #hkm-fab button.on { background: #0a84ff; }
+  body.hkm-cmd #hkm-fab { bottom: calc(var(--hk-cmd-hueco, 66px) + 10px); }
+  body.hkm-panel #hkm-fab { bottom: calc(40dvh + 36px); }
+  body.hkm-panel.hkm-cmd #hkm-fab { bottom: calc(40dvh + var(--hk-cmd-hueco, 66px) - 30px); }
+}
+/* horizontal: la hoja va a la DERECHA (abajo solo cabían 4 filas) y los botones flotantes a su izquierda */
+@media (max-height: 500px) and (orientation: landscape) {
+  html body.hkm-pane.hkm-pane #hk-pane-host { top: 84px !important; bottom: 26px !important; left: auto !important; right: 0 !important;
+    width: min(400px, 50vw) !important; height: auto !important; max-height: none !important; border-radius: 12px 0 0 0 !important; }
+  body.hkm-pane #hkm-fab { right: calc(min(400px, 50vw) + 10px); bottom: calc(36px + env(safe-area-inset-bottom)); }
+  html body.hkm-panel #settings, html body.hkm-panel.hkm-cmd #settings { top: 40px !important; bottom: 26px !important; left: auto !important; right: 0 !important;
+    width: min(380px, 48vw) !important; height: auto !important; max-height: none !important; border-radius: 12px 0 0 0 !important;
+    padding-right: env(safe-area-inset-right) !important; }
+  html body.hkm-panel #hk3-cmdline { right: min(380px, 48vw) !important; }
+  body.hkm-panel #hkm-fab, body.hkm-panel.hkm-cmd #hkm-fab { right: calc(min(380px, 48vw) + 10px); bottom: calc(36px + env(safe-area-inset-bottom)); }
+  body.hkm-panel.hkm-cmd #hkm-fab { bottom: calc(var(--hk-cmd-hueco, 66px) + 10px); }
+  #hkm-fab { flex-direction: row; }
+}
+@media (min-width: 601px) and (min-height: 501px) { #hkm-fab { display: none; } }
