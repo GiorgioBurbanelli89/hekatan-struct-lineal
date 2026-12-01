@@ -1136,6 +1136,14 @@ function deriveNodes(
 // State global expuesto al legend/colormap para override de rango [min,max]
 // Si es null → auto-escala. Si [a,b] → fijo.
 export const fixedColorMapRange: State<[number, number] | null> = van.state(null as any);
+/** COLORES FIJOS (Jorge, 1-dic-2026: «al cambiar la carga siempre debe haber cambio visual, no solo de números»): el 1.er
+ *  cálculo de cada campo fija su rango y los recálculos (carga, parámetros) lo CONSERVAN — con doble carga los colores se
+ *  intensifican con la MISMA leyenda. Se reinicia al cambiar de ejemplo/modelo o con «Reajustar escala y colores».
+ *  `window.__hkFijos.colores = false` vuelve a la autoescala de siempre. Un `colorMapRanges` del ejemplo manda. */
+export const versionColoresFijos: State<number> = van.state(0);
+const rangosFijos = new Map<string, [number, number]>();
+(window as any).__hkFijos ??= { escala: true, colores: true };
+(window as any).__hkReiniciarColoresFijos = () => { rangosFijos.clear(); versionColoresFijos.val++; };
 /** Unidad del colormap actual (mm, kN/m², etc.) — se muestra arriba del legend */
 export const colorMapUnit: State<string> = van.state("");
 
@@ -1545,6 +1553,19 @@ function getColorMapValues(mesh: Mesh, settings: Settings): State<number[]> {
         mesh.elements.val.forEach((e, ei) => { if (e.length === 4 && e.every((i) => sel.has(i))) for (const v of esquinas!.get(ei) ?? []) if (Number.isFinite(v)) sub.push(v); });
       } else for (const i of sel) { const v = values[i]; if (Number.isFinite(v)) sub.push(v); }
       if (sub.length) fixedColorMapRange.val = robustRange(sub);
+    }
+    // COLORES FIJOS: el rango del 1.er cálculo (por campo, unidad y familia) se conserva en los recálculos
+    void versionColoresFijos.val;
+    if ((window as any).__hkFijos?.colores !== false && !(Array.isArray(r) && r.length === 2) && (field !== "none" || useSolid)) {
+      const clave = `${field}|${solidField ?? ""}|${unit}|${scopeSel}`;
+      const g = rangosFijos.get(clave);
+      if (g) fixedColorMapRange.val = g;
+      else {
+        const base = fixedColorMapRange.val ?? robustRange((esquinas ? [...esquinas.values()].flat() : values).filter((v: number) => Number.isFinite(v)));
+        if (base && Number.isFinite(base[0]) && Number.isFinite(base[1]) && Math.abs(base[1] - base[0]) > 1e-12) {
+          rangosFijos.set(clave, [base[0], base[1]]); fixedColorMapRange.val = [base[0], base[1]];
+        }
+      }
     }
     // la leyenda saca su rango de estos valores: con esquinas, que sean ELLAS
     colorMapValues.val = esquinas ? [...esquinas.values()].flat() : values;

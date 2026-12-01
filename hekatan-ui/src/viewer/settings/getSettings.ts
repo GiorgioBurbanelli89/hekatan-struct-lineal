@@ -520,6 +520,12 @@ export function getSettings(
       max: 10,
       step: 0.01,
     });
+    // ESCALA y COLORES FIJOS (1-dic-2026): al cambiar la carga se VE el cambio (deformada ×2, colores más intensos con la
+    // misma leyenda). El 1.er cálculo los fija; al cambiar de ejemplo/modelo o con el botón se reajustan.
+    const fijos = ((window as any).__hkFijos ??= { escala: true, colores: true });
+    outputs.addBinding(fijos, "escala", { label: "  Escala fija" });
+    outputs.addBinding(fijos, "colores", { label: "  Colores fijos" }).on("change", () => { try { (window as any).__hkReiniciarColoresFijos?.(); } catch { /* no-op */ } });
+    outputs.addButton({ title: "↺ Reajustar escala y colores" }).on("click", () => { window.dispatchEvent(new CustomEvent("hk:reajustar-escala")); });
   }
 
   if (solids) pane.addBinding(settings.solids, "val", { label: "Sólidos" });

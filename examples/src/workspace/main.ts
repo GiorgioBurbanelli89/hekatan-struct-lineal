@@ -1213,6 +1213,7 @@ function loadExample(ex: ExampleDef) {
   filterShellResultOptions(ex.availableShellResults);
   composicionAnterior = ""; campoSegunElModelo();   // el campo por defecto, según lo que el modelo TIENE
   ajustarResultadosAlModelo();          // y apagar lo que este modelo no puede dar
+  escalaAuto = null; try { (window as any).__hkReiniciarColoresFijos?.(); } catch { /* no-op */ }   // modelo nuevo: escala y colores de nuevo
   autoScaleDeformedShape();
   autoFitCamera();
   buildParamsPane();
@@ -1587,6 +1588,10 @@ const OBJETIVO_DEFORMADA = 0.07;
 // pantalla y hubo que bajar los deslizadores al minimo, donde ya no se ve nada).
 let escalaAuto: { xy: number; z: number } | null = null;
 
+window.addEventListener("hk:reajustar-escala", () => {
+  escalaAuto = null; try { (window as any).__hkReiniciarColoresFijos?.(); } catch { /* no-op */ }
+  try { autoScaleDeformedShape(); } catch { /* no-op */ }
+});
 function autoScaleDeformedShape() {
   const s = (viewerElm as any).__settings;
   if (!s?.deformScale) return;
@@ -1638,7 +1643,9 @@ function autoScaleDeformedShape() {
     scale = Math.min(50000, Math.max(1, (OBJETIVO_DEFORMADA * diag) / refDef));
     scaleZfactor = 1.0;   // Uz = XY: zapatas/placas muestran la deformada completa
   }
-  s.deformScale.val = Math.max(1, scale);
+  // número REDONDO (1, 2 o 5·10^n): con la escala fija los recálculos mantienen esta, y se lee de un vistazo
+  const redondo = (x: number) => { const e = 10 ** Math.floor(Math.log10(x)); const m = x / e; return +((m >= 5 ? 5 : m >= 2 ? 2 : 1) * e).toPrecision(6); };
+  s.deformScale.val = redondo(Math.max(1, scale));
   if (s.deformScaleZ) s.deformScaleZ.val = scaleZfactor;
   escalaAuto = { xy: s.deformScale.val, z: s.deformScaleZ?.val ?? 1 };
   // Tweakpane no ve un cambio hecho por codigo: sin refresh el deslizador seguia diciendo «1.0»
@@ -2250,7 +2257,10 @@ function rebuild() {
     // tolerancia = medio paso del deslizador: Tweakpane redondea al refrescar (2650.16 -> 2650.2)
     const esAuto = escalaAuto && sv?.deformScale && Math.abs(sv.deformScale.val - escalaAuto.xy) <= 0.051
                    && Math.abs((sv.deformScaleZ?.val ?? 1) - escalaAuto.z) <= 0.0051;
-    if (esAuto) { try { autoScaleDeformedShape(); } catch { /* no-op */ } }
+    // ESCALA FIJA (defecto, 1-dic-2026: «al cambiar la carga siempre debe haber cambio visual»): la del 1.er cálculo se
+    // MANTIENE en los recálculos (carga ×2 → deformada dibujada ×2). Sin escala aún (lienzo que recién tiene resultados) se fija.
+    const fija = (window as any).__hkFijos?.escala !== false;
+    if (!escalaAuto || (esAuto && !fija)) { try { autoScaleDeformedShape(); } catch { /* no-op */ } }
   }
   // Sólo recentrar cámara si el usuario NO ha tocado los OrbitControls.
   // Esto permite mover sliders (nVanos, q, secciones, etc.) en modo "live
