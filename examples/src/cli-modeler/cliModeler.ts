@@ -63,7 +63,7 @@ import { cftSectionEc, cftPipeSectionEc, iSectionCsi, tubeSectionCsi, channelSec
 import { cargasDelCaso, factoresDelCaso, factoresSecuencia } from "../shared/cargasPorCaso";
 import { resolverSoloCompresion, pesosAreaNudos } from "../shared/muellesSoloCompresion";
 import { hex8Solve, hex8Stress } from "../solid-cube-fem/h8";
-import { deform, analyze, secuenciaConstructiva, sumarResultados, modalAnalysis, jointMass, cargaUniformeBarra, desfaseDeInsercionE2k, type Node, type Element } from "hekatan-fem";
+import { deform, analyze, secuenciaConstructiva, sumarResultados, modalAnalysis, jointMass, cargaUniformeBarra, cargaUniformeBarraCondensada, desfaseDeInsercionE2k, type Node, type Element } from "hekatan-fem";
 import type { ExampleDef } from "../workspace/exampleRegistry";
 
 interface ParsedModel {
@@ -1918,6 +1918,7 @@ export const cliModeler: ExampleDef = {
     // entra como fuerzas nodales equivalentes— sino `analyze()`, para poder
     // sumar las fuerzas de empotramiento al recuperar los esfuerzos.
     const frameLoadsElem = new Map<number, [number, number, number]>();
+    const idxDeBarra = new Map<number, number>();   // id de barra del .heks -> índice de elemento
     const frameFixedEnd = new Map<number, number[]>();
     const fixedEndPorPatron = new Map<string, Map<number, number[]>>();   // crudo, por patrón (secuencia constructiva)
     // AsY va con Iy (plano 1-3) = As3 de CSI; AsZ va con Iz (plano 1-2) = As2.
@@ -1942,6 +1943,7 @@ export const cliModeler: ExampleDef = {
       }
       const eIdx = elements.length;
       elements.push([ni, nj]);
+      idxDeBarra.set(f.id, eIdx);
       const nu = f.nu ?? 0.2;
       elasticities.set(eIdx, f.E);
       shearModuli.set(eIdx, f.E / (2 * (1 + nu)));
@@ -2234,6 +2236,9 @@ export const cliModeler: ExampleDef = {
       if (!loadsOtros.has(pat)) loadsOtros.set(pat, new Map());
       tandasFL.push([fl, loadsOtros.get(pat)!]);
     }
+    // los mapas de la barra con los nombres de ElementInputs (para φ y releases, como lo verá analyze())
+    const eiParaCarga = { elasticities, shearModuli, areas, momentsOfInertiaY: I22, momentsOfInertiaZ: I33,
+                          shearAreasY, shearAreasZ, endOffsets, momentReleases, localAngles };
     for (const [frameLoadsTanda, destinoTanda] of tandasFL) if (frameLoadsTanda.size) {
       const acum = (idx: number, v: number[]) => {
         const a = destinoTanda.get(idx) ?? [0, 0, 0, 0, 0, 0];
@@ -2248,7 +2253,13 @@ export const cliModeler: ExampleDef = {
         if (iI === undefined || iJ === undefined) continue;
         // w·L/2 y ±(L²/12)(t × w); con brazos rigidos de CSI (rz > 0), la parte flexible mas
         // la carga del brazo, que va directa al nudo (hekatan-fem/src/utils/cargaUniformeBarra.ts)
-        const eq = cargaUniformeBarra(nodes[iI], nodes[iJ], w, m.frameEndOffsets.get(fid));
+        // (1-dic-2026) condensado por sus RELEASES con la viga de Timoshenko del solver, el MISMO vector que analyze()
+        // y la secuencia constructiva restan como empotramiento: una barra articulada no lleva wL²/12 al nudo suelto
+        // (empotrada-articulada L = 6, 10 kN/m: antes −30/−30, ahora −wL²/(2(4+φ)) / 0).
+        const eIdxFL = idxDeBarra.get(fid);
+        const eq = eIdxFL === undefined
+          ? cargaUniformeBarra(nodes[iI], nodes[iJ], w, m.frameEndOffsets.get(fid))
+          : cargaUniformeBarraCondensada(nodes[iI], nodes[iJ], w, eiParaCarga, eIdxFL, m.frameEndOffsets.get(fid));
         if (!eq) continue;
         acum(iI, eq.slice(0, 6));
         acum(iJ, eq.slice(6, 12));

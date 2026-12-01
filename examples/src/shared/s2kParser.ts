@@ -6,6 +6,7 @@
  */
 import type { Node, Element, NodeInputs, ElementInputs, SectionShape } from "hekatan-fem";
 import { cargaBarraConsistente, acumularCargaBarra } from "./cargaBarraConsistente";
+import { condensarCargaPorLiberaciones, phiTimoshenkoBarra, releases12 } from "hekatan-fem";
 
 /** Cargas que el formato de tablas trae y que hasta el 24-sep-2026 no se leian (ver buildModel). */
 interface CargasTabla {
@@ -996,8 +997,13 @@ function buildModel(
         const lo = Math.max(s0, p.s0 * Lt), hi = Math.min(s1, p.s1 * Lt);
         if (hi - lo <= 1e-12) continue;
         const [n1, n2] = elements[p.i] as number[];
-        acumularCargaBarra(loadsMap, fixedEnd, p.i, n1, n2,
-          cargaBarraConsistente(nodesArr[n1], nodesArr[n2], lo - p.s0 * Lt, hi - p.s0 * Lt, q(lo), q(hi), c.dir));
+        // (1-dic-2026) condensada por los RELEASES de la pieza con la viga de Timoshenko del solver
+        const eqS = cargaBarraConsistente(nodesArr[n1], nodesArr[n2], lo - p.s0 * Lt, hi - p.s0 * Lt, q(lo), q(hi), c.dir);
+        const relS = releases12((ei as any).momentReleases?.get(p.i));
+        const Lp = Math.hypot(nodesArr[n2][0] - nodesArr[n1][0], nodesArr[n2][1] - nodesArr[n1][1], nodesArr[n2][2] - nodesArr[n1][2]);
+        acumularCargaBarra(loadsMap, fixedEnd, p.i, n1, n2, relS
+          ? condensarCargaPorLiberaciones(eqS, nodesArr[n1], nodesArr[n2], relS, (ei as any).localAngles?.get(p.i) ?? 0, ...phiTimoshenkoBarra(ei, p.i, Lp))
+          : eqS);
       }
     }
     // ∫N_i dA de un Q4 bilineal (Gauss 2x2 con su jacobiano) o A/3 del T3, y la normal unitaria.

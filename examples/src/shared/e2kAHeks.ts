@@ -218,6 +218,10 @@ export function e2kAHeks(texto: string, nombre = "modelo.e2k", opc: OpcionesE2kH
     const a = mp.get(e) ?? new Array(12).fill(0);
     mp.set(e, a.map((x, k) => x - f * eq[k]));
   };
+  // (1-dic-2026) el empotramiento de las LINELOAD (UNIFF/TRAPF, parciales; condensado por releases y con Timoshenko en
+  // e2kParser): sin esto el .heks importado tenía la carga en los nudos pero no en la barra (M y V de vano = 0)
+  for (const [pat, mp] of m.fixedEndPatron ?? new Map<string, Map<number, number[]>>())
+    for (const [e, v] of mp) sumarFE(pat, e, v, -1);
   // el peso propio de las barras, YA partidas: cada trozo su tramo, vector consistente (fuerzas y momentos)
   if (m.pesoBarras?.size) {
     const pats = (m.analisis?.patrones ?? []).filter((p) => p.pesoPropio > 0);

@@ -1,0 +1,63 @@
+# frameload sobre barras con RELEASE (1-dic-2026). V30x60: A = 0.18, I22 = 0.00135, I33 = 0.0054, E = 2.5e7, nu = 0.2, L = 6
+# Timoshenko: phi = 12EI/(G*As*L2), As = 5/6 A, G = E/2.4
+# barra 1: empotrada-ARTICULADA (fix pin), 10 kN/m en -z  -> M3_i = -wL2/(2(4+phi12)), M3_j = 0
+# barra 2: ARTICULADA-empotrada (pin fix)                 -> M3_i = 0, M3_j = -wL2/(2(4+phi12))
+# barra 3: articulada en los dos extremos (pin pin)       -> M3 = 0 en extremos, +wL2/8 = 45 al centro
+# barra 4: release SOLO de M2 en j, carga en -z (plano 1-2) -> M3 biempotrada: -wL2/12 = -30 en los dos extremos
+# barra 5: release SOLO de M3 en j, carga en -z            -> M3 empotrada-articulada (como la 1)
+# barra 6: release SOLO de M2 en j, carga +5 kN/m en +y (plano 1-3) -> M2_i = -wL2/(2(4+phi13)), M2_j = 0
+# barra 7: empotrada-articulada con 8 kN/m de patron Live  -> combos
+selfweight 0
+rigidzone off
+node 1 0 0 0
+node 2 6 0 0
+node 11 0 5 0
+node 12 6 5 0
+node 21 0 10 0
+node 22 6 10 0
+node 31 0 15 0
+node 32 6 15 0
+node 41 0 20 0
+node 42 6 20 0
+node 51 0 25 0
+node 52 6 25 0
+node 61 0 30 0
+node 62 6 30 0
+support 1 fixed
+support 2 fixed
+support 11 fixed
+support 12 fixed
+support 21 fixed
+support 22 fixed
+support 31 fixed
+support 32 fixed
+support 41 fixed
+support 42 fixed
+support 51 fixed
+support 52 fixed
+support 61 fixed
+support 62 fixed
+frame 1 1 2 2.5e+07 0.18 0.00135 0.0054 0.003 0.2 0  # V30x60
+frame 2 11 12 2.5e+07 0.18 0.00135 0.0054 0.003 0.2 0  # V30x60
+frame 3 21 22 2.5e+07 0.18 0.00135 0.0054 0.003 0.2 0  # V30x60
+frame 4 31 32 2.5e+07 0.18 0.00135 0.0054 0.003 0.2 0  # V30x60
+frame 5 41 42 2.5e+07 0.18 0.00135 0.0054 0.003 0.2 0  # V30x60
+frame 6 51 52 2.5e+07 0.18 0.00135 0.0054 0.003 0.2 0  # V30x60
+frame 7 61 62 2.5e+07 0.18 0.00135 0.0054 0.003 0.2 0  # V30x60
+release 1 fix pin
+release 2 pin fix
+release 3 pin pin
+release 4 0 0 0 0 0 0  0 0 0 0 1 0
+release 5 0 0 0 0 0 0  0 0 0 0 0 1
+release 6 0 0 0 0 0 0  0 0 0 0 1 0
+frameload 1 0 0 -10
+frameload 2 0 0 -10
+frameload 3 0 0 -10
+frameload 4 0 0 -10
+frameload 5 0 0 -10
+frameload 6 0 5 0
+frameload 7 0 0 -8 Live
+release 7 fix pin
+combo U1 Dead 1.4
+combo U2 Dead 1.2 Live 1.6
+solve

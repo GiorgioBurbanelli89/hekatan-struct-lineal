@@ -28,7 +28,7 @@
 import type { Node, Element, NodeInputs, ElementInputs, DeformOutputs, AnalyzeOutputs } from "./data-model";
 import { deformCpp as deform } from "./deformCpp";
 import { analyze } from "./analyze";
-import { cargaUniformeBarra } from "./utils/cargaUniformeBarra";
+import { cargaUniformeBarraCondensada } from "./utils/condensarCargaPorLiberaciones";
 
 type V6 = [number, number, number, number, number, number];
 
@@ -104,7 +104,7 @@ export function cargasDeLosElementos(nodes: Node[], elements: Element[], ei: Ele
     for (const [e, w] of mp) {
       const el = elements[e];
       if (!el || el.length !== 2) continue;
-      const eq = cargaUniformeBarra(nodes[el[0]], nodes[el[1]], w, x.endOffsets?.get(e));
+      const eq = cargaUniformeBarraCondensada(nodes[el[0]], nodes[el[1]], w, x, e);   // condensada por releases, como cliModeler
       if (!eq) continue;
       add(e, el[0], eq.slice(0, 6).map((v) => f * v));
       add(e, el[1], eq.slice(6, 12).map((v) => f * v));

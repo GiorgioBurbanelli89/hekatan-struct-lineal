@@ -22,7 +22,7 @@
  */
 import { brazosAutomaticosETABS } from "../shared/brazosAutomaticos";
 import * as THREE from "three";
-import { deform, analyze, type Node, type Element } from "hekatan-fem";
+import { deform, analyze, cargaUniformeBarraCondensada, type Node, type Element } from "hekatan-fem";
 import type { ExampleDef } from "../workspace/exampleRegistry";
 import { mallasIfc, cajaIfc } from "../ifc-viewer/ifcViewer";
 import { FORMULACIONES_PLACA, formulacionPorPf } from "../shared/formulacionesPlaca";
@@ -585,10 +585,13 @@ export const newBlank: ExampleDef = {
         const a = nodes[e[0]], b = nodes[e[1]];
         const d = [b[0] - a[0], b[1] - a[1], b[2] - a[2]];
         const L = Math.hypot(d[0], d[1], d[2]); if (L < 1e-9) continue;
-        const t = [d[0] / L, d[1] / L, d[2] / L], c = L * L / 12;
-        const txw = [t[1] * w[2] - t[2] * w[1], t[2] * w[0] - t[0] * w[2], t[0] * w[1] - t[1] * w[0]];
-        acum(sold(e[0]), [w[0] * L / 2, w[1] * L / 2, w[2] * L / 2, c * txw[0], c * txw[1], c * txw[2]]);
-        acum(sold(e[1]), [w[0] * L / 2, w[1] * L / 2, w[2] * L / 2, -c * txw[0], -c * txw[1], -c * txw[2]]);
+        // q·L/2 y ±(L²/12)(t × q), CONDENSADO por las articulaciones de la barra (1-dic-2026): el mismo vector que
+        // analyze() resta como empotramiento; antes una barra articulada daba wL²/12 en su extremo suelto
+        const eqD = cargaUniformeBarraCondensada(a, b, w, { elasticities, shearModuli, areas, momentsOfInertiaY: Iz,
+          momentsOfInertiaZ: Iy, momentReleases }, eIdx, null);
+        if (!eqD) continue;
+        acum(sold(e[0]), eqD.slice(0, 6));
+        acum(sold(e[1]), eqD.slice(6, 12));
         frameLoadsElem.set(eIdx, [w[0], w[1], w[2]]);
         // ── Las flechas, como ETABS: una cada ~0.5 m, del largo de la carga, y una línea que
         //    une las colas. Apuntan EN el sentido de la carga y acaban en la barra. ──

@@ -14,7 +14,7 @@ import {
   getIsotropicInPlaneConstitutiveMatrix,
   getOrthotropicInPlaneConstitutiveMatrix,
 } from "./utils/getLocalStiffnessMatrix";
-import { cargaUniformeBarra } from "./utils/cargaUniformeBarra";
+import { cargaUniformeBarraCondensada } from "./utils/condensarCargaPorLiberaciones";
 
 export function analyze(
   nodes: Node[],
@@ -117,8 +117,9 @@ export function analyze(
       if (w && (w[0] || w[1] || w[2])) {
         // las mismas fuerzas equivalentes que carga `cliModeler` (con los brazos rigidos de
         // CSI si la barra los trae), con el signo contrario
-        const eq = cargaUniformeBarra(elmNodes[0], elmNodes[1], w,
-                                      (elementInputs as any)?.endOffsets?.get(i));
+        // condensado por los RELEASES con la viga de Timoshenko del solver (1-dic-2026): una barra articulada no
+        // tiene wL²/12 en su extremo suelto (empotrada-articulada: M_i = −wL²/(2(4+φ)), M_j = 0)
+        const eq = cargaUniformeBarraCondensada(elmNodes[0], elmNodes[1], w, elementInputs, i);
         if (eq) {
           const feLocal = multiply(T, eq.map((v) => -v));
           fLocal = fLocal.map((v: number, k: number) => v + feLocal[k]);

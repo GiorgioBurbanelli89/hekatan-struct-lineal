@@ -80,6 +80,7 @@ export type {
 // Internal utils exposed for FEM inspection/debugging
 export { getLocalStiffnessMatrix } from "./utils/getLocalStiffnessMatrix";
 export { cargaUniformeBarra } from "./utils/cargaUniformeBarra";
+export { condensarCargaPorLiberaciones, cargaUniformeBarraCondensada, phiTimoshenkoBarra, releases12, ejesLocalesCSI } from "./utils/condensarCargaPorLiberaciones";
 export { getTransformationMatrix } from "./utils/getTransformationMatrix";
 export { desfaseDeInsercionE2k, trasladarCargaAlNudo } from "./utils/insertionPoint";
 

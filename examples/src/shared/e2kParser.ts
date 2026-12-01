@@ -9,7 +9,7 @@
  *   FRAME OBJECT LOADS
  */
 import type { Node, Element, NodeInputs, ElementInputs, SectionShape } from "hekatan-fem";
-import { getTransformationMatrix, desfaseDeInsercionE2k, trasladarCargaAlNudo } from "hekatan-fem";
+import { getTransformationMatrix, desfaseDeInsercionE2k, trasladarCargaAlNudo, condensarCargaPorLiberaciones, phiTimoshenkoBarra, releases12 } from "hekatan-fem";
 import { cftSectionEc, cftPipeSectionEc, iSectionCsi, tubeSectionCsi, channelSectionCsi, dblAngleSectionCsi } from "./cadSections";
 import { propiedadesSD, formaDesdeE2k, type PiezaSD } from "./sectionDesigner";
 import { cargaBarraConsistente, acumularCargaBarra } from "./cargaBarraConsistente";
@@ -92,6 +92,8 @@ export interface E2kModel {
   /** Cargas nodales POR PATRÓN (kN y kN·m), con el peso propio dentro de su patrón y las cargas
    *  NOCIONALES ya calculadas. `nodeInputs.loads` sigue siendo la SUMA de todos (carga de servicio). */
   cargasPatron?: Map<string, Map<number, number[]>>;
+  /** Empotramiento (12, globales) de las LINELOAD por patrón y barra: el `fixedend` del .heks (e2kAHeks). */
+  fixedEndPatron?: Map<string, Map<number, number[]>>;
   /** Diafragma RÍGIDO por nudo: id 1..n, uno por (nombre del diafragma, planta). Sale del `DIAPH` de
    *  los AREAASSIGN (todos los nudos de la malla de la losa) y de los POINTASSIGN. */
   diafragmas?: Map<number, number>;
@@ -1585,6 +1587,8 @@ export function parseE2k(text: string, opciones: OpcionesE2k = {}): E2kModel {
     mp.set(n, prev);
   };
   const fefDescarte = new Map<number, number[]>();
+  /** Empotramiento (12, globales, −eq) de las LINELOAD por patrón y barra. */
+  const fixedEndPatron = new Map<string, Map<number, number[]>>();
   /** Las mismas cargas, separadas por patron (unidades del fichero hasta el bloque de unidades). */
   const porPatron: E2kCargasPorPatron = { patrones, masaFuente, sismoEstatico, barras: [], areas: [], puntuales: [] };
 
@@ -1618,9 +1622,17 @@ export function parseE2k(text: string, opciones: OpcionesE2k = {}): E2kModel {
     // +-L^2/12 (t x w), la formula de antes; sin los momentos el galpon daba -25.1 mm por
     // -29.05) y su opuesto a `frameFixedEnd`, para que analyze() devuelva el esfuerzo real.
     // TRAPF: FSTART..FEND entre RDSTART..RDEND (relativas): trapecios y cargas PARCIALES.
-    const eq = fl.type === "TRAPF"
-      ? cargaBarraConsistente(p1, p2, (fl.rs ?? 0) * L, (fl.re ?? 1) * L, fl.fs ?? 0, fl.fe ?? 0, dir)
-      : cargaBarraConsistente(p1, p2, 0, L, fl.val, fl.val, dir);
+    // (1-dic-2026) con la viga de TIMOSHENKO del solver (φ de la barra): funciones de forma de Timoshenko (una trapecial o
+    // parcial no simétrica cambia de empotramiento) y, si la barra tiene RELEASE M2/M3, condensada (una correa articulada
+    // no lleva el momento de empotramiento a su extremo suelto; empotrada-articulada: −wL²/(2(4+φ)) / 0, = ETABS)
+    const [ph12, ph13] = phiTimoshenkoBarra({ elasticities, shearModuli, areas, momentsOfInertiaY, momentsOfInertiaZ, shearAreasY,
+      shearAreasZ, endOffsets }, elemIdx, L);
+    const timoFL = { angDeg: localAngles.get(elemIdx) ?? 0, phi12: ph12, phi13: ph13 };
+    const eq0 = fl.type === "TRAPF"
+      ? cargaBarraConsistente(p1, p2, (fl.rs ?? 0) * L, (fl.re ?? 1) * L, fl.fs ?? 0, fl.fe ?? 0, dir, timoFL)
+      : cargaBarraConsistente(p1, p2, 0, L, fl.val, fl.val, dir, timoFL);
+    const relFL = releases12(momentReleases.get(elemIdx));
+    const eq = relFL ? condensarCargaPorLiberaciones(eq0, p1, p2, relFL, timoFL.angDeg, ph12, ph13) : eq0;
     // PUNTO DE INSERCION (CARDINALPT + TRANSFORMSTIFF "Yes"): la carga actua en el centroide, d2 bajo el nudo; al nudo llega F + r x F
     // (mismo criterio que el peso propio y la losa en e2kAHeks). El empotramiento `frameFixedEnd` queda el del centroide.
     let eqN = eq;
@@ -1634,6 +1646,13 @@ export function parseE2k(text: string, opciones: OpcionesE2k = {}): E2kModel {
       const a = loads.get(n)!; for (let k = 3; k < 6; k++) a[k] += eqN[o + k] - eq[o + k];
     }
     acumularCargaBarra(mapaPatron(fl.lc), fefDescarte, elemIdx, n1, n2, eqN);
+    // (1-dic-2026) y su EMPOTRAMIENTO por patrón (−eq, en el centroide): e2kAHeks lo escribe como `fixedend`. Antes se
+    // descartaba y el .heks importado salía con las barras cargadas sin su carga de vano (M = V = 0 en una biempotrada).
+    {
+      const mpF = fixedEndPatron.get(fl.lc) ?? fixedEndPatron.set(fl.lc, new Map()).get(fl.lc)!;
+      const a = mpF.get(elemIdx) ?? new Array(12).fill(0);
+      mpF.set(elemIdx, a.map((x, k) => x - eq[k]));
+    }
     porPatron.barras.push({ elem: elemIdx, lc: fl.lc, dir: fl.dir, type: fl.type === "TRAPF" ? "TRAPF" : "UNIFF",
       val: fl.val, fs: fl.fs, fe: fl.fe, rs: fl.rs, re: fl.re });
   }
@@ -2106,6 +2125,7 @@ export function parseE2k(text: string, opciones: OpcionesE2k = {}): E2kModel {
     }
     for (const [i, v] of frameFixedEnd) frameFixedEnd.set(i, v.map((x, k) => x * (k % 6 < 3 ? F : F * L)));
     for (const mp of cargasPatron.values()) for (const [i, v] of mp) mp.set(i, v.map((x, k) => x * (k < 3 ? F : F * L)));
+    for (const mp of fixedEndPatron.values()) for (const [i, v] of mp) mp.set(i, v.map((x, k) => x * (k % 6 < 3 ? F : F * L)));
     for (const o of pendLosa) if (!o.kN) { o.q *= F / (L * L); o.kN = true; }
     // el SF del espectro lleva la aceleración (L/s²): 9806.65 mm/s² → 9.80665 m/s²
     for (const c of analisis.casosRS) c.sf *= L;
@@ -2322,6 +2342,7 @@ export function parseE2k(text: string, opciones: OpcionesE2k = {}): E2kModel {
     ...(opciones.pesoBarrasAparte ? { pesoBarras } : {}),
     ...(opciones.losaUnaDireccion ? { cargasLosa } : {}),
     cargasPatron,
+    ...(fixedEndPatron.size ? { fixedEndPatron } : {}),
     diafragmas,
     zonaRigida,
     analisis,
