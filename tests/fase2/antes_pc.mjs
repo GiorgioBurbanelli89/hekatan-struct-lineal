@@ -1,0 +1,35 @@
+// ANTES (web PÚBLICA de la Fase 1): las mismas tareas de edición con lo que había. Acciones reales contadas + vídeo.
+// HK_URL=https://giorgioburbanelli89.github.io/hekatan-struct-lineal/workspace/?t=new-blank HK_CURSOR=1 node antes_pc.mjs <dir>
+import { abrir, w, portico, pantalla, medio, estado } from "./lib2.mjs";
+const OUT = process.argv[2]; const A = await abrir(); const p = A.p; await portico(A);
+const P = () => p.evaluate(() => window.__hekatanDrawingPoints.rawVal.map((q) => q.map((v) => +v.toFixed(3))));
+const cartel = (t) => p.evaluate((t) => { let c = document.getElementById("hk-cartel-prueba"); if (!c) { c = document.createElement("div"); c.id = "hk-cartel-prueba"; c.style.cssText = "position:fixed;left:50%;top:170px;transform:translateX(-50%);z-index:999999;background:#7c2d12;color:#fff;font:700 18px system-ui;padding:8px 16px;border-radius:8px;pointer-events:none"; document.body.appendChild(c); } c.textContent = t; }, t);
+let extra = 0; const N = () => A.n + extra; const filas = [];
+if (OUT) A.grabar(OUT + "/fotogramas_antes_pc");
+await cartel("ANTES · 1) mover un nudo a (5.5, 0, 6.4)"); await w(1200);
+let n0 = N(); let s = await pantalla(p, [5, 0, 6]); await A.clicXY(Math.round(s.x), Math.round(s.y), "nudo"); await A.dato("m"); await A.tecla("Enter");
+await A.clicXY(Math.round(s.x), Math.round(s.y), "punto base"); await A.dato("@0.5,0,0.4"); await A.tecla("Enter"); await w(1200);
+filas.push(`mover nudo a coordenada: ${N() - n0} acciones · ${(await P()).some((q) => q[0] === 5.5 && q[2] === 6.4) ? "logrado" : "NO logrado"}`);
+await A.combo("Control", "z"); await w(800); await p.keyboard.press("Escape");
+await cartel("ANTES · 2) dividir una viga en 3"); await w(1200);
+n0 = N(); await p.evaluate(() => document.getElementById("hk3-cmd-input")?.focus()); await A.dato("divide"); await A.tecla("Enter");
+let m = await medio(p, [0, 0, 3], [5, 0, 3]); await A.clicXY(m.x, m.y, "viga"); await A.dato("3"); await A.tecla("Enter"); await w(1200);
+filas.push(`dividir viga en 3: ${N() - n0} acciones · ${(await P()).filter((q) => q[2] === 3 && q[0] > 0 && q[0] < 5).length === 2 ? "logrado" : "NO logrado"}`);
+await p.keyboard.press("Escape"); await p.keyboard.press("Escape"); await w(400);
+await cartel("ANTES · 3) arrastrar un nudo 1 m con el ratón"); await w(1200);
+let a = await pantalla(p, [15, 0, 6]), b = await pantalla(p, [16, 0, 6]);
+await p.mouse.move(a.x, a.y); await p.mouse.down(); for (let k = 1; k <= 14; k++) { await p.mouse.move(a.x + (b.x - a.x) * k / 14, a.y, { steps: 2 }); await w(40); } await w(300); await p.mouse.up(); await w(1000);
+filas.push(`arrastrar nudo: ${(await P()).some((q) => q[0] === 16 && q[2] === 6) ? "logrado" : "NO se puede (arrastrar = ventana de selección)"}`);
+await p.keyboard.press("Escape"); await p.evaluate(() => window.__hekatanClearSelection?.()); await w(400);
+await cartel("ANTES · 4) clic derecho sobre una viga"); await w(1200);
+m = await medio(p, [5, 0, 3], [10, 0, 3]); await p.mouse.click(m.x, m.y, { button: "right" }); await w(1500);
+const menu = await p.evaluate(() => [...document.querySelectorAll("div")].filter((d) => getComputedStyle(d).position === "fixed" && +getComputedStyle(d).zIndex >= 9999 && d.offsetHeight > 60 && d.offsetWidth < 500).map((d) => d.innerText.slice(0, 120).replace(/\n/g, " · ")));
+filas.push(`clic derecho en viga: ${menu.length ? menu.join(" | ") : "(sin menú de edición)"}`);
+await p.keyboard.press("Escape"); await w(500);
+await cartel("ANTES · 5) designar una viga: ¿cotas para editar?"); await w(800);
+await A.clicXY(m.x, m.y, "viga"); await w(1200);
+const pane = await p.evaluate(() => { const e = document.getElementById("hk-properties-pane"); const r = e?.getBoundingClientRect(); return e && getComputedStyle(e).display !== "none" ? `panel Tweakpane ${Math.round(r.width)}×${Math.round(r.height)} px a la izquierda` : "sin panel"; });
+filas.push(`designar viga: cotas editables ${await p.evaluate(() => document.querySelectorAll(".hk-ed-cota").length)} · ${pane}`);
+await w(1500);
+if (OUT) await A.parar(OUT + "/antes_pc.mp4");
+console.log(filas.join("\n")); console.log(A.log.join(" | ")); await A.cerrar();

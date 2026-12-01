@@ -99,6 +99,7 @@ export function instalarTactil(): void {
   const NOMBRE: Record<string, string> = { end: "extremo", node: "nudo", int: "intersección", grid: "rejilla", mid: "punto medio",
     cen: "centro", per: "perpendicular", nea: "cercano", ori: "origen" };
   const etiquetaSnap = () => {
+    const ed = W().__hkEditar?.etiqueta?.(); if (ed) return ed;
     const m = document.querySelector("#hk-revit .rv-msg")?.textContent || "";
     const r = /^[A-ZÁÉÍÓÚ]+ · ([^(]+?) \(/.exec(m);            // Modo Revit: «COLUMNA · cruce de ejes (x, y, z)»
     if (r && W().__hekatanModoRevit?.estado?.()?.herr !== "modificar") return r[1];
@@ -151,6 +152,8 @@ export function instalarTactil(): void {
     movio = false;
     const lapizReciente = performance.now() - ultLapiz < 4000;
     if (e.pointerType === "touch" && lapizReciente) { modo = "pan1"; return; }
+    // EDITAR (Fase 2): 1 dedo sobre lo YA designado lo arrastra (mira desplazada + lupa); si no se mueve, es un toque
+    if (!dibujando() && e.pointerType === "touch" && W().__hkEditar?.agarrar?.(e.clientX, e.clientY)) { modo = "editar"; return; }
     modo = "dibujo";
     const p = pts.get(e.pointerId)!; const m = mira(p);
     sint("pointermove", m.x, m.y, p.tipo);
@@ -164,6 +167,12 @@ export function instalarTactil(): void {
     const dx = e.clientX - p.x, dy = e.clientY - p.y; p.x = e.clientX; p.y = e.clientY;
     if (modo === "gesto" && pts.size >= 2) { const g = centro(); const o = gesto!; panZoom(g.cx - o.cx, g.cy - o.cy, o.d > 0 ? g.d / o.d : 1, g.cx, g.cy); gesto = g; return; }
     if (modo === "pan1") { panZoom(dx, dy, 1, p.x, p.y); return; }
+    if (modo === "editar") {
+      if (Math.hypot(p.x - p.x0, p.y - p.y0) > PASO_TOQUE) movio = true;
+      const m = mira(p); W().__hkEditar?.mover?.(m.x, m.y, p.x, p.y);
+      if (W().__hkEditar?.arrastrando?.()) verLupa(m.x, m.y);
+      return;
+    }
     if (modo === "dibujo") {
       if (Math.hypot(p.x - p.x0, p.y - p.y0) > PASO_TOQUE) movio = true;
       const m = mira(p); sint("pointermove", m.x, m.y, p.tipo);
@@ -176,7 +185,15 @@ export function instalarTactil(): void {
     if ((e as any).__hkTactil || e.pointerType === "mouse") return;
     const p = pts.get(e.pointerId); if (!p) { if (modo === "orbita" && pts.size === 0) modo = ""; return; }
     bloquear(e); pts.delete(e.pointerId);
-    if (modo === "dibujo" && !cancelado) {
+    if (modo === "editar") {
+      lupa.style.display = "none";
+      if (!cancelado && W().__hkEditar?.arrastrando?.()) W().__hkEditar.soltar();
+      else {
+        W().__hkEditar?.cancelar?.();
+        // no se arrastró: es un toque normal (designa lo que hay bajo el dedo)
+        if (!cancelado && !movio) { const t = p.tipo; sint("pointermove", p.x, p.y, t); sint("pointerdown", p.x, p.y, t, 1); sint("pointerup", p.x, p.y, t); sint("click", p.x, p.y, t); }
+      }
+    } else if (modo === "dibujo" && !cancelado) {
       lupa.style.display = "none";
       if (dibujando() || p.tipo === "pen") {
         // el nudo se pone al LEVANTAR, donde está el punto de mira

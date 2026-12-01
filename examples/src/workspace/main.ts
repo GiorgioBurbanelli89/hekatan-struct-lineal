@@ -274,6 +274,9 @@ instalarCamposNumericos();
 // Dedo y lápiz: 1 dedo dibuja (punto de mira desplazado + lupa, el nudo al levantar), 2 dedos pan/zoom, ⟳ y 🔒
 import { instalarTactil } from "hekatan-ui";
 instalarTactil();
+// EDITAR lo dibujado (Fase 2, 1-dic-2026): cotas temporales, arrastrar, propiedades, menú de un toque
+import { instalarEditar } from "hekatan-ui";
+instalarEditar();
 
 /** Catálogo del manual de verificación de SAP2000 24 (Manuals\Verification\Analysis): familias y numeración del manual. */
 const SAP_CAT = "✅ Verificación SAP2000";

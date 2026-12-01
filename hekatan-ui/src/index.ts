@@ -18,6 +18,7 @@ export { abrirAgenteIA, pedirAlAgente } from "./cad/aiAgent";
 export { addCadRibbon } from "./cad/getCadRibbon";
 export { addModoRevit } from "./cad/modoRevit";
 export { instalarTactil } from "./cad/tactil";
+export { instalarEditar } from "./cad/editar";
 export { addCadStatusBar } from "./cad/getCadStatusBar";
 export type { RibbonHooks } from "./cad/getCadRibbon";
 export type { CadPanelOptions, GridTargetVal } from "./cad/getCadPanel";
