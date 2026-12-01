@@ -7022,7 +7022,7 @@ export function drawing({
     const plane = String((window as any).__hekatanCadState?.get?.()?.workPlane ?? "xy");
     const r = rendererElm.getBoundingClientRect();
     const firma = on && cam
-      ? plane + "|" + r.left + "," + r.top + "," + r.width + "," + r.height + "|" + (cam as any).matrixWorldInverse.elements.map((e: number) => e.toFixed(4)).join(",") + "|" + (cam as any).projectionMatrix.elements.map((e: number) => e.toFixed(4)).join(",") + "|" + pts.map((p) => p.join(",")).join(";") + "|" + polys.map((q) => q.join(",")).join(";")
+      ? plane + "|" + r.left + "," + r.top + "," + r.width + "," + r.height + "|" + (cam as any).matrixWorldInverse.elements.map((e: number) => e.toFixed(4)).join(",") + "|" + (cam as any).projectionMatrix.elements.map((e: number) => e.toFixed(4)).join(",") + "|" + pts.map((p) => p.join(",")).join(";") + "|" + polys.map((q) => q.join(",")).join(";") + "|" + innerWidth + "x" + innerHeight + "|" + document.body.className
       : "off";
     if (firma === cotasFirma) return;
     cotasFirma = firma;
@@ -7034,6 +7034,11 @@ export function drawing({
       const q = aPixeles(p[0], p[1], p[2]); if (!q) return;
       const d = document.createElement("div"); d.style.cssText = css + `;left:${q.x + dx}px;top:${q.y + dy}px`; d.textContent = texto; cotasCapa.appendChild(d);
     };
+    // CELULAR (1-dic-2026): letra más grande; y TODAS las cotas se colocan sin choque (ver colocarSinChoque abajo)
+    const chico = Math.min(innerWidth, innerHeight) <= 600 && (matchMedia("(pointer: coarse)").matches || navigator.maxTouchPoints > 0);
+    const cssCota = chico ? COTA_CSS.replace("9px/12px", "11px/14px") : COTA_CSS;
+    const pend: { p: number[]; texto: string; dx: number; dy: number; a?: number[]; b?: number[] }[] = [];
+    const ponerCota = (p: number[], texto: string, dx = 0, dy = 0, a?: number[], b?: number[]) => pend.push({ p, texto, dx, dy, a, b });
     const usados = new Set<number>(); const segs: [number, number][] = [];
     // CURVAS (arco, parábola, cúbica, círculo): son una polilínea de muchos tramos iguales.
     // Una cota por tramo se pisaba entera (12 etiquetas sobre un arco). Una curva lleva UNA
@@ -7066,7 +7071,7 @@ export function drawing({
         const ini = cadena[0][0], fin = cadena[cadena.length - 1][1];
         poner(NODO_CSS, pts[ini], ""); poner(NODO_CSS, pts[fin], "");
         const m = cadena[Math.floor(cadena.length / 2)][0];
-        poner(COTA_CSS, pts[m], "curva " + fmtM(Ltot), 0, -16);
+        ponerCota(pts[m], "curva " + fmtM(Ltot), 0, -16);
       } else for (const [a, b] of cadena) { segs.push([a, b]); usados.add(a); usados.add(b); }
     }
     for (const id of usados) poner(NODO_CSS, pts[id], "");
@@ -7078,12 +7083,69 @@ export function drawing({
       const inclinada = Math.abs(du) > 1e-6 && Math.abs(dv) > 1e-6;
       let t = fmtM(L);
       if (inclinada) t += "  ∠" + (+(Math.atan2(Math.abs(dv), Math.abs(du)) * 180 / Math.PI).toFixed(2)) + "°";
-      poner(COTA_CSS, mid, t, 0, -14);
+      ponerCota(mid, t, 0, -14, a, b);
       if (inclinada && conProy) {
-        poner(COTA_CSS, from2((a2[0] + b2[0]) / 2, a2[1], a), fmtM(Math.abs(du)), 0, 14);
-        poner(COTA_CSS, from2(b2[0], (a2[1] + b2[1]) / 2, a), fmtM(Math.abs(dv)), 28, 0);
+        ponerCota(from2((a2[0] + b2[0]) / 2, a2[1], a), fmtM(Math.abs(du)), 0, 14);
+        ponerCota(from2(b2[0], (a2[1] + b2[1]) / 2, a), fmtM(Math.abs(dv)), 28, 0);
       }
     });
+    // ── COLOCAR LAS COTAS SIN CHOQUE (1-dic-2026, celular 412×915: los «3 m» de las columnas se montaban sobre los nudos
+    // y entre ellos, los «5 m» casi tocaban la viga). Cada cota va a UN LADO de su barra (por la normal en pantalla, no
+    // «14 px arriba», que en una columna cae ENCIMA de la propia columna), a la distancia de media caja + 4 px; se prueban
+    // varios puntos a lo largo de la barra y los dos lados. Se descarta la posición que pise un nudo, una barra, otra cota
+    // ya puesta o un botón flotante; si ninguna cabe al zoom de ahora, la cota NO se pinta (vuelve al acercar).
+    const fsz = chico ? 11 : 9, lh = chico ? 14 : 12;
+    const vw = innerWidth, vh = innerHeight;
+    type Rc = { x0: number; y0: number; x1: number; y1: number };
+    const ocupados: Rc[] = [];
+    for (const id of usados) { const q = aPixeles(pts[id][0], pts[id][1], pts[id][2]); if (q) ocupados.push({ x0: q.x - 7, y0: q.y - 7, x1: q.x + 7, y1: q.y + 7 }); }
+    const lineas: [number, number, number, number][] = [];
+    for (const poly of polys) for (let i = 0; i + 1 < poly.length; i++) {
+      const A = pts[poly[i]], B = pts[poly[i + 1]]; if (!A || !B) continue;
+      const qa = aPixeles(A[0], A[1], A[2]), qb = aPixeles(B[0], B[1], B[2]); if (qa && qb) lineas.push([qa.x, qa.y, qb.x, qb.y]);
+    }
+    // botones flotantes y barras (lo que está ENCIMA del lienzo)
+    const ui: Rc[] = [];
+    for (const e of document.querySelectorAll("#hk-cad-tit, #hk-tactil-botones, #hkm-fab, #hk-nav-camara, #hk-revit .rv-bar, #hk-revit .rv-op, #hk-revit .rv-nav, #hk-statusbar, #hk-ed-props, #hk-acceso-boton")) {
+      const q = (e as HTMLElement).getBoundingClientRect(); const cs = getComputedStyle(e as HTMLElement);
+      if (q.width > 0 && q.height > 0 && cs.display !== "none" && cs.visibility !== "hidden") ui.push({ x0: q.left - 2, y0: q.top - 2, x1: q.right + 2, y1: q.bottom + 2 });
+    }
+    const solapa = (a: Rc, b: Rc) => a.x0 < b.x1 && b.x0 < a.x1 && a.y0 < b.y1 && b.y0 < a.y1;
+    // ¿el segmento cruza el rectángulo? (Liang–Barsky)
+    const cruza = (l: [number, number, number, number], r: Rc) => {
+      const [x0, y0, x1, y1] = l; const dx = x1 - x0, dy = y1 - y0; let t0 = 0, t1 = 1;
+      for (const [p, q] of [[-dx, x0 - r.x0], [dx, r.x1 - x0], [-dy, y0 - r.y0], [dy, r.y1 - y0]] as [number, number][]) {
+        if (Math.abs(p) < 1e-9) { if (q < 0) return false; continue; }
+        const t = q / p; if (p < 0) { if (t > t1) return false; if (t > t0) t0 = t; } else { if (t < t0) return false; if (t < t1) t1 = t; }
+      }
+      return true;
+    };
+    const libre = (r: Rc) => r.x0 >= 2 && r.y0 >= 2 && r.x1 <= vw - 2 && r.y1 <= vh - 2
+      && !ocupados.some((o) => solapa(o, r)) && !ui.some((o) => solapa(o, r)) && !lineas.some((l) => cruza(l, r));
+    for (const c of pend) {
+      const w = c.texto.length * fsz * 0.6 + 6, h = lh + 2;
+      const cajaEn = (x: number, y: number): Rc => ({ x0: x - w / 2, y0: y - h / 2, x1: x + w / 2, y1: y + h / 2 });
+      const cands: [number, number][] = [];
+      if (c.a && c.b) {
+        const qa = aPixeles(c.a[0], c.a[1], c.a[2]), qb = aPixeles(c.b[0], c.b[1], c.b[2]); if (!qa || !qb) continue;
+        const L = Math.hypot(qb.x - qa.x, qb.y - qa.y); if (L < 1) continue;
+        const ux = (qb.x - qa.x) / L, uy = (qb.y - qa.y) / L;
+        let nx = -uy, ny = ux;                                         // normal en pantalla
+        if (ny > 0.2 || (Math.abs(ny) <= 0.2 && nx < 0)) { nx = -nx; ny = -ny; }   // preferida: arriba; si es vertical, a la derecha
+        const sep = Math.abs(nx) * w / 2 + Math.abs(ny) * h / 2 + 4;
+        for (const t of [0.5, 0.38, 0.62, 0.28, 0.72]) for (const s of [1, -1]) {
+          const px = qa.x + (qb.x - qa.x) * t, py = qa.y + (qb.y - qa.y) * t;
+          cands.push([px + s * nx * sep, py + s * ny * sep]);
+        }
+      } else {
+        const q = aPixeles(c.p[0], c.p[1], c.p[2]); if (!q) continue;
+        for (const [ex, ey] of [[0, 0], [0, -8], [0, 8], [10, 0], [-10, 0]]) cands.push([q.x + c.dx + ex, q.y + c.dy + ey]);
+      }
+      const ok = cands.find(([x, y]) => libre(cajaEn(x, y)));
+      if (!ok) continue;                                               // no cabe a este zoom: no se pinta
+      ocupados.push(cajaEn(ok[0], ok[1]));
+      const d = document.createElement("div"); d.style.cssText = cssCota + `;font-size:${fsz}px;line-height:${lh}px;left:${ok[0]}px;top:${ok[1]}px`; d.textContent = c.texto; cotasCapa.appendChild(d);
+    }
   };
   (window as any).__hekatanCotasRefrescar = () => { cotasFirma = ""; refrescarCotasAuto(); };
   const cotasBucle = () => { try { refrescarCotasAuto(); cotasCapa.style.opacity = rubberBand.visible ? "0.3" : "1"; } catch {} requestAnimationFrame(cotasBucle); };

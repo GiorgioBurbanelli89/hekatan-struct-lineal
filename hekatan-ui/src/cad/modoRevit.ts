@@ -1083,7 +1083,12 @@ export function addModoRevit(viewerElm: HTMLElement, host: HTMLElement, hooks: M
       if (sel) {
         sel.clear(); const enNivel = (i: number) => !!P[i] && Math.abs(P[i][2] - z0) < 1e-6;
         const usados = new Set<number>();
-        L.forEach((pl, i) => { if (pl.length >= 2 && pl.every(enNivel)) { sel.add("poly:" + i); pl.forEach((q) => usados.add(q)); } });
+        // el PISO = lo que está en el nivel (vigas, losas) + las COLUMNAS que llegan a él desde el nivel de abajo (1-dic-2026:
+        // el botón decía «copia también las columnas» y no las copiaba: replicar un piso en el celular daba vigas en el aire)
+        const zb = nivelAbajo(z0) ?? -Infinity;
+        const columna = (pl: number[]) => pl.every((q) => !!P[q] && P[q][2] <= z0 + 1e-6 && P[q][2] >= zb - 1e-6) && pl.some(enNivel) && !pl.every(enNivel)
+          && pl.every((q) => Math.abs(P[q][0] - P[pl[0]][0]) < 1e-6 && Math.abs(P[q][1] - P[pl[0]][1]) < 1e-6);
+        L.forEach((pl, i) => { if (pl.length >= 2 && (pl.every(enNivel) || columna(pl))) { sel.add("poly:" + i); pl.forEach((q) => usados.add(q)); } });
         P.forEach((_, i) => { if (enNivel(i) && !usados.has(i)) sel.add("pt:" + i); });
         copiados = w.__hekatanReplicateSelection?.(0, 0, h, n) ?? 0; sel.clear();
         try { w.__hekatanRefreshSelection?.(); } catch {}

@@ -58,6 +58,17 @@
       const f = Math.min(bw > 1 ? (H.w - 2 * m) / bw : Infinity, bh > 1 ? (H.h - 2 * m) / bh : Infinity);
       if (isFinite(f) && f > 0 && (modo === 'ajusta' || f < 1)) { k.zoom = (k.zoom || 1) * f; aplicar(c); b = caja(); }
     }
+    else if (c.controls && c.controls.target) {
+      // PERSPECTIVA (iso 3D, 1-dic-2026): acercar/alejar la cámara a lo largo de su eje; se repite porque la proyección no es lineal
+      for (let it = 0; it < 3; it++) {
+        const bw = b.x1 - b.x0, bh = b.y1 - b.y0;
+        const f = Math.min(bw > 1 ? (H.w - 2 * m) / bw : Infinity, bh > 1 ? (H.h - 2 * m) / bh : Infinity);
+        if (!isFinite(f) || f <= 0 || (modo !== 'ajusta' && f >= 1) || Math.abs(f - 1) < 0.01) break;
+        const t = c.controls.target, d = k.position.clone().sub(t);
+        k.position.copy(t).add(d.multiplyScalar(1 / f)); aplicar(c); b = caja();
+        correr(c, R, (b.x0 + b.x1) / 2, (b.y0 + b.y1) / 2, H.x + H.w / 2, H.y + H.h / 2, b.z); b = caja();
+      }
+    }
     correr(c, R, (b.x0 + b.x1) / 2, (b.y0 + b.y1) / 2, H.x + H.w / 2, H.y + H.h / 2, b.z);
     return true;
   };
@@ -227,33 +238,69 @@
     [260, 900, 1700].forEach((t) => setTimeout(centraEnHueco, t));
   };
   const centraEnHueco = () => {
-    const c = ctx(), R = lienzo(); if (!c || !R || !c.camera || !c.camera.isOrthographicCamera || abiertoAhora) return;
+    const c = ctx(), R = lienzo(); if (!c || !R || !c.camera || abiertoAhora) return;
     const pts = puntosModelo(); if (!pts.length) return;
     let ext = 0; { let a = [Infinity, Infinity, Infinity], b = [-Infinity, -Infinity, -Infinity]; for (const p of pts) for (let i = 0; i < 3; i++) { a[i] = Math.min(a[i], p[i]); b[i] = Math.max(b[i], p[i]); } ext = Math.hypot(b[0] - a[0], b[1] - a[1], b[2] - a[2]); }
     if (!(ext > 1e-6)) return;
-    // hueco: el lienzo menos la barra de estado abajo; obstáculos = botones flotantes, cruceta, acceso rápido
+    const H = huecoLibre(); if (!H) return;
+    // el modelo al 85 % del hueco (lo que limite, ancho o alto) y CENTRADO en él (1-dic-2026: antes 47 % y corrido abajo)
+    // con ejes, sus burbujas (A, B, C…) van ~40 px ENCIMA del modelo: ese alto se reserva (en horizontal quedaban bajo la barra)
+    const ejes = (window.__hekatanAxisGrids || []).length ? Math.max(0, 42 - 0.075 * H.h) : 0;
+    encajar(pts, { x: H.x + 0.075 * H.w, y: H.y + 0.075 * H.h + ejes, w: 0.85 * H.w, h: 0.85 * H.h - ejes }, 'ajusta', 0);
+    ultEncuadre = firmaModelo();
+  };
+  // ── el HUECO LIBRE más útil: el mayor rectángulo del lienzo sin botones flotantes encima (los de verdad, medidos),
+  // elegido por el TAMAÑO al que quedaría el modelo (un pórtico ancho prefiere la franja ancha; un edificio alto, la alta).
+  const huecoLibre = () => {
+    const c = ctx(), R = lienzo(); if (!c || !R) return null;
+    const pts = puntosModelo(); if (!pts.length) return null;
     let bot = R.bottom; const sb = $('hk-statusbar'); if (sb && vis(sb)) bot = Math.min(bot, sb.getBoundingClientRect().top);
-    const top = R.top + 4;
-    const obs = ['hkm-fab', 'hk-nav-camara', 'hk-acceso-boton'].map($).filter(vis).map((e) => e.getBoundingClientRect()).filter((q) => q.bottom > top && q.top < bot);
-    const cands = [];
-    // A) a todo lo ancho, por ENCIMA de los botones
-    const topObs = obs.length ? Math.min(...obs.map((q) => q.top)) : bot;
-    cands.push({ x: R.left, y: top, w: R.width, h: Math.min(bot, topObs - 6) - top });
-    // B) a toda la altura, ENTRE los botones de la izquierda y los de la derecha
-    const cx = R.left + R.width / 2;
-    const izq = Math.max(R.left, ...obs.filter((q) => q.left + q.width / 2 < cx).map((q) => q.right + 6));
-    const der = Math.min(R.right, ...obs.filter((q) => q.left + q.width / 2 >= cx).map((q) => q.left - 6));
-    cands.push({ x: izq, y: top, w: der - izq, h: bot - top });
-    // el que deja el modelo más GRANDE
-    let mejor = null, esc = -1; const mg = Math.max(24, 0.09 * Math.min(R.width, bot - top));
-    for (const H of cands) {
-      if (H.w < 80 || H.h < 80) continue;
-      let x0 = Infinity, y0 = Infinity, x1 = -Infinity, y1 = -Infinity;
-      for (const p of pts) { const s = aPantalla(c, R, p); x0 = Math.min(x0, s[0]); x1 = Math.max(x1, s[0]); y0 = Math.min(y0, s[1]); y1 = Math.max(y1, s[1]); }
-      const f = Math.min((x1 - x0) > 1 ? (H.w - 2 * mg) / (x1 - x0) : Infinity, (y1 - y0) > 1 ? (H.h - 2 * mg) / (y1 - y0) : Infinity);
-      if (isFinite(f) && f > esc) { esc = f; mejor = H; }
+    const top = R.top + 2;
+    const obs = [...['hkm-fab', 'hk-nav-camara', 'hk-acceso-boton', 'hk-tactil-botones', 'hkm-cruceta'].map($),
+      document.querySelector('#hk-revit .rv-nav'), document.querySelector('#hk-revit .rv-op')].filter(vis)
+      .map((e) => e.getBoundingClientRect()).filter((q) => q.bottom > top && q.top < bot && q.right > R.left && q.left < R.right)
+      .map((q) => ({ x0: q.left - 4, y0: q.top - 4, x1: q.right + 4, y1: q.bottom + 4 }));
+    let x0 = Infinity, y0 = Infinity, x1 = -Infinity, y1 = -Infinity;
+    for (const p of pts) { const s = aPantalla(c, R, p); x0 = Math.min(x0, s[0]); x1 = Math.max(x1, s[0]); y0 = Math.min(y0, s[1]); y1 = Math.max(y1, s[1]); }
+    const bw = Math.max(x1 - x0, 1), bh = Math.max(y1 - y0, 1);
+    const xs = [R.left, R.right, ...obs.flatMap((o) => [o.x0, o.x1])].filter((v) => v >= R.left && v <= R.right).sort((a, b) => a - b);
+    const ys = [top, bot, ...obs.flatMap((o) => [o.y0, o.y1])].filter((v) => v >= top && v <= bot).sort((a, b) => a - b);
+    let mejor = null, esc = -1;
+    for (let a = 0; a < xs.length; a++) for (let b = a + 1; b < xs.length; b++) for (let e = 0; e < ys.length; e++) for (let d = e + 1; d < ys.length; d++) {
+      const H = { x: xs[a], y: ys[e], w: xs[b] - xs[a], h: ys[d] - ys[e] }; if (H.w < 100 || H.h < 100) continue;
+      if (obs.some((o) => o.x0 < H.x + H.w && H.x < o.x1 && o.y0 < H.y + H.h && H.y < o.y1)) continue;
+      const f = Math.min(H.w / bw, H.h / bh) + 1e-6 * H.w * H.h;
+      if (f > esc) { esc = f; mejor = H; }
     }
-    if (mejor) encajar(pts, mejor, 'ajusta', mg);
+    return mejor;
+  };
+  // ¿el modelo está bien encuadrado? (entero dentro del hueco y ocupando ≥ 70 % de lo que limita)
+  const bienEncuadrado = () => {
+    const c = ctx(), R = lienzo(), H = huecoLibre(); if (!c || !R || !H) return true;
+    let x0 = Infinity, y0 = Infinity, x1 = -Infinity, y1 = -Infinity;
+    for (const p of puntosModelo()) { const s = aPantalla(c, R, p); x0 = Math.min(x0, s[0]); x1 = Math.max(x1, s[0]); y0 = Math.min(y0, s[1]); y1 = Math.max(y1, s[1]); }
+    const dentro = x0 >= H.x && x1 <= H.x + H.w && y0 >= H.y && y1 <= H.y + H.h;
+    const llena = Math.max((x1 - x0) / H.w, (y1 - y0) / H.h);
+    return dentro && llena >= 0.7;
+  };
+  const firmaModelo = () => { const P = puntosModelo(); let a = [Infinity, Infinity, Infinity], b = [-Infinity, -Infinity, -Infinity]; for (const p of P) for (let i = 0; i < 3; i++) { a[i] = Math.min(a[i], p[i]); b[i] = Math.max(b[i], p[i]); } return P.length + '|' + a.map((v) => v.toFixed(3)).join() + '|' + b.map((v) => v.toFixed(3)).join(); };
+  let ultEncuadre = '', tModelo = 0;
+  // ENCUADRE AUTOMÁTICO al cambiar el modelo (crear la rejilla, editar una luz, borrar, cargar): si el modelo se salió del
+  // hueco o quedó chico. Nunca mientras se dibuja (herramienta puesta), se arrastra, hay dedo en la pantalla o teclado.
+  let dedos = 0;
+  window.addEventListener('touchstart', (e) => { dedos = e.touches.length; }, true);
+  window.addEventListener('touchend', (e) => { dedos = e.touches.length; }, true);
+  window.addEventListener('touchcancel', (e) => { dedos = e.touches.length; }, true);
+  const vigilarModelo = () => {
+    if (abiertoAhora || dedos > 0) return;
+    const f = firmaModelo(); if (f === ultEncuadre || !puntosModelo().length) return;
+    const t = (window.__hekatanModoRevit && window.__hekatanModoRevit.estado && window.__hekatanModoRevit.estado()) || {};
+    const herr = t.encendido && t.herr && t.herr !== 'modificar' ? t.herr : (estadoCad().tool || 'select');
+    if (herr !== 'select' && herr !== 'none' && herr !== 'modificar') return;
+    if (window.__hkEditar && window.__hkEditar.arrastrando && window.__hkEditar.arrastrando()) return;
+    if (Date.now() - tModelo < 600) return;           // el modelo aún se está rehaciendo
+    ultEncuadre = f;
+    if (!bienEncuadrado()) encuadraTodo();
   };
   // envolver el «zoom extensión» que llaman struct_movil.js y el resto (encuadre al abrir, al girar, al cargar un modelo)
   const envolver = () => {
@@ -274,11 +321,13 @@
     'body.hkm-teclado #hk-cota-tactil { flex-wrap: nowrap !important; white-space: nowrap; max-width: calc(100vw - 8px) !important; box-sizing: border-box; border-width: 2px !important; }';
   const arranca = () => {
     document.head.appendChild(css);
-    setInterval(() => { envolver(); tick(); }, 100);
+    let fUlt = '';
+    setInterval(() => { envolver(); tick(); const f = firmaModelo(); if (f !== fUlt) { fUlt = f; tModelo = Date.now(); } }, 100);
+    setInterval(vigilarModelo, 400);
     window.addEventListener('resize', () => setTimeout(tick, 30));
     if (window.visualViewport) window.visualViewport.addEventListener('resize', () => setTimeout(tick, 30));
     document.addEventListener('input', (e) => { if (e.target && e.target.closest && e.target.closest('#hk-cota-tactil')) setTimeout(tick, 0); }, true);
-    window.__hkmTeclado = { tick, centraEnHueco, encuadraTodo, estado: () => ({ abierto: abiertoAhora, alto0, fondo: fondoVisible(), mppFijo, hueco: huecoTeclado() }) };
+    window.__hkmTeclado = { tick, centraEnHueco, encuadraTodo, huecoLibre, bienEncuadrado, estado: () => ({ abierto: abiertoAhora, alto0, fondo: fondoVisible(), mppFijo, hueco: huecoTeclado() }) };
   };
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', arranca); else arranca();
 })();
