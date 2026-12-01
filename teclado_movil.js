@@ -388,6 +388,11 @@
     const primera = !fHueco; fHueco = f; clearTimeout(tHueco); if (primera) return;
     tHueco = setTimeout(() => {
       if (abiertoAhora || dedos > 0 || !puntosEncuadre().length) return;
+      // escribiendo un VALOR (cota de la viga, del piso, campo de la hoja de propiedades): la vista NO salta al abrirse el
+      // teclado — en el APK la cota editada se movía y el «3.5» de la altura de piso no llegaba (emulador, 1-dic-2026).
+      // Al cerrar el teclado cambia otra vez la firma y entonces sí se encuadra. El formulario de Rejilla sí encuadra.
+      const ae = document.activeElement;
+      if (ae && /^(INPUT|TEXTAREA|SELECT)$/.test(ae.tagName) && !(ae.closest && ae.closest('#hk-revit .rv-op'))) return;
       if (window.__hkEditar && window.__hkEditar.arrastrando && window.__hkEditar.arrastrando()) return;
       const t = (window.__hekatanModoRevit && window.__hekatanModoRevit.estado && window.__hekatanModoRevit.estado()) || {};
       const herr = t.encendido && t.herr && t.herr !== 'modificar' ? t.herr : (estadoCad().tool || 'select');
