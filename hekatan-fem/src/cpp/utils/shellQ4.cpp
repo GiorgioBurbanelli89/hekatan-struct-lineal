@@ -10,6 +10,7 @@
 // =============================================================================
 
 #include "../data-model.h"
+#include "plateWilsonCSI.h"   // plateFormulations 6/7/8: DKE y DSE de Wilson (libro), Shell-Thick de CSI
 #include <vector>
 #include <cmath>
 #include <algorithm>
@@ -143,10 +144,11 @@ Eigen::MatrixXd getMembraneK(const double x[4], const double y[4],
 
     // ── J0: Jacobiano en el centro (ξ=η=0) — Taylor 1976 correction ──
     double Jinv0[2][2];
+    double detJ0 = 1.0;
     {
         double N0[4], dN0dxi[4], dN0deta[4];
         shapeFunctionsQ4(0.0, 0.0, N0, dN0dxi, dN0deta);
-        jacobian2D(x, y, dN0dxi, dN0deta, Jinv0);
+        detJ0 = jacobian2D(x, y, dN0dxi, dN0deta, Jinv0);
     }
 
     // K_uu (8×8): rigidez compatible
@@ -188,6 +190,16 @@ Eigen::MatrixXd getMembraneK(const double x[4], const double y[4],
         double dN5dy = Jinv0[1][0] * dN5dxi + Jinv0[1][1] * dN5deta;
         double dN6dx = Jinv0[0][0] * dN6dxi + Jinv0[0][1] * dN6deta;
         double dN6dy = Jinv0[1][0] * dN6dxi + Jinv0[1][1] * dN6deta;
+        // ── La OTRA mitad de Taylor, Beresford & Wilson (1976): detJ0/detJ ──
+        // Igual que en getBendingK: sin el factor ∫ Bi dA ≠ 0 y la membrana NO
+        // pasa el patch test en malla distorsionada (parche de 4 elementos,
+        // 1-dic-2026: |R5| = 5.61 sin el factor, 1e-13 con él). En rectángulo
+        // detJ = detJ0 y vale 1.
+        {
+            const double taylor = detJ0 / detJ;
+            dN5dx *= taylor;  dN5dy *= taylor;
+            dN6dx *= taylor;  dN6dy *= taylor;
+        }
 
         // α-DOFs ordering: [α1 (u·N5), α2 (u·N6), α3 (v·N5), α4 (v·N6)]
         Eigen::MatrixXd Bi = Eigen::MatrixXd::Zero(3, 4);
@@ -272,7 +284,7 @@ Eigen::MatrixXd getMembraneITW(const double x[4], const double y[4],
                                       const double *mod, double gammaFac,
                                       int nGauss, bool taylorBurbuja,
                                       double khg, double wAlpha, bool proyDrill, int sriVol,
-                                      bool k0Wilson)
+                                      bool k0Wilson, bool burbuja8)
 {
     double factor = E / (1.0 - nu * nu);
     Eigen::Matrix3d Dm;
@@ -435,6 +447,8 @@ Eigen::MatrixXd getMembraneITW(const double x[4], const double y[4],
     }
     // El centro solo es punto de integracion con Gauss 3x3.
     const bool hayCentro = (wAlpha <= 0.0 && nGauss == 3);
+    // `burbuja8` = tipo 14, el ITW 1990 PUBLICADO: la regla de 8 puntos del §4.5 CON la burbuja (ec. 24). Sin él, `wAlpha > 0` quita la burbuja (tipos 7 y 9).
+    const bool conBurbuja = (wAlpha <= 0.0) || burbuja8;
 
     // ── Proyeccion de las funciones del drilling (la via de FEAP) ─────────
     // Lo que hace el shell de Robert Taylor en FEAP (`elements/shells/
@@ -581,7 +595,7 @@ Eigen::MatrixXd getMembraneITW(const double x[4], const double y[4],
             // Con estas dos columnas a cero, `Kbb` es singular y la
             // condensacion de mas abajo devuelve `Kuu` tal cual: la 12x12 sin
             // burbuja, que es lo que toca.
-            if (wAlpha <= 0.0) {
+            if (conBurbuja) {
                 B(0, 12) = dNBx;  B(2, 12) = dNBy;
                 B(1, 13) = dNBy;  B(2, 13) = dNBx;
             }
@@ -647,7 +661,7 @@ Eigen::MatrixXd getMembraneITW(const double x[4], const double y[4],
                     B(1, 3*i + 2) = g4 - mg4[i];
                     B(2, 3*i + 2) = g2 + g3 - mg23[i];
                 }
-                if (wAlpha <= 0.0) {
+                if (conBurbuja) {
                     B(0, 12) = dNBx;  B(2, 12) = dNBy;
                     B(1, 13) = dNBy;  B(2, 13) = dNBx;
                 }
@@ -695,7 +709,7 @@ Eigen::MatrixXd getMembraneITW(const double x[4], const double y[4],
     }
     res(12) = -0.5 * c_dNBy;
     res(13) =  0.5 * c_dNBx;
-    if (wAlpha > 0.0) { res(12) = 0.0; res(13) = 0.0; }   // sin burbuja: sin sus GDL
+    if (!conBurbuja) { res(12) = 0.0; res(13) = 0.0; }   // sin burbuja: sin sus GDL
     // ⚠️ Wilson usa su K0 EN LUGAR de esta penalizacion, no ademas. Sumando las
     // dos, el drilling queda coartado dos veces y la cascara sale rigidisima:
     // 99 % de error en el hemisferio, medido. Con `k0Wilson` se salta P.
@@ -1545,8 +1559,10 @@ static Eigen::MatrixXd getBendingK_DSE_FULL(const double x[4], const double y[4]
 
 // ─── FORMULATION SWITCH ─────────────────────────────────────────────────
 // 3 = MITC4 (Bathe-Dvorkin 1985) + modos incompatibles de Wilson (defecto)
-// 1 = DSE Bathe-Wilson híbrido (DSE-bending + MITC4-shear, Variant B)
-// 2 = DSE Wilson COMPLETO (Cap 8 textbook, edge-discrete shear, Variant C)
+// 1 = DSE Bathe-Wilson híbrido (DSE-bending + MITC4-shear, Variant B) — NO es el DSE de Wilson
+// 2 = DSE Wilson COMPLETO (Cap 8 textbook, edge-discrete shear, Variant C) = plateFormulations 4
+//     (inversa correcta de 8.8). Los DKE/DSE literales del libro y el Shell-Thick de CSI son
+//     plateFormulations 6/7/8 (plateWilsonCSI.h), elegibles en ejecucion.
 // Cambiar y recompilar para evaluar la formulación deseada.
 
 #ifndef HK_BENDING_FORMULATION
@@ -1755,12 +1771,13 @@ Eigen::MatrixXd getLocalStiffnessMatrixShellQ4(
     // Con drillingType 3 este numero es gamma/mu del paper (defecto 0.4, que es
     // lo medido de ETABS). Con el 2 es el alpha de Hughes-Brezzi (defecto 0.05).
     double drillScale = getMapVal(elementInputs.drillingPenaltyScales, index,
-                                  ((drillingType >= 3 && drillingType <= 11)
+                                  (drillingType == 14) ? 1.0   // 14 = ITW 1990 publicado: γ = μ (paper, §2)
+                                  : ((drillingType >= 3 && drillingType <= 11)
                                    || drillingType == 13) ? 0.4 : 0.05);
     // ⚠️ el 11 (receta de Wilson) TAMBIEN es ITW: si el rango se queda en 10 se
     // cae a la membrana vieja y el tipo no hace nada — daba el mismo numero que
     // el 3 y parecia que K0 no servia.
-    const bool usaITW = ((drillingType >= 3 && drillingType <= 11) || drillingType == 13);
+    const bool usaITW = ((drillingType >= 3 && drillingType <= 11) || drillingType == 13 || drillingType == 14);
     // 3 = ITW con Gauss 3x3, que es lo que pide el paper   [DEFECTO]
     // 4 = ITW con Gauss 2x2 (integracion reducida)  -- NO USAR, ver abajo
     // 5 = ITW 3x3 con la burbuja a la Taylor (J0 del centro)
@@ -1852,12 +1869,12 @@ Eigen::MatrixXd getLocalStiffnessMatrixShellQ4(
     //      Por eso el defecto sigue siendo el 3: el compromiso no ha
     //      desaparecido, solo ha mejorado el otro lado de la balanza. Cascara
     //      curva -> 7. Losa con vigas -> 3.
-    const double waITW = (drillingType == 7 || drillingType == 9) ? 0.99 : 0.0;
+    const double waITW = (drillingType == 7 || drillingType == 9 || drillingType == 14) ? 0.99 : 0.0;
     //  8 = la via de FEAP/Taylor: Gauss 3x3 + PROYECCION del drilling. Es la
     //      que reproduce la matriz 12x12 medida de ETABS al 1.42 % (contra el
     //      15.97 % del tipo 3). Ver el comentario de `proyDrill` mas abajo.
     const bool proyITW = (drillingType == 8 || drillingType == 9 || drillingType == 10
-                          || drillingType == 13);
+                          || drillingType == 13 || drillingType == 14);
     // 10 = proyeccion + INTEGRACION SELECTIVA del volumetrico a 2x2.
     //      Baja la matriz de ETABS de 1.42 % a 0.878 % sin tocar el patch
     //      test (1.500000/0.600000) ni los 3 modos nulos.
@@ -1865,7 +1882,7 @@ Eigen::MatrixXd getLocalStiffnessMatrixShellQ4(
 
     Eigen::MatrixXd Km   = usaITW ? Eigen::MatrixXd::Zero(8, 8)
                                   : getMembraneK(x, y, E, nu, t, dmod);   // 8×8
-    Eigen::MatrixXd Kitw = usaITW ? getMembraneITW(x, y, E, nu, t, dmod, drillScale, ngITW, taylorITW, khgITW, waITW, proyITW, sriITW, k0Wilson)
+    Eigen::MatrixXd Kitw = usaITW ? getMembraneITW(x, y, E, nu, t, dmod, drillScale, ngITW, taylorITW, khgITW, waITW, proyITW, sriITW, k0Wilson, drillingType == 14)
                                   : Eigen::MatrixXd::Zero(12, 12);        // 12×12
     // ── Conmutador EN EJECUCIÓN de la formulación de flexión ────────────────
     // plateFormulations[index] == 4  →  DSE de Wilson (cap. 8 del libro), el
@@ -1885,12 +1902,25 @@ Eigen::MatrixXd getLocalStiffnessMatrixShellQ4(
     Eigen::MatrixXd Kb;
     if (sinFlexion) {
         Kb = Eigen::MatrixXd::Zero(12, 12);
+    } else if (plateForm == 6) {
+        // DKE de Wilson TAL CUAL el libro (cap. 8, Ec. 8.21), port de placas_wilson.k_dke
+        Kb = hkplaca::kWilsonDKE(x, y, E, nu, t, dmod);
+    } else if (plateForm == 7) {
+        // DSE de Wilson TAL CUAL el libro (cap. 8, Ec. 8.1-8.19), port de placas_wilson.k_dse
+        Kb = hkplaca::kWilsonDSE(x, y, E, nu, t, dmod);
+    } else if (plateForm == 8) {
+        // Shell-Thick cuadrilatero de CSI (SAP2000/ETABS), port de k_grueso_cuad.py
+        Kb = hkplaca::kShellThickCSI(x, y, E, nu, t, dmod);
     } else if (plateForm == 5) {
         // Auricchio & Taylor (1994), desde FEAPpv (ver getBendingK_AT)
         Kb = getBendingK_AT(x, y, E, nu, t, dmod);
     } else if (plateForm == 4) {
         // Wilson DSE completo (cap. 8): cortante discreto de lado + corrección
         // de patch test (8.17) + condensación estática (8.18-8.19).
+        // Medido (2-nov-2026, plate_q4/test_wilson_csi.cpp): = DSE del libro con la
+        // inversa CORRECTA de la Ec. (8.8) a 3e-15. La (8.9) impresa es la traspuesta
+        // (esa es la del 7); en un trapecio difieren 6.8 % y solo esta pasa el patch
+        // de cortante constante.
         Kb = getBendingK_DSE_FULL(x, y, E, nu, t);
     } else {
     #if HK_BENDING_FORMULATION == 2

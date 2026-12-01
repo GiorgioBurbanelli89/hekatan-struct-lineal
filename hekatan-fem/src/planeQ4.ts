@@ -197,7 +197,7 @@ function elementKe(
   const Kaa_w = Array.from({ length: 4 }, () => new Array(4).fill(0));
   const Kaα_w = Array.from({ length: 8 }, () => new Array(4).fill(0));
   // Jacobiano en el centro (para evaluar modos incompatibles — patch test):
-  let J0_00 = 0, J0_11 = 0, detJ0 = 0;
+  let J0_00 = 0, J0_01 = 0, J0_10 = 0, J0_11 = 0, detJ0 = 0;          // J0⁻¹ COMPLETA (antes solo la diagonal)
   if (incompatible) {
     const { dN_dxi, dN_deta } = shapeAndDeriv(0, 0);
     let J00 = 0, J01 = 0, J10 = 0, J11 = 0;
@@ -209,6 +209,8 @@ function elementKe(
     }
     detJ0 = J00 * J11 - J01 * J10;
     J0_00 = J11 / detJ0;
+    J0_01 = -J10 / detJ0;
+    J0_10 = -J01 / detJ0;
     J0_11 = J00 / detJ0;
   }
   let B_center: number[][] = [];
@@ -228,9 +230,12 @@ function elementKe(
     }
     const detJ = J00 * J11 - J01 * J10;
     if (Math.abs(detJ) < 1e-14) throw new Error("Degenerate Q4 element (detJ≈0)");
+    // J = [x,ξ x,η; y,ξ y,η] (J01 = x,η, J10 = y,ξ) → ∂N/∂x = (y,η·N,ξ − y,ξ·N,η)/detJ,
+    // ∂N/∂y = (−x,η·N,ξ + x,ξ·N,η)/detJ. Hasta el 1-dic-2026 J01 y J10 iban CRUZADOS: invisible en
+    // rectángulo (x,η = y,ξ = 0) y en el patch test distorsionado de 4 elementos daba 5.7 % de error.
     const invJ00 =  J11 / detJ;
-    const invJ01 = -J01 / detJ;
-    const invJ10 = -J10 / detJ;
+    const invJ01 = -J10 / detJ;
+    const invJ10 = -J01 / detJ;
     const invJ11 =  J00 / detJ;
 
     // dN/dx, dN/dy
@@ -281,8 +286,11 @@ function elementKe(
       // Transformar a x,y usando Jacobian del centro:
       //   dM_i/dx = J0^-1 · [dM/dξ; dM/dη]
       //   Para elemento rectangular (J0 diagonal): dM/dx = J0_00 · dM/dξ, dM/dy = J0_11 · dM/dη
-      const dM1_dx = J0_00 * dM1_dxi, dM1_dy = J0_11 * dM1_deta;
-      const dM2_dx = J0_00 * dM2_dxi, dM2_dy = J0_11 * dM2_deta;
+      // Taylor, Beresford & Wilson (1976) completo: J0⁻¹ ENTERA (no solo la diagonal) y el factor
+      // detJ0/detJ, para que ∫ B_α dA = 0 (patch test en malla distorsionada, 1-dic-2026).
+      const fT = detJ0 / detJ;
+      const dM1_dx = fT * (J0_00 * dM1_dxi + J0_01 * dM1_deta), dM1_dy = fT * (J0_10 * dM1_dxi + J0_11 * dM1_deta);
+      const dM2_dx = fT * (J0_00 * dM2_dxi + J0_01 * dM2_deta), dM2_dy = fT * (J0_10 * dM2_dxi + J0_11 * dM2_deta);
       // B_α (3×4): columnas = [α1x, α1y, α2x, α2y]
       const Balpha: number[][] = [
         [dM1_dx, 0,      dM2_dx, 0     ],  // ε_x
@@ -351,9 +359,12 @@ function elementKe(
       J11 += dN_deta[i] * y[i];
     }
     const detJ = J00 * J11 - J01 * J10;
+    // J = [x,ξ x,η; y,ξ y,η] (J01 = x,η, J10 = y,ξ) → ∂N/∂x = (y,η·N,ξ − y,ξ·N,η)/detJ,
+    // ∂N/∂y = (−x,η·N,ξ + x,ξ·N,η)/detJ. Hasta el 1-dic-2026 J01 y J10 iban CRUZADOS: invisible en
+    // rectángulo (x,η = y,ξ = 0) y en el patch test distorsionado de 4 elementos daba 5.7 % de error.
     const invJ00 =  J11 / detJ;
-    const invJ01 = -J01 / detJ;
-    const invJ10 = -J10 / detJ;
+    const invJ01 = -J10 / detJ;
+    const invJ10 = -J01 / detJ;
     const invJ11 =  J00 / detJ;
     const B = Array.from({ length: 3 }, () => new Array(8).fill(0));
     for (let i = 0; i < 4; i++) {

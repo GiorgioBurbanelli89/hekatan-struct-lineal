@@ -218,7 +218,7 @@ Eigen::MatrixXd getMembraneITW(const double x[4], const double y[4],
                                double E, double nu, double t,
                                const double *mod, double gammaFac, int nGauss,
                                bool taylorBurbuja, double khg, double wAlpha,
-                               bool proyDrill, int sriVol, bool k0Wilson);
+                               bool proyDrill, int sriVol, bool k0Wilson, bool burbuja8);
 
 // ── EXPORT principal: getLocalStiffnessMatrixShellQ4_DKMQ ─────────────
 // 24×24 matriz local con DOFs por nodo: u, v, w, θx, θy, θz
@@ -299,8 +299,8 @@ extern "C++" Eigen::MatrixXd getLocalStiffnessMatrixShellQ4_DKMQ(
         auto it = elementInputs.drillingTypes.find(elementIndex);
         if (it != elementInputs.drillingTypes.end()) drillingType = it->second;
     }
-    const bool usaITW = ((drillingType >= 3 && drillingType <= 10) || drillingType == 13);
-    double drillScale = usaITW ? 0.4 : 1.0;
+    const bool usaITW = ((drillingType >= 3 && drillingType <= 10) || drillingType == 13 || drillingType == 14);
+    double drillScale = (drillingType == 14) ? 1.0 : (usaITW ? 0.4 : 1.0);
     {
         auto it = elementInputs.drillingPenaltyScales.find(elementIndex);
         if (it != elementInputs.drillingPenaltyScales.end()) drillScale = it->second;
@@ -343,13 +343,13 @@ extern "C++" Eigen::MatrixXd getLocalStiffnessMatrixShellQ4_DKMQ(
         const int    ngITW  = (drillingType == 4 || drillingType == 6 || drillingType == 13) ? 2 : 3;
         const double khgITW = (drillingType == 6 || drillingType == 13) ? 2.0e-4 : 0.0;
         const bool   taylorITW = (drillingType == 5);
-        const double waITW = (drillingType == 7 || drillingType == 9) ? 0.99 : 0.0;
-        const bool   proyITW = (drillingType == 8 || drillingType == 9 || drillingType == 10 || drillingType == 13);
+        const double waITW = (drillingType == 7 || drillingType == 9 || drillingType == 14) ? 0.99 : 0.0;
+        const bool   proyITW = (drillingType == 8 || drillingType == 9 || drillingType == 10 || drillingType == 13 || drillingType == 14);
         const int    sriITW = (drillingType == 10) ? 2 : 0;
         const double xm[4] = {lc.x[0], lc.x[1], lc.x[2], lc.x[3]};
         const double ym[4] = {lc.y[0], lc.y[1], lc.y[2], lc.y[3]};
         Eigen::MatrixXd Kitw = getMembraneITW(xm, ym, E, nu, t, nullptr, drillScale, ngITW,
-                                              taylorITW, khgITW, waITW, proyITW, sriITW, false);
+                                              taylorITW, khgITW, waITW, proyITW, sriITW, false, drillingType == 14);
         const int gdlM[3] = {0, 1, 5};
         for (int ni = 0; ni < 4; ni++) for (int nj = 0; nj < 4; nj++)
             for (int di = 0; di < 3; di++) for (int dj = 0; dj < 3; dj++)

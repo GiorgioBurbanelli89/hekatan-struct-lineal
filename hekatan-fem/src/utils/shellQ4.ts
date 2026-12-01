@@ -89,11 +89,16 @@ function getMembraneK(x: number[], y: number[], E: number, nu: number, t: number
     const J0_22 = dN0eta.reduce((s, d, i) => s + d * y[i], 0);
     const invDet0 = 1 / detJ0;
     // dM1/dx, dM1/dy (mode 1: 1-ξ², derivative dM1/dξ = -2ξ, dM1/dη = 0)
-    const dM1dx = invDet0 * J0_22 * (-2 * xi);
-    const dM1dy = invDet0 * (-J0_21) * (-2 * xi);
+    const dM1dx0 = invDet0 * J0_22 * (-2 * xi);
+    const dM1dy0 = invDet0 * (-J0_21) * (-2 * xi);
     // dM2/dx, dM2/dy (mode 2: 1-η², derivative dM2/dξ = 0, dM2/dη = -2η)
-    const dM2dx = invDet0 * (-J0_12) * (-2 * eta);
-    const dM2dy = invDet0 * J0_11 * (-2 * eta);
+    const dM2dx0 = invDet0 * (-J0_12) * (-2 * eta);
+    const dM2dy0 = invDet0 * J0_11 * (-2 * eta);
+    // La OTRA mitad de Taylor, Beresford & Wilson (1976): escalar por detJ0/detJ
+    // para que ∫ B_α dA = 0 (patch test en malla distorsionada; sin el factor
+    // |R5| = 5.61 en el parche de 4 elementos, 1-dic-2026). En rectángulo vale 1.
+    const fT = detJ0 / detJ;
+    const dM1dx = dM1dx0 * fT, dM1dy = dM1dy0 * fT, dM2dx = dM2dx0 * fT, dM2dy = dM2dy0 * fT;
 
     // Extended B matrix (3 × 12): [8 standard + 4 incompatible]
     // Standard part: B_std (3×8) as before

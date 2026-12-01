@@ -138,6 +138,12 @@ def _k_membrana(x, y, E, nu, t, mod=None):
         dM1dy = inv0 * (-J021) * (-2 * xi)
         dM2dx = inv0 * (-J012) * (-2 * eta)
         dM2dy = inv0 * J011 * (-2 * eta)
+        # Y la OTRA mitad de Taylor, Beresford & Wilson (1976): escalar por
+        # dJ0/dJ, para que ∫ B_α dA = 0 (condición del patch test). Faltaba
+        # (1-dic-2026): en el parche de 4 elementos distorsionados daba
+        # |R5| = 5.61; con el factor, 1e-13. En rectángulo vale 1.
+        fT = dJ0 / dJ
+        dM1dx *= fT; dM1dy *= fT; dM2dx *= fT; dM2dy *= fT
 
         B = np.zeros((3, 12))
         for i in range(4):

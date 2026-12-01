@@ -2,6 +2,11 @@
 // Shell THIN — 4-node shell element with Kirchhoff plate bending
 // ETABS-equivalent: "Shell-Thin" = DKE (Discrete Kirchhoff Element, Wilson Ch10)
 //
+// ⚠️ (2-nov-2026) Lo que corre HOY en la flexion es la DKQ de Batoz-Tahar con jacobiano
+// real (getBendingK_DKQ_mod, plateDKQ.h), NO el MZC ni getBendingK_DKE de abajo (quedan
+// sin usar). Medido: DKQ = DKE de Wilson cap. 8 a 3e-16 (plate_q4/test_wilson_csi.cpp).
+// Lo de «MZC» y «solo rectangular» de esta cabecera es historico.
+//
 // Combines: Membrane (plane stress Q4) + Plate bending (MZC Kirchhoff)
 // 6 DOFs per node: u, v, w, θx, θy, θz → 24 DOFs total
 //
@@ -67,7 +72,7 @@ Eigen::MatrixXd getMembraneITW(const double x[4], const double y[4],
                                double E, double nu, double t,
                                const double *mod, double gammaFac, int nGauss,
                                bool taylorBurbuja, double khg, double wAlpha,
-                               bool proyDrill, int sriVol, bool k0Wilson);
+                               bool proyDrill, int sriVol, bool k0Wilson, bool burbuja8);
 
 #include "plateDKQ.h"
 
@@ -333,9 +338,10 @@ Eigen::MatrixXd getLocalStiffnessMatrixShellThin(
     // -0.50 %); se pide por `elementInputs.drillingTypes`.
     int drillingType = getMapValST(elementInputs.drillingTypes, index, 13);
     double drillScale = getMapValST(elementInputs.drillingPenaltyScales, index,
+                                    (drillingType == 14) ? 1.0 :
                                     ((drillingType >= 3 && drillingType <= 10)
                                      || drillingType == 13) ? 0.4 : 0.05);
-    const bool usaITW = ((drillingType >= 3 && drillingType <= 10) || drillingType == 13);
+    const bool usaITW = ((drillingType >= 3 && drillingType <= 10) || drillingType == 13 || drillingType == 14);
     const int  ngITW  = (drillingType == 4 || drillingType == 6 || drillingType == 13) ? 2 : 3;
     const double khgITW = (drillingType == 6 || drillingType == 13) ? 2.0e-4 : 0.0;
     const bool taylorITW = (drillingType == 5);
@@ -369,10 +375,10 @@ Eigen::MatrixXd getLocalStiffnessMatrixShellThin(
     //      Por eso el defecto sigue siendo el 3: el compromiso no ha
     //      desaparecido, solo ha mejorado el otro lado de la balanza. Cascara
     //      curva -> 7. Losa con vigas -> 3.
-    const double waITW = (drillingType == 7 || drillingType == 9) ? 0.99 : 0.0;
+    const double waITW = (drillingType == 7 || drillingType == 9 || drillingType == 14) ? 0.99 : 0.0;
     //  8 = FEAP/Taylor: Gauss 3x3 + proyeccion del drilling (ver shellQ4.cpp).
     const bool proyITW = (drillingType == 8 || drillingType == 9 || drillingType == 10
-                          || drillingType == 13);   // 13 = el 8 con Gauss 2x2 + reloj de arena
+                          || drillingType == 13 || drillingType == 14);   // 13 = el 8 con Gauss 2x2 + reloj de arena; 14 = ITW 1990 publicado
     // 10 = proyeccion + INTEGRACION SELECTIVA del volumetrico a 2x2.
     //      Baja la matriz de ETABS de 1.42 % a 0.878 % sin tocar el patch
     //      test (1.500000/0.600000) ni los 3 modos nulos.
@@ -380,7 +386,7 @@ Eigen::MatrixXd getLocalStiffnessMatrixShellThin(
 
     Eigen::MatrixXd Km   = usaITW ? Eigen::MatrixXd::Zero(8, 8)
                                   : getMembraneK(x, y, E, nu, t, dmod);   // 8×8
-    Eigen::MatrixXd Kitw = usaITW ? getMembraneITW(x, y, E, nu, t, dmod, drillScale, ngITW, taylorITW, khgITW, waITW, proyITW, sriITW, false)
+    Eigen::MatrixXd Kitw = usaITW ? getMembraneITW(x, y, E, nu, t, dmod, drillScale, ngITW, taylorITW, khgITW, waITW, proyITW, sriITW, false, drillingType == 14)
                                   : Eigen::MatrixXd::Zero(12, 12);        // 12×12
     Kitw *= mFactor;
     Eigen::MatrixXd Kb = sinFlexion
