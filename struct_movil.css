@@ -222,3 +222,23 @@
 @media (max-height: 500px) and (orientation: landscape) {
   html body #hk-cad-status { top: calc(46px + var(--hkm-op, 0px)) !important; left: 48px !important; max-width: calc(100vw - 170px) !important; }
 }
+/* ── 1-dic-2026, Jorge: «cuando está dividida la pantalla la plataforma debe verse completa del lado de arriba» ──
+   teclado_movil.js encaja la plataforma en el hueco que deja la hoja; aquí se le quita lo que robaba sitio:
+   · el aviso del CAD («🛠 CAD listo — seleccioná un tool. Inputs: …») ocupaba 3 líneas sobre la plataforma → UNA línea,
+     y se apaga solo a los 5 s (vuelve con cada aviso nuevo; struct_movil.js, clase hkm-calla)
+   · con una hoja abajo, 📁 ☰ ⌨ en FILA justo encima de ella (en columna robaban 142 px de alto al hueco) */
+@media (max-width: 600px) and (orientation: portrait), (max-height: 500px) and (orientation: landscape) {
+  html body #hk-cad-status { white-space: nowrap !important; overflow: hidden !important; text-overflow: ellipsis !important; padding: 3px 8px !important;
+    line-height: 1.3 !important; transition: opacity .5s; }
+  html body #hk-cad-status.hkm-calla { opacity: 0 !important; }
+}
+@media (max-width: 600px) and (orientation: portrait) {
+  body.hkm-pane #hkm-fab, body.hkm-panel #hkm-fab { flex-direction: row; bottom: calc(40dvh + 32px); }
+  body.hkm-panel.hkm-cmd #hkm-fab { bottom: calc(40dvh + var(--hk-cmd-hueco, 66px) - 30px); }
+}
+/* EDITAR con el dedo (1-dic-2026, Jorge: «si selecciono un vano se pueda editar»): la cota armada (luz de la viga, altura de
+   piso) que sale al tocar la barra es un CAMPO GRANDE: se toca, se escribe la cifra y ✓/Enter */
+@media (max-width: 600px) and (orientation: portrait), (max-height: 500px) and (orientation: landscape) {
+  html body.hk-ed-tactil .hk-ed-cota.armada { height: 44px !important; min-width: 86px !important; font-size: 20px !important; font-weight: 700 !important;
+    border-width: 2px !important; z-index: 130 !important; }
+}

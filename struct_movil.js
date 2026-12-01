@@ -208,3 +208,34 @@ window.hkmAtras = function () {
     return f0.apply(this, arguments);
   };
 })();
+// ── 1-dic-2026: el aviso del CAD se apaga solo a los 5 s en el celular (tapaba la plataforma; vuelve con cada aviso nuevo) ──
+(function () {
+  const chica = () => innerWidth <= 600 || innerHeight <= 500;
+  let ult = null, t = 0;
+  setInterval(() => {
+    const s = document.getElementById('hk-cad-status'); if (!s) return;
+    if (!chica()) { s.classList.remove('hkm-calla'); ult = null; return; }
+    const tx = s.textContent || '';
+    if (tx !== ult) { ult = tx; s.classList.remove('hkm-calla'); clearTimeout(t); t = setTimeout(() => s.classList.add('hkm-calla'), 5000); }
+  }, 300);
+})();
+// ── 1-dic-2026, Jorge: «no se ve cuando se presiona con el dedo». Cada toque se VE: círculo naranja con anillo blanco que se
+// desvanece en ~400 ms (solo con el dedo, no con el ratón; no capta toques ni tapa nada). En el celular y en la tableta. ──
+(function () {
+  if (!(navigator.maxTouchPoints > 0)) return;
+  const css = document.createElement('style');
+  css.textContent = '.hkm-toque{position:fixed;width:44px;height:44px;margin:-22px 0 0 -22px;border-radius:50%;box-sizing:border-box;pointer-events:none;' +
+    'z-index:2147483647;background:rgba(249,115,22,.45);border:3px solid rgba(255,255,255,.95);box-shadow:0 0 0 2px rgba(249,115,22,.9);' +
+    'animation:hkmToque .42s ease-out forwards}@keyframes hkmToque{0%{opacity:1;transform:scale(.7)}100%{opacity:0;transform:scale(1.35)}}';
+  const pon = (x, y) => {
+    if (!document.body) return;
+    const d = document.createElement('div'); d.className = 'hkm-toque'; d.style.left = x + 'px'; d.style.top = y + 'px';
+    document.body.appendChild(d); setTimeout(() => d.remove(), 480);
+  };
+  let ultT = 0;
+  const op = { capture: true, passive: true };
+  // touchstart: todos los dedos (también el 2.º del pellizco); pointerdown táctil por si algún WebView no da touch events
+  window.addEventListener('touchstart', (e) => { ultT = performance.now(); for (const t of e.changedTouches) pon(t.clientX, t.clientY); }, op);
+  window.addEventListener('pointerdown', (e) => { if (e.pointerType === 'touch' && performance.now() - ultT > 60) pon(e.clientX, e.clientY); }, op);
+  if (document.head) document.head.appendChild(css); else document.addEventListener('DOMContentLoaded', () => document.head.appendChild(css));
+})();
