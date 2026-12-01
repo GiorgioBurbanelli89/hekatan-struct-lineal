@@ -48,7 +48,14 @@ const filas = []; const ok = (c, t) => { filas.push(`${c ? "✓" : "✗"} ${t}`)
 const cotas = () => p.evaluate(() => window.__hkEditar.cotas());
 // ¿está el teclado de Android a la vista? (si el toque en la cota solo la enfocó/seleccionó, se toca otra vez)
 const tecladoVisible = () => /mInputShown=true/.test(adb("shell", "dumpsys", "input_method"));
-const tocarCampo = async (x, y, nota) => { await tap(x, y, nota, 1200); for (let k = 0; k < 2 && !tecladoVisible(); k++) await tap(x, y, nota + " (otra vez: sin teclado)", 1200); };
+const tocarCampo = async (x, y, nota) => {
+  await tap(x, y, nota, 1500);
+  // la cota enfocada se va a un campo fijo encima del teclado: si el teclado no salió, se toca ESE campo (no el sitio de antes)
+  for (let k = 0; k < 2 && !tecladoVisible(); k++) {
+    const r = await p.evaluate(() => { const i = document.querySelector(".hk-ed-cota.hkm-cota-fija"); if (!i) return null; const q = i.getBoundingClientRect(); return [q.left + q.width / 2, q.top + q.height / 2]; });
+    await tap(r ? r[0] : x, r ? r[1] : y, nota + " (otra vez: sin teclado)", 1500);
+  }
+};
 const escribir = async (valor) => {          // escribe en el campo enfocado: con las teclas del teclado si se conocen, si no adb text
   if (TECLAS) for (const ch of valor) { const [i, j] = TECLA[ch]; marca(`tecla «${ch}» del teclado`); tocarReal(COL[i], FIL[j]); n++; await w(450); }
   else await texto(valor);
@@ -101,6 +108,7 @@ c = (await cotas()).find((q) => q.tipo === "hz");
 ok(!!c, `cota de piso visible al tocar la viga (${c ? c.valor : "no"})`);
 if (c) { await tocarCampo(c.x, c.y, "toque cota 3.00 (campo de valor)"); await escribir("3.5"); await w(1500); }
 m = await modelo(); ok(m.zs.join() === "0,3.5", `piso 3 → 3.5 m (z = ${m.zs})`);
+await cartel("✓ vano 6 m y piso 3.5 m"); await w(3000);
 // 7) deshacer (botón ↩)
 await cartel("7) ↩ deshace el piso"); await tapSel("#hk-ed-deshacer", "↩ deshacer (botón)", undefined); await w(1500);
 m = await modelo(); ok(m.zs.join() === "0,3", `↩ deshace el piso: z = ${m.zs}`);

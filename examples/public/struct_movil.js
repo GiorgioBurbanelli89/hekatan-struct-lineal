@@ -239,11 +239,30 @@ window.hkmAtras = function () {
   window.addEventListener('pointerdown', (e) => { if (e.pointerType === 'touch' && performance.now() - ultT > 60) pon(e.clientX, e.clientY); }, op);
   if (document.head) document.head.appendChild(css); else document.addEventListener('DOMContentLoaded', () => document.head.appendChild(css));
 })();
-// ── 1-dic-2026 (emulador): al tocar la cota de PISO de una viga el teclado de Android se abría y se cerraba solo. Con el teclado la
-// hoja de propiedades sube, tapa esa cota y editar.ts oculta las cifras que chocan con la interfaz → el campo perdía el foco.
-// Mientras se escribe una cota, la hoja de propiedades se aparta (vuelve al terminar). ──
+// ── 1-dic-2026 (emulador): ESCRIBIR UNA COTA con el dedo (luz del vano, altura de piso). Medido en el APK: al abrirse el teclado la
+// hoja de propiedades subía y tapaba la cota de piso (editar.ts la ocultaba → perdía el foco), la cota del piso y la del vano quedaban
+// juntas (el toque caía en la otra), y Android sacaba «Cut / Copy / Select all» encima del dibujo. Ahora, al enfocar una cota:
+// la cota va a un CAMPO GRANDE fijo encima del teclado con su nombre («Altura de piso (m)»), las demás cifras y la hoja de
+// propiedades se apartan, el campo empieza vacío con el valor de antes como guía (escribir lo reemplaza, sin selección ni menú)
+// y la tecla de acción del teclado es ✓. Al salir vuelve todo. ──
 (function () {
   const chica = () => innerWidth <= 600 || innerHeight <= 500;
-  document.addEventListener('focusin', (e) => { const t = e.target; if (chica() && t && t.classList && t.classList.contains('hk-ed-cota')) document.body.classList.add('hkm-escribe-cota'); }, true);
-  document.addEventListener('focusout', (e) => { const t = e.target; if (t && t.classList && t.classList.contains('hk-ed-cota')) setTimeout(() => { const a = document.activeElement; if (!(a && a.classList && a.classList.contains('hk-ed-cota'))) document.body.classList.remove('hkm-escribe-cota'); }, 0); }, true);
+  const nombre = { L: 'Luz del vano (m)', hz: 'Altura de piso (m)', 'z-': 'Altura (m)', 'z+': 'Altura (m)' };
+  let rot = null;
+  const esCota = (t) => !!(t && t.classList && t.classList.contains('hk-ed-cota'));
+  document.addEventListener('focusin', (e) => {
+    const t = e.target; if (!chica() || !esCota(t)) return;
+    document.body.classList.add('hkm-escribe-cota'); t.classList.add('hkm-cota-fija');
+    t.setAttribute('enterkeyhint', 'done'); t.setAttribute('inputmode', 'decimal'); t.setAttribute('autocomplete', 'off');
+    if (!rot) { rot = document.createElement('div'); rot.id = 'hkm-cota-rotulo'; document.body.appendChild(rot); }
+    rot.textContent = (nombre[t.dataset.tipo] || 'Cota (m)') + ' · escribe la cifra y ✓';
+    // vacío con el valor de antes como guía: lo que se teclea lo reemplaza (sin select(), que en Android saca el menú de copiar)
+    setTimeout(() => { if (document.activeElement === t && t.value && !t.dataset.hkmAntes) { t.dataset.hkmAntes = t.value; t.placeholder = t.value; t.value = ''; try { t.setSelectionRange(0, 0); } catch (x) {} } }, 30);
+  }, true);
+  document.addEventListener('focusout', (e) => {
+    const t = e.target; if (!esCota(t)) return;
+    t.classList.remove('hkm-cota-fija');
+    if (t.dataset.hkmAntes != null) { if (t.value === '') t.value = t.dataset.hkmAntes; delete t.dataset.hkmAntes; t.placeholder = ''; }
+    setTimeout(() => { if (!esCota(document.activeElement)) document.body.classList.remove('hkm-escribe-cota'); }, 0);
+  }, true);
 })();

@@ -242,7 +242,19 @@
   html body.hk-ed-tactil .hk-ed-cota.armada { height: 44px !important; min-width: 86px !important; font-size: 20px !important; font-weight: 700 !important;
     border-width: 2px !important; z-index: 130 !important; }
 }
-/* mientras se escribe una cota (luz, piso) la hoja de propiedades se aparta: con el teclado subía y tapaba la cota (struct_movil.js) */
+/* ESCRIBIR UNA COTA (struct_movil.js): la hoja de propiedades y las demás cifras se apartan; la cota va a un campo grande fijo
+   encima del teclado con su nombre; sin selección de texto ni menú de copiar en las cifras */
 @media (max-width: 600px) and (orientation: portrait), (max-height: 500px) and (orientation: landscape) {
   html body.hkm-escribe-cota #hk-ed-props { display: none !important; }
+  html body .hk-ed-cota { -webkit-touch-callout: none !important; -webkit-tap-highlight-color: transparent; }
+  html body.hkm-escribe-cota .hk-ed-cota:not(.hkm-cota-fija) { visibility: hidden !important; }
+  html body .hk-ed-cota.hkm-cota-fija { position: fixed !important; left: 50% !important; top: auto !important; bottom: 12px !important;
+    transform: translateX(-50%) !important; width: 190px !important; min-width: 190px !important; height: 54px !important; font: 700 26px Consolas, monospace !important;
+    text-align: center !important; z-index: 100001 !important; display: block !important; visibility: visible !important; border-width: 3px !important;
+    border-color: #fbbf24 !important; background: #0b1220 !important; color: #fff7d6 !important; box-shadow: 0 4px 18px #000a !important; }
+  html body .hk-ed-cota.hkm-cota-fija::placeholder { color: #94a3b8; }
+  #hkm-cota-rotulo { display: none; }
+  html body.hkm-escribe-cota #hkm-cota-rotulo { display: block; position: fixed; left: 50%; bottom: 72px; transform: translateX(-50%); z-index: 100001;
+    background: rgba(11,18,32,.95); color: #fde68a; border: 1px solid #b45309; border-radius: 8px; padding: 4px 10px; font: 600 13px system-ui, sans-serif;
+    white-space: nowrap; pointer-events: none; }
 }
