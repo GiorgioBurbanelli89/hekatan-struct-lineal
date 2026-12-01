@@ -43,7 +43,10 @@ const dedoEn = async (q, nota) => { const [x, y] = await px(q); await tap(x, y +
 const modelo = () => p.evaluate(() => { const P = window.__hekatanDrawingPoints.rawVal, L = window.__hekatanDrawingPolylines.rawVal.filter((q) => q.length >= 2);
   let col = 0, vig = 0; for (const l of L) for (let i = 0; i + 1 < l.length; i++) { const a = P[l[i]], c = P[l[i + 1]]; if (!a || !c) continue; if (Math.abs(a[0] - c[0]) < 1e-6 && Math.abs(a[1] - c[1]) < 1e-6) col++; else if (Math.abs(a[2] - c[2]) < 1e-6) vig++; }
   return { columnas: col, vigas: vig, xs: [...new Set(P.map((q) => +q[0].toFixed(3)))].sort((a, c) => a - c), zs: [...new Set(P.map((q) => +q[2].toFixed(3)))].sort((a, c) => a - c) }; });
-const cartel = (t) => p.evaluate((t) => { let c = document.getElementById("hk-cartel"); if (!c) { c = document.createElement("div"); c.id = "hk-cartel"; c.style.cssText = "position:fixed;left:50%;top:44px;transform:translateX(-50%);z-index:999998;background:#065f46;color:#fff;font:700 13px system-ui;padding:5px 10px;border-radius:8px;pointer-events:none;max-width:86vw;text-align:center"; document.body.appendChild(c); } c.textContent = t; }, t);
+// Jorge (1-dic): «con esa pancarta será difícil entender dónde eliges con el dedo» → el rótulo NO va encima de la app:
+// se anota con su tiempo y al final se quema como subtítulo en una franja AÑADIDA debajo de la pantalla (ffmpeg pad).
+let tRec = Date.now(); const carteles = [];
+const cartel = async (t) => { carteles.push({ t: (Date.now() - tRec) / 1000, texto: t }); };
 const filas = []; const ok = (c, t) => { filas.push(`${c ? "✓" : "✗"} ${t}`); return c; };
 const cotas = () => p.evaluate(() => window.__hkEditar.cotas());
 // ¿está el teclado de Android a la vista? (si el toque en la cota solo la enfocó/seleccionó, se toca otra vez)
@@ -65,6 +68,7 @@ const escribir = async (valor) => {          // escribe en el campo enfocado: co
 
 try { adb("shell", "rm", "-f", "/sdcard/video_apk.mp4"); } catch {}
 const rec = spawn(ADB, ["-s", "emulator-5554", "shell", "screenrecord", "--bit-rate", "6000000", "--time-limit", "175", "/sdcard/video_apk.mp4"]);
+tRec = Date.now();
 await w(1500);
 // 0) al abrir
 marca("inicio");
@@ -113,9 +117,19 @@ await cartel("✓ vano 6 m y piso 3.5 m"); await w(3000);
 await cartel("7) ↩ deshace el piso"); await tapSel("#hk-ed-deshacer", "↩ deshacer (botón)", undefined); await w(1500);
 m = await modelo(); ok(m.zs.join() === "0,3", `↩ deshace el piso: z = ${m.zs}`);
 await cartel("✓ plataforma entera · cada toque visible · vano 5→6 y piso 3→3.5"); await w(3000);
-await p.evaluate(() => document.getElementById("hk-cartel")?.remove());
+const tFin = (Date.now() - tRec) / 1000;
 try { adb("shell", "pkill", "-INT", "screenrecord"); } catch {}
 await w(2500); rec.kill();
-adb("pull", "/sdcard/video_apk.mp4", OUT + "/video_apk.mp4");
+adb("pull", "/sdcard/video_apk.mp4", OUT + "/video_apk_crudo.mp4");
+// subtítulos en una franja negra de 220 px DEBAJO de la pantalla del celular: no tapan nada de la app
+{
+  const fs = await import("node:fs"), path = await import("node:path");
+  const dir = path.resolve(OUT, "subs"); fs.mkdirSync(dir, { recursive: true });
+  const limpio = (s) => s.replace(/[\u{1F000}-\u{1FFFF}\u{2600}-\u{27BF}\u{FE0F}]/gu, "").replace(/\s+/g, " ").trim();
+  const json = path.join(dir, "carteles.json");
+  fs.writeFileSync(json, JSON.stringify({ carteles: carteles.map((c) => ({ t: c.t, texto: limpio(c.texto) })), fin: tFin }));
+  // el ffmpeg de la PC no trae drawtext: los rótulos se dibujan con PIL (subtitular.py) y se superponen
+  execFileSync("python", [decodeURIComponent(new URL("./subtitular.py", import.meta.url).pathname).replace(/^\/([A-Z]:)/, "$1"), json, OUT + "/video_apk_crudo.mp4", OUT + "/video_apk.mp4"], { stdio: "inherit" });
+}
 console.log(filas.join("\n")); console.log("toques/acciones:", n); console.log(marcas.join("\n"));
 ws.close();
