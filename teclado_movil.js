@@ -176,6 +176,9 @@
       if (c && R && R.height > 0 && c.camera && c.camera.isOrthographicCamera && fondoVisible() >= alto0[ori()] - 20) mppUlt = mpp(c, R);
       if (abiertoAhora) {           // se CERRÓ el teclado: todo vuelve y el modelo se encuadra entero
         abiertoAhora = false; document.body.classList.remove('hkm-teclado'); goma(null); firma = '';
+        // teclado cerrado con ATRÁS / ⌄ y el campo aún con foco: drawing.ts no recoloca la caja mientras se edita y
+        // quedaba en medio de la pantalla tapando el nudo (medido en Chrome del emulador) → se suelta el foco
+        if (enCaja()) { try { document.activeElement.blur(); } catch (e) {} }
         setTimeout(() => window.dispatchEvent(new Event('resize')), 60);
         setTimeout(encuadraTodo, 380);
       } else if (svg && svg.innerHTML && !enCaja()) goma(null);
