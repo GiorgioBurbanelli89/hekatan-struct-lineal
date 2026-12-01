@@ -215,3 +215,10 @@
   html body #hk-cad-tit > .rv-bar .rv-b.on { background: #0e7490 !important; border-color: #22d3ee !important; color: #fff !important; }
   html body #hk-cad-tit > .rv-bar .rv-sep { width: 1px !important; align-self: stretch !important; background: #1e3a4a !important; }
 }
+@media (max-width: 600px) and (orientation: portrait), (max-height: 500px) and (orientation: landscape) {
+  /* el aviso del CAD («Seleccioná un tool…») quedaba DEBAJO de la fila ⟳🔒↩↪ (APK, 1-dic-2026): va debajo de ella */
+  html body #hk-cad-status { top: calc(86px + var(--hkm-op, 0px)) !important; }
+}
+@media (max-height: 500px) and (orientation: landscape) {
+  html body #hk-cad-status { top: calc(46px + var(--hkm-op, 0px)) !important; left: 48px !important; max-width: calc(100vw - 170px) !important; }
+}
