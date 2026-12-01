@@ -36,10 +36,13 @@ const filas = [];
 const w0 = 4.2364728;
 // el recuadro dice la estación x (3 decimales) y M3 ahí: se compara con la fórmula EN ESA x
 const leerEn = async (xyz, nombre, Mde) => {
-  await camara([3, 7.5, 0], [3, -14, 9]); await w(400);   // algo del workspace re-encuadra al rato: se fija otra vez
-  const q = await pantalla(xyz);
-  await p.mouse.move(q.x - 20, q.y - 20); await w(300); await p.mouse.move(q.x, q.y); await w(900);
-  const t = await tip(); const m = /M3 = (-?[\d.,]+)/.exec(t), mx = /diagrama en x = ([\d.,]+)/.exec(t);
+  let t = "";
+  for (let k = 0; k < 4 && !/M3 = /.test(t); k++) {   // al cargar, el workspace re-encuadra / abre la hoja de comandos un rato
+    await camara([3, 7.5, 0], [3, -14, 9]); await w(400 + 600 * k);
+    const q = await pantalla(xyz);
+    await p.mouse.move(q.x - 20, q.y - 20); await w(300); await p.mouse.move(q.x, q.y); await w(900);
+    t = await tip();
+  } const m = /M3 = (-?[\d.,]+)/.exec(t), mx = /diagrama en x = ([\d.,]+)/.exec(t);
   if (!m) console.log("  sin recuadro en", nombre);
   const v = m ? parseFloat(m[1].replace(",", ".")) : NaN, x = mx ? parseFloat(mx[1].replace(",", ".")) : NaN;
   const esperado = Mde(x), tol = 2e-3 + Math.abs(Mde(x + 5e-4) - Mde(x));   // x llega con 3 decimales
