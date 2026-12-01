@@ -82,6 +82,9 @@
     const st = window.__hekatanStates; const N = st && st.nodes ? leer(st.nodes) : [];
     return [...N, ...leer(window.__hekatanDrawingPoints)].filter((p) => p && isFinite(p[0]) && isFinite(p[1]) && isFinite(p[2]));
   };
+  // para ENCUADRAR basta el modelo: las burbujas de ejes y los rótulos de nivel son sprites que se recolocan al pintar
+  // (su posición en el mundo no sirve, medido); su sitio se reserva en píxeles (ver centraEnHueco)
+  const puntosEncuadre = () => puntosModelo();
   const estadoCad = () => { try { return (window.__hekatanCadState && window.__hekatanCadState.get && window.__hekatanCadState.get()) || {}; } catch (e) { return {}; } };
   // = nudoEnCurso() de drawing.ts: último nudo de la polilínea abierta
   const nudoEnCurso = () => {
@@ -239,21 +242,23 @@
   };
   const centraEnHueco = () => {
     const c = ctx(), R = lienzo(); if (!c || !R || !c.camera || abiertoAhora) return;
-    const pts = puntosModelo(); if (!pts.length) return;
+    const pts = puntosEncuadre(); if (!pts.length) return;
     let ext = 0; { let a = [Infinity, Infinity, Infinity], b = [-Infinity, -Infinity, -Infinity]; for (const p of pts) for (let i = 0; i < 3; i++) { a[i] = Math.min(a[i], p[i]); b[i] = Math.max(b[i], p[i]); } ext = Math.hypot(b[0] - a[0], b[1] - a[1], b[2] - a[2]); }
     if (!(ext > 1e-6)) return;
     const H = huecoLibre(); if (!H) return;
     // el modelo al 85 % del hueco (lo que limite, ancho o alto) y CENTRADO en él (1-dic-2026: antes 47 % y corrido abajo)
-    // con ejes, sus burbujas (A, B, C…) van ~40 px ENCIMA del modelo: ese alto se reserva (en horizontal quedaban bajo la barra)
-    const ejes = (window.__hekatanAxisGrids || []).length ? Math.max(0, 42 - 0.075 * H.h) : 0;
-    encajar(pts, { x: H.x + 0.075 * H.w, y: H.y + 0.075 * H.h + ejes, w: 0.85 * H.w, h: 0.85 * H.h - ejes }, 'ajusta', 0);
+    // burbujas de ejes (A, B, C…) ~56 px ENCIMA del modelo y, en horizontal, rótulos «N+3.00» a la izquierda: se reserva su sitio
+    // (en horizontal las burbujas quedaban bajo la barra de arriba y los rótulos bajo ⟳🔒↩↪)
+    const hayEjes = (window.__hekatanAxisGrids || []).length > 0, apaisado = innerWidth > innerHeight;
+    const arr = hayEjes ? Math.max(0, 70 - 0.075 * H.h) : 0, izq = hayEjes && apaisado ? Math.max(0, 125 - 0.075 * H.w) : 0;
+    encajar(pts, { x: H.x + 0.075 * H.w + izq, y: H.y + 0.075 * H.h + arr, w: 0.85 * H.w - izq, h: 0.85 * H.h - arr }, 'ajusta', 0);
     ultEncuadre = firmaModelo();
   };
   // ── el HUECO LIBRE más útil: el mayor rectángulo del lienzo sin botones flotantes encima (los de verdad, medidos),
   // elegido por el TAMAÑO al que quedaría el modelo (un pórtico ancho prefiere la franja ancha; un edificio alto, la alta).
   const huecoLibre = () => {
     const c = ctx(), R = lienzo(); if (!c || !R) return null;
-    const pts = puntosModelo(); if (!pts.length) return null;
+    const pts = puntosEncuadre(); if (!pts.length) return null;
     let bot = R.bottom; const sb = $('hk-statusbar'); if (sb && vis(sb)) bot = Math.min(bot, sb.getBoundingClientRect().top);
     const top = R.top + 2;
     const obs = [...['hkm-fab', 'hk-nav-camara', 'hk-acceso-boton', 'hk-tactil-botones', 'hkm-cruceta'].map($),
@@ -278,12 +283,12 @@
   const bienEncuadrado = () => {
     const c = ctx(), R = lienzo(), H = huecoLibre(); if (!c || !R || !H) return true;
     let x0 = Infinity, y0 = Infinity, x1 = -Infinity, y1 = -Infinity;
-    for (const p of puntosModelo()) { const s = aPantalla(c, R, p); x0 = Math.min(x0, s[0]); x1 = Math.max(x1, s[0]); y0 = Math.min(y0, s[1]); y1 = Math.max(y1, s[1]); }
+    for (const p of puntosEncuadre()) { const s = aPantalla(c, R, p); x0 = Math.min(x0, s[0]); x1 = Math.max(x1, s[0]); y0 = Math.min(y0, s[1]); y1 = Math.max(y1, s[1]); }
     const dentro = x0 >= H.x && x1 <= H.x + H.w && y0 >= H.y && y1 <= H.y + H.h;
     const llena = Math.max((x1 - x0) / H.w, (y1 - y0) / H.h);
     return dentro && llena >= 0.7;
   };
-  const firmaModelo = () => { const P = puntosModelo(); let a = [Infinity, Infinity, Infinity], b = [-Infinity, -Infinity, -Infinity]; for (const p of P) for (let i = 0; i < 3; i++) { a[i] = Math.min(a[i], p[i]); b[i] = Math.max(b[i], p[i]); } return P.length + '|' + a.map((v) => v.toFixed(3)).join() + '|' + b.map((v) => v.toFixed(3)).join(); };
+  const firmaModelo = () => { const P = puntosModelo(); let a = [Infinity, Infinity, Infinity], b = [-Infinity, -Infinity, -Infinity]; for (const p of P) for (let i = 0; i < 3; i++) { a[i] = Math.min(a[i], p[i]); b[i] = Math.max(b[i], p[i]); } return P.length + '|' + a.map((v) => v.toFixed(3)).join() + '|' + b.map((v) => v.toFixed(3)).join() + '|' + JSON.stringify(window.__hekatanAxisGrids || []).length + '|' + (window.__hekatanLevels || []).length; };
   let ultEncuadre = '', tModelo = 0;
   // ENCUADRE AUTOMÁTICO al cambiar el modelo (crear la rejilla, editar una luz, borrar, cargar): si el modelo se salió del
   // hueco o quedó chico. Nunca mientras se dibuja (herramienta puesta), se arrastra, hay dedo en la pantalla o teclado.
@@ -293,7 +298,7 @@
   window.addEventListener('touchcancel', (e) => { dedos = e.touches.length; }, true);
   const vigilarModelo = () => {
     if (abiertoAhora || dedos > 0) return;
-    const f = firmaModelo(); if (f === ultEncuadre || !puntosModelo().length) return;
+    const f = firmaModelo(); if (f === ultEncuadre || !puntosEncuadre().length) return;
     const t = (window.__hekatanModoRevit && window.__hekatanModoRevit.estado && window.__hekatanModoRevit.estado()) || {};
     const herr = t.encendido && t.herr && t.herr !== 'modificar' ? t.herr : (estadoCad().tool || 'select');
     if (herr !== 'select' && herr !== 'none' && herr !== 'modificar') return;
