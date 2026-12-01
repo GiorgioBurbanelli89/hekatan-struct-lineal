@@ -1,0 +1,6 @@
+node 1 0 0 0
+node 2 3 0 0
+frame 1 1 2 2e8 0.01 abc
+support 1 1 1 1 1 1 1
+load 2 0 0 -10
+solve

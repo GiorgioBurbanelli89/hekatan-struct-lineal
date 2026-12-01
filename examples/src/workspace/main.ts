@@ -513,6 +513,9 @@ function ofrecerRecuperar(): void {
     if (t && t !== "new-blank") return;
   } catch { /* sin URL utilizable */ }
   if (drawingPoints.rawVal.length > 0) return;            // ya hay algo dibujado
+  // Llega un ARCHIVO («Abrir con» del APK, que lo mete en el input del botón «📂 Abrir .heks» ~1.5 s después de
+  // cargar, o un Abrir/Importar del usuario): el aviso salía ENCIMA del modelo abierto (Jorge, 1-dic-2026).
+  if ((window as any).__hkArchivoEntrante) return;
   let pts: [number, number, number][] = [], polys: number[][] = [], areas: number[] = [];
   try {
     const p = localStorage.getItem(DRAW_PTS_KEY), q = localStorage.getItem(DRAW_POLYS_KEY);
@@ -530,13 +533,24 @@ function ofrecerRecuperar(): void {
     "border:1px solid #f59e0b", "border-radius:9px", "color:#fcd34d",
     "font:12px Consolas,monospace", "box-shadow:0 6px 20px rgba(0,0,0,.5)",
   ].join(";") + ";";
-  const cerrar = () => av.remove();
+  av.dataset.hkRecuperar = "1";
+  let recuperando = false;
+  const cerrar = () => { av.remove(); document.removeEventListener("change", alArchivo, true); window.removeEventListener("hk:model-loaded", alArchivo); clearInterval(vigia); };
+  // si mientras está a la vista entra un archivo o aparece un modelo (que no sea el recuperado), se va solo
+  const alArchivo = (e?: Event) => {
+    const t = e?.target as HTMLInputElement | null;
+    if (!e || e.type !== "change" || (t && t.type === "file")) cerrar();
+  };
+  document.addEventListener("change", alArchivo, true);
+  window.addEventListener("hk:model-loaded", alArchivo);
+  const vigia = setInterval(() => { if ((window as any).__hkArchivoEntrante || (!recuperando && drawingPoints.rawVal.length > 0)) cerrar(); }, 250);
   av.innerHTML = `<span>Hay un dibujo guardado de antes (${pts.length} nudos).</span>`;
   const bSi = document.createElement("button");
   bSi.textContent = "Recuperarlo";
   bSi.style.cssText = "cursor:pointer;padding:3px 10px;border-radius:5px;border:1px solid #f59e0b;" +
     "background:#78350f;color:#fde68a;font:600 11px inherit";
   bSi.onclick = () => {
+    recuperando = true;
     drawingPoints.val = pts; drawingPolylines.val = polys; drawingAreas.val = areas;
     reponerDatums(localStorage);              // y sus niveles y ejes
     (window as any).__hekatanRebuild?.();

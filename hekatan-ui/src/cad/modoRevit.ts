@@ -536,20 +536,25 @@ export function addModoRevit(viewerElm: HTMLElement, host: HTMLElement, hooks: M
     opc.innerHTML = ""; opc.style.display = "none";
     const boton = (t: string, f: () => void, title = "") => { const b = document.createElement("button"); b.textContent = t; b.title = title; b.onclick = f; opc.appendChild(b); return b; };
     const texto = (t: string) => { const s = document.createElement("span"); s.textContent = t; opc.appendChild(s); };
+    // «⚡ Rápido»: dibujo rápido sobre los ejes (ETABS Quick Draw); apagado = solo el dibujo punto a punto de siempre
+    const chkRapido = () => { const l = document.createElement("label"); l.dataset.rvRapido = "1"; l.title = "Dibujo rápido sobre los ejes (como el Quick Draw de ETABS): el cursor resalta el tramo, cruce o paño; clic = crear; arrastrar = ventana";
+      l.innerHTML = `<input type="checkbox" ${rapido ? "checked" : ""}> ⚡ Rápido`;
+      (l.firstChild as HTMLInputElement).onchange = (e) => { rapido = (e.target as HTMLInputElement).checked; try { localStorage.setItem("hk_revit_rapido", rapido ? "1" : "0"); } catch {} limpiarFantasma(); quitarCotaRapida(); };
+      opc.appendChild(l); };
     if (h === "columna") {
-      texto("Clic en un cruce de ejes, nudo o punto libre · del nivel de abajo a este"); boton("En ejes", () => columnasEnEjes(false), "Una columna en cada cruce de ejes, en este nivel");
-      boton("En ejes · todos los niveles", () => columnasEnEjes(true));
+      texto("Clic en un cruce (o ventana) · del nivel de abajo a este"); boton("Todos los ejes", () => todosLosEjes(), "Una columna en cada cruce de ejes, en este nivel").dataset.rvTodos = "1";
+      boton("En ejes · todos los niveles", () => columnasEnEjes(true)); chkRapido();
     } else if (h === "viga") {
       const l = document.createElement("label"); l.innerHTML = `<input type="checkbox" ${cadena ? "checked" : ""}> Cadena`;
       (l.firstChild as HTMLInputElement).onchange = (e) => { cadena = (e.target as HTMLInputElement).checked; };
       opc.appendChild(l);
-      texto("Clic-clic entre cruces"); boton("En ejes", () => vigasEnEjes(false), "Vigas sobre todos los ejes de este nivel");
-      boton("En ejes · todos los niveles", () => vigasEnEjes(true));
+      texto("Clic en un tramo de eje (o ventana) · clic-clic entre cruces"); boton("Todos los ejes", () => todosLosEjes(), "Una viga en cada tramo de eje de este nivel").dataset.rvTodos = "1";
+      boton("En ejes · todos los niveles", () => vigasEnEjes(true)); chkRapido();
     } else if (h === "losa") {
-      texto("Clic DENTRO de un vano"); boton("Todas", () => losasTodas(false), "Losa en todos los vanos de este nivel");
-      boton("Todas · todos los niveles", () => losasTodas(true));
+      texto("Clic DENTRO de un vano (o ventana)"); boton("Todos los ejes", () => todosLosEjes(), "Losa en todos los vanos de este nivel").dataset.rvTodos = "1";
+      boton("Todas · todos los niveles", () => losasTodas(true)); chkRapido();
     } else if (h === "muro") {
-      texto("Clic-clic: muro del nivel de abajo a este");
+      texto("Clic en un tramo de eje (o ventana) · clic-clic libre"); boton("Todos los ejes", () => todosLosEjes(), "Un muro en cada tramo de eje, del nivel de abajo a este").dataset.rvTodos = "1"; chkRapido();
     } else if (h === "eje") {
       texto("Clic-clic: el eje y su burbuja · la cota azul al eje paralelo se pulsa y se escribe");
       { const n = document.createElement("input"), d = document.createElement("input"); n.type = d.type = "number"; n.value = "1"; d.value = "5"; n.style.width = "46px"; d.style.width = "58px"; n.title = "Cuántas copias"; d.title = "Distancia entre copias (m)";
@@ -569,10 +574,10 @@ export function addModoRevit(viewerElm: HTMLElement, host: HTMLElement, hooks: M
       modificar: "Modificar: un clic en un eje (planta) o en un nivel (alzado) enseña sus cotas, y se cambian pulsándolas.",
       eje: "EJE: clic en el inicio y en el final; la burbuja sale sola con la letra o el número siguiente.",
       nivel: "NIVEL: clic a la altura; se crea con su planta. La cota azul cambia la distancia al nivel vecino.",
-      columna: "COLUMNA: clic en un cruce de ejes, en un nudo o en un punto libre (o «En ejes» para todos). Esc termina.",
-      viga: "VIGA: clic en un cruce y en el siguiente; sigue en cadena. Esc termina.",
-      losa: "LOSA: clic dentro del vano (entre ejes) o «Todas».",
-      muro: "MURO: clic en el inicio y en el final.",
+      columna: "COLUMNA: pasa el cursor por un cruce de ejes y clic (o arrastra una ventana, o «Todos los ejes»). Esc termina.",
+      viga: "VIGA: pasa el cursor por un tramo de eje y clic = viga de ese tramo · arrastra = ventana · o clic en un cruce y en el siguiente (cadena).",
+      losa: "LOSA: pasa el cursor por un paño y clic (o ventana, o «Todos los ejes»).",
+      muro: "MURO: clic en un tramo de eje (o ventana) · o clic en el inicio y en el final.",
     };
     cotaEn3D();
     const enNivel = vista === "3d" && h !== "modificar" && h !== "nivel" && h !== "eje"
@@ -609,6 +614,165 @@ export function addModoRevit(viewerElm: HTMLElement, host: HTMLElement, hooks: M
     const n = editar(({ area }) => { for (const z of zs) for (let i = 0; i + 1 < xs.length; i++) for (let j = 0; j + 1 < ys.length; j++)
       area([[xs[i], ys[j], z], [xs[i + 1], ys[j], z], [xs[i + 1], ys[j + 1], z], [xs[i], ys[j + 1], z]]); });
     decir(`${n} losa${n === 1 ? "" : "s"} nueva${n === 1 ? "" : "s"}.`);
+  };
+
+  // ── DIBUJO RÁPIDO SOBRE LOS EJES (ETABS «Quick Draw» / Revit «On Grids»), 1-dic-2026 ─────────────
+  // Jorge: «cuando tengo una grilla, al pasar el cursor automáticamente se crean frames». Con Columna/Viga/Losa/Muro
+  // activa el cursor RESALTA lo que se va a crear (el TRAMO de eje entre dos cruces, el CRUCE o la CELDA) con la barra o
+  // el paño fantasma y su cota; un clic lo crea en el nivel activo. Arrastrar una VENTANA crea todo lo de dentro (cada
+  // creación = un paso de deshacer). Lo que ya existe sale en rojo y no se duplica (ETABS tampoco duplica). En el celular
+  // el toque hace lo mismo: mientras el dedo está abajo se ve la vista previa (tactil.ts manda pointermove) y al soltar crea.
+  let rapido = true;
+  try { rapido = localStorage.getItem("hk_revit_rapido") !== "0"; } catch {}
+  type Obj = { tipo: "tramo" | "cruce" | "celda"; ps: V3[]; nombre: string; ya: boolean; L: number };
+  const etiq = (k: 0 | 1, v: number) => listaEjes().find((e) => kEje(e) === k && Math.abs(e.start[k] - v) < 1e-6)?.label ?? v.toFixed(2);
+  const kp = (p: number[]) => p.map((v) => Math.round(v * 1e4)).join(",");
+  /** foto del modelo para saber qué existe: barras (no áreas) y firmas de áreas */
+  const existente = () => {
+    const P = (W().__hekatanDrawingPoints?.rawVal ?? []) as number[][], L = (W().__hekatanDrawingPolylines?.rawVal ?? []) as number[][];
+    const A = new Set<number>((W().__hekatanDrawingAreas?.rawVal ?? []) as number[]);
+    const segs: [number[], number[]][] = []; const areas = new Set<string>();
+    L.forEach((pl, i) => {
+      if (!pl || pl.length < 2) return;
+      if (A.has(i)) { areas.add([...new Set(pl.map((j) => kp(P[j])))].sort().join("|")); return; }
+      for (let s = 0; s + 1 < pl.length; s++) if (P[pl[s]] && P[pl[s + 1]]) segs.push([P[pl[s]], P[pl[s + 1]]]);
+    });
+    /** ¿el tramo a-b ya está cubierto por barras colineales (enteras o partidas en trozos)? */
+    const barra = (a: V3, b: V3) => {
+      const d = [b[0] - a[0], b[1] - a[1], b[2] - a[2]], L2 = d[0] ** 2 + d[1] ** 2 + d[2] ** 2; if (!(L2 > 1e-12)) return false;
+      const t = (p: number[]) => ((p[0] - a[0]) * d[0] + (p[1] - a[1]) * d[1] + (p[2] - a[2]) * d[2]) / L2;
+      const fuera = (p: number[]) => { const u = t(p); return Math.hypot(p[0] - a[0] - u * d[0], p[1] - a[1] - u * d[1], p[2] - a[2] - u * d[2]); };
+      const iv = segs.filter(([p, q]) => fuera(p) < 1e-4 && fuera(q) < 1e-4).map(([p, q]) => [Math.min(t(p), t(q)), Math.max(t(p), t(q))]).sort((u, v) => u[0] - v[0]);
+      let hasta = 0; for (const [u, v] of iv) { if (u > hasta + 1e-6) break; hasta = Math.max(hasta, v); }
+      return hasta >= 1 - 1e-6;
+    };
+    const area = (ps: V3[]) => areas.has([...new Set(ps.map(kp))].sort().join("|"));
+    return { barra, area };
+  };
+  const ladoMuro = (a: V3, b: V3, t: [number, number]): V3[] => [[a[0], a[1], t[0]], [b[0], b[1], t[0]], [b[0], b[1], t[1]], [a[0], a[1], t[1]]];
+  /** todo lo que la herramienta activa puede crear sobre los ejes del nivel activo */
+  const objetivos = (h: Herr = herr): Obj[] => {
+    const { xs, ys } = ejes(); const z = zAct, t = tramo(z), ex = existente(); const O: Obj[] = [];
+    if (h === "columna") {
+      if (!t) return O;
+      for (const x of xs) for (const y of ys) O.push({ tipo: "cruce", ps: [[x, y, t[0]], [x, y, t[1]]], nombre: `cruce ${etiq(0, x)}-${etiq(1, y)}`, ya: ex.barra([x, y, t[0]], [x, y, t[1]]), L: t[1] - t[0] });
+    } else if (h === "viga" || h === "muro") {
+      if (h === "muro" && !t) return O;
+      const add = (a: V3, b: V3, nombre: string) => O.push({ tipo: "tramo", ps: [a, b], nombre, ya: h === "viga" ? ex.barra(a, b) : ex.area(ladoMuro(a, b, t!)), L: Math.hypot(b[0] - a[0], b[1] - a[1]) });
+      for (const y of ys) for (let i = 0; i + 1 < xs.length; i++) add([xs[i], y, z], [xs[i + 1], y, z], `tramo ${etiq(0, xs[i])}–${etiq(0, xs[i + 1])} del eje ${etiq(1, y)}`);
+      for (const x of xs) for (let j = 0; j + 1 < ys.length; j++) add([x, ys[j], z], [x, ys[j + 1], z], `tramo ${etiq(1, ys[j])}–${etiq(1, ys[j + 1])} del eje ${etiq(0, x)}`);
+    } else if (h === "losa") {
+      for (let i = 0; i + 1 < xs.length; i++) for (let j = 0; j + 1 < ys.length; j++) {
+        const ps: V3[] = [[xs[i], ys[j], z], [xs[i + 1], ys[j], z], [xs[i + 1], ys[j + 1], z], [xs[i], ys[j + 1], z]];
+        O.push({ tipo: "celda", ps, nombre: `paño ${etiq(0, xs[i])}${etiq(0, xs[i + 1])}-${etiq(1, ys[j])}${etiq(1, ys[j + 1])}`, ya: ex.area(ps), L: xs[i + 1] - xs[i] });
+      }
+    }
+    return O;
+  };
+  const centroP = (o: Obj): V3 => { const n = o.ps.length; return [0, 1, 2].map((k) => o.ps.reduce((s, p) => s + p[k], 0) / n) as V3; };
+  const dSeg = (mx: number, my: number, A: number[], B: number[]) => { const vx = B[0] - A[0], vy = B[1] - A[1], L2 = vx * vx + vy * vy || 1;
+    const t = ((mx - A[0]) * vx + (my - A[1]) * vy) / L2; return { t, d: Math.hypot(mx - (A[0] + Math.max(0, Math.min(1, t)) * vx), my - (A[1] + Math.max(0, Math.min(1, t)) * vy)) }; };
+  /** lo que hay BAJO EL CURSOR (null = el dibujo de siempre: cadena de vigas, punto libre…) */
+  const objetivoBajo = (ev: MouseEvent): Obj | null => {
+    if (!rapido || pendiente || !["columna", "viga", "losa", "muro"].includes(herr)) return null;
+    const O = objetivos(); if (!O.length) return null;
+    const mx = ev.clientX, my = ev.clientY;
+    if (herr === "columna") {
+      let m: Obj | null = null, dm = 16;
+      for (const o of O) { const s = aPantalla([o.ps[0][0], o.ps[0][1], zAct]); const d = Math.hypot(s[0] - mx, s[1] - my); if (d < dm) { dm = d; m = o; } }
+      return m;
+    }
+    if (herr === "losa") { const q = enPlano(ev); if (!q) return null; return O.find((o) => q[0] > o.ps[0][0] && q[0] < o.ps[1][0] && q[1] > o.ps[0][1] && q[1] < o.ps[2][1]) ?? null; }
+    // viga / muro: junto a un CRUCE manda el clic-clic de siempre (empieza una cadena); en medio del tramo, el tramo
+    const { xs, ys } = ejes();
+    for (const x of xs) for (const y of ys) { const s = aPantalla([x, y, zAct]); if (Math.hypot(s[0] - mx, s[1] - my) < 14) return null; }
+    let m: Obj | null = null, dm = 12;
+    for (const o of O) { const r = dSeg(mx, my, aPantalla(o.ps[0]), aPantalla(o.ps[1])); if (r.t > 0 && r.t < 1 && r.d < dm) { dm = r.d; m = o; } }
+    return m;
+  };
+  // resaltado: banda gruesa (naranja = se crea, rojo = ya existe) y marca del cruce, en píxeles constantes
+  const matH = new THREE.MeshBasicMaterial({ color: 0xf59e0b, depthTest: false, transparent: true, opacity: 0.6, side: THREE.DoubleSide });
+  const matR = new THREE.MeshBasicMaterial({ color: 0xef4444, depthTest: false, transparent: true, opacity: 0.55, side: THREE.DoubleSide });
+  const ppm = (p: V3) => { const c = ctx()!; const r = new THREE.Vector3().setFromMatrixColumn(c.camera.matrixWorld, 0);
+    const A = aPantalla(p), B = aPantalla([p[0] + r.x, p[1] + r.y, p[2] + r.z]); return Math.hypot(A[0] - B[0], A[1] - B[1]) || 1; };
+  const quad = (v: THREE.Vector3[], mat: THREE.Material) => { const g = new THREE.BufferGeometry().setFromPoints([v[0], v[1], v[2], v[0], v[2], v[3]]); const m = new THREE.Mesh(g, mat); m.renderOrder = 997; fant.add(m); };
+  const perp = (a: V3, b: V3) => { const c = ctx()!; const d = new THREE.Vector3(b[0] - a[0], b[1] - a[1], b[2] - a[2]).normalize();
+    const vd = new THREE.Vector3(); c.camera.getWorldDirection(vd); const n = d.clone().cross(vd);
+    return (n.length() < 1e-6 ? new THREE.Vector3().setFromMatrixColumn(c.camera.matrixWorld, 0) : n).normalize(); };
+  const banda = (a: V3, b: V3, px: number, mat: THREE.Material) => {
+    const n = perp(a, b).multiplyScalar(px / ppm(a) / 2), A = new THREE.Vector3(...a), B = new THREE.Vector3(...b);
+    quad([A.clone().sub(n), B.clone().sub(n), B.clone().add(n), A.clone().add(n)], mat);
+  };
+  const marca = (p: V3, px: number, mat: THREE.Material) => {
+    const c = ctx()!; const s = px / ppm(p) / 2, P = new THREE.Vector3(...p);
+    const r = new THREE.Vector3().setFromMatrixColumn(c.camera.matrixWorld, 0).multiplyScalar(s), u = new THREE.Vector3().setFromMatrixColumn(c.camera.matrixWorld, 1).multiplyScalar(s);
+    quad([P.clone().sub(r).sub(u), P.clone().add(r).sub(u), P.clone().add(r).add(u), P.clone().sub(r).add(u)], mat);
+  };
+  let cotaRapida = false;
+  const resaltar = (o: Obj, conCota: boolean) => {
+    const mat = o.ya ? matR : matH, t = tramo(zAct);
+    if (o.tipo === "cruce") { marca([o.ps[0][0], o.ps[0][1], zAct], 18, mat); if (!o.ya) linea(o.ps); else banda(o.ps[0], o.ps[1], 6, mat); }
+    else if (o.tipo === "tramo") {
+      banda(o.ps[0], o.ps[1], 10, mat);
+      if (!o.ya) { if (herr === "viga") linea(o.ps); else if (t) cara(ladoMuro(o.ps[0], o.ps[1], t)); }
+    } else { if (o.ya) { quad(o.ps.map((p) => new THREE.Vector3(...p)), mat); } else { cara(o.ps); for (let i = 0; i < 4; i++) banda(o.ps[i], o.ps[(i + 1) % 4], 4, matH); } }
+    if (!conCota) return;
+    // la COTA del elemento (luz del tramo, altura de la columna, lados del paño), apartada unos píxeles para no tapar la barra
+    const cs: Cota[] = [];
+    const off = (a: V3, b: V3, px: number): [V3, V3] => { const n = perp(a, b).multiplyScalar(px / ppm(a)); return [[a[0] + n.x, a[1] + n.y, a[2] + n.z], [b[0] + n.x, b[1] + n.y, b[2] + n.z]]; };
+    if (o.tipo === "celda") { const [a, b] = off(o.ps[0], o.ps[1], -22), [c2, d] = off(o.ps[1], o.ps[2], -22);
+      cs.push({ a, b, valor: o.ps[1][0] - o.ps[0][0], prov: true }, { a: c2, b: d, valor: o.ps[2][1] - o.ps[1][1], prov: true }); }
+    else { const [a, b] = off(o.ps[0], o.ps[1], 24); cs.push({ a, b, valor: o.L, prov: true }); }
+    ponerCotas(cs); cotaRapida = true;
+  };
+  const quitarCotaRapida = () => { if (cotaRapida) { cotaRapida = false; quitarCotas(); } };
+  const NOM: Record<string, [string, string]> = { columna: ["columna", "columnas"], viga: ["viga", "vigas"], losa: ["losa", "losas"], muro: ["muro", "muros"] };
+  /** crea lo pedido en UN paso de deshacer; lo que ya existe se salta */
+  const crearObjs = (O: Obj[]): number => {
+    const t = tramo(zAct); const nuevos = O.filter((o) => !o.ya); if (!nuevos.length) return 0;
+    if ((herr === "columna" || herr === "muro") && !t) { decir("Hace falta otro nivel (+ Nivel)."); return 0; }
+    return editar(({ barra, area }) => {
+      for (const o of nuevos) {
+        if (herr === "columna" || herr === "viga") barra(o.ps[0], o.ps[1]);
+        else if (herr === "muro") area(ladoMuro(o.ps[0], o.ps[1], t!));
+        else if (herr === "losa") area(o.ps);
+      }
+    });
+  };
+  const informar = (n: number, saltadas: number) => {
+    const [s, p] = NOM[herr] ?? ["elemento", "elementos"];
+    decir(n ? `${n} ${n === 1 ? s : p} nueva${n === 1 ? "" : "s"} en ${N_label(zAct)}${saltadas ? ` (${saltadas} ya estaba${saltadas === 1 ? "" : "n"}: no se duplican)` : ""} · Ctrl+Z deshace.`
+            : `Ahí ya ${saltadas === 1 ? "hay" : "están"} ${saltadas === 1 ? "la " + s : "las " + p}: no se duplica${saltadas === 1 ? "" : "n"}.`);
+  };
+  /** «Todos los ejes»: en todos los tramos / cruces / paños del nivel activo */
+  const todosLosEjes = () => {
+    const O = objetivos(); if (!O.length) { decir(ejes().xs.length ? "Hace falta otro nivel (+ Nivel)." : "Primero los ejes (botón Rejilla)."); return; }
+    const n = crearObjs(O); informar(n, O.filter((o) => o.ya).length);
+  };
+  // VENTANA (arrastrar con el botón izquierdo): todo lo que tenga su centro dentro del rectángulo
+  const rectV = document.createElement("div");
+  rectV.style.cssText = "position:absolute;display:none;border:1.5px dashed #f59e0b;background:rgba(245,158,11,.10);pointer-events:none";
+  raiz.appendChild(rectV);
+  const enVentana = (x0: number, y0: number, x1: number, y1: number) => {
+    const [a0, a1, b0, b1] = [Math.min(x0, x1), Math.max(x0, x1), Math.min(y0, y1), Math.max(y0, y1)];
+    return objetivos().filter((o) => { const c = o.tipo === "cruce" ? [o.ps[0][0], o.ps[0][1], zAct] as V3 : centroP(o); const s = aPantalla(c); return s[0] >= a0 && s[0] <= a1 && s[1] >= b0 && s[1] <= b1; });
+  };
+  const previaVentana = (ev: MouseEvent) => {
+    const hr = host.getBoundingClientRect();
+    rectV.style.display = "block"; rectV.style.left = Math.min(abajo!.x, ev.clientX) - hr.left + "px"; rectV.style.top = Math.min(abajo!.y, ev.clientY) - hr.top + "px";
+    rectV.style.width = Math.abs(ev.clientX - abajo!.x) + "px"; rectV.style.height = Math.abs(ev.clientY - abajo!.y) + "px";
+    const c = ctx(); if (!c) return; if (!c.scene.children.includes(fant)) c.scene.add(fant);
+    limpiarFantasma(); quitarCotaRapida();
+    const O = enVentana(abajo!.x, abajo!.y, ev.clientX, ev.clientY); O.forEach((o) => resaltar(o, false));
+    const nn = O.filter((o) => !o.ya).length, [s, p] = NOM[herr] ?? ["", ""];
+    msg.textContent = `${herr.toUpperCase()} · ventana: ${nn} ${nn === 1 ? s : p} nueva${nn === 1 ? "" : "s"}${O.length - nn ? ` (${O.length - nn} ya existen)` : ""} · suelta para crear`;
+    c.render();
+  };
+  const cerrarVentana = (ev: MouseEvent) => {
+    rectV.style.display = "none";
+    const O = enVentana(abajo!.x, abajo!.y, ev.clientX, ev.clientY);
+    if (!O.length) { decir("La ventana no encierra ningún tramo, cruce ni paño de los ejes."); return; }
+    informar(crearObjs(O), O.filter((o) => o.ya).length);
   };
 
   // ── ejes (rejilla) ──────────────────────────────────────────────────────
@@ -765,6 +929,14 @@ export function addModoRevit(viewerElm: HTMLElement, host: HTMLElement, hooks: M
     if (!c.scene.children.includes(fant)) c.scene.add(fant);
     limpiarFantasma();
     if (herr === "nivel") { previaNivel(ev); c.render(); return; }
+    const o = objetivoBajo(ev);
+    if (o) {
+      resaltar(o, true);
+      const [s] = NOM[herr] ?? [""];
+      msg.textContent = `${herr.toUpperCase()} · ${o.nombre} (${herr === "losa" ? `${o.ps[1][0] - o.ps[0][0]} × ${o.ps[2][1] - o.ps[1][1]} m` : `L = ${o.L.toFixed(2)} m`}) · ${o.ya ? `ya hay ${s}: no se duplica` : `clic = ${s} · arrastra = ventana`}`;
+      c.render(); return;
+    }
+    quitarCotaRapida();
     const e = enganchar(ev); if (!e) return;
     const p = e.p, t = tramo(zAct);
     cruz(p, 0.4);
@@ -779,6 +951,8 @@ export function addModoRevit(viewerElm: HTMLElement, host: HTMLElement, hooks: M
   const alClic = (ev: MouseEvent) => {
     cotaEn3D();
     if (herr === "nivel") { clicNivel(ev); return; }
+    const o = objetivoBajo(ev);
+    if (o) { quitarCotaRapida(); informar(crearObjs([o]), o.ya ? 1 : 0); return; }
     const e = enganchar(ev); if (!e) return;
     if (herr === "eje") { clicEje(e.p); return; }
     const p = e.p, t = tramo(zAct);
@@ -1175,14 +1349,25 @@ export function addModoRevit(viewerElm: HTMLElement, host: HTMLElement, hooks: M
     if (!activo() || ev.button !== 0 || (ev.target as HTMLElement).tagName !== "CANVAS") return;
     ev.stopPropagation(); ev.preventDefault(); abajo = { x: ev.clientX, y: ev.clientY };
   }, true);
+  // ventana de dibujo rápido: solo con el ratón y con «Rápido» (en el celular un dedo que se desliza AJUSTA el punto)
+  const conVentana = (ev: PointerEvent) => rapido && ev.pointerType !== "touch" && !pendiente && ["columna", "viga", "losa", "muro"].includes(herr);
   viewerElm.addEventListener("pointerup", (ev) => {
     if (!activo() || ev.button !== 0 || !abajo) return;
     ev.stopPropagation();
-    if (Math.hypot(ev.clientX - abajo.x, ev.clientY - abajo.y) < 6) alClic(ev);
-    abajo = null; vistaPrevia(ev);
+    const d = Math.hypot(ev.clientX - abajo.x, ev.clientY - abajo.y);
+    const fueVentana = d >= 6 && conVentana(ev);
+    if (d < 6) alClic(ev);
+    else if (fueVentana) cerrarVentana(ev);
+    rectV.style.display = "none";
+    abajo = null;
+    if (fueVentana) limpiarFantasma(); else vistaPrevia(ev);   // tras la ventana queda a la vista cuántas se crearon
   }, true);
   viewerElm.addEventListener("click", (ev) => { if (activo() && (ev.target as HTMLElement).tagName === "CANVAS") ev.stopPropagation(); }, true);
-  viewerElm.addEventListener("pointermove", (ev) => { if (activo()) vistaPrevia(ev); });
+  viewerElm.addEventListener("pointermove", (ev) => {
+    if (!activo()) return;
+    if (abajo && (ev.buttons & 1) && conVentana(ev) && Math.hypot(ev.clientX - abajo.x, ev.clientY - abajo.y) >= 6) { previaVentana(ev); return; }
+    vistaPrevia(ev);
+  });
   viewerElm.addEventListener("contextmenu", (ev) => { if (activo() && pendiente) { ev.preventDefault(); ev.stopPropagation(); pendiente = null; limpiarFantasma(); } }, true);
 
   // teclado: Esc y atajos de dos letras de Revit
@@ -1287,7 +1472,7 @@ export function addModoRevit(viewerElm: HTMLElement, host: HTMLElement, hooks: M
   else { setTimeout(ubicarToggle, 300); setTimeout(ubicarToggle, 1500); }   // la cinta puede crearse después
 
   (window as any).__hekatanModoRevit = {
-    poner, usar, activarNivel, activarFrente, activarAlzado, ver3D, vista: () => ({ vista, dirAlz }), nuevoNivel, cotas: () => cotas.map((c) => ({ valor: c.valor, editable: !!c.aplicar })), moverNivel, moverEje, pegado: (v?: boolean) => (v === undefined ? pegado : (pegado = v)), columnasEnEjes, vigasEnEjes, losasTodas, abrirEjes, crearRejilla, cambiarNivel, ponerPlano3D,
+    poner, usar, activarNivel, activarFrente, activarAlzado, ver3D, vista: () => ({ vista, dirAlz }), nuevoNivel, cotas: () => cotas.map((c) => ({ valor: c.valor, editable: !!c.aplicar })), moverNivel, moverEje, pegado: (v?: boolean) => (v === undefined ? pegado : (pegado = v)), columnasEnEjes, vigasEnEjes, losasTodas, todosLosEjes, rapido: (v?: boolean) => (v === undefined ? rapido : (rapido = v)), objetivos: () => objetivos().map((o) => ({ tipo: o.tipo, nombre: o.nombre, ya: o.ya, ps: o.ps })), abrirEjes, crearRejilla, cambiarNivel, ponerPlano3D,
     estado: () => ({ encendido, herr, zAct, niveles: niveles(), ejes: ejes() }),
     /** repinta el navegador (Plantas/Alzados/Ejes) tras reponer niveles y ejes guardados */
     refrescar: () => { pintarNav(); },

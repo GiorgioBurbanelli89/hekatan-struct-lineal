@@ -419,8 +419,16 @@ export function parseCliCommands(text: string): ParsedModel {
   for (let lineNo = 0; lineNo < lines.length; lineNo++) {
     let raw = lines[lineNo].trim();
     if (!raw || raw.startsWith("#") || raw.startsWith("//")) continue;
+    // COMENTARIO EN LÍNEA (1-dic-2026): un «#» precedido de espacio corta la línea en CUALQUIER orden. Antes solo se
+    // saltaban las líneas que EMPIEZAN por #: `frame 1 1 2 E A I # VIGA` (menos de 11 números) leía «#» y «VIGA» como
+    // I22/J… → NaN → el modelo daba todo en CERO sin avisar. El texto del comentario se guarda (nombre de sección).
+    const mCom = /\s#/.exec(raw);
+    const comentario = mCom ? raw.slice(mCom.index + 2).trim() : "";
+    if (mCom) raw = raw.slice(0, mCom.index).trim();
     raw = raw.replace(/[;]+$/, "");
     const tokens = raw.split(/\s+/);
+    /** número obligatorio u opcional presente que no es número → error con la línea (nunca NaN en silencio) */
+    const malos = (desde: number, hasta: number) => tokens.slice(desde, hasta).filter((t) => !isFinite(parseFloat(t)));
     const cmd = tokens[0].toLowerCase();
     // Detectar headers de bloque
     if (cmd === "nodes" && tokens.length === 1) { blockMode = "nodes"; continue; }
@@ -526,11 +534,13 @@ export function parseCliCommands(text: string): ParsedModel {
           // reimportado en ETABS con secciones anonimas, imposible de casar
           // contra el original. El tokenizador no descarta el comentario
           // inline (solo salta las lineas que EMPIEZAN por #), asi que esta ahi.
-          const iCom = tokens.indexOf("#");
           // El nombre ENTERO del comentario (16-oct-2026). Se tomaba solo la primera palabra: en el TACNA
           // «C ELE 1.0X1.0 M», «C ELE 1.00X1.40M», «C TEE…» salían TODAS como «C» y el .e2k les daba la misma
           // sección (23 columnas de 1.0×1.0 llegaban a ETABS como 1.0×1.4: UY del techo +7 %).
-          let sec = iCom >= 0 && tokens[iCom + 1] ? tokens.slice(iCom + 1).join(" ").trim() : undefined;
+          // (el comentario ya viene cortado de la línea: `comentario`)
+          const bad = [...malos(1, 4).filter((t) => !/^-?\d+$/.test(t)), ...malos(4, 13)];
+          if (tokens.length < 4 || bad.length) { m.errors.push(`L${lineNo + 1}: frame mal formado (${tokens.length < 4 ? "faltan ID nI nJ" : "no es número: " + bad.join(", ")}): ${lines[lineNo].trim()}`); break; }
+          let sec = comentario ? comentario : undefined;
           // y dos secciones DISTINTAS con el mismo nombre nunca se funden: la segunda lleva sufijo
           if (sec) {
             const firma = [E, A, I, Iy, J, nu, rho].map((v) => (v === undefined ? "-" : Number(v).toPrecision(6))).join("|");
@@ -1024,6 +1034,7 @@ export function parseCliCommands(text: string): ParsedModel {
           // que una losa maciza porque su hormigon son loseta + nervios.
           const rhoTok = tokens[9] !== undefined ? parseFloat(tokens[9]) : undefined;
           const rho = rhoTok !== undefined && isFinite(rhoTok) ? rhoTok : undefined;
+          { const bad = malos(1, 10); if (tokens.length < 6 || bad.length) { m.errors.push(`L${lineNo + 1}: shell mal formado (${tokens.length < 6 ? "faltan ID n1 n2 n3 n4" : "no es número: " + bad.join(", ")}): ${lines[lineNo].trim()}`); break; } }
           m.shells.push({ id, pts, t, E, rho });
           // token opcional 8: carga de superficie del propio shell
           if (tokens[8] !== undefined) {
@@ -1161,7 +1172,7 @@ export function parseCliCommands(text: string): ParsedModel {
           // comentario al final de la linea (`support 52 1 1 0 0 0 0   # 1`): fuera. Con el comentario
           // dentro, "1 1 0 0 0 0 # 1" no era un patron de bits y el apoyo salia LIBRE en los 6 GDL
           // sin aviso (radier MOD_002, 18-sep-2026: Ux = 7 km en la app, deformada fuera de pantalla).
-          const iCom = tokens.findIndex((t, k) => k >= 2 && t.startsWith("#"));
+          const iCom = tokens.findIndex((t, k) => k >= 2 && t.startsWith("#"));   // «#1» pegado (sin espacio antes no es comentario de línea)
           const spec = tokens.slice(2, iCom < 0 ? undefined : iCom).join(" ");
           m.supports.set(nodeId, parseSupportSpec(spec));
           break;

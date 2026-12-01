@@ -1,0 +1,7 @@
+# voladizo de 3 m con comentario EN LÍNEA tras menos de 11 números (1-dic-2026)
+node 1 0 0 0
+node 2 3 0 0   # punta
+frame 1 1 2 2e8 0.01 1e-4 # VIGA
+support 1 1 1 1 1 1 1
+load 2 0 0 -10   # P
+solve   # calcular

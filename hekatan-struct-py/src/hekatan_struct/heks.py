@@ -170,8 +170,12 @@ def leer_heks(ruta: str) -> ModeloHeks:
     ignorados: dict[str, int] = {}
 
     with open(ruta, encoding="utf-8", errors="replace") as fh:
-        for linea in fh:
-            t = linea.split()
+        for n_lin, linea in enumerate(fh, 1):
+            # comentario en línea (1-dic-2026, igual que cliModeler.ts): un «#» precedido de espacio corta la
+            # línea en CUALQUIER comando; el texto queda para el nombre de sección de `frame`.
+            mcom = re.search(r"\s#", linea)
+            comentario = linea[mcom.start() + 2:].strip() if mcom else ""
+            t = (linea[:mcom.start()] if mcom else linea).split()
             if not t or t[0].startswith("#"):
                 continue
             cmd = t[0].lower()
@@ -188,9 +192,8 @@ def leer_heks(ruta: str) -> ModeloHeks:
                 if cmd == "node" or cmd == "n":
                     nodos[int(t[1])] = (float(t[2]), float(t[3]), float(t[4]))
                 elif cmd in ("frame", "beam", "column", "f"):
-                    i_com = t.index("#") if "#" in t else len(t)
-                    sec = t[i_com + 1] if i_com + 1 < len(t) else ""
-                    tk = t[:i_com]
+                    sec = comentario.split()[0] if comentario else ""
+                    tk = t
 
                     def opt(k):
                         return float(tk[k]) if len(tk) > k else None
@@ -392,7 +395,7 @@ def leer_heks(ruta: str) -> ModeloHeks:
                     # y cualquier comando futuro: se cuentan, no se callan.
                     ignorados[cmd] = ignorados.get(cmd, 0) + 1
             except (IndexError, ValueError) as e:
-                errores.append(f"{linea.strip()!r}: {e}")
+                errores.append(f"L{n_lin}: {linea.strip()!r}: {e}")
 
     # `comportamiento` (aplicarComportamiento de cliModeler.ts): manda sobre las directivas sueltas
     if comport[0] == "etabs":
