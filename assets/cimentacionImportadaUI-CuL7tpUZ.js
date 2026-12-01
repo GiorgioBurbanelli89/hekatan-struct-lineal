@@ -1,6 +1,6 @@
 import { d as R, a as X, __tla as __tla_0 } from "./aiAgent-DqxJeWuS.js";
-import { montarPanelPlanta as Z, __tla as __tla_1 } from "./cimentacionPlanta-ChHJmWOY.js";
-import { __tla as __tla_2 } from "./workspace-fVZl72JH.js";
+import { montarPanelPlanta as Z, __tla as __tla_1 } from "./cimentacionPlanta-D2sG-Wr6.js";
+import { __tla as __tla_2 } from "./workspace-yfW0WJo_.js";
 import "./__vite-browser-external-D7Ct-6yo.js";
 let ro;
 let __tla = Promise.all([

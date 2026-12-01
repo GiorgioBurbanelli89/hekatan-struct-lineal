@@ -1,4 +1,4 @@
-import { E as X, __tla as __tla_0 } from "./workspace-fVZl72JH.js";
+import { E as X, __tla as __tla_0 } from "./workspace-yfW0WJo_.js";
 import { __tla as __tla_1 } from "./aiAgent-DqxJeWuS.js";
 import "./__vite-browser-external-D7Ct-6yo.js";
 let B;
