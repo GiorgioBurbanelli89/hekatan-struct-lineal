@@ -389,6 +389,9 @@ export function addModoRevit(viewerElm: HTMLElement, host: HTMLElement, hooks: M
   // En 3D la rejilla (el plano de trabajo) va al SUELO: a media altura cortaba el edificio (Jorge,
   // 17-oct-2026). En planta vuelve al nivel activo (activarNivel). Revit tampoco la pone a media altura.
   const ver3D = () => {
+    // venir del ALZADO (herramienta «Nivel») dejaba el plano de trabajo en XZ/YZ: en la iso quedaba la plataforma
+    // VERTICAL cruzando el edificio (celular, 1-dic-2026). Ese plano lo puso el alzado, no el usuario → vuelve a planta.
+    if (vista === "alzado") hooks.setPlane("xy");
     vista = "3d"; quitarCotas(); limpiarDatos(); pintarNav();
     hooks.setView("iso");
     const gt = W().__hekatanDrawingGridTarget;
@@ -510,6 +513,10 @@ export function addModoRevit(viewerElm: HTMLElement, host: HTMLElement, hooks: M
       void cx; void cy;
     }
     c.controls?.update?.(); c.render?.();
+    // CELULAR: la esfera de arriba mira el lienzo ENTERO (con la cinta, ⟳🔒↩↪, ▲▼ y los botones ☰📁⌨ encima) y el
+    // edificio quedaba chico a media pantalla mientras se dibuja en la iso. teclado_movil.js lo encaja (modelo + retícula)
+    // en el mayor hueco libre de botones (1-dic-2026). En la PC no existe y no cambia nada.
+    if (modo === "iso") { try { W().__hkmTeclado?.centraEnHueco?.(); } catch {} }
   };
 
   // ── herramientas y barra de opciones ────────────────────────────────────
@@ -556,6 +563,8 @@ export function addModoRevit(viewerElm: HTMLElement, host: HTMLElement, hooks: M
         boton("⧉ Replicar nivel", () => replicarNivel(parseInt(n.value), parseFloat(d.value), (cb.firstChild as HTMLInputElement).checked), "Copia el nivel seleccionado (o el último) con su piso y deja la cota azul editable"); }
     }
     if (opc.childNodes.length) opc.style.display = "flex";
+    // celular en la iso: la barra de opciones de la herramienta tapa la parte de arriba → se reencaja bajo ella
+    if (vista === "3d") setTimeout(() => { try { W().__hkmTeclado?.centraEnHueco?.(); } catch {} }, 60);
     const ayuda: Record<Herr, string> = {
       modificar: "Modificar: un clic en un eje (planta) o en un nivel (alzado) enseña sus cotas, y se cambian pulsándolas.",
       eje: "EJE: clic en el inicio y en el final; la burbuja sale sola con la letra o el número siguiente.",

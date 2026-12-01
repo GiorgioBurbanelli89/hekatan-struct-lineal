@@ -905,8 +905,17 @@ export function setupHover(ctx: HoverContext): THREE.Group {
   let rafId = 0;
   let debugCount = 0;
   const DEBUG_HOVER = (window as any).__hekatanHoverDebug ?? false;
+  // DEDO dibujando (celular, 1-dic-2026): cada toque de Columna/Viga/Losa sacaba el recuadro «Nodo N (x, y, z)» encima
+  // del dibujo. Con el dedo no hay «pasar el cursor»: mientras hay herramienta de dibujo, fuera el recuadro.
+  const dibujandoConDedo = (e: PointerEvent) => {
+    if (e.pointerType !== "touch") return false;
+    const mr = (window as any).__hekatanModoRevit?.estado?.();
+    if (mr?.encendido && mr.herr && mr.herr !== "modificar") return true;
+    return !sePuedeDesignar();
+  };
   const onPointerMove = (e: PointerEvent) => {
     if (rafId) cancelAnimationFrame(rafId);
+    if (dibujandoConDedo(e)) { if (lastHoverKey || tooltip.style.display === "block") clearHover(); return; }
     rafId = requestAnimationFrame(() => {
       let hover = findHovered(e.clientX, e.clientY);
       // Settings › 🖱 Al pasar el cursor: el tipo apagado no se resalta ni enseña recuadro (ni tarjeta K)

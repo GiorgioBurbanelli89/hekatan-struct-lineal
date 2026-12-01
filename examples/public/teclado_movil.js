@@ -84,7 +84,18 @@
   };
   // para ENCUADRAR basta el modelo: las burbujas de ejes y los rótulos de nivel son sprites que se recolocan al pintar
   // (su posición en el mundo no sirve, medido); su sitio se reserva en píxeles (ver centraEnHueco)
-  const puntosEncuadre = () => puntosModelo();
+  // …salvo en la ISO 3D (perspectiva): ahí se encaja también la RETÍCULA (ejes × nivel más bajo y más alto). Mientras se
+  // dibuja en la iso aún no hay modelo (o hay solo unas columnas) y la cámara quedaba con la esfera de Struct sobre el
+  // lienzo entero: el edificio chico y a media pantalla (1-dic-2026). Con la retícula, la iso llena el hueco desde el principio.
+  const puntosReticula = () => {
+    const A = window.__hekatanAxisGrids || [], L = (window.__hekatanLevels || []).filter((l) => l && l.tipo !== 'aux' && isFinite(l.z));
+    if (!A.length) return [];
+    const zs = L.length ? [Math.min(...L.map((l) => l.z)), Math.max(...L.map((l) => l.z))] : [0];
+    const out = []; for (const a of A) for (const z of zs) { if (a.start) out.push([a.start[0], a.start[1], z]); if (a.end) out.push([a.end[0], a.end[1], z]); }
+    return out.filter((p) => isFinite(p[0]) && isFinite(p[1]));
+  };
+  const enIso = () => { const c = ctx(); return !!(c && c.camera && !c.camera.isOrthographicCamera); };
+  const puntosEncuadre = () => (enIso() ? [...puntosModelo(), ...puntosReticula()] : puntosModelo());
   const estadoCad = () => { try { return (window.__hekatanCadState && window.__hekatanCadState.get && window.__hekatanCadState.get()) || {}; } catch (e) { return {}; } };
   // = nudoEnCurso() de drawing.ts: último nudo de la polilínea abierta
   const nudoEnCurso = () => {
