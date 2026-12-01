@@ -2,7 +2,7 @@
 <html lang="en">
   <head>
     <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover, interactive-widget=resizes-content" />
     <!-- CRITICAL: prevenir cache de index.html. Sin esto el browser cachea esta
          página con hashes de chunks viejos → 404 cuando deployamos nueva versión. -->
     <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate" />
@@ -31,6 +31,11 @@
            dev:        /workspace/             → ../web-ifc-api-iife.js → /web-ifc-api-iife.js
            gh-pages:   /hekatan-struct-lineal/workspace/ → ../web-ifc-api-iife.js → /hekatan-struct-lineal/web-ifc-api-iife.js -->
     <script src="../web-ifc-api-iife.js"></script>
+    <!-- celular: el teclado no tapa el dibujo al escribir la cota L/∠ (examples/public/teclado_movil.js, 1-dic-2026) -->
+    <script src="../teclado_movil.js"></script>
+    <!-- celular: modelo a pantalla completa, una barra arriba, hojas 📁/☰ de 40 % (lo mismo que el APK, 1-dic-2026) -->
+    <link id="hkm-css" rel="stylesheet" href="../struct_movil.css" />
+    <script src="../struct_movil.js"></script>
   </head>
   <body>
     <!-- OJO: NO poner aqui un sello de version a mano (antes decia
