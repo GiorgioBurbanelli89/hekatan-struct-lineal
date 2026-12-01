@@ -60,10 +60,10 @@ import { condensarCargaPorLiberaciones } from "../shared/cargaBarraConsistente";
 import { FORMULACIONES_PLACA, formulacionPorPalabra } from "../shared/formulacionesPlaca";
 import * as THREE from "three";
 import { cftSectionEc, cftPipeSectionEc, iSectionCsi, tubeSectionCsi, channelSectionCsi, dblAngleSectionCsi } from "../shared/cadSections";
-import { cargasDelCaso, factoresDelCaso } from "../shared/cargasPorCaso";
+import { cargasDelCaso, factoresDelCaso, factoresSecuencia } from "../shared/cargasPorCaso";
 import { resolverSoloCompresion, pesosAreaNudos } from "../shared/muellesSoloCompresion";
 import { hex8Solve, hex8Stress } from "../solid-cube-fem/h8";
-import { deform, analyze, modalAnalysis, jointMass, cargaUniformeBarra, desfaseDeInsercionE2k, type Node, type Element } from "hekatan-fem";
+import { deform, analyze, secuenciaConstructiva, sumarResultados, modalAnalysis, jointMass, cargaUniformeBarra, desfaseDeInsercionE2k, type Node, type Element } from "hekatan-fem";
 import type { ExampleDef } from "../workspace/exampleRegistry";
 
 interface ParsedModel {
@@ -199,6 +199,10 @@ interface ParsedModel {
   /** `combo NOMBRE patron factor [patron factor ...]`: combinaciones de patrones (para exportar a
    *  SAP2000/SAFE y para el selector de la app). El solver no las usa: resuelve lo que diga el caso. */
   combos: Array<{ name: string; items: Array<[string, number]> }>;
+  /** `secuencia NOMBRE patron factor [...]`: caso de SECUENCIA CONSTRUCTIVA automática por niveles (el «Auto Construction
+   *  Sequence» de ETABS, lineal). Etapa k = pisos 1..k con la carga de los elementos del piso k; resultado = Σ etapas.
+   *  Se usa como un caso más (combos, diagramas, tablas). Ver hekatan-fem/src/secuenciaConstructiva.ts. */
+  secuencias: Array<{ name: string; items: Array<[string, number]> }>;
   /** `fc <kN/m2>`: resistencia del hormigon, SOLO para los ficheros de CSI (Fc del material). No entra al calculo. */
   fc?: number;
   /** `vista <campo> [caso]`: con que se abre el modelo (p. ej. `vista pressure SERVICIO`). Solo la usa el
@@ -370,6 +374,7 @@ export function parseCliCommands(text: string): ParsedModel {
     apoyosBorde: [],
     areaSprings: [],
     combos: [],
+    secuencias: [],
     edgeEtabs: false,
     edgeLineal: false,
     edgeSoloFlexion: false,
@@ -1344,6 +1349,21 @@ export function parseCliCommands(text: string): ParsedModel {
           else m.errors.push(`combo: uso combo NOMBRE patron factor [patron factor ...]`);
           break;
         }
+        // secuencia NOMBRE patron factor [patron factor ...]   (p. ej. secuencia SECCONS Dead 1 SDL 1)
+        case "secuencia":
+        case "construccion":
+        case "stagedauto": {
+          const nm = tokens[1];
+          const items: Array<[string, number]> = [];
+          for (let k = 2; k + 1 < tokens.length; k += 2) {
+            const f = parseFloat(tokens[k + 1]);
+            if (isFinite(f)) items.push([tokens[k], f]);
+          }
+          if (nm && !items.length) items.push(["Dead", 1]);
+          if (nm) m.secuencias.push({ name: nm, items });
+          else m.errors.push(`secuencia: uso secuencia NOMBRE [patron factor ...] (defecto Dead 1)`);
+          break;
+        }
         case "solve":
         case "run":
         case "analyze": {
@@ -1899,6 +1919,7 @@ export const cliModeler: ExampleDef = {
     // sumar las fuerzas de empotramiento al recuperar los esfuerzos.
     const frameLoadsElem = new Map<number, [number, number, number]>();
     const frameFixedEnd = new Map<number, number[]>();
+    const fixedEndPorPatron = new Map<string, Map<number, number[]>>();   // crudo, por patrón (secuencia constructiva)
     // AsY va con Iy (plano 1-3) = As3 de CSI; AsZ va con Iz (plano 1-2) = As2.
     const shearAreasY = new Map<number, number>();
     const shearAreasZ = new Map<number, number>();
@@ -1941,6 +1962,7 @@ export const cliModeler: ExampleDef = {
       const wF = m.frameLoads.get(f.id);
       if (wF) frameLoadsElem.set(eIdx, wF);
       // empotramiento de la carga de vano del CASO activo (patrones con su factor, como cargasDelCaso)
+      for (const [pat, mp] of m.fixedEndPat) { const v = mp.get(f.id); if (v) (fixedEndPorPatron.get(pat) ?? (fixedEndPorPatron.set(pat, new Map()), fixedEndPorPatron.get(pat)!)).set(eIdx, v); }
       if (m.fixedEndPat.size) {
         const fct = factoresDelCaso();
         for (const [pat, mp] of m.fixedEndPat) {
@@ -2646,6 +2668,7 @@ export const cliModeler: ExampleDef = {
         return out;
       })(),
       combos: m.combos,
+      secuencias: m.secuencias,
       fuenteMasa: m.fuenteMasa,
       pisosZ: m.pisosZ,
       espectros: m.espectros,
@@ -2755,7 +2778,39 @@ export const cliModeler: ExampleDef = {
         // combinaciones»). Antes se resolvía SIEMPRE con todo: la bóveda daba −6.675 mm en Dead,
         // en Live, en «Servicio D+L» y en «1.4D». `states.nodeInputs.loads` queda sin escalar:
         // de ahí exportan el e2k/s2k las cargas por patrón.
-        const cargasCaso = cargasDelCaso({ Dead: loads, ...Object.fromEntries(loadsOtros) });
+        const porPatronTodo = { Dead: loads, ...Object.fromEntries(loadsOtros) };
+        // SECUENCIA CONSTRUCTIVA (1-dic-2026): si el caso/combinación activo lleva un caso «Construction Sequence», sus
+        // patrones vienen aparte (__hekatanFactoresSecuencia) y se resuelven por etapas; el resto (p. ej. 1.6·Live de la
+        // combinación) va por el camino de siempre y se SUMA (lineal).
+        const fSC = factoresSecuencia();
+        // parte lineal: `__hekatanFactoresLineal` (el workspace) o `__hekatanFactoresPatron` (CLI/tests: ya sin la parte SC)
+        const gF = globalThis as any;
+        const fLinCrudo = (fSC ? (gF.__hekatanFactoresLineal ?? gF.__hekatanFactoresPatron) : undefined) as Record<string, number> | undefined;
+        const hayLineal = !fSC || (!!fLinCrudo && Object.values(fLinCrudo).some((v) => v));
+        const cargasCaso = cargasDelCaso(porPatronTodo, fSC ? (hayLineal ? fLinCrudo! : {}) : undefined);
+        // carga de VANO del caso para analyze(): Σ factor·w de cada patrón. Antes iba SIEMPRE la de Dead (frameLoadsElem)
+        // a factor 1, también en Live o en 1.2D+1.6L: los momentos de extremo de las vigas cargadas salían mal (1-dic-2026).
+        const eiBase: any = states.elementInputs.val;
+        const frameLoadsDe = (f: Record<string, number> | null) => {
+          const out = new Map<number, [number, number, number]>();
+          for (const [pat, mp] of Object.entries((eiBase.frameLoadsPorPatron ?? { Dead: frameLoadsElem }) as Record<string, Map<number, [number, number, number]>>)) {
+            const k = f ? (f[pat] ?? 0) : 1;
+            if (!k) continue;
+            for (const [e, w] of mp) { const a = out.get(e) ?? [0, 0, 0]; out.set(e, [a[0] + k * w[0], a[1] + k * w[1], a[2] + k * w[2]]); }
+          }
+          return out;
+        };
+        const fixedEndDe = (f: Record<string, number> | null) => {
+          const out = new Map<number, number[]>();
+          for (const [pat, mp] of fixedEndPorPatron) {
+            const k = f ? (f[pat] ?? 0) : 1;
+            if (!k) continue;
+            for (const [e, v] of mp) { const a = out.get(e) ?? new Array(12).fill(0); out.set(e, a.map((x: number, q: number) => x + k * v[q])); }
+          }
+          return out;
+        };
+        const fLin = fSC ? (hayLineal ? fLinCrudo! : {}) : factoresDelCaso();
+        const eiLin = { ...eiBase, frameLoads: frameLoadsDe(fLin), ...(fixedEndPorPatron.size ? { frameFixedEnd: fixedEndDe(fLin) } : {}) };
         const resolverCon = (sp: Array<{node:number; dof:number; k:number}>) => deform(
           nodes, elements, { ...states.nodeInputs.val, loads: cargasCaso } as any, states.elementInputs.val,
           sp.length ? sp : undefined,
@@ -2795,11 +2850,29 @@ export const cliModeler: ExampleDef = {
         // calculado.
         try {
           states.analyzeOutputs.val = analyze(
-            nodes, elements, states.elementInputs.val,
+            nodes, elements, eiLin,
             states.deformOutputs.val,
           );
         } catch (e: any) {
           console.warn("[CLI Modeler] analyze:", e?.message ?? e);
+        }
+        (globalThis as any).__hekatanSecuenciaInfo = null;
+        if (fSC) {
+          try {
+            const t0 = Date.now();
+            const sc = secuenciaConstructiva(nodes, elements, states.nodeInputs.val as any, eiBase, {
+              cargas: cargasDelCaso(porPatronTodo, fSC), factores: fSC,
+              frameLoads: frameLoadsDe(fSC), frameFixedEnd: fixedEndPorPatron.size ? fixedEndDe(fSC) : undefined,
+              springs: springsList, pisosZ: m.pisosZ,
+            });
+            const scOut = { d: { deformations: sc.deformations, reactions: sc.reactions } as any, an: sc.analyze };
+            const tot = hayLineal ? sumarResultados({ d: states.deformOutputs.val as any, an: states.analyzeOutputs.val as any }, scOut) : scOut;
+            states.deformOutputs.val = tot.d as any;
+            states.analyzeOutputs.val = tot.an as any;
+            (globalThis as any).__hekatanSecuenciaInfo = { etapas: sc.etapas, niveles: sc.niveles, factores: fSC, lineal: hayLineal ? fLinCrudo : null };
+            if (springsComp.length) m.errors.push("secuencia constructiva: los muelles solo-compresión se toman LINEALES en las etapas");
+            console.log(`[CLI Modeler] secuencia constructiva: ${sc.etapas.length} etapas (${Date.now() - t0} ms)` + (hayLineal ? " + parte lineal" : ""));
+          } catch (e: any) { m.errors.push(`secuencia constructiva: ${e?.message ?? e}`); }
         }
         // ── Presión de contacto del suelo (Winkler): σ = ks·Uz por nudo ──────
         // Para los shells con `areaspring`. Así una zapata escrita a mano en la

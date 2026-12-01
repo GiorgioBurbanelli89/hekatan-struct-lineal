@@ -24,8 +24,9 @@ export function factoresDelCaso(): Record<string, number> | null {
   return f && Object.keys(f).length ? f : null;
 }
 
-export function cargasDelCaso(porPatron: Record<string, Map<number, Carga6>>): Map<number, Carga6> {
-  const f = factoresDelCaso();
+export function cargasDelCaso(porPatron: Record<string, Map<number, Carga6>>, factores?: Record<string, number> | null): Map<number, Carga6> {
+  // `factores` explícitos: los de la parte SECUENCIAL de un caso/combinación (secuencia constructiva)
+  const f = factores !== undefined ? factores : factoresDelCaso();
   const out = new Map<number, Carga6>();
   for (const [patron, m] of Object.entries(porPatron)) {
     const k = f ? (f[patron] ?? 0) : 1;
@@ -44,4 +45,14 @@ export function sumar(m: Map<number, Carga6>, n: number, v: Partial<Carga6> | nu
   const c = m.get(n) ?? [0, 0, 0, 0, 0, 0];
   for (let i = 0; i < 6; i++) c[i] += Number(v[i] ?? 0);
   m.set(n, c);
+}
+
+/**
+ * Factores de los patrones que van por SECUENCIA CONSTRUCTIVA (caso «Construction Sequence»), o null. Los pone el
+ * workspace (o un test) en `__hekatanFactoresSecuencia`; los del resto del caso/combinación siguen en
+ * `__hekatanFactoresPatron` (parte lineal de siempre).
+ */
+export function factoresSecuencia(): Record<string, number> | null {
+  const f = (globalThis as any).__hekatanFactoresSecuencia as Record<string, number> | undefined;
+  return f && Object.values(f).some((v) => v) ? f : null;
 }

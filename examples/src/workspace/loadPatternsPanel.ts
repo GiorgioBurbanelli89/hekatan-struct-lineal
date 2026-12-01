@@ -42,6 +42,7 @@ const CASE_TYPES: Record<string, string> = {
   "Steady State": "Steady State",
   "Power Spectral Density": "Power Spectral Density",
   "Hyperstatic": "Hyperstatic",
+  "Secuencia constructiva (auto, por niveles)": "Construction Sequence",
 };
 
 const AUTO_LAT_OPTIONS: Record<string, string> = {

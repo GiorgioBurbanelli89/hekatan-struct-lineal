@@ -363,7 +363,9 @@ export type LoadCaseType =
   | "Moving Load"
   | "Steady State"
   | "Power Spectral Density"
-  | "Hyperstatic";
+  | "Hyperstatic"
+  /** Secuencia constructiva automática por niveles (Auto Construction Sequence de ETABS), lineal: secuenciaConstructiva.ts */
+  | "Construction Sequence";
 
 export type LoadCase = {
   name: string;

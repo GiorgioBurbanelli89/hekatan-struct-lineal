@@ -21,7 +21,7 @@ export interface ModeloPandeo {
 
 const TIPOS: Array<[string, string]> = [
   ["Static", "✓ Hekatan Struct: el caso de carga de siempre (Settings › Caso)."],
-  ["Staged Construction", "Módulo Pro — no disponible en Hekatan Struct (análisis NO LINEAL)."],
+  ["Staged Construction", "✓ Hekatan Struct: 🏗 Secuencia constructiva (auto, por niveles, LINEAL) = ETABS «Auto Construction Sequence» sin P-Δ. Con no linealidad geométrica o material (fluencia, retracción): módulo Pro."],
   ["Multi-step Static", "✓ Hekatan Struct: 🚚 Carga móvil (Multi-step Static), un estático por paso, = SAP2000."],
   ["Modal", "✓ Hekatan Struct: ⚡ Modal + Animación."],
   ["Response Spectrum", "✓ Hekatan Struct: 🌎 Sismo NEC (CQC, = SAP2000)."],

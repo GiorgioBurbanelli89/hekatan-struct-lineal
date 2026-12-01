@@ -1,6 +1,8 @@
 export * from "./data-model";
 
 export { analyze } from "./analyze";
+export { secuenciaConstructiva, nivelesDelModelo, cargasDeLosElementos, sumarResultados } from "./secuenciaConstructiva";
+export type { OpcionesSC, ResultadoSC, EtapaSC } from "./secuenciaConstructiva";
 // export { deform } from "./deform";
 export { deformCpp as deform } from "./deformCpp";
 

@@ -18,6 +18,8 @@ import { montarTiempoHistoria } from "../shared/tiempoHistoria/panelTH";
 import { montarPandeo, montarTiposDeCaso } from "../shared/panelPandeo";
 import { montarCargaMovil } from "../shared/panelCargaMovil";
 import { montarHiperestatico } from "../shared/panelHiperestatico";
+import { montarSecuencia, TIPO_SECUENCIA } from "../shared/panelSecuencia";
+import { secuenciaConstructiva } from "hekatan-fem";
 import { montarEstacionario } from "../shared/panelEstacionario";
 import { montarExplorador } from "../shared/exploradorModelo";
 import { montarNEC } from "../shared/nec/panelNEC";
@@ -1055,6 +1057,7 @@ function loadExample(ex: ExampleDef) {
     }
   }
   ex.build?.(toSIParams(), states, modalPanel);
+  secuenciaSiHaceFalta();
   // SELLO del modelo recien cargado (ver `nuevoSello`).
   sellarSalidas(nuevoSello(), states.deformOutputs.rawVal, states.analyzeOutputs.rawVal);
 
@@ -2022,14 +2025,63 @@ function ponerFactoresDelCaso() {
   (window as any).__hekatanActiveCase = activeLoadCase.val;
   const cm = loadCombinations.val.find((c: any) => c.name === activeLoadCase.val);
   const factores: Record<string, number> = {};
+  // SECUENCIA CONSTRUCTIVA (1-dic-2026): los patrones de un caso «Construction Sequence» van APARTE (se resuelven por
+  // etapas). `__hekatanFactoresPatron` sigue llevando TODO (lo usan los ejemplos que no saben de etapas);
+  // `__hekatanFactoresLineal` es lo que NO va por etapas (p. ej. el 1.6·Live de 1.2·SECCONS + 1.6·Live).
+  const sec: Record<string, number> = {}, lin: Record<string, number> = {};
   const deCaso = (nombre: string, f: number) => {
     const c = loadCases.val.find((x) => x.name === nombre);
-    (c?.patterns ?? []).forEach((pp: any) => { factores[pp.pattern] = (factores[pp.pattern] ?? 0) + f * pp.scaleFactor; });
+    const dst = (c as any)?.type === TIPO_SECUENCIA ? sec : lin;
+    (c?.patterns ?? []).forEach((pp: any) => {
+      factores[pp.pattern] = (factores[pp.pattern] ?? 0) + f * pp.scaleFactor;
+      dst[pp.pattern] = (dst[pp.pattern] ?? 0) + f * pp.scaleFactor;
+    });
   };
   if (cm) cm.cases.forEach((cc: any) => deCaso(cc.case, cc.scaleFactor));
   else deCaso(activeLoadCase.val, 1);
   (window as any).__hekatanFactoresPatron = factores;
+  const haySec = Object.values(sec).some((v) => v);
+  (window as any).__hekatanFactoresSecuencia = haySec ? sec : null;
+  (window as any).__hekatanFactoresLineal = haySec ? lin : null;
+  (window as any).__hekatanSecuenciaInfo = null;
 }
+
+/**
+ * Secuencia constructiva en un ejemplo que NO la resuelve él (los paramétricos, el modelo dibujado): tras su build, se
+ * rehace por etapas con su modelo y sus cargas (cada carga en el nivel de su nudo; la de vano con su barra). Solo caso
+ * puro: si la combinación trae parte lineal, el ejemplo no separa sus cargas y se avisa. Los `.heks` lo hacen exacto.
+ */
+function secuenciaSiHaceFalta() {
+  const W = window as any;
+  const fSC = W.__hekatanFactoresSecuencia;
+  if (!fSC || W.__hekatanSecuenciaInfo) return;
+  const lin = W.__hekatanFactoresLineal as Record<string, number> | null;
+  if (lin && Object.values(lin).some((v) => v)) {
+    console.warn("[secuencia] combinación con parte lineal: solo en modelos .heks (este ejemplo no separa sus cargas por patrón)");
+    return;
+  }
+  try {
+    const ni: any = states.nodeInputs.val ?? {}, ei: any = states.elementInputs.val ?? {};
+    if (!ni.loads || !states.elements.val?.length) return;
+    const sc = secuenciaConstructiva(states.nodes.val as any, states.elements.val as any, ni, ei, {
+      cargas: ni.loads, factores: {}, frameLoads: ei.frameLoads, frameFixedEnd: ei.frameFixedEnd,
+      springs: (states as any).springs?.val ?? ni.springs, pisosZ: ei.pisosZ,
+    });
+    states.deformOutputs.val = { deformations: sc.deformations, reactions: sc.reactions } as any;
+    states.analyzeOutputs.val = { ...(states.analyzeOutputs.val as any ?? {}), ...sc.analyze } as any;
+    W.__hekatanSecuenciaInfo = { etapas: sc.etapas, niveles: sc.niveles, factores: fSC, lineal: null, generico: true };
+  } catch (e) { console.warn("[secuencia]", e); }
+}
+
+/** Elegir el caso o combinación que se mira (lo usa el panel de secuencia constructiva). */
+(window as any).__hekatanElegirCaso = (nombre: string) => {
+  const esCombo = loadCombinations.val.some((c: any) => c.name === nombre);
+  __tipoRes = esCombo ? "combo" : "case";
+  __selRes[__tipoRes] = esCombo ? `__combo_${nombre}` : nombre;
+  activeLoadCase.val = nombre;
+  rebuild();
+  try { mountCaseResultsInSettings(); } catch { /* no-op */ }
+};
 
 /**
  * Enlace ?m= / #h= / ?heks=: el modelo abre YA con resultados (Jorge, 19-sep-2026).
@@ -2043,14 +2095,20 @@ function abrirConResultados() {
   const ei: any = states.elementInputs.val ?? {};
   const ni: any = states.nodeInputs.val ?? {};
   const vista = (window as any).__hekatanCliVista as { campo?: string; caso?: string } | null;
-  const pats = Object.keys(ni.cargasPorPatron ?? {});
+  // patrones: los de cargas nodales Y los que solo traen carga de barra (`frameload … SDL`): sin estos segundos el caso
+  // «SDL» no existía y una combinación con él lo ignoraba en silencio (1-dic-2026)
+  const pats = [...new Set([...Object.keys(ni.cargasPorPatron ?? {}), ...Object.keys(ni.patronesFinales ?? {}), ...Object.keys(ei.frameLoadsPorPatron ?? {})])];
   const combos = (ei.combos ?? []) as Array<{ name: string; items: Array<[string, number]> }>;
-  const tipo = (p: string) => (/^dead$/i.test(p) ? "Dead" : /^(dne|sdead|scm|superdead)$/i.test(p) ? "Super Dead" : /^(live|viva)$/i.test(p) ? "Live" : "Other");
+  const tipo = (p: string) => (/^dead$/i.test(p) ? "Dead" : /^(dne|sdl|sdead|scm|superdead)$/i.test(p) ? "Super Dead" : /^(live|viva)$/i.test(p) ? "Live" : "Other");
   for (const p of pats) {
     if (!loadPatterns.val.find((x) => x.name === p))
       loadPatterns.val = [...loadPatterns.val, { name: p, type: tipo(p) as any, selfWeightMultiplier: /^dead$/i.test(p) ? 1 : 0 }];
     if (!loadCases.val.find((x) => x.name === p))
       loadCases.val = [...loadCases.val, { name: p, type: "Linear Static", patterns: [{ pattern: p, scaleFactor: 1 }], initialCondition: "Zero" }];
+  }
+  for (const sq of (ei.secuencias ?? []) as Array<{ name: string; items: Array<[string, number]> }>) {
+    loadCases.val = [...loadCases.val.filter((x) => x.name !== sq.name),
+      { name: sq.name, type: TIPO_SECUENCIA as any, patterns: sq.items.map(([p, f]) => ({ pattern: p, scaleFactor: f })), initialCondition: "Zero" }];
   }
   for (const c of combos)
     if (!loadCombinations.val.find((x: any) => x.name === c.name))
@@ -2106,6 +2164,7 @@ function rebuild() {
   }
   ponerFactoresDelCaso();
   currentExample.build(toSIParams(), states, modalPanel);
+  secuenciaSiHaceFalta();
   // SELLO: el modelo ya esta armado y el ejemplo dejo sus resultados. Todo lo
   // que llegue DESPUES con un sello viejo, el visor lo tira.
   sellarSalidas(nuevoSello(), states.deformOutputs.rawVal, states.analyzeOutputs.rawVal);
@@ -7945,6 +8004,10 @@ Impórtalo en SAFE 20.x: File → Import → SAFE .f2k Text File`);
       W_.__hekatanCargaMovil = cm; W_.__hekatanCargaMovilFolder = cm.folder;
       const hy = montarHiperestatico(W_.__hekatanOutputsFolder ?? pane, states as any);
       W_.__hekatanHiper = hy; W_.__hekatanHiperFolder = hy.folder;
+      if (W_.__hekatanSecuenciaFolder) { try { W_.__hekatanSecuenciaFolder.dispose(); } catch {} W_.__hekatanSecuenciaFolder = null; }
+      const sq = montarSecuencia(W_.__hekatanOutputsFolder ?? pane, { loadPatterns, loadCases, activeLoadCase,
+        alCambiar: () => { try { __loadPanel?.rebuildCases?.(); } catch {} try { mountCaseResultsInSettings(); } catch {} } } as any);
+      W_.__hekatanSecuencia = sq; W_.__hekatanSecuenciaFolder = sq.folder;
       const tc = montarTiposDeCaso(W_.__hekatanOutputsFolder ?? pane);
       W_.__hekatanTiposCaso = tc; W_.__hekatanTiposFolder = tc.folder;
     } catch (e) { console.warn("[pandeo]", e); }

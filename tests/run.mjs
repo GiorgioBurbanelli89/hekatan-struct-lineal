@@ -46,6 +46,10 @@ for (const archivo of archivos) {
   console.log(`   ${caso.descripcion}`);
   let filas;
   try {
+    // cada caso arranca SIN el caso/combinación del anterior: varios casos dejan puesto __hekatanFactoresPatron (p. ej.
+    // { EMPUJE: 1 }) y el siguiente resolvía sin su carga. Lo tapaba que analyze() sumaba SIEMPRE el empotramiento de Dead
+    // (bug arreglado el 1-dic-2026): empotramiento-vano, end-releases, etabs-wall-joint… daban 0 en la suite y bien solos.
+    for (const g of ["__hekatanFactoresPatron", "__hekatanFactoresSecuencia", "__hekatanFactoresLineal"]) delete globalThis[g];
     filas = await caso.correr();
   } catch (e) {
     console.log(`   ERROR: ${e.message}`);
