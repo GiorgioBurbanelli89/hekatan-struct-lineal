@@ -126,6 +126,8 @@
   // PLANTA: el modelo (lo que se dibuja con precisión); sin modelo, la retícula; sin nada, la rejilla.
   const puntosEncuadre = () => {
     const m = puntosModelo();
+    // escribiendo una cota con el teclado abierto: queda poco alto → el MODELO (y sus ejes) grande, no la rejilla entera
+    if (document.body.classList.contains('hkm-escribe-cota') && m.length) return [...m, ...puntosReticula()];
     if (enIso()) return [...m, ...puntosReticula(), ...puntosRejilla(), ...puntosLineas('axis-grids'), ...puntosLineas('levels')];
     const t = [...m, ...(m.length ? [] : puntosReticula())];
     return t.length ? t : puntosRejilla();
@@ -310,7 +312,7 @@
     // + las HOJAS que dividen la pantalla (📁 ejemplos y modelo, ☰ vista, ⌨ línea de comandos, 📈 barra): la plataforma va
     // en el hueco que dejan (arriba en vertical, a la izquierda en horizontal), no detrás de ellas (1-dic-2026)
     const obs = [...['hkm-fab', 'hk-nav-camara', 'hk-acceso-boton', 'hk-tactil-botones', 'hkm-cruceta', 'hk3-cmdline', 'hk-diagrama-barra'].map($),
-      document.body.classList.contains('hkm-pane') ? $('hk-pane-host') : null, document.body.classList.contains('hkm-panel') ? $('settings') : null, document.body.classList.contains('hk-ed-hoja') ? $('hk-ed-props') : null,
+      document.body.classList.contains('hkm-pane') ? $('hk-pane-host') : null, document.body.classList.contains('hkm-panel') ? $('settings') : null, document.body.classList.contains('hk-ed-hoja') ? $('hk-ed-props') : null, $('hkm-cota-rotulo'), document.querySelector('.hk-ed-cota.hkm-cota-fija'),
       document.querySelector('#hk-revit .rv-nav'), document.querySelector('#hk-revit .rv-op')].filter(vis)
       .map((e) => e.getBoundingClientRect()).filter((q) => q.bottom > top && q.top < bot && q.right > R.left && q.left < R.right)
       .map((q) => ({ x0: q.left - 4, y0: q.top - 4, x1: q.right + 4, y1: q.bottom + 4 }));
@@ -378,7 +380,7 @@
   // Con una herramienta de dibujo puesta solo si se salió o quedó chica (que no salte el dibujo al cambiar de herramienta).
   const firmaHueco = () => {
     const b = document.body.classList, r = (e) => { if (!vis(e)) return ''; const q = e.getBoundingClientRect(); return [q.left, q.top, q.right, q.bottom].map((v) => Math.round(v / 8)).join(','); };
-    return [innerWidth, innerHeight, Math.round(fondoVisible() / 8), ['hkm-pane', 'hkm-panel', 'hkm-cmd', 'hkm-diag', 'hkm-barra', 'hkm-op', 'hk-ed-hoja'].filter((k) => b.contains(k)).join(),
+    return [innerWidth, innerHeight, Math.round(fondoVisible() / 8), ['hkm-pane', 'hkm-panel', 'hkm-cmd', 'hkm-diag', 'hkm-barra', 'hkm-op', 'hk-ed-hoja', 'hkm-escribe-cota'].filter((k) => b.contains(k)).join(),
       r($('hk-pane-host')), r($('settings')), b.contains('hk-ed-hoja') ? r($('hk-ed-props')) : '', r($('hk3-cmdline')), r(document.querySelector('#hk-revit .rv-op')), r($('hkm-fab'))].join('|');
   };
   let fHueco = '', tHueco = 0;
@@ -392,12 +394,13 @@
       // teclado — en el APK la cota editada se movía y el «3.5» de la altura de piso no llegaba (emulador, 1-dic-2026).
       // Al cerrar el teclado cambia otra vez la firma y entonces sí se encuadra. El formulario de Rejilla sí encuadra.
       const ae = document.activeElement;
-      if (ae && /^(INPUT|TEXTAREA|SELECT)$/.test(ae.tagName) && !(ae.closest && ae.closest('#hk-revit .rv-op'))) return;
+      // (la cota que se escribe va fija encima del teclado: con ella SÍ se encuadra, el modelo grande en el hueco que queda)
+      if (ae && /^(INPUT|TEXTAREA|SELECT)$/.test(ae.tagName) && !(ae.closest && ae.closest('#hk-revit .rv-op')) && !ae.classList.contains('hkm-cota-fija')) return;
       if (window.__hkEditar && window.__hkEditar.arrastrando && window.__hkEditar.arrastrando()) return;
       const t = (window.__hekatanModoRevit && window.__hekatanModoRevit.estado && window.__hekatanModoRevit.estado()) || {};
       const herr = t.encendido && t.herr && t.herr !== 'modificar' ? t.herr : (estadoCad().tool || 'select');
       const dibujando = herr !== 'select' && herr !== 'none' && herr !== 'modificar';
-      const hoja = /hkm-(pane|panel|cmd)|hk-ed-hoja/.test(document.body.className) || innerHeight < (alto0[ori()] || innerHeight) - 120;
+      const hoja = /hkm-(pane|panel|cmd|escribe-cota)|hk-ed-hoja/.test(document.body.className) || innerHeight < (alto0[ori()] || innerHeight) - 120;
       if (dibujando && !hoja && bienEncuadrado()) return;
       centraEnHueco(); setTimeout(centraEnHueco, 500);
     }, 350);
