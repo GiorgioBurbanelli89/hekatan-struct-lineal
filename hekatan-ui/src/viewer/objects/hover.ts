@@ -178,7 +178,7 @@ export function setupHover(ctx: HoverContext): THREE.Group {
   let selected: SelItem | null = null;
 
   // ── Tooltip flotante (DOM, no THREE) ──
-  const tooltip = document.createElement("div");
+  const tooltip = document.createElement("div"); tooltip.id = "hk-hover-tip";
   Object.assign(tooltip.style, {
     position: "absolute",
     pointerEvents: "none",
@@ -764,6 +764,12 @@ export function setupHover(ctx: HoverContext): THREE.Group {
     if (tapa(x, y)) {
       const xi = Math.max(4, cx - parentRect.left - off - w), ya = Math.max(4, cy - parentRect.top - off - h);
       if (!tapa(xi, y)) x = xi; else if (!tapa(x, ya)) y = ya; else { x = xi; y = ya; }
+    }
+    // DEDO (1-dic-2026): el recuadro va ENCIMA del punto leído (la mira de tactil.ts, ya 64 px sobre el dedo) y centrado:
+    // a la derecha-abajo quedaba bajo el dedo y no se leía mientras se arrastra
+    if ((window as any).__hkDedoHover) {
+      x = Math.max(4, Math.min(W - w - 4, cx - parentRect.left - w / 2));
+      y = Math.max(4, cy - parentRect.top - 22 - h);
     }
     tooltip.style.left = `${x}px`;
     tooltip.style.top = `${y}px`;

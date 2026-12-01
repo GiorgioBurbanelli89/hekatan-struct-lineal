@@ -81,7 +81,7 @@ export function instalarTactil(): void {
   // ── punteros ─────────────────────────────────────────────────────────────
   type Pt = { id: number; x: number; y: number; x0: number; y0: number; tipo: string };
   const pts = new Map<number, Pt>();
-  let modo: "" | "dibujo" | "gesto" | "pan1" | "orbita" = "";
+  let modo: "" | "dibujo" | "gesto" | "pan1" | "orbita" | "hoverOrb" | "editar" = "";
   let ultLapiz = 0;
   let gesto: { cx: number; cy: number; d: number } | null = null;
   let movio = false;
@@ -136,11 +136,32 @@ export function instalarTactil(): void {
   const esLienzo = (e: Event) => { const cv = lienzo(); return !!cv && e.target === cv; };
   const bloquear = (e: Event) => { e.stopImmediatePropagation(); if (e.cancelable) e.preventDefault(); };
 
+  // HOVER CON EL DEDO (Jorge, 1-dic-2026: «el hover solo funciona cuando presiono, no cuando arrastro»): sin herramienta de
+  // dibujo, arrastrar el dedo = el recuadro del hover SIGUE a la mira (64 px encima del dedo, con la cruz de la lupa) y se
+  // actualiza en cada movimiento; al soltar se queda a la vista hasta el siguiente toque. Con ⟳ Orbitar puesto: mantener
+  // el dedo quieto 300 ms y arrastrar = hover (la vista no gira); arrastrar sin esperar = orbitar como siempre.
+  const ESPERA_HOVER = 300;
+  let tHover = 0;
+  const hoverDedo = (on: boolean) => { W().__hkDedoHover = on; };
+  window.addEventListener("pointermove", (e: PointerEvent) => { if (e.pointerType === "mouse" && !(e as any).__hkTactil) hoverDedo(false); }, true);
+  const verMira = (x: number, y: number) => { lupa.style.display = "block"; lupa.style.left = x + "px"; lupa.style.top = y + "px"; (lupa.firstChild as HTMLElement).textContent = "hover"; };
+  /** hover con OrbitControls vivo (modo ⟳): el sintético NO puede llegarle (giraría con la posición de la mira) */
+  const sintSinOrbita = (x: number, y: number, t: string) => { const c = ctx()?.controls; const en = c?.enabled; if (c) c.enabled = false; try { sint("pointermove", x, y, t); } finally { if (c) c.enabled = en; } };
+
   window.addEventListener("pointerdown", (e: PointerEvent) => {
     if ((e as any).__hkTactil || e.pointerType === "mouse" || !esLienzo(e)) return;
     if (e.pointerType === "pen") ultLapiz = performance.now();
     idReal = e.pointerId;
-    if (est.orbitar && !est.fija && e.pointerType === "touch") { modo = "orbita"; return; }   // OrbitControls de siempre
+    if (est.orbitar && !est.fija && e.pointerType === "touch") {   // OrbitControls de siempre… salvo dedo quieto 300 ms
+      modo = "orbita"; clearTimeout(tHover);
+      const p0 = { id: e.pointerId, x: e.clientX, y: e.clientY, x0: e.clientX, y0: e.clientY, tipo: e.pointerType };
+      pts.set(e.pointerId, p0);
+      if (!dibujando()) tHover = window.setTimeout(() => {
+        if (modo !== "orbita" || pts.size !== 1 || Math.hypot(p0.x - p0.x0, p0.y - p0.y0) > PASO_TOQUE) return;
+        modo = "hoverOrb"; hoverDedo(true); const m = mira(p0); verMira(m.x, m.y); sintSinOrbita(m.x, m.y, p0.tipo);
+      }, ESPERA_HOVER);
+      return;
+    }
     bloquear(e);
     pts.set(e.pointerId, { id: e.pointerId, x: e.clientX, y: e.clientY, x0: e.clientX, y0: e.clientY, tipo: e.pointerType });
     try { (e.target as Element).setPointerCapture?.(e.pointerId); } catch {}
@@ -163,7 +184,9 @@ export function instalarTactil(): void {
   window.addEventListener("pointermove", (e: PointerEvent) => {
     if ((e as any).__hkTactil || e.pointerType === "mouse") return;
     const p = pts.get(e.pointerId); if (!p) return;
+    if (modo === "orbita") { p.x = e.clientX; p.y = e.clientY; return; }   // OrbitControls lo lleva
     bloquear(e);
+    if (modo === "hoverOrb") { p.x = e.clientX; p.y = e.clientY; const m = mira(p); verMira(m.x, m.y); sintSinOrbita(m.x, m.y, p.tipo); return; }
     const dx = e.clientX - p.x, dy = e.clientY - p.y; p.x = e.clientX; p.y = e.clientY;
     if (modo === "gesto" && pts.size >= 2) { const g = centro(); const o = gesto!; panZoom(g.cx - o.cx, g.cy - o.cy, o.d > 0 ? g.d / o.d : 1, g.cx, g.cy); gesto = g; return; }
     if (modo === "pan1") { panZoom(dx, dy, 1, p.x, p.y); return; }
@@ -175,15 +198,19 @@ export function instalarTactil(): void {
     }
     if (modo === "dibujo") {
       if (Math.hypot(p.x - p.x0, p.y - p.y0) > PASO_TOQUE) movio = true;
+      if (!dibujando() && p.tipo === "touch") hoverDedo(true);
       const m = mira(p); sint("pointermove", m.x, m.y, p.tipo);
       if (dibujando() || p.tipo === "pen") verLupa(m.x, m.y);
-      else if (movio) { /* seleccionar: el arrastre se resuelve al soltar (ventana) */ }
+      else if (movio) verMira(m.x, m.y);   // hover con el dedo: la cruz en el punto leído
     }
   }, true);
 
   const fin = (e: PointerEvent, cancelado: boolean) => {
     if ((e as any).__hkTactil || e.pointerType === "mouse") return;
+    clearTimeout(tHover);
     const p = pts.get(e.pointerId); if (!p) { if (modo === "orbita" && pts.size === 0) modo = ""; return; }
+    // ⟳ orbitar: el pointerup tiene que llegar a OrbitControls (si no, se queda con el dedo «puesto»)
+    if (modo === "orbita" || modo === "hoverOrb") { pts.delete(e.pointerId); lupa.style.display = "none"; if (pts.size === 0) modo = ""; return; }
     bloquear(e); pts.delete(e.pointerId);
     if (modo === "editar") {
       lupa.style.display = "none";
@@ -201,10 +228,11 @@ export function instalarTactil(): void {
       } else if (!movio) {
         // SELECCIONAR con un toque: designa lo que hay bajo el dedo (sin desplazamiento: se toca el objeto)
         const t = p.tipo; sint("pointermove", p.x, p.y, t); sint("pointerdown", p.x, p.y, t, 1); sint("pointerup", p.x, p.y, t); sint("click", p.x, p.y, t);
-      } else {
-        // arrastre con Seleccionar = VENTANA de un esquina a la otra (clic-clic del CAD)
+      } else if (p.tipo !== "touch") {
+        // lápiz: arrastre con Seleccionar = VENTANA de un esquina a la otra (clic-clic del CAD)
         for (const [x, y] of [[p.x0, p.y0], [p.x, p.y]]) { sint("pointermove", x, y, p.tipo); sint("pointerdown", x, y, p.tipo, 1); sint("pointerup", x, y, p.tipo); sint("click", x, y, p.tipo); }
       }
+      // dedo que se arrastró sin herramienta = HOVER: el recuadro se queda a la vista hasta el siguiente toque
     } else lupa.style.display = "none";
     if (pts.size === 0) { modo = ""; gesto = null; }
     else if (modo === "gesto" && pts.size === 1) gesto = null;   // queda un dedo del gesto: no dibuja

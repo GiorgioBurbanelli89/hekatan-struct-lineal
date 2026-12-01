@@ -10028,8 +10028,14 @@ document.body.appendChild(modalPanel.div);
         `nodos: [${elem?.join(", ") ?? "?"}]`;
     }
     tooltip.innerHTML = mainHTML + sectionHTML + extraHTML;
-    tooltip.style.left = `${event.clientX + 12}px`;
-    tooltip.style.top = `${event.clientY + 12}px`;
+    if ((window as any).__hkDedoHover) {   // dedo: encima del punto leído (la mira), centrado — no bajo el dedo
+      const tw = tooltip.offsetWidth || 160, th = tooltip.offsetHeight || 40;
+      tooltip.style.left = `${Math.max(4, Math.min(innerWidth - tw - 4, event.clientX - tw / 2))}px`;
+      tooltip.style.top = `${Math.max(4, event.clientY - 22 - th)}px`;
+    } else {
+      tooltip.style.left = `${event.clientX + 12}px`;
+      tooltip.style.top = `${event.clientY + 12}px`;
+    }
     tooltip.style.display = "block";
     // Suprimir el tooltip pequeño de hover.ts cuando el grande está visible
     (window as any).__hekatanShellTooltipVisible = true;
