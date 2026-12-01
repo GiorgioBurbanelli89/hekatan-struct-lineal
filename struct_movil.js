@@ -239,3 +239,11 @@ window.hkmAtras = function () {
   window.addEventListener('pointerdown', (e) => { if (e.pointerType === 'touch' && performance.now() - ultT > 60) pon(e.clientX, e.clientY); }, op);
   if (document.head) document.head.appendChild(css); else document.addEventListener('DOMContentLoaded', () => document.head.appendChild(css));
 })();
+// ── 1-dic-2026 (emulador): al tocar la cota de PISO de una viga el teclado de Android se abría y se cerraba solo. Con el teclado la
+// hoja de propiedades sube, tapa esa cota y editar.ts oculta las cifras que chocan con la interfaz → el campo perdía el foco.
+// Mientras se escribe una cota, la hoja de propiedades se aparta (vuelve al terminar). ──
+(function () {
+  const chica = () => innerWidth <= 600 || innerHeight <= 500;
+  document.addEventListener('focusin', (e) => { const t = e.target; if (chica() && t && t.classList && t.classList.contains('hk-ed-cota')) document.body.classList.add('hkm-escribe-cota'); }, true);
+  document.addEventListener('focusout', (e) => { const t = e.target; if (t && t.classList && t.classList.contains('hk-ed-cota')) setTimeout(() => { const a = document.activeElement; if (!(a && a.classList && a.classList.contains('hk-ed-cota'))) document.body.classList.remove('hkm-escribe-cota'); }, 0); }, true);
+})();

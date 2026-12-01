@@ -242,3 +242,7 @@
   html body.hk-ed-tactil .hk-ed-cota.armada { height: 44px !important; min-width: 86px !important; font-size: 20px !important; font-weight: 700 !important;
     border-width: 2px !important; z-index: 130 !important; }
 }
+/* mientras se escribe una cota (luz, piso) la hoja de propiedades se aparta: con el teclado subía y tapaba la cota (struct_movil.js) */
+@media (max-width: 600px) and (orientation: portrait), (max-height: 500px) and (orientation: landscape) {
+  html body.hkm-escribe-cota #hk-ed-props { display: none !important; }
+}
