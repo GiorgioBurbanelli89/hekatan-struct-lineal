@@ -249,6 +249,7 @@ import { barraGdl } from "hekatan-ui/src/modalPanel/getModalPanel";
 import { montarBotonGrabar } from "hekatan-ui/src/cad/grabar";
 import { montarBotonGif } from "hekatan-ui/src/cad/grabarGif";
 import { montarBotonSeccion, mostrarSeccionConAviso } from "hekatan-ui/src/cad/cuadroSeccion";
+import { montarEspacioUI } from "hekatan-ui/src/cad/espacioUI";
 import { montarMenusBarra } from "../shared/menuDiseno";
 import { montarPanelDisenoVigas } from "../shared/concreteBeamDesignPanel";
 import { registrarGuiaFem } from "../shared/guiaFem";
@@ -815,6 +816,34 @@ function volverAlAnterior(): void {
   try { (window as any).__hekatanActualizarBotonVolver?.(exampleHistory.length > 0); } catch {}
 }
 (window as any).__hekatanVolver = volverAlAnterior;
+/** Qué piezas de la vista aplican al modelo cargado (ver resetViewerVis). `ex.vista` manda sobre lo deducido. */
+function vistaDelModelo(ex: any): { nudos: boolean; leyendaTipos: boolean; plantas: boolean } {
+  const els = (states.elements.rawVal ?? []) as number[][], ns = (states.nodes.rawVal ?? []) as number[][];
+  const ei: any = states.elementInputs.rawVal ?? {};
+  let barras = 0, col = 0, viga = 0, art = 0;
+  els.forEach((e, i) => {
+    if (e.length !== 2) return;
+    const a = ns[e[0]], b = ns[e[1]]; if (!a || !b) return;
+    barras++;
+    const L = Math.hypot(b[0] - a[0], b[1] - a[1], b[2] - a[2]) || 1, sz = Math.abs(b[2] - a[2]) / L;
+    if (sz > Math.cos(20 * Math.PI / 180)) col++; else if (sz < Math.sin(20 * Math.PI / 180)) viga++;
+    const r = ei.momentReleases?.get?.(i) as boolean[] | undefined;
+    const sinFlexion = ei.momentsOfInertiaY?.get?.(i) === 0 && ei.momentsOfInertiaZ?.get?.(i) === 0;
+    if (sinFlexion || (r && r.length === 12 && r[4] && r[5] && r[10] && r[11])) art++;
+  });
+  const cercha = barras > 0 && art === barras;
+  // cotas con al menos 4 nudos = «plantas» del modelo
+  const porZ = new Map<string, number>();
+  for (const n of ns) { const k = n[2].toFixed(2); porZ.set(k, (porZ.get(k) ?? 0) + 1); }
+  const pisos = [...porZ.values()].filter((c) => c >= 4).length;
+  const v = ex?.vista ?? {};
+  return {
+    nudos: v.nudos ?? !(cercha && ns.length > 60),
+    leyendaTipos: v.leyendaTipos ?? (!cercha && col > 0 && viga > 0),
+    plantas: v.plantas ?? (ex?.id === "new-blank" || (col > 0 && pisos >= 1 && pisos <= 80)),
+  };
+}
+
 (window as any).__hekatanLoadExampleById = (id: string) => {
   const ex = examplesRegistry.find((e) => e.id === id);
   if (ex) loadExample(ex);
@@ -1160,7 +1189,13 @@ function loadExample(ex: ExampleDef) {
       sR.malla.val = mallaUsuario ?? (!!ex.sap2000 || (nAreas > 0 && nAreas <= 400));
       try { (window as any).__hekatanPintarMalla?.(); } catch { /* sin panel */ }
     }
-    if (sR.nodes?.val !== undefined)       sR.nodes.val = true;
+    // QUÉ APLICA a este modelo (1-dic-2026, Jorge con la cúpula): marcadores de nudo, leyenda de tipos de barra y
+    // navegador PLANTAS. En una cercha toda articulada los cientos de marcadores son ruido, la leyenda «columna / viga /
+    // articulación» es de pórtico y PLANTAS no tiene pisos que navegar. El ejemplo puede mandar con `ex.vista`.
+    const vis = vistaDelModelo(ex);
+    if (sR.nodes?.val !== undefined)       sR.nodes.val = vis.nudos;
+    document.body.classList.toggle("hk-sin-leyenda-tipos", !vis.leyendaTipos);
+    document.body.classList.toggle("hk-sin-plantas", !vis.plantas);
     if (sR.elemColumns?.val !== undefined) sR.elemColumns.val = true;
     if (sR.elemBeams?.val !== undefined)   sR.elemBeams.val = true;
     if (sR.sections?.val !== undefined)    sR.sections.val = true;
@@ -2307,6 +2342,9 @@ function ribbonPlegadaPara(id?: string | null): boolean {
   // Un modelo que llega por ENLACE (?heks= / ?m=) es para mirarlo: la barra de dibujo
   // plegada. Abierta tapaba el tercio de arriba del modelo compartido (13-sep-2026).
   if (_qs.get("heks") || _qs.get("m") || _qs.get("k")) return true;
+  // En el CELULAR la cinta abierta tapa la mitad de la pantalla, la barra táctil y el título (test de colisiones,
+  // 412×915 con la cinta clásica en new-blank): arranca plegada y se abre a mano.
+  if (window.innerWidth <= 700 || matchMedia("(pointer: coarse)").matches) return true;
   const dibujar = ["new-blank", "cad-draw", "cad-editor", "inicio", "drawing"];
   return !!id && !dibujar.includes(id);
 }
@@ -10228,6 +10266,7 @@ function montarAgenteSiempre() {
     montarBotonGrabar();     // el boton rojo: graba en video lo que se hace
     montarBotonGif();        // y el 🎞 de al lado: lo mismo pero en GIF
     montarBotonSeccion();    // 📐 la seccion de la barra designada, dibujada y acotada
+    montarEspacioUI();       // gestor de espacio: ningún flotante pisa a otro ni a un botón (espacioUI.ts)
     registrarGuiaFem();      // 📘 Guía de elementos finitos: guion escrito, no IA
     montarMenusBarra();      // Analisis / Diseno / Exportar: siempre, no solo si hay diseno
     montarLanzadorAgente();

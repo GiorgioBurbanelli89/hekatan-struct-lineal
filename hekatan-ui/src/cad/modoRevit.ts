@@ -1430,8 +1430,11 @@ export function addModoRevit(viewerElm: HTMLElement, host: HTMLElement, hooks: M
   };
   const colocar = () => {
     const tope = Math.max(0, (document.getElementById("hk-cad-tit")?.getBoundingClientRect().bottom ?? 0) - host.getBoundingClientRect().top);
+    tog.style.top = `${tope + 8}px`;
+    // con el gestor de espacio (espacioUI.ts, escritorio) la barra, las opciones y PLANTAS las coloca él
+    if ((window as any).__hekatanEspacioUI?.activo?.()) return;
     barra.style.top = `${tope + 8}px`; opc.style.top = `${tope + 74}px`;
-    tog.style.top = `${tope + 8}px`; nav.style.top = `${tope + 48}px`;
+    nav.style.top = `${tope + 48}px`;
   };
   window.addEventListener("resize", colocar);
   // SIN COLISIONES (Fase 1, 1-dic-2026, medido con tests/fase1/colisiones_fase1.mjs):
@@ -1444,6 +1447,7 @@ export function addModoRevit(viewerElm: HTMLElement, host: HTMLElement, hooks: M
     return q.width > 0 && q.height > 0 && cs.display !== "none" && cs.visibility !== "hidden" && q.left < innerWidth ? q : null; };
   const evitarChoques = () => {
     if (!encendido) return;
+    if ((window as any).__hekatanEspacioUI?.activo?.()) return;   // escritorio: lo reparte espacioUI.ts
     const hr = host.getBoundingClientRect();
     const pane = visible(document.getElementById("hk-pane-host"));
     fijar(nav, "right", pane && pane.left < hr.right - 20 && pane.left > hr.left + 200 ? `${Math.round(hr.right - pane.left + 8)}px` : "8px");

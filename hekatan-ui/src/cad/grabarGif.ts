@@ -161,6 +161,7 @@ async function grabarFlujo(flujo: MediaStream, b: HTMLButtonElement) {
 /** Coloca el 🎞 a la izquierda del ⏺, siguiendo su rect real. */
 function colocar(b: HTMLElement) {
   const recolocar = () => {
+    if ((window as any).__hekatanEspacioUI?.activo?.()) return;   // escritorio: lo coloca espacioUI.ts
     const ref = document.getElementById("hk-grabar-btn")?.getBoundingClientRect();
     if (!ref || ref.width === 0) return;
     const w = b.offsetWidth || 34;

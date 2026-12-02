@@ -258,6 +258,11 @@ export interface ExampleDef {
     compute: (params: Record<string, number>, states: BuildStates) => string;
     hiddenIf?: (params: Record<string, number>) => boolean;                // oculta dinámicamente
   }>;
+  /**
+   * Qué piezas de la vista aplican (1-dic-2026). Sin esto el workspace lo deduce del modelo (`vistaDelModelo` en
+   * main.ts): cercha toda articulada → sin marcadores de nudo ni leyenda de tipos; PLANTAS solo con columnas y pisos.
+   */
+  vista?: { nudos?: boolean; leyendaTipos?: boolean; plantas?: boolean };
   /** Shell colormap por defecto para este ejemplo (e.g. "bendingXX", "pressure"). */
   /** Desde qué octante mira la cámara isométrica (signos de x, y, z). Defecto [+1, −1, +1]: ve las caras
    *  x = máx e y = 0. Un ejemplo cuyo muro vive en x = 0 (test-m-dual) pone [−1, −1, +1] para que se VEA. */

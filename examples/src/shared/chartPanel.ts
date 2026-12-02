@@ -102,10 +102,12 @@ export function createChartPanel(opts: ChartPanelOptions = {}): ChartPanelApi {
   el.className = "hekatan-chart-panel";
   Object.assign(el.style, {
     position: "fixed",
+    // con `top` puesto, `bottom` va en auto (si no, el panel se estiraba hasta abajo: 70 px arriba y 16 abajo daban
+    // una caja de toda la altura, medio vacía, que en el celular tapaba la botonera — test de colisiones, 1-dic-2026)
     top: opts.position?.top != null ? `${opts.position.top}px` : "auto",
-    right: opts.position?.right != null ? `${opts.position.right}px` : "16px",
+    right: opts.position?.right != null ? `${opts.position.right}px` : (opts.position?.left != null ? "auto" : "16px"),
     left: opts.position?.left != null ? `${opts.position.left}px` : "auto",
-    bottom: opts.position?.bottom != null ? `${opts.position.bottom}px` : "16px",
+    bottom: opts.position?.bottom != null ? `${opts.position.bottom}px` : (opts.position?.top != null ? "auto" : "16px"),
     width: `${W + 16}px`,
     background: "rgba(20, 24, 30, 0.92)",
     border: "1px solid rgba(255,255,255,0.15)",
@@ -417,13 +419,19 @@ export function createChartPanel(opts: ChartPanelOptions = {}): ChartPanelApi {
 let _sharedPanel: ChartPanelApi | null = null;
 export function getSharedChartPanel(): ChartPanelApi {
   if (!_sharedPanel) {
+    // en el celular cabe en la pantalla: ancho de la ventana, un tercio de alto, bajo la barra de herramientas
+    const movil = window.innerWidth <= 700;
     _sharedPanel = createChartPanel({
       title: "📈 Gráficas — benchmark dinámico",
-      width: 580,
-      height: 340,
-      position: { top: 70, right: 12 },
+      width: movil ? Math.max(220, window.innerWidth - 60) : 580,   // + 16 + relleno 2·8 + borde + 8 a la izquierda
+      height: movil ? Math.round(Math.min(300, window.innerHeight * 0.3)) : 340,
+      position: movil ? { top: 96, left: 8 } : { top: 70, right: 12 },
       initiallyVisible: false,
     });
+    // bajo el gestor de espacio (hekatan-ui/src/cad/espacioUI.ts): arriba a la derecha sin pisar la cinta ni los paneles
+    _sharedPanel.el.dataset.hkFlotante = "arriba-der";
+    // y se va al cambiar de ejemplo: el de Paz 9.3 se quedaba abierto encima de los siguientes (1-dic-2026)
+    window.addEventListener("hk:example", () => _sharedPanel?.hide());
   }
   return _sharedPanel;
 }

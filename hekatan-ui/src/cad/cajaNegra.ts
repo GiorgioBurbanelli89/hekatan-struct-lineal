@@ -209,6 +209,7 @@ export function descargarInforme() {
  */
 function colocar(b: HTMLElement) {
   const recolocar = () => {
+    if ((window as any).__hekatanEspacioUI?.activo?.()) return;   // escritorio: lo coloca espacioUI.ts
     const agente = document.getElementById("hk-agente-lanzador");
     if (agente) {
       // Se ancla al RECT REAL del 🤖, no a su `bottom`: los dos son `fixed`
@@ -222,8 +223,15 @@ function colocar(b: HTMLElement) {
         b.style.bottom = "auto";
         // a la DERECHA del agente: a la izquierda cae donde acaba la barra
         // «CAD listo», que esta centrada y llega hasta ahi.
-        b.style.left = Math.round(r.right + 8) + "px";
-        b.style.top = Math.round(r.top + 5) + "px";
+        // …salvo que se salga de la ventana (a 2560 px quedaba en 2534–2568, cortado): entonces ENCIMA del 🤖
+        const bw = b.getBoundingClientRect().width || 34;
+        if (r.right + 8 + bw <= window.innerWidth - 4) {
+          b.style.left = Math.round(r.right + 8) + "px";
+          b.style.top = Math.round(r.top + 5) + "px";
+        } else {
+          b.style.left = Math.round(r.left + (r.width - bw) / 2) + "px";
+          b.style.top = Math.round(r.top - bw - 8) + "px";
+        }
         return;
       }
     }

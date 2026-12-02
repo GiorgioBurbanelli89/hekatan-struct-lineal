@@ -314,6 +314,7 @@ const pisa = (a: DOMRect, b: { l: number; t: number; w: number; h: number }, m =
 
 function colocar(b: HTMLElement) {
   const recolocar = () => {
+    if ((window as any).__hekatanEspacioUI?.activo?.()) return;   // escritorio: lo coloca espacioUI.ts
     const vs = rects();
     if (!vs.length) return;
     const w = b.offsetWidth || 34, h = b.offsetHeight || 34;

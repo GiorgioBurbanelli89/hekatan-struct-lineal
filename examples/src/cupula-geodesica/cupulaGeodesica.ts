@@ -144,6 +144,8 @@ function panelResultados(cal: Calculo, p: Record<string, number>) {
       border: "1px solid #3a4558", borderRadius: "8px", padding: "6px 10px", boxShadow: "0 4px 18px rgba(0,0,0,.35)",
     } as CSSStyleDeclaration);
     div.dataset.abierto = movil ? "0" : "1";
+    // en escritorio lo coloca el gestor de espacio (hekatan-ui/src/cad/espacioUI.ts): arriba a la derecha, sin pisar nada
+    div.dataset.hkFlotante = "arriba-der"; div.dataset.hkEncoger = "1";
     document.body.appendChild(div);
     // si se cambia de ejemplo (el visor deja de tener NUESTRAS barras), el panel se va
     const vigilar = window.setInterval(() => {
@@ -319,6 +321,8 @@ export const cupulaGeodesica: ExampleDef = {
   availableShellResults: [],
   hasModal: true,
   expandedFolders: ["Geometría", "Apoyos"],
+  // cercha toda articulada: sin marcadores de nudo (eran cientos de cuadros blancos), sin la leyenda de pórtico ni PLANTAS
+  vista: { nudos: false, leyendaTipos: false, plantas: false },
   guide: [
     "Cara de cubo proyectada sobre la esfera R; la flecha fija la apertura (f = R(1 − 1/√3) es el cubo exacto)",
     "n = 34 con el patrón desplazado da 8n² = 9 248 barras (la publicación: 9 216)",
