@@ -961,6 +961,9 @@ function loadExample(ex: ExampleDef) {
   // tapaba la bóveda del enlace compartido — medido en el PNG, 13-sep-2026.)
   // (Y tampoco con el enlace #h= — modelo DENTRO del hash —: la condicion solo miraba ?heks y ?m, y la
   // guia salia encima del radier compartido por #h=, 18-sep-2026. URL_HEKS cubre los tres.)
+  // …y se cierra al irse a OTRO ejemplo (test de colisiones, celular: la guía de new-blank quedaba abierta encima
+  // del panel de gráficas del Paz 9.3)
+  if (ex.id !== "new-blank") { try { (window as any).__hekatanRibbon?.guia?.(false); } catch {} }
   if (ex.id === "new-blank" && !URL_HEKS) {
     let mostrar = true;
     try { mostrar = localStorage.getItem("hk_guia_nuevo") !== "0"; } catch {}

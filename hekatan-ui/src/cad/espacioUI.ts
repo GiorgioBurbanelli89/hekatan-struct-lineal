@@ -53,11 +53,11 @@ function flotantes(): Flotante[] {
       pref: (m, _w, _h, p) => { const b = p.get("rv-bar"); return b ? { x: b.left, y: b.bottom + G } : { x: m.left + 58, y: m.top + 74 }; } },
     { nombre: "sec-btn", el: () => q("#hk-sec-btn"), pref: (m) => ({ x: m.left + 16, y: m.top + 30 }) },
     // la botonera de abajo a la derecha: ⏺ y 🎞 a la izquierda de «Explícame», 📋 junto al 🤖 (esos dos los coloca el agente)
-    // 🤖 + «Explícame» (los coloca aiAgent.ts y «Explícame» sigue al 🤖 cada 1.2 s): el sitio preferido es DONDE ESTÁN,
-    // así que solo se mueven si chocan (p. ej. con la línea de órdenes, que crece según el ejemplo), y juntos.
+    // 🤖 + «Explícame» (los crea aiAgent.ts; «Explícame» sigue al 🤖 cada 1.2 s): ABAJO A LA DERECHA, encima de la línea de
+    // órdenes, y juntos. Anclado a la esquina y no a «donde estén»: al agrandar la ventana (1920 → 2560) se quedaban a media
+    // altura, junto al modelo.
     { nombre: "agente", el: () => q("#hk-agente-lanzador"), pegados: () => [q("#hk-agente-explicar")].filter((e): e is HTMLElement => !!e && !!visible(e)),
-      pref: () => { const a = q("#hk-agente-lanzador")!.getBoundingClientRect(); const e = visible(q("#hk-agente-explicar"));
-        return { x: e ? Math.min(a.left, e.left) : a.left, y: e ? Math.min(a.top, e.top) : a.top }; } },
+      pref: (m, w, h) => ({ x: m.right - 16 - w, y: m.bottom - 10 - h }) },
     { nombre: "grabar", el: () => q("#hk-grabar-btn"), pref: (m, w, h) => { const e = visible(q("#hk-agente-explicar")) ?? visible(q("#hk-agente-lanzador"));
         return e ? { x: e.left - G - 4 - w, y: (e.top + e.bottom - h) / 2 } : { x: m.right - 180 - w, y: m.bottom - 12 - h }; } },
     { nombre: "gif", el: () => q("#hk-gif-btn"), pref: (m, w, h, p) => { const g = p.get("grabar");
