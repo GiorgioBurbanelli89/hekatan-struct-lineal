@@ -327,6 +327,7 @@ import { vigaAlta } from "../viga-alta/vigaAlta";
 import { muroContencion } from "../muro-contencion/muroContencion";
 import { puenteReticular } from "../puente-reticular/puenteReticular";
 import { diagridParam } from "../diagrid-parametrico/diagridParam";
+import { cupulaGeodesica } from "../cupula-geodesica/cupulaGeodesica";
 import { pergolaParam } from "../pergola-parametrica/pergolaParam";
 import { edifMuros } from "../edif-muros/edifMuros";
 import { edifMixto } from "../edif-mixto/edifMixto";
@@ -510,7 +511,7 @@ export const examplesRegistry: ExampleDef[] = [
   // Prueba LOCAL de la placa base no lineal: solo en `npm run dev` (en el build import.meta.env.DEV = false).
   ...(import.meta.env.DEV ? [placaBaseNoLineal] : []),
   colPlaca, vigaAlta, muroContencion, puenteReticular,
-  diagridParam, pergolaParam,
+  diagridParam, cupulaGeodesica, pergolaParam,
   edifMuros, edifMixto, edifAceroDiag,
   // Cimentaciones (zapataAisladaValidacion va en sección Benchmarks Combinados)
   zapataAislada,

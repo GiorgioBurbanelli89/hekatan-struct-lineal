@@ -44,6 +44,7 @@ conexion-diafragma-cft
 conexion-end-plate
 conexion-rbs
 csi-importer
+cupula-geodesica
 deep-beam-fea
 diagrid
 drilling-dof
