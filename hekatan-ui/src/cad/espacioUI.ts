@@ -129,13 +129,14 @@ export function caja(el: HTMLElement): R {
 }
 
 /** Busca el sitio libre más cercano al preferido; null si no hay. */
-function buscar(px: number, py: number, w: number, h: number, m: Marco, obs: R[]): { x: number; y: number } | null {
+function buscar(px: number, py: number, w: number, h: number, m: Marco, obs: R[], maxDx = Infinity): { x: number; y: number } | null {
   const xs = new Set<number>([px]), ys = new Set<number>([py, m.top + G, m.bottom - G - h]);
   for (const o of obs) { xs.add(o.right + G); xs.add(o.left - G - w); ys.add(o.bottom + G); ys.add(o.top - G - h); }
   const cx = [...xs].map((x) => Math.min(Math.max(x, m.left + 2), m.right - 2 - w));
   const cy = [...ys].map((y) => Math.min(Math.max(y, m.top + 2), m.bottom - 2 - h));
   let mejor: { x: number; y: number } | null = null, coste = Infinity;
   for (const x of cx) for (const y of cy) {
+    if (Math.abs(x - px) > maxDx) continue;
     const c = Math.abs(x - px) + Math.abs(y - py);
     if (c >= coste) continue;
     const r = { left: x, top: y, right: x + w, bottom: y + h };
@@ -199,8 +200,12 @@ export function repartirEspacio() {
       h = Math.min(natural, m.bottom - m.top - 2 * G);
     }
     const p = f.pref(m, w, h, puestos);
-    let sitio = buscar(p.x, p.y, w, h, m, obs);
+    let sitio: { x: number; y: number } | null = null;
     let hFinal = h;
+    // un panel con scroll prefiere ENCOGERSE en su columna antes que irse al centro de la pantalla, encima del modelo
+    // (a 1366 px el de la cúpula saltaba a x = 667 para no tocar «Explícame»)
+    if (f.encoger) for (let hh = h; hh >= f.encoger; hh *= 0.9) { const s0 = buscar(p.x, p.y, w, hh, m, obs, 40); if (s0) { sitio = s0; hFinal = hh; break; } }
+    if (!sitio) { sitio = buscar(p.x, p.y, w, h, m, obs); hFinal = h; }
     if (!sitio && f.encoger) {
       for (let hh = h * 0.85; hh >= f.encoger; hh *= 0.85) { const s = buscar(p.x, p.y, w, hh, m, obs); if (s) { sitio = s; hFinal = hh; break; } }
     }

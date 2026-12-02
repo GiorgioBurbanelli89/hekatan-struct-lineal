@@ -116,7 +116,10 @@ for (const [modo, tams] of grupos) {
         // que el visor pinte lo nuevo (en una pestaña sin foco el navegador no da cuadros)
         await p.evaluate(() => { const v = [...document.querySelectorAll("div")].find((d) => d.__ctx?.render); v?.__ctx.render(); });
         await p.mouse.move(3, z.H / 2);
-        const r = await p.evaluate(medir);
+        let r = await p.evaluate(medir);
+        // un choque de un instante (un botón que aparece y el gestor lo reparte en el siguiente sondeo, 300 ms) no cuenta:
+        // se vuelve a medir y vale lo que SIGUE chocando
+        if (r.fallos.length) { await w(900); r = await p.evaluate(medir); }
         const ok = r.fallos.length === 0;
         if (!ok) malos++;
         if (!ok || process.env.HK_FOTOS) await p.screenshot({ path: `${OUT}/${z.t}_${id}.png` });
