@@ -136,10 +136,10 @@ function panelResultados(cal: Calculo, p: Record<string, number>) {
     div.id = id;
     const movil = window.innerWidth < 700;
     Object.assign(div.style, {
-      // a la DERECHA (a la izquierda está «Acceso rápido»), debajo de la leyenda (top 122) y por encima de «Explícame»
-      position: "fixed", ...(movil ? { left: "8px", bottom: "96px" } : { right: "48px", top: "170px" }), zIndex: "40",
+      // a la DERECHA (a la izquierda está «Acceso rápido»), DEBAJO del panel «Plantas» (hasta y ≈ 322) y por encima de «Explícame» (y ≈ 740)
+      position: "fixed", ...(movil ? { left: "8px", bottom: "96px" } : { right: "48px", top: "336px" }), zIndex: "40",
       // en el celular deja libre la columna de botones de la derecha
-      boxSizing: "border-box", width: movil ? "calc(100vw - 72px)" : "430px", maxHeight: movil ? "34vh" : "calc(100vh - 330px)", overflow: "auto",
+      boxSizing: "border-box", width: movil ? "calc(100vw - 72px)" : "430px", maxHeight: movil ? "34vh" : "calc(100vh - 500px)", overflow: "auto",
       background: "rgba(18,22,30,0.92)", color: "#e8edf5", font: "12px/1.35 system-ui, sans-serif",
       border: "1px solid #3a4558", borderRadius: "8px", padding: "6px 10px", boxShadow: "0 4px 18px rgba(0,0,0,.35)",
     } as CSSStyleDeclaration);
