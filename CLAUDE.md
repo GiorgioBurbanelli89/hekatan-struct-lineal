@@ -407,6 +407,22 @@ vídeo, artículo o conversación con Jorge: correr `node tests/run.mjs itw` y u
 ESE número, no el de esta prosa.
 
 
+## Enlace rígido de ALABEO del Q4 (2-dic-2026)
+
+Las tres placas Q4 (ShellQ4, ShellThin, DKMQ) se arman en el plano medio (normal d02×d13) y tiraban la altura h
+de cada nudo: en un Q4 alabeado un giro de sólido rígido daba fuerzas (medido: 2430 contra 6e-12). Viga torcida
+de MacNeal-Harder 12×2: −72 % (Z) / −64 % (Y). Arreglo publicado (MacNeal 1978; Taylor 1987): el punto proyectado
+va unido rígidamente al nudo real, `u' = u − h·θy`, `v' = v + h·θx`, `K_l ← Wᵀ K_l W`.
+- C++: `applyShellWarp` (shellQ4.cpp) en el DESPACHADOR de 4 nudos (getLocalStiffnessMatrix.cpp) + la geométrica de
+  pandeo (pandeo.h). TS: `utils/alabeoShell.ts` (analyze pasa los desplazamientos locales por W antes de
+  itw/q4 recovery). Python: `shell_q4_alabeo` (shell.py) en `_shell_k_global`.
+- Plano (|h| ≤ 1e-9·diag): no se toca nada → toda la suite contra CSI sale con los mismos dígitos.
+- Opción: `alabeo off` en el `.heks` (alias `warp`), `elementInputs.shellWarp = false`, `ei.shell_warp = False`
+  (Python) o `globalThis.__hekatanShellWarp = false`. Al WASM va por `_set_shell_warp` (cada módulo TS su instancia).
+- Medido: torcida 12×2 −0.2/−0.3 % (Z), +0.9/+0.1 % (Y, Thin/Thick) = ASDShellQ4 de OpenSees; los otros 40 modelos
+  del banco (`validation/benchmarks_shell_sap2000`) bit a bit iguales. Tests `node tests/run.mjs alabeo-viga`,
+  `pytest tests/test_alabeo_q4.py`. ⚠️ Compilar el WASM con `EMCC_CORES=1` si falta RAM (en paralelo: OOM).
+
 ## La placa gruesa (Shell-Thick): MITC4 + modos incompatibles de Wilson
 
 La flexión del `shelltype thick` es `getBendingK` (`shellQ4.cpp`, `HK_BENDING_FORMULATION = 3`,

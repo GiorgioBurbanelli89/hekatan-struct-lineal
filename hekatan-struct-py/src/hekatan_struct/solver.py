@@ -21,7 +21,7 @@ from .elements.frame import (
     frame_stiffness_end_offsets, frame_end_offset_matrix,
     frame_self_weight_length,
 )
-from .elements.shell import shell_q4_stiffness, shell_q4_local_axes, shell_q4_T
+from .elements.shell import shell_q4_stiffness, shell_q4_local_axes, shell_q4_T, shell_q4_alabeo
 from .elements.shell_q4_motor import shell_q4_motor
 from .elements.shell_thin import shell_thin_motor
 from .elements.plate_mzc import mzc_plate_stiffness, mzc_to_shell_q4_24
@@ -189,6 +189,10 @@ def _shell_k_global(
         )
     else:
         k_loc = shell_q4_stiffness(xy, E, nu, t)
+    # enlace rigido de ALABEO (shellQ4.cpp): K_l <- W^T K_l W; plano -> W = None, sin cambio
+    W = shell_q4_alabeo(p3) if getattr(element_inputs, "shell_warp", True) else None
+    if W is not None:
+        k_loc = W.T @ k_loc @ W
     T = shell_q4_T(R)              # global -> local
     return T.T @ k_loc @ T
 

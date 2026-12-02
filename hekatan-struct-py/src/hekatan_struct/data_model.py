@@ -129,6 +129,8 @@ class ElementInputs:
     etabs_wall_joint:          bool = True    # por defecto como ETABS; `etabsjoint 0` = modo SAP2000
     # H8: modos incompatibles de Wilson–Taylor (el defecto de SAP2000 y del WASM); `incompatible 0` los quita
     solid_incompatible:        bool = True
+    # Enlace rigido de ALABEO de las cascaras Q4 (shell.py `shell_q4_alabeo`, = shellQ4.cpp); `alabeo off` lo quita
+    shell_warp:                bool = True
 
 
 # ─── Outputs ────────────────────────────────────────────────────────────────

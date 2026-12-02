@@ -42,9 +42,42 @@ def shell_q4_local_axes(nodes3d: np.ndarray):
     e01 = p[1] - p[0]
     lx = e01 / np.linalg.norm(e01)
     ly = np.cross(lz, lx)
+    if abs(lx @ lz) > 1e-12:
+        # Q4 ALABEADO: n0->n1 no esta en el plano medio y la triada salia NO ortogonal (R no era
+        # una rotacion: el elemento no tenia sus 6 modos rigidos). Se reortogonaliza como el C++.
+        # En un paño plano lx ya es perpendicular a lz y no se toca (mismos bits que antes).
+        ly /= np.linalg.norm(ly)
+        lx = np.cross(ly, lz)
     R = np.vstack([lx, ly, lz])
     d = p - p.mean(axis=0)
     return R, np.column_stack([d @ lx, d @ ly])
+
+
+def shell_q4_alabeo(nodes3d: np.ndarray):
+    """ENLACE RIGIDO DE ALABEO (MacNeal 1978; Taylor 1987). Espejo de shellQ4.cpp
+    (`shellWarpHeights` + `applyShellWarp`) y de alabeoShell.ts.
+
+    La placa se arma en el plano medio (normal = d02 x d13) y se descarta la
+    altura h_i de cada nudo; en un elemento alabeado eso mete rigidez espuria
+    (viga torcida de MacNeal-Harder 12x2: -72 %). El punto proyectado va unido
+    rigidamente al nudo real: u' = u - h th_y, v' = v + h th_x (ejes locales).
+    Devuelve W (24x24, K_l <- W^T K_l W, d_l <- W d_l) o None si es plano
+    (|h| <= 1e-9 diag): en mallas planas no cambia nada.
+    """
+    p = np.asarray(nodes3d, dtype=float)
+    d02, d13 = p[2] - p[0], p[3] - p[1]
+    n = np.cross(d02, d13)
+    ln = np.linalg.norm(n)
+    if ln < 1e-12:
+        return None
+    h = (p - p.mean(axis=0)) @ (n / ln)
+    if np.abs(h).max() <= 1e-9 * max(np.linalg.norm(d02), np.linalg.norm(d13)):
+        return None
+    W = np.eye(24)
+    for i in range(4):
+        W[6 * i + 0, 6 * i + 4] = -h[i]
+        W[6 * i + 1, 6 * i + 3] = +h[i]
+    return W
 
 
 def shell_q4_T(R: np.ndarray) -> np.ndarray:

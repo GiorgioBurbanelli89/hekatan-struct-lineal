@@ -183,6 +183,8 @@ export type ElementInputs = {
    * "Elemento de Membrana con Rotaciones Normales").
    */
   drillingTypes?: Map<number, number>;
+  /** Enlace rigido de ALABEO de las cascaras Q4 (utils/alabeoShell.ts, shellQ4.cpp). Defecto true; false = sin el. */
+  shellWarp?: boolean;
   drillingPenaltyScales?: Map<number, number>;
   /**
    * La union viga-muro de ETABS (medida el 2-sep-2026): en cada nudo de un muro

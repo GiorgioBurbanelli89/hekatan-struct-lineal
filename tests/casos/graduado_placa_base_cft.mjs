@@ -13,7 +13,11 @@ export const descripcion = "placa base + columna CFT (Q4) + pernos barra: conteo
 
 // Sellado el 28-sep-2026 con ESTE mismo código (valores por defecto). Se cruzará contra la página
 // vieja con `node cli/comparar_graduado.mjs placa-base-cft` (necesita build).
-const U_MAX_SELLADO = 5.781024896727787e-3;   // m, |u| traslacional máximo
+// Re-sellado el 2-dic-2026 por el ENLACE RIGIDO DE ALABEO de las cascaras Q4 (shellQ4.cpp, alabeoShell.ts): 20 laminas
+// de 1 mm del relleno/tapon unen z = 0.04 con z = 0.065 y son Q4 ALABEADOS (h/diag = 5 %). Sin el enlace un movimiento
+// de solido rigido les daba fuerzas espurias (medido en un Q4 alabeado: F 2430 contra 6e-12): eran mas rigidas de la
+// cuenta. Antes 5.781024897e-3 (+1.174 %). No hay programa de CSI de arbitro para este modelo: es un sello propio.
+const U_MAX_SELLADO = 5.848921545e-3;   // m, |u| traslacional máximo
 
 const pct = (a, b) => Math.abs(a - b) / Math.max(Math.abs(b), 1e-300) * 100;
 const fmtRatio = (r) => r < 1 ? `${r.toFixed(2)} ✓` : r < 1.2 ? `${r.toFixed(2)} ⚠` : `${r.toFixed(2)} ✗`;

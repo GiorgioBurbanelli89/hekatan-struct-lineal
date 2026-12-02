@@ -10,6 +10,7 @@ import {
 } from "./data-model.js";
 import createModule from "./cpp/built/deform.js";
 import { releasesA12 } from "./utils/releasesA12";
+import { fijarAlabeoWasm } from "./utils/alabeoShell";
 
 // @ts-ignore, load wasm
 const mod = await createModule();
@@ -306,6 +307,7 @@ function deformCppBase(
   gc.push(endOffValuesPtr);
 
   // 2- Call C++ Function
+  fijarAlabeoWasm(mod, elementInputs);   // enlace rigido de alabeo de las cascaras Q4 (opcion `alabeo`)
   mod._deform(
     nodesPtr,
     nodes.length,

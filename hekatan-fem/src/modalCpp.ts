@@ -10,6 +10,7 @@ import {
 } from "./data-model.js";
 import createModule from "./cpp/built/deform.js";
 import { releasesA12 } from "./utils/releasesA12";
+import { fijarAlabeoWasm } from "./utils/alabeoShell";
 
 // @ts-ignore, load wasm
 const mod = await createModule();
@@ -276,6 +277,7 @@ export function modalCpp(
   mod.HEAPF64.set(new Float64Array(dirModValues), dirModValuesPtr / 8); gc.push(dirModValuesPtr);
 
   fijarPisos(elementInputs);
+  fijarAlabeoWasm(mod, elementInputs);   // enlace rigido de alabeo de las cascaras Q4
   mod._modal(
     nodesPtr,
     nodes.length,

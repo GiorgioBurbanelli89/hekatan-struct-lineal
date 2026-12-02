@@ -2070,3 +2070,72 @@ Eigen::MatrixXd getTransformationMatrixShellQ4(
 
     return T;
 }
+
+// ─── ENLACE RIGIDO DE ALABEO (2-dic-2026) ───────────────────────────────────
+//
+// Las tres placas Q4 (getLocalStiffnessMatrixShellQ4, ShellThin, DKMQ) proyectan
+// los 4 nudos al plano medio (normal = d02 x d13) y descartan la altura h_i de
+// cada nudo sobre ese plano. En un elemento ALABEADO un giro de solido rigido
+// alrededor de un eje del plano mueve los nudos (que estan a +-h) dentro del
+// plano: el elemento plano lo ve como deformacion de membrana -> rigidez
+// espuria. Medido en la viga torcida de MacNeal-Harder (12x2, |h|/t = 0.056):
+// -72 % en Z, -64 % en Y.
+//
+// Arreglo publicado: el punto proyectado p_i' = p_i - h_i n esta unido
+// RIGIDAMENTE al nudo real (MacNeal 1978, Comput. Struct. 8, 175-183, el QUAD4
+// de NASTRAN; Taylor 1987, MAFELAP VI, 191-203, FEAP):
+//     u_i' = u_i - h_i (theta_i x n)  ->  en ejes locales  u' = u - h th_y,  v' = v + h th_x
+//     K_l <- W^T K_l W      (y los desplazamientos locales del elemento pasan por W)
+// Prototipo: validation/benchmarks_shell_sap2000/prototipo_alabeo.py.
+// En un elemento PLANO h = 0 y W = I: no se toca nada (diff 0 exacto).
+// set_shell_warp(0) lo apaga (opcion `warp` del modelo).
+bool g_hkShellWarp = true;
+extern "C" void set_shell_warp(int on) { g_hkShellWarp = (on != 0); }
+
+// h_i = (p_i - c) . n con el MISMO marco que getLocalStiffnessMatrixShellQ4.
+// Devuelve false (y h = 0) si el elemento es plano o la opcion esta apagada.
+bool shellWarpHeights(const std::vector<Node> &nodes, double h[4])
+{
+    for (int i = 0; i < 4; i++) h[i] = 0.0;
+    if (!g_hkShellWarp || nodes.size() != 4) return false;
+    Eigen::Vector3d p[4];
+    for (int i = 0; i < 4; i++) p[i] = Eigen::Vector3d(nodes[i][0], nodes[i][1], nodes[i][2]);
+    Eigen::Vector3d d02 = p[2] - p[0], d13 = p[3] - p[1];
+    Eigen::Vector3d n = d02.cross(d13);
+    double ln = n.norm();
+    if (ln < 1e-12) return false;
+    n /= ln;
+    const Eigen::Vector3d c = 0.25 * (p[0] + p[1] + p[2] + p[3]);
+    const double L = std::max(d02.norm(), d13.norm());
+    double hmax = 0.0;
+    for (int i = 0; i < 4; i++) { h[i] = (p[i] - c).dot(n); hmax = std::max(hmax, std::fabs(h[i])); }
+    if (hmax <= 1e-9 * L) { for (int i = 0; i < 4; i++) h[i] = 0.0; return false; }
+    return true;
+}
+
+// K <- W^T K W (24x24, DOF por nudo u v w thx thy thz en ejes locales).
+//   W = I + E,  E(6i, 6i+4) = -h_i,  E(6i+1, 6i+3) = +h_i
+void applyShellWarp(Eigen::MatrixXd &K, const double h[4])
+{
+    // K W: columnas
+    for (int i = 0; i < 4; i++) {
+        if (h[i] == 0.0) continue;
+        K.col(6*i + 4) += -h[i] * K.col(6*i + 0);
+        K.col(6*i + 3) +=  h[i] * K.col(6*i + 1);
+    }
+    // W^T (K W): filas
+    for (int i = 0; i < 4; i++) {
+        if (h[i] == 0.0) continue;
+        K.row(6*i + 4) += -h[i] * K.row(6*i + 0);
+        K.row(6*i + 3) +=  h[i] * K.row(6*i + 1);
+    }
+}
+
+// d (24, locales) <- W d: lo que ve el elemento plano.
+void applyShellWarpDisp(double *d, const double h[4])
+{
+    for (int i = 0; i < 4; i++) {
+        d[6*i + 0] -= h[i] * d[6*i + 4];
+        d[6*i + 1] += h[i] * d[6*i + 3];
+    }
+}

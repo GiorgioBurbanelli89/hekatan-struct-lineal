@@ -9,6 +9,7 @@ import {
 } from "./data-model";
 import { triRecovery, q4Recovery, itwJointForces, atJointMoments } from "./utils/triRecoveryCpp";
 import { getTransformationMatrix } from "./utils/getTransformationMatrix";
+import { alabeoActivo, alturasAlabeo, aplicarAlabeoDesp } from "./utils/alabeoShell";
 import {
   getLocalStiffnessMatrix,
   getIsotropicInPlaneConstitutiveMatrix,
@@ -556,6 +557,14 @@ function computeQ4ShellStresses(
     for (let r = 0; r < 3; r++) {
       uLocal[li + 3 + r] = R[r][0]*dxGlobal[gi+3] + R[r][1]*dxGlobal[gi+4] + R[r][2]*dxGlobal[gi+5];
     }
+  }
+
+  // ENLACE RIGIDO DE ALABEO (utils/alabeoShell.ts = shellQ4.cpp): el elemento plano ve el punto
+  // proyectado, u' = u - h th_y, v' = v + h th_x. Solo depende de la normal (la misma d02 x d13), no
+  // de los ejes 1-2 de CSI. Elemento plano: h = null, no se toca nada.
+  if (alabeoActivo(elementInputs)) {
+    const hw = alturasAlabeo(elmNodes);
+    if (hw) aplicarAlabeoDesp(uLocal, hw);
   }
 
   // --- Material matrices ---

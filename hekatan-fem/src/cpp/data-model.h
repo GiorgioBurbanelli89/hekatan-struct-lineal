@@ -143,6 +143,12 @@ Eigen::MatrixXd getTransformationMatrix(
     const std::vector<Node> &elementNodes,
     double frameAngleDeg = 0.0);
 
+// Enlace rigido de ALABEO de las cascaras Q4 (shellQ4.cpp). Ver alli.
+extern bool g_hkShellWarp;
+bool shellWarpHeights(const std::vector<Node> &nodes, double h[4]);
+void applyShellWarp(Eigen::MatrixXd &K, const double h[4]);
+void applyShellWarpDisp(double *d, const double h[4]);
+
 Eigen::SparseMatrix<double> getGlobalStiffnessMatrix(
     const std::vector<Node> &nodes,
     const std::vector<unsigned int> &element_indices, // Flat list of indices

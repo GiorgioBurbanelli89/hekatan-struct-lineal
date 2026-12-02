@@ -279,6 +279,8 @@ interface ParsedModel {
    *  `elementos 0` el modal NO usa ρ·A·L (INCLUDEELEMENTS "No"). */
   fuenteMasa?: { elementos: boolean; lateral: boolean; lump: boolean; patrones: Array<[string, number]> };
   pisosZ?: number[];   // `pisos z1 z2 …`: cotas de piso para LUMPATSTORIES (los STORY del e2k)
+  /** `alabeo on|off` (alias `warp`): enlace rigido de alabeo de las cascaras Q4 (defecto on; hekatan-fem/src/utils/alabeoShell.ts). */
+  shellWarp?: boolean;
   /** `sismocoef NOMBRE X|Y C k [ecc e] [signo +|-]`: el SEISMIC "User Coefficient" de ETABS. V = C·W
    *  (W = peso de la fuente de masa sobre la base), F_x = V·w_x·h_x^k/Σ w·h^k en el CENTRO DE MASA de
    *  cada planta, y la excentricidad accidental ±e·(lado de la planta perpendicular) como torsor. */
@@ -849,6 +851,13 @@ export function parseCliCommands(text: string): ParsedModel {
         case "interpolado": {
           const v = (tokens[1] ?? "on").toLowerCase();
           m.bordeInterp = !["off", "no", "0", "false", "none"].includes(v);
+          break;
+        }
+        // alabeo [on|off] : enlace rigido nudo real <-> plano medio en las cascaras Q4 alabeadas (MacNeal 1978)
+        case "alabeo":
+        case "warp": {
+          const v = (tokens[1] ?? "on").toLowerCase();
+          m.shellWarp = !["off", "no", "0", "false", "none"].includes(v);
           break;
         }
         // automesh [tam_m | off]   — 1.25 m es el defecto de ETABS
@@ -2719,6 +2728,7 @@ export const cliModeler: ExampleDef = {
       secuencias: m.secuencias,
       fuenteMasa: m.fuenteMasa,
       pisosZ: m.pisosZ,
+      ...(m.shellWarp === false ? { shellWarp: false } : {}),
       espectros: m.espectros,
       casosRS: m.casosRS,
       fcExport: m.fc,

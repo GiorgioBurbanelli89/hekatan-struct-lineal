@@ -15,6 +15,7 @@ import {
   NodeInputs,
 } from "./data-model.js";
 import createModule from "./cpp/built/deform.js";
+import { fijarAlabeoWasm } from "./utils/alabeoShell";
 
 // @ts-ignore
 const mod = await createModule();
@@ -171,6 +172,7 @@ export function didacticSolveCpp(
   const solutionSizeOut = mod._malloc(4); gc.push(solutionSizeOut);
 
   // --- Call C++ didactic_solve ---
+  fijarAlabeoWasm(mod, elementInputs);
   mod._didactic_solve(
     nodesPtr, nodes.length,
     elementsPtr, elementIndices.length,

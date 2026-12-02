@@ -191,19 +191,22 @@ Eigen::MatrixXd getLocalStiffnessMatrix(
             // MODOS, no puntos de integracion. El DKMQ tiene justo eso: cuatro
             // GDL de lado que se condensan.
             auto itPF = elementInputs.plateFormulations.find(elementIndex);
+            Eigen::MatrixXd Kq;
             if (itPF != elementInputs.plateFormulations.end() && itPF->second == 1)
-            {
-                return getLocalStiffnessMatrixShellThin(elementNodes, elementInputs, elementIndex);
-            }
-            if (itPF != elementInputs.plateFormulations.end() && itPF->second == 3)
-            {
-                return getLocalStiffnessMatrixShellQ4_DKMQ(elementNodes, elementInputs, elementIndex);
-            }
+                Kq = getLocalStiffnessMatrixShellThin(elementNodes, elementInputs, elementIndex);
+            else if (itPF != elementInputs.plateFormulations.end() && itPF->second == 3)
+                Kq = getLocalStiffnessMatrixShellQ4_DKMQ(elementNodes, elementInputs, elementIndex);
+            else
 #ifdef HK_THICK_DKMQ
-            return getLocalStiffnessMatrixShellQ4_DKMQ(elementNodes, elementInputs, elementIndex);
+                Kq = getLocalStiffnessMatrixShellQ4_DKMQ(elementNodes, elementInputs, elementIndex);
 #else
-            return getLocalStiffnessMatrixShellQ4(elementNodes, elementInputs, elementIndex);
+                Kq = getLocalStiffnessMatrixShellQ4(elementNodes, elementInputs, elementIndex);
 #endif
+            // Enlace rigido de ALABEO (shellQ4.cpp, applyShellWarp): las tres placas proyectan
+            // los nudos al plano medio; W lleva el nudo real al punto proyectado. Plano: W = I.
+            double hw[4];
+            if (Kq.rows() == 24 && shellWarpHeights(elementNodes, hw)) applyShellWarp(Kq, hw);
+            return Kq;
         }
         return getLocalStiffnessMatrixInterface(elementNodes, elementInputs, elementIndex);
     }

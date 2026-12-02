@@ -132,6 +132,7 @@ def leer_heks(ruta: str) -> ModeloHeks:
     e2klin: dict[int, str] = {}                            # `e2klinea ID CARDINALPT n [TRANSFORMSTIFF "Yes"] ...`
     insercion: dict[int, tuple] = {}                       # `insercion ID cp [transform 0|1]`
     sw_mult = [0.0]                        # multiplicador de peso propio
+    wp_flag = [True]                       # alabeo: enlace rigido de alabeo de las cascaras Q4 (`alabeo off` lo quita)
     ej_flag = [True]                       # etabsjoint: por DEFECTO como ETABS; `etabsjoint 0` la apaga (modo SAP2000)
     de_flag = [False]                      # `deck etabs`: panos membrana como los pisos de ETABS (ver deck_etabs.py)
     ow_flag = [False]                      # `deck etabs oneway`: reparto en un sentido (eje local 1)
@@ -367,6 +368,8 @@ def leer_heks(ruta: str) -> ModeloHeks:
                 elif cmd in ("torsion", "jmod"):
                     v = (t[1] if len(t) > 1 else "safe").lower()
                     tf[0] = 0.1 if v == "safe" else float(v)
+                elif cmd in ("alabeo", "warp"):
+                    wp_flag[0] = (len(t) < 2) or (t[1].strip().lower() not in ("0", "no", "off", "false", "none"))
                 elif cmd in ("etabsjoint", "etabswalljoint"):
                     # etabsjoint [0|1] -> la penalizacion viga-muro de ETABS
                     ej_flag[0] = (len(t) < 2) or (t[1].strip().lower() not in ("0", "no", "off", "false"))
@@ -773,6 +776,7 @@ def leer_heks(ruta: str) -> ModeloHeks:
                          skip_elements={m.shell_idx[sid] for sid in tribut if sid in m.shell_idx})
         m.selfweight = sw_mult[0]
     ei.etabs_wall_joint = ej_flag[0]
+    ei.shell_warp = wp_flag[0]
     if not ni.loads and not ei.frame_loads:
         m.errores.append("modelo SIN carga: la deformada va a salir 0")
     return m

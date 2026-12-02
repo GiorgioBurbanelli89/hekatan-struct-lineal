@@ -43,7 +43,7 @@ import numpy as np
 
 from .elements.membrane_itw import k_membrana_itw
 from .elements.plate_dkq import k_placa_dkq
-from .elements.shell import shell_q4_local_axes, shell_q4_T
+from .elements.shell import shell_q4_local_axes, shell_q4_T, shell_q4_alabeo
 
 # Referencias publicadas para el hemisferio pinzado
 REF_MACNEAL_HARDER = 0.094
@@ -90,6 +90,9 @@ def k_cascara_24(nodos4: np.ndarray, E: float, nu: float, t: float, **kw) -> np.
     K[np.ix_(im, im)] += Km
     K[np.ix_(ib, ib)] += Kb
 
+    W = shell_q4_alabeo(nodos4)                  # enlace rigido de alabeo (plano: None)
+    if W is not None:
+        K = W.T @ K @ W
     T = shell_q4_T(R)                            # global -> local
     return T.T @ K @ T
 

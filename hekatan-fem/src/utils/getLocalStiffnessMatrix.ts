@@ -10,6 +10,7 @@ import {
   Matrix,
 } from "mathjs";
 import { getLocalStiffnessMatrixShellQ4 } from "./shellQ4";
+import { alabeoActivo, alturasAlabeo, aplicarAlabeoK } from "./alabeoShell";
 
 export function getLocalStiffnessMatrix(
   nodes: Node[],
@@ -37,8 +38,13 @@ export function getLocalStiffnessMatrix(
   if (nodes.length === 3)
     return getLocalStiffnessMatrixShell(nodes, elementInputs, index);
 
-  if (nodes.length === 4)
-    return getLocalStiffnessMatrixShellQ4(nodes, elementInputs, index);
+  if (nodes.length === 4) {
+    const K = getLocalStiffnessMatrixShellQ4(nodes, elementInputs, index);
+    // enlace rigido de ALABEO (alabeoShell.ts = shellQ4.cpp): W^T K W, plano -> sin cambio
+    const hw = alabeoActivo(elementInputs) ? alturasAlabeo(nodes) : null;
+    if (hw && K?.length === 24) aplicarAlabeoK(K, hw);
+    return K;
+  }
 }
 
 /**

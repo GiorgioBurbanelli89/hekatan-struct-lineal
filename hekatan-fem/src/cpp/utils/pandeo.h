@@ -247,6 +247,14 @@ inline Eigen::SparseMatrix<double> gCascaras(const std::vector<Node> &nodes, con
             const Eigen::Vector3d ul = R * ug, tl = R * tg;
             d12[3 * k] = ul(0); d12[3 * k + 1] = ul(1); d12[3 * k + 2] = tl(2);
         }
+        // enlace rigido de ALABEO (shellQ4.cpp): el elemento plano ve u' = u - h th_y, v' = v + h th_x
+        double hw[4];
+        const bool alabeado = shellWarpHeights(std::vector<Node>{nodes[n4[0]], nodes[n4[1]], nodes[n4[2]], nodes[n4[3]]}, hw);
+        if (alabeado) for (int k = 0; k < 4; ++k) {
+            const Eigen::Vector3d tg(u[6 * n4[k] + 3], u[6 * n4[k] + 4], u[6 * n4[k] + 5]);
+            const Eigen::Vector3d tl = R * tg;
+            d12[3 * k] -= hw[k] * tl(1); d12[3 * k + 1] += hw[k] * tl(0);
+        }
         // constitutiva de membrana con los modificadores, como getMembraneITW (escalar o F11 F22 F12)
         const double f = E / (1 - nu * nu);
         Eigen::Matrix3d D; D << f, f * nu, 0, f * nu, f, 0, 0, 0, f * (1 - nu) / 2;
@@ -256,7 +264,8 @@ inline Eigen::SparseMatrix<double> gCascaras(const std::vector<Node> &nodes, con
             D(0, 0) *= f11; D(1, 1) *= f22; D(2, 2) *= f12; const double cc = std::sqrt(std::max(0.0, f11 * f22));
             D(0, 1) *= cc; D(1, 0) *= cc;
         } else D *= valor(ei.membraneModifiers, (int)e, 1.0);
-        const Eigen::MatrixXd gl = cascara::gQ4Local(X, Y, D * t, d12);
+        Eigen::MatrixXd gl = cascara::gQ4Local(X, Y, D * t, d12);
+        if (alabeado) applyShellWarp(gl, hw);
         Eigen::MatrixXd T = Eigen::MatrixXd::Zero(24, 24);
         for (int b = 0; b < 8; ++b) T.block<3, 3>(3 * b, 3 * b) = R;
         const Eigen::MatrixXd g = T.transpose() * gl * T;
