@@ -68,7 +68,19 @@ export function montarBarraRapida(): void {
   for (const it of ITEMS) {
     const b = document.createElement("button"); b.type = "button";
     b.innerHTML = it.ico; b.title = it.tip; b.setAttribute("aria-label", it.tip);
-    b.onclick = () => {
+    b.onclick = async () => {
+      // Sin modelo abierto NO existe el panel CAD (ni __hekatanAcciones): se abre el lienzo en blanco y se espera a que
+      // aparezca. Antes, en la pantalla de inicio, los botones no hacían nada (celular, 7-dic-2026).
+      if ((it.tool || it.plano) && !w.__hekatanAcciones?.herramienta) {
+        w.__hekatanLienzoEnBlanco?.();
+        for (let i = 0; i < 100 && !w.__hekatanAcciones?.herramienta; i++) await new Promise((r) => setTimeout(r, 50));
+        // la carga del lienzo vuelve a poner «select» DESPUÉS de crear el panel: se insiste hasta que la herramienta quede
+        if (it.tool) for (let i = 0; i < 30; i++) {
+          w.__hekatanAcciones?.herramienta?.(it.tool);
+          await new Promise((r) => setTimeout(r, 100));
+          if (w.__hekatanCadState?.get?.()?.tool === it.tool) { await new Promise((r) => setTimeout(r, 400)); if (w.__hekatanCadState?.get?.()?.tool === it.tool) break; }
+        }
+      }
       if (it.tool) w.__hekatanAcciones?.herramienta?.(it.tool);
       else if (it.plano) w.__hekatanAcciones?.plano?.(it.plano);
       else it.run?.();

@@ -44,7 +44,7 @@ export function instalarTactil(): void {
   #hk-tactil-lupa:before,#hk-tactil-lupa:after{content:"";position:absolute;background:#22d3ee}
   #hk-tactil-lupa:before{left:22px;top:6px;width:2px;height:34px}#hk-tactil-lupa:after{top:22px;left:6px;height:2px;width:34px}
   #hk-tactil-lupa span{position:absolute;left:52px;top:12px;white-space:nowrap;background:#0b1220;color:#a5f3fc;
-    border:1px solid #22d3ee;border-radius:5px;padding:1px 6px;font:600 11px system-ui,sans-serif}
+    border:1px solid #22d3ee;border-radius:5px;padding:2px 7px;font:600 12px system-ui,sans-serif;white-space:pre;line-height:1.35}
   #hk-tactil-botones{position:fixed;z-index:8990;left:8px;display:none;flex-direction:column;gap:6px}
   #hk-tactil-botones button{width:44px;height:44px;border-radius:10px;border:1px solid #1e3a4a;background:rgba(15,23,42,.92);color:#cdeefb;
     font:600 18px system-ui,sans-serif;cursor:pointer;display:flex;align-items:center;justify-content:center;padding:0}
@@ -104,9 +104,17 @@ export function instalarTactil(): void {
     const r = /^[A-ZÁÉÍÓÚ]+ · ([^(]+?) \(/.exec(m);            // Modo Revit: «COLUMNA · cruce de ejes (x, y, z)»
     if (r && W().__hekatanModoRevit?.estado?.()?.herr !== "modificar") return r[1];
     const o = W().__hekatanOsnapUltimo as { type?: string } | null;
-    return o?.type ? (NOMBRE[o.type] ?? o.type) : "";
+    if (o?.type) return NOMBRE[o.type] ?? o.type;
+    // sin referencia a objeto: el punto cae en la rejilla (si F9 está encendido) o queda libre
+    const paso = Number(W().__hekatanGridConfig?.minorStep || W().__hekatanSnap2D || 0);
+    return W().__hekatanSnapEnabled !== false && paso > 0 ? `rejilla ${+paso.toFixed(3)} m` : "libre";
   };
-  const verLupa = (x: number, y: number) => { lupa.style.display = "block"; lupa.style.left = x + "px"; lupa.style.top = y + "px"; (lupa.firstChild as HTMLElement).textContent = etiquetaSnap() || "suelta para poner"; };
+  // COORDENADAS junto al dedo (Jorge, 7-dic-2026: «cuando mueves el cursor no aparecen coordenadas»): debajo del enganche,
+  // X Y Z del punto que se pondrá al soltar (las escribe el pointermove del dibujo en __hekatanCursorXYZ, ya enganchadas).
+  const xyzDedo = () => { const c = W().__hekatanCursorXYZ as number[] | undefined; if (!c) return ""; const f = (v: number) => (Math.abs(v) < 5e-3 ? 0 : v).toFixed(2); return `X ${f(c[0])} · Y ${f(c[1])} · Z ${f(c[2])}`; };
+  const verLupa = (x: number, y: number) => { lupa.style.display = "block"; lupa.style.left = x + "px"; lupa.style.top = y + "px"; const s = (etiquetaSnap() || "suelta para poner") + (W().__hekatanOrthoMode ? " · ⊥ ORTO" : ""), c = xyzDedo(), g = String(W().__hekatanGomaTxt || ""); const sp = lupa.firstChild as HTMLElement; sp.textContent = [s, g, c].filter(Boolean).join("\n");
+    // que la etiqueta NUNCA se salga de la pantalla: a la izquierda de la mira si no cabe a la derecha, y abajo si va muy arriba
+    const w = sp.offsetWidth || 160; sp.style.left = x + 52 + w > window.innerWidth - 4 ? -(w + 6) + "px" : "52px"; sp.style.top = y < 60 ? "50px" : "12px"; };
 
   // ── 2 dedos: desplazar + pellizco (en la cámara que esté activa, ortogonal o perspectiva) ──
   const panZoom = (dx: number, dy: number, s: number, cx: number, cy: number) => {

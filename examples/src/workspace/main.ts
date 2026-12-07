@@ -530,6 +530,8 @@ function ofrecerRecuperar(): void {
   av.style.cssText = [
     "position:fixed", "bottom:96px", "left:50%", "transform:translateX(-50%)",
     "z-index:99990", "display:flex", "align-items:center", "gap:10px",
+    // en el celular, con left:50% sin ancho propio el cuadro se encogía a media pantalla (texto en columna, botón cortado)
+    "width:max-content", "max-width:calc(100vw - 24px)", "flex-wrap:wrap", "justify-content:center", "box-sizing:border-box",
     "padding:8px 14px", "background:rgba(15,23,42,.96)",
     "border:1px solid #f59e0b", "border-radius:9px", "color:#fcd34d",
     "font:12px Consolas,monospace", "box-shadow:0 6px 20px rgba(0,0,0,.5)",
@@ -2308,7 +2310,10 @@ function rebuild() {
   // que el siguiente punto caía bajo el panel derecho. AutoCAD nunca hace zoom solo al dibujar.
   const _tool = (window as any).__hekatanCadState?.get?.()?.tool;
   const _pts = ((window as any).__hekatanDrawingPoints?.val ?? []).length;
-  const _dibujando = (!!_tool && _tool !== "select" && _tool !== "none" && _pts > 0) || !!(window as any).__hekatanAplicando;
+  // 7-dic-2026: tampoco al TERMINAR el trazo. La reconstrucción llega cuando la herramienta ya volvió a «select» y
+  // re-encuadraba al dibujo nuevo (celular: 2 m de barra a pantalla completa; el toque siguiente caía en otro sitio).
+  // Un modelo DIBUJADO a mano no se reencuadra solo nunca: para eso está ⤢.
+  const _dibujando = _pts > 0 || (!!_tool && _tool !== "select" && _tool !== "none") || !!(window as any).__hekatanAplicando;
   // Modo Revit (17-oct-2026): la vista es la del nivel que se eligió; dibujar no la mueve.
   const _revit = document.body.classList.contains("hk-revit-on");
   if (!userCameraInteracted && !_dibujando && !_revit) autoFitCamera();
@@ -4085,6 +4090,9 @@ function showMenu() {
     const ex = examplesRegistry.find((e) => e.id === "new-blank");
     if (ex) loadExample(ex);
   });
+  // La barra de herramientas (barraRapida) se ve DESDE EL INICIO, pero las herramientas viven en el panel CAD, que solo existe
+  // con un modelo abierto: en el celular se tocaba ▭ y no pasaba nada (7-dic-2026). Sin modelo, la barra abre este lienzo.
+  (window as any).__hekatanLienzoEnBlanco = () => { const ex = examplesRegistry.find((e) => e.id === "new-blank"); if (ex) loadExample(ex); };
 
   // -- EDITAR LO QUE YA HAY: no es «nuevo modelo» --------------------------
   //

@@ -31,10 +31,15 @@ for nom in os.listdir(BUILD):
 # workspace/index.html: el del build (hashes nuevos) + el bloque SEO del publicado
 nuevo = open(os.path.join(BUILD, "workspace", "index.html"), encoding="utf-8").read()
 seo = re.search(r"(\s*<title>.*?</title>.*?<meta name=\"twitter:card\"[^>]*>)", seo_ws, re.S)
-if not seo: sys.exit("no encontre el bloque SEO en el workspace/index.html publicado")
+if not seo:   # 7-dic-2026: el publicado ya no lo trae (lo perdió un deploy anterior): va el index del build tal cual
+    print("AVISO: el workspace/index.html publicado no tiene bloque SEO; va el del build")
+    seo_txt = ""
+else:
+    seo_txt = seo.group(1).replace("\\", "\\\\")
 nuevo = nuevo.replace('<html lang="en">', '<html lang="es">', 1)
-nuevo = re.sub(r"\s*<title>Hekatan Struct Lineal</title>", "", nuevo, 1)
-nuevo = re.sub(r"(<meta name=\"viewport\"[^>]*>)", r"\1" + seo.group(1).replace("\\", "\\\\"), nuevo, 1)
+if seo_txt:
+    nuevo = re.sub(r"\s*<title>Hekatan Struct Lineal</title>", "", nuevo, 1)
+    nuevo = re.sub(r"(<meta name=\"viewport\"[^>]*>)", r"\1" + seo_txt, nuevo, 1)
 open(os.path.join(WT, "workspace", "index.html"), "w", encoding="utf-8").write(nuevo)
 w = glob.glob(os.path.join(WT, "assets", "deform-*.wasm"))
 wl = glob.glob(os.path.join(BUILD, "assets", "deform-*.wasm"))

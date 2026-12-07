@@ -845,6 +845,8 @@ export function drawing({
   // va como en AutoCAD (junto al cursor, se escribe sin tocarla) o como en el celular (caja tocable).
   let ultimoPuntero = "mouse";
   rendererElm.addEventListener("pointerdown", (e: PointerEvent) => { ultimoPuntero = e.pointerType || "mouse"; }, { capture: true });
+  // la mira del dedo (tactil.ts) manda primero un pointermove sintético «touch», ANTES de cualquier pointerdown
+  rendererElm.addEventListener("pointermove", (e: PointerEvent) => { if (e.pointerType) ultimoPuntero = e.pointerType; }, { capture: true });
   /** Vuelve a calcular la goma desde donde está el cursor (tras poner un punto TECLEADO no se ha movido el ratón). */
   const refrescarGoma = () => {
     const c = (window as any).__hekatanCursorPx as { x: number; y: number } | undefined;
@@ -931,6 +933,24 @@ export function drawing({
     paraInput.blur(); paraInfo = null; ocultarPara(); viewerRender();
   });
   const _rubberMid = new THREE.Vector3();
+  // COTA DEL TRAMO CON EL DEDO (Jorge, 7-dic-2026: «entre un punto y otro debe mostrarse la dimensión»): en el celular el
+  // grupo editable del ratón no se enseña (abre el teclado); esta es solo de LECTURA, grande y sobre el tramo, desplazada en
+  // perpendicular para no taparlo. Se oculta en cada pointermove y la vuelve a poner quien tenga un tramo en curso.
+  const cotaDedo = document.createElement("div");
+  cotaDedo.id = "hk-cota-dedo";
+  cotaDedo.style.cssText = "position:fixed;z-index:9001;pointer-events:none;display:none;transform:translate(-50%,-50%);padding:2px 8px;border-radius:6px;" +
+    "background:rgba(11,18,32,.92);border:1.5px solid #fbbf24;color:#fde68a;font:700 15px Consolas,monospace;white-space:nowrap";
+  document.body.appendChild(cotaDedo);
+  const verCotaDedo = (txt: string, ax: number, ay: number, bx: number, by: number) => {
+    const mx = (ax + bx) / 2, my = (ay + by) / 2, L = Math.hypot(bx - ax, by - ay) || 1;
+    let nx = -(by - ay) / L, ny = (bx - ax) / L; if (ny < 0) { nx = -nx; ny = -ny; }          // hacia ABAJO: arriba va la cota tenue «L ∠» de siempre
+    cotaDedo.textContent = txt; cotaDedo.style.left = mx + nx * 22 + "px"; cotaDedo.style.top = my + ny * 22 + "px"; cotaDedo.style.display = "block";
+    // si cae sobre la lupa (tramo corto) no se pone: la lupa ya dice la misma L
+    const lu = document.getElementById("hk-tactil-lupa"), sp = lu?.firstElementChild as HTMLElement | null;
+    if (lu && lu.style.display !== "none") for (const el of [lu, sp]) { if (!el) continue; const a = el.getBoundingClientRect(), b = cotaDedo.getBoundingClientRect();
+      if (a.width && Math.min(a.right, b.right) > Math.max(a.left, b.left) && Math.min(a.bottom, b.bottom) > Math.max(a.top, b.top)) { cotaDedo.style.display = "none"; break; } }
+  };
+  (window as any).__hekatanVerCotaDedo = verCotaDedo;
   const updateRubberLabel = (ax: number, ay: number, az: number, bx: number, by: number, bz: number) => {
     const dx = bx - ax, dy = by - ay, dz = bz - az;
     const dL = Math.hypot(dx, dy, dz);
@@ -976,7 +996,8 @@ export function drawing({
     ocultarDistBarra(); ocultarDistNudo();
     colocarGrupo(ax2, ay2, bx2, by2);
     // en el CELULAR la entrada es la caja tocable (L / ∠ / ✓ / ✕): el grupo del ratón no se enseña
-    if (ultimoPuntero !== "mouse") { grupoDyn.style.display = "none"; rubberLabelInput.style.display = "none"; rubberAngle.style.display = "none"; return; }
+    if (ultimoPuntero !== "mouse") { grupoDyn.style.display = "none"; rubberLabelInput.style.display = "none"; rubberAngle.style.display = "none";
+      verCotaDedo(`${dL.toFixed(3)} m`, ax2, ay2, bx2, by2); return; }
     // con el ángulo en edición el foco es suyo: no se lo quita la longitud
     if (document.activeElement === rubberAngle) return;
     // Live update del value mientras el usuario NO esté editando manualmente.
@@ -1471,7 +1492,7 @@ export function drawing({
     i.id = id; i.type = "text"; i.placeholder = ph; i.autocomplete = "off"; i.spellcheck = false;
     i.setAttribute("inputmode", "decimal"); i.setAttribute("enterkeyhint", "done");
     // 16 px: con menos, el navegador del iPhone hace zoom al enfocar
-    i.style.cssText = `width:${w}px;height:36px;box-sizing:border-box;padding:0 6px;font:600 16px Consolas,monospace;` +
+    i.style.cssText = `width:${w}px;height:32px;box-sizing:border-box;padding:0 6px;font:600 16px Consolas,monospace;` +
       "color:#0f172a;background:#f8fafc;border:1.5px solid #0ea5e9;border-radius:5px;outline:none;text-align:right;caret-color:#f59e0b";   // = cajas del grupo del ratón
     return i;
   };
@@ -1479,11 +1500,11 @@ export function drawing({
   const botonT = (id: string, t: string, tit: string, fondo: string) => {
     const b = document.createElement("button");
     b.id = id; b.type = "button"; b.textContent = t; b.title = tit;
-    b.style.cssText = `width:40px;height:40px;border-radius:6px;border:none;background:${fondo};color:#fff;font:700 18px system-ui;cursor:pointer;flex:none`;
+    b.style.cssText = `width:34px;height:34px;border-radius:6px;border:none;background:${fondo};color:#fff;font:700 18px system-ui;cursor:pointer;flex:none`;
     return b;
   };
-  const tL = campoT("hk-cota-tactil-L", "L", 76);
-  const tA = campoT("hk-cota-tactil-A", "∠", 56);
+  const tL = campoT("hk-cota-tactil-L", "L", 68);
+  const tA = campoT("hk-cota-tactil-A", "∠", 50);
   const tOk = botonT("hk-cota-tactil-ok", "✓", "Poner el nudo a esa distancia", "#0e9f6e");
   const tFin = botonT("hk-cota-tactil-fin", "✕", "Terminar la línea", "#64748b");
   cotaTactil.append(rotT("L"), tL, rotT("m ∠"), tA, rotT("°"), tOk, tFin);
@@ -1570,6 +1591,12 @@ export function drawing({
     cotaTactil.style.display = "flex";
     if (!tA.value) tA.value = "0";
     const w = cotaTactil.offsetWidth, h = cotaTactil.offsetHeight;
+    // CELULAR (pantalla angosta): junto al nudo la caja ocupaba ~83 % del ancho, tapaba DONDE se dibuja y se comía los
+    // toques (la planta en L salía deformada; Jorge, 7-dic-2026). Va anclada arriba, bajo la fila ↩ ↪, centrada.
+    if (window.innerWidth < 600) {
+      cotaTactil.style.left = Math.max(4, (window.innerWidth - w) / 2) + "px"; cotaTactil.style.top = Math.max(R.top, 0) + 92 + "px";
+      return;
+    }
     const vw = Math.min(window.innerWidth, R.right), vh = Math.min(window.innerHeight, R.bottom);
     const sitios = [[sx + 22, sy - h - 22], [sx - w - 22, sy - h - 22], [sx + 22, sy + 22], [sx - w - 22, sy + 22],
                     [sx - w / 2, sy - h - 60], [sx - w / 2, sy + 60]];
@@ -1631,6 +1658,7 @@ export function drawing({
   };
   (window as any).__hekatanDistBarra = () => distInfo && { ...distInfo };
   const actualizarDistBarra = (p: THREE.Vector3, cx: number, cy: number) => {
+    if (ultimoPuntero !== "mouse") { ocultarDistBarra(); return; }   // idem: cota de ratón, en el celular solo estorba
     if (document.activeElement === inD || document.activeElement === inA) return;   // se está escribiendo: quieto
     const pts = drawingObj.points.rawVal ?? [], polys = drawingObj.polylines?.rawVal ?? [];
     let mejor: typeof distInfo = null, mejorPx = 140;
@@ -1721,6 +1749,7 @@ export function drawing({
     nudoInfo = null; nudoEdit = false;
   };
   const actualizarDistNudo = (p: THREE.Vector3, cx: number, cy: number) => {
+    if (ultimoPuntero !== "mouse") { ocultarDistNudo(); return; }   // con el dedo se quedaba flotando sobre el dibujo (7-dic-2026)
     if (document.activeElement === inN) return;
     if (distInfo) { ocultarDistNudo(); return; }               // junto a una barra manda [d | a] de la barra
     const P = drawingObj.points.rawVal ?? [];
@@ -4818,8 +4847,10 @@ export function drawing({
             ? `🔒 LOCK ${effectiveLock.toUpperCase()}${planeText}`
             : `⊥ ORTO ${effectiveLock.toUpperCase()}${planeText}`;
           // Posicionar junto al cursor (offset abajo-derecha del coord readout)
-          axisLockBadge.style.left = (event.clientX + 20) + "px";
-          axisLockBadge.style.top = (event.clientY + 18) + "px";
+          // dentro de la pantalla: en el celular quedaba en x = 378 de 384 (cortado)
+          const _bw = axisLockBadge.offsetWidth || 90, _bh = axisLockBadge.offsetHeight || 22;
+          axisLockBadge.style.left = Math.max(4, Math.min(event.clientX + 20, window.innerWidth - _bw - 4)) + "px";
+          axisLockBadge.style.top = Math.max(4, Math.min(event.clientY + 18, window.innerHeight - _bh - 30)) + "px";
           axisLockBadge.style.transform = "none";
           axisLockBadge.style.display = "block";
         } else {
@@ -4897,6 +4928,7 @@ export function drawing({
         // Coordenadas AUXILIARES en 3D (X, Y, Z del punto enganchado y lo que avanza en cada
         // eje): en la isométrica el ratón no dice «a qué altura» va, así que se escribe.
         (window as any).__hekatanCursorXYZ = [p.x, p.y, p.z];
+        (window as any).__hekatanGomaTxt = `L ${dL.toFixed(3)} m · ∠ ${angN.toFixed(1)}°`;   // la lupa del dedo lo muestra (tactil.ts)
         const dd = (v: number) => (v >= 0 ? "+" : "") + v.toFixed(2);
         coordReadout.textContent = `L = ${dL.toFixed(3)} m   ∠ ${angN.toFixed(1)}°   ·   ${coordsRb}   ·   ΔX ${dd(p.x - lastPt[0])}  ΔY ${dd(p.y - lastPt[1])}  ΔZ ${dd(p.z - lastPt[2])}`;
         const fr = document.getElementById("hk-coord-fixed");
@@ -5017,7 +5049,12 @@ export function drawing({
           rubberLabelInput.style.display = "block";
           // Live update del placeholder con coords actuales (excepto si el
           // usuario está editando manualmente — preservamos su texto).
-          if (!rubberUserEditing) {
+          // la lupa del dedo (tactil.ts) y la barra de abajo leen de aquí: antes el primer punto no lo publicaba (X= 0.00 fijo)
+          (window as any).__hekatanCursorXYZ = [p.x, p.y, p.z];
+          // CON EL DEDO NO: enfocar el campo abría el TECLADO del celular en cada toque y tapaba medio lienzo (Jorge,
+          // 7-dic-2026). Las coordenadas van en la lupa; para teclearlas está el botón ⌨.
+          if (ultimoPuntero !== "mouse") rubberLabelInput.style.display = "none";
+          else if (!rubberUserEditing) {
             const f2 = (v: number) => (Math.abs(v) < 0.005 ? 0 : v).toFixed(2);   // sin «-0.00»
             rubberLabelInput.value = `${f2(p.x)},${f2(p.y)},${f2(p.z)}`;
             // Auto-focus + select-all sólo si nadie más tiene focus
@@ -7519,6 +7556,54 @@ export function drawing({
   // Arco: 3 clicks (start + mid + end) → __hekatanDrawArc
   // Rectángulo: 2 clicks (esquina A + B) → __hekatanDrawRect
   let pendingClicks: [number, number, number][] = [];
+  // ── GOMA de las herramientas de 2 clics (7-dic-2026): con la 1.ª esquina puesta no se veía NADA hasta el 2.º clic (en el
+  // celular, ni siquiera dónde iba a caer el rectángulo). Ahora: rectángulo (rect, losa rectangular, chaflanes), círculo y
+  // segmento (muro, auxiliar), en el plano de trabajo, con el punto YA enganchado (__hekatanCursorXYZ, que pone el
+  // pointermove principal, registrado antes que este).
+  const goma2 = new THREE.LineLoop(new THREE.BufferGeometry(), new THREE.LineDashedMaterial({ color: 0x22d3ee, dashSize: 0.25, gapSize: 0.15, depthTest: false, transparent: true }));
+  goma2.renderOrder = 9999; goma2.frustumCulled = false; goma2.visible = false; scene.add(goma2);
+  const ocultarGoma2 = () => { if (goma2.visible) { goma2.visible = false; viewerRender(); } };
+  // sin tramo en curso no hay medida que enseñar: se limpia ANTES de que el pointermove principal la ponga
+  rendererElm.addEventListener("pointermove", () => { (window as any).__hekatanGomaTxt = ""; const cd = document.getElementById("hk-cota-dedo"); if (cd) cd.style.display = "none"; }, { capture: true });
+  rendererElm.addEventListener("pointermove", () => {
+    const tool = String((window as any).__hekatanCadState?.get?.()?.tool ?? "");
+    const c = (window as any).__hekatanCursorXYZ as number[] | undefined;
+    if (pendingClicks.length !== 1 || !c) { ocultarGoma2(); return; }
+    const a = pendingClicks[0], plano = String((window as any).__hekatanCadState?.get?.()?.workPlane ?? "xy");
+    let P: number[][] = [];
+    if (tool === "rect" || tool === "rectarea" || tool === "chaflan") {
+      // las dos coordenadas del plano de trabajo varían; la tercera es la de la 1.ª esquina
+      const [i, j] = plano === "xz" ? [0, 2] : plano === "yz" ? [1, 2] : [0, 1];
+      const q = (u: number, v: number) => { const r = [...a]; r[i] = u; r[j] = v; return r; };
+      P = [q(a[i], a[j]), q(c[i], a[j]), q(c[i], c[j]), q(a[i], c[j])];
+    } else if (tool === "circle") {
+      const [i, j] = plano === "xz" ? [0, 2] : plano === "yz" ? [1, 2] : [0, 1];
+      const R = Math.hypot(c[i] - a[i], c[j] - a[j]);
+      for (let k = 0; k < 64; k++) { const t = (2 * Math.PI * k) / 64, r = [...a]; r[i] += R * Math.cos(t); r[j] += R * Math.sin(t); P.push(r); }
+    } else if (tool === "wall" || tool === "aux") {
+      P = [a, c];
+    } else { ocultarGoma2(); return; }
+    const g = goma2.geometry as THREE.BufferGeometry;
+    g.setFromPoints(P.map((p) => new THREE.Vector3(p[0], p[1], p[2])));
+    goma2.computeLineDistances();
+    // trazos del tamaño de la pantalla, no del mundo
+    const m = (goma2.material as THREE.LineDashedMaterial), mpp = metrosPorPixel(new THREE.Vector3(a[0], a[1], a[2]));
+    m.dashSize = 8 * mpp; m.gapSize = 5 * mpp;
+    {
+      const [i, j] = plano === "xz" ? [0, 2] : plano === "yz" ? [1, 2] : [0, 1];
+      (window as any).__hekatanGomaTxt = tool === "circle" ? `R ${Math.hypot(c[i] - a[i], c[j] - a[j]).toFixed(3)} m`
+        : (tool === "wall" || tool === "aux") ? `L ${Math.hypot(c[0] - a[0], c[1] - a[1], c[2] - a[2]).toFixed(3)} m`
+        : `${Math.abs(c[i] - a[i]).toFixed(2)} × ${Math.abs(c[j] - a[j]).toFixed(2)} m`;
+      if (ultimoPuntero !== "mouse") {          // la misma medida, escrita sobre la figura (centro → punto)
+        const cam = getActiveCamera(), R = rendererElm.getBoundingClientRect();
+        const pr = (q: number[]) => { const v = new THREE.Vector3(q[0], q[1], q[2]).project(cam); return [R.left + (v.x * 0.5 + 0.5) * R.width, R.top + (-v.y * 0.5 + 0.5) * R.height]; };
+        const A = pr(a), C = pr(c); (window as any).__hekatanVerCotaDedo?.((window as any).__hekatanGomaTxt, A[0], A[1], C[0], C[1]);
+      }
+    }
+    goma2.visible = true; viewerRender();
+  });
+  rendererElm.addEventListener("pointerdown", () => { if (pendingClicks.length !== 1) ocultarGoma2(); });
+  rendererElm.addEventListener("click", () => setTimeout(() => { if (pendingClicks.length !== 1) ocultarGoma2(); }, 0));
   // Altura tipeada para tools "col" (columna) y "wall" (pared Q4).
   // Se setea cuando el usuario tipea un número + Enter ANTES de hacer el
   // click final. Default = 3m si no se tipea nada.
@@ -7726,6 +7811,8 @@ export function drawing({
   // Reset pendingClicks cuando el usuario cambia de tool
   (window as any).__hekatanCadResetPending = () => {
     pendingClicks = [];
+    // al cambiar de herramienta no queda nada flotando de la anterior (la cota del tramo y la goma se quedaban pegadas)
+    goma2.visible = false; (window as any).__hekatanGomaTxt = ""; const _cd = document.getElementById("hk-cota-dedo"); if (_cd) _cd.style.display = "none";
     polyAreaPts = [];
     polyAreaPreview.visible = false;
     cerrarPolilinea();
