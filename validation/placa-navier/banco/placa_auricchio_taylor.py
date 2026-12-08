@@ -1,4 +1,7 @@
 # -*- coding: utf-8 -*-
+# FEAPpv - Copyright (c) The Regents of the University of California (R. L. Taylor). All rights reserved.
+# Transcripción con fines académicos y de verificación: se rige por la licencia de FEAPpv
+# (http://projects.ce.berkeley.edu/feap/feappv/), no por la de este repositorio.
 r"""Placa cuadrilátera de Auricchio & Taylor (1994), transcrita de FEAPpv (código abierto de R. L. Taylor,
 Regents of the University of California): `elements/shells/plate2d.f`, subrutinas plate2q, shpspq, geompq,
 bmatpq y strepq.

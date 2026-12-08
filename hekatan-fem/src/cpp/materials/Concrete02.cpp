@@ -1,3 +1,8 @@
+// OpenSees - Open System for Earthquake Engineering Simulation
+// (C) Copyright 1999, The Regents of the University of California. All Rights Reserved.
+// Commercial use of this program without express permission of the University of California, Berkeley,
+// is strictly prohibited. See the file 'COPYRIGHT' of OpenSees (github.com/OpenSees/OpenSees).
+// Traducción/port con fines académicos y de verificación: se rige por la licencia de OpenSees, no por la de este repositorio.
 // =============================================================================
 // Concrete02 — Concrete Material with Linear Tension Softening
 // Based on OpenSees Concrete02 (Kent-Park + tension)

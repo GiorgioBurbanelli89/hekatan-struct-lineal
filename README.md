@@ -87,5 +87,18 @@ Pruebas de regresión: `npm test` (552 pruebas según el README anterior).
 [LinkedIn — Jorge Burbano](https://www.linkedin.com/in/jorge-burbano-037444113/) ·
 [TikTok @hekatan.engineers](https://www.tiktok.com/@hekatan.engineers)
 
+## OpenSees
+
+**ES.** Algunos archivos son traducciones/portes de OpenSees u otros programas con fines académicos y de verificación; conservan el aviso de copyright original © The Regents of the University of California y se rigen por la licencia de OpenSees (uso no comercial), no por la licencia de este repositorio (los de FEAPpv: © The Regents of the University of California, licencia de FEAPpv). El resto es código propio. OpenSees no está incluido (sin binarios); para correr los scripts, consigue OpenSees de la fuente oficial: [github.com/OpenSees/OpenSees](https://github.com/OpenSees/OpenSees) o [opensees.berkeley.edu](https://opensees.berkeley.edu), o `pip install openseespy`.
+
+**EN.** Some files are translations/ports of OpenSees or other programs for academic and verification purposes; they keep the original copyright notice © The Regents of the University of California and are governed by the OpenSees license (non-commercial use), not by this repository's license (FEAPpv ones: © The Regents of the University of California, FEAPpv license). The rest is original code. OpenSees is not included (no binaries); to run the scripts, get OpenSees from the official source: [github.com/OpenSees/OpenSees](https://github.com/OpenSees/OpenSees) or [opensees.berkeley.edu](https://opensees.berkeley.edu), or `pip install openseespy`.
+
+- `hekatan-fem/src/cpp/materials/Concrete02.cpp` — basado en Concrete02 de OpenSees · based on OpenSees Concrete02 (licencia OpenSees).
+- `hekatan-fem/src/utils/placaAT.ts`, `validation/placa-navier/banco/placa_auricchio_taylor.py` y la función `getBendingK_AT` de `hekatan-fem/src/cpp/utils/shellQ4.cpp` — placa de Auricchio & Taylor (1994) transcrita de FEAPpv · transcribed from FEAPpv (licencia FEAPpv).
+- `validation/opensees/` — modelos `.tcl`/`.py` propios y resultados de OpenSees (`.json`/`.csv`) para verificar · own scripts and OpenSees results for verification.
+- `examples/src/shared/openseesIO.ts`, `tclIO.ts`, `examples/src/zapata-aislada/tclExporter.ts`, `opsPyExporter.ts` — exportan el modelo a OpenSees (Tcl/OpenSeesPy); no lo ejecutan · export only, they do not run OpenSees.
+
+Abaqus®, SAP2000®, ETABS®, GEO5® son marcas de sus dueños; se nombran solo para comparar resultados, sin afiliación. · Abaqus®, SAP2000®, ETABS®, GEO5® are trademarks of their owners; named only to compare results, no affiliation.
+
 ## Licencia · License
 MIT — ver [LICENSE](LICENSE). Es una ayuda de ingeniería: la revisión con la norma y la firma son del ingeniero responsable.
