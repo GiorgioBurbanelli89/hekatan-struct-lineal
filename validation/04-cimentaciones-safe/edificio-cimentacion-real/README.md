@@ -440,3 +440,22 @@ benchmarks/safe/edificio-cimentacion-real/
 ├── safe_edificio_run.log
 └── Edificio_Cimentacion_via_API.fdb # modelo SAFE generado
 ```
+
+## SAFE nativo vs Hekatan, capa por capa (25-dic-2026)
+
+`safe_nativo_volcar.py` (SAFE 20 por OAPI, `HK_TABLAS=…` para elegir tablas, `HK_THIN=1` pasa la zapata a Shell-Thin) →
+`safe_nativo_tablas.json`, `safe_nativo_props.json`, `safe_nativo_props2.json`, `safe_nativo_thin.json`.
+Réplica: `replica_safe_nativo.heks` (`gen_replica_safe.py 2 salida`), comparación: `node comparar_topes.mjs` (TOPES=…).
+
+| capa | resultado |
+|---|---|
+| malla | SAFE 2×2 por zapata (MaxMeshSize 1.2192); el .heks de tests es 4×4 → no era el mismo modelo |
+| peso | ΣR SAFE 545.2205 = Hekatan 545.22 kN con brazos 0.2/0.2 RZ 0 en las vigas (SAFE pesa la luz libre) |
+| muelles | k nudo = ks·A_trib (nodal) en los 45 nudos con desplazamiento: relación 1.0000 |
+| material y secciones | E, G, ν, γ, A, I33, I22, J, As2, As3 idénticos; sin modificadores ni liberaciones; centroide |
+| apoyo | SAFE fija Ux Uy Rz en la BASE de la zapata central → todos los topes ux 0.446 (cuerpo rígido; Hekatan 0.445) |
+| placa | SAFE Thick = SAFE Thin (±0.01 mm) y Hekatan Thick ≈ Thin → la placa NO es la diferencia |
+| Uz topes | peor 0.50 % del máx (0.19 mm); pedestal base→tope igual; patrón en «plato»: SAFE hunde más el centro |
+| torsión | `torsion safe` (J×0.1) EMPEORA (3.3 %): la viga se creó con sección tipo «Column» → aquí no aplica |
+
+Abierto (0.5 %): fuerzas en vigas ~2 % (V2, T). Descartados: placa, muelles, material, secciones, ejes locales (cruzar I22/I33 → 6 %).
