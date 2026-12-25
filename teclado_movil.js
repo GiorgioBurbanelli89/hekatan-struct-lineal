@@ -128,7 +128,12 @@
     const m = puntosModelo();
     // escribiendo una cota con el teclado abierto: queda poco alto → el MODELO (y sus ejes) grande, no la rejilla entera
     if (document.body.classList.contains('hkm-escribe-cota') && m.length) return [...m, ...puntosReticula()];
-    if (enIso()) return [...m, ...puntosReticula(), ...puntosRejilla(), ...puntosLineas('axis-grids'), ...puntosLineas('levels')];
+    // (25-dic-2026) con MODELO, el modelo y sus ejes; la rejilla de dibujo (30 m) y las líneas de nivel solo sin modelo:
+    // una cimentación importada de 12 m (e2k/s2k/f2k en el APK) salía del tamaño de una moneda en medio de la rejilla
+    // (< 20 nudos = se está dibujando: la rejilla sigue, que la cámara no se pegue a la primera columna)
+    if (enIso()) return m.length >= 20 ? [...m, ...puntosReticula()]
+      : m.length ? [...m, ...puntosReticula(), ...puntosRejilla(), ...puntosLineas('axis-grids'), ...puntosLineas('levels')]
+      : [...puntosReticula(), ...puntosRejilla(), ...puntosLineas('axis-grids'), ...puntosLineas('levels')];
     const t = [...m, ...(m.length ? [] : puntosReticula())];
     return t.length ? t : puntosRejilla();
   };
