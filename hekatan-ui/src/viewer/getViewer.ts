@@ -1561,7 +1561,11 @@ function getColorMapValues(mesh: Mesh, settings: Settings): State<number[]> {
       const g = rangosFijos.get(clave);
       if (g) fixedColorMapRange.val = g;
       else {
-        const base = fixedColorMapRange.val ?? robustRange((esquinas ? [...esquinas.values()].flat() : values).filter((v: number) => Number.isFinite(v)));
+        // Sin NINGÚN valor finito (modelo aún sin resolver: deformada vacía → todo NaN) no hay rango que fijar:
+        // robustRange([]) da [0, 1] y quedaba guardado; al resolver, la barra seguía en 0–1 y todo salía
+        // magenta (estructura-mixta arranca en «Solo el modelo»: Uz −452 mm pintado en 0–1 mm, 25-dic-2026).
+        const finitos = (esquinas ? [...esquinas.values()].flat() : values).filter((v: number) => Number.isFinite(v));
+        const base = fixedColorMapRange.val ?? (finitos.length ? robustRange(finitos) : null);
         if (base && Number.isFinite(base[0]) && Number.isFinite(base[1]) && Math.abs(base[1] - base[0]) > 1e-12) {
           rangosFijos.set(clave, [base[0], base[1]]); fixedColorMapRange.val = [base[0], base[1]];
         }
