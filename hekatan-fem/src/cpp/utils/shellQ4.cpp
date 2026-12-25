@@ -1570,6 +1570,9 @@ static Eigen::MatrixXd getBendingK_DSE_FULL(const double x[4], const double y[4]
 #endif
 
 // ============================================================================
+// FEAPpv - Copyright (c) The Regents of the University of California (R. L. Taylor). All rights reserved.
+// Transcripción con fines académicos y de verificación: se rige por la licencia de FEAPpv
+// (http://projects.ce.berkeley.edu/feap/feappv/), no por la de este repositorio.
 // Placa de AURICCHIO & TAYLOR (1994), «A shear deformable plate element with an exact thin limit»,
 // CMAME 118, 393-412 — transcrita de FEAPpv (código abierto de R. L. Taylor, elements/shells/plate2d.f:
 // plate2q, shpspq, geompq, bmatpq). Espejo de hekatan-fem/src/utils/placaAT.ts (TS = Python a 1e-16).

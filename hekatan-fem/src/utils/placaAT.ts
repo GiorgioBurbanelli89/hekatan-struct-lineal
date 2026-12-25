@@ -1,3 +1,6 @@
+// FEAPpv - Copyright (c) The Regents of the University of California (R. L. Taylor). All rights reserved.
+// Transcripción con fines académicos y de verificación: se rige por la licencia de FEAPpv
+// (http://projects.ce.berkeley.edu/feap/feappv/), no por la de este repositorio.
 /**
  * Placa cuadrilátera de Auricchio & Taylor (1994) — «A shear deformable plate element with an exact thin
  * limit», CMAME 118, 393-412, doi:10.1016/0045-7825(94)90009-4 — transcrita de FEAPpv (código abierto de
