@@ -55,6 +55,8 @@ export interface InformeCosido {
 
 /** Remapea un `Map` con clave de índice, por una tabla vieja→nueva. */
 function remapear<T>(m: unknown, tabla: Map<number, number>): unknown {
+  // los muelles (`springs`) son un ARRAY de {node, dof, k}: sin esto quedaban con el índice viejo del nudo fundido
+  if (Array.isArray(m)) return m.map((s: any) => (s && typeof s.node === "number" && s.node >= 0 && tabla.has(s.node)) ? { ...s, node: tabla.get(s.node) } : s);
   if (!(m instanceof Map)) return m;
   const out = new Map<number, T>();
   for (const [k, v] of m as Map<number, T>) {

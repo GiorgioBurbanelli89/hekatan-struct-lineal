@@ -95,7 +95,25 @@ const URL_HEKS = _codigo
   ? `${import.meta.env.BASE_URL}m/${encodeURIComponent(_codigo)}/modelo.heks`
       .replace(/([^:])\/\//g, "$1/")
   : _clave ? CLAVE_HEKS
-  : (_qs.get("heks") || (_hashModelo ? HASH_HEKS : null));
+  : (_qs.get("heks") || _qs.get("e2k") || _qs.get("s2k") || _qs.get("f2k") || (_hashModelo ? HASH_HEKS : null));
+
+/** (25-dic-2026) Un enlace `?heks=` / `?e2k=` / `?s2k=` / `?f2k=` puede traer un fichero de CSI: se pasa a .heks con la
+ *  MISMA tubería que los botones «Importar» (y que el APK). Se decide por la extensión y, si no la hay, por el contenido. */
+function csiAHeks(txt: string, url: string): string {
+  const ext = (url.split(/[?#]/)[0].match(/\.([a-z0-9$]+)$/i)?.[1] ?? "").toLowerCase();
+  const nombre = decodeURIComponent(url.split(/[?#]/)[0].split("/").pop() || "modelo");
+  const esF2k = ext === "f2k" || _qs.has("f2k") || (/^TABLE:/m.test(txt) && /ProgramName=SAFE/i.test(txt));
+  const esS2k = ext === "s2k" || ext === "$2k" || _qs.has("s2k") || (/^TABLE:/m.test(txt) && /SAP2000/i.test(txt));
+  const esE2k = ext === "e2k" || ext === "$et" || _qs.has("e2k") || /^\$ PROGRAM INFORMATION/m.test(txt);
+  if (esF2k) return f2kAHeks(txt, nombre).heks;
+  if (esS2k) {
+    const m = parseS2k(txt);
+    return modeloAHeks({ nodes: { val: m.nodes }, elements: { val: m.elements }, nodeInputs: { val: m.nodeInputs }, elementInputs: { val: m.elementInputs } },
+      { nombre, directivas: ["comportamiento sap2000"], springs: ((m.nodeInputs as any)?.springs ?? []) });
+  }
+  if (esE2k) return e2kAHeks(txt, nombre).heks;
+  return txt;
+}
 
 /** .heks → deflate-raw → base64url (sin «=»), para el hash del enlace de compartir. */
 async function comprimirHeks(txt: string): Promise<string> {
@@ -237,6 +255,7 @@ import { exportEdificioCimentacionF2k, downloadEdificioCimentacionF2k } from "..
 import { exportE2k } from "../shared/e2kExporter";
 import { exportTclFromCli, importTclToCli } from "../shared/tclIO";
 import { e2kAHeks } from "../shared/e2kAHeks";
+import { f2kAHeks } from "../shared/f2kAHeks";
 import { parseE2k } from "../shared/e2kParser";
 import { exportS2k } from "../shared/s2kExporter";
 import { parseS2k } from "../shared/s2kParser";
@@ -5607,7 +5626,9 @@ function buildParamsPane() {
     // `e2kAHeks` y se calcula por el mismo camino que un enlace #h=, con casos, modal y panel NEC).
     (window as any).__hekatanAbrirHeks = (txt: string) => {
       ta.value = txt;
-      (window as any).__hekatanSyncComportamiento?.();
+      // con `comportamiento …` en el .heks (los de S2K/F2K) la lista se refresca; si su panel ya se reconstruyó,
+      // Tweakpane lanza «View has been already disposed» y el import entero caía (25-dic-2026)
+      try { (window as any).__hekatanSyncComportamiento?.(); } catch (e) { console.warn("[abrir .heks] lista Comportamiento:", (e as any)?.message ?? e); }
       applyCliScript();
       userCameraInteracted = false;
       try { abrirConResultados(); } catch (e) { console.warn("[abrir .heks] resultados por defecto:", e); }
@@ -5666,7 +5687,7 @@ function buildParamsPane() {
     };
     (window as any).__hekatanGetComportamiento = () => compActual();
     // al abrir otro .heks (Importar E2K, enlace) la lista dice lo que trae el fichero nuevo
-    (window as any).__hekatanSyncComportamiento = () => { semObj.modo = compActual(); (fCli as any).refresh?.(); };
+    (window as any).__hekatanSyncComportamiento = () => { semObj.modo = compActual(); try { (fCli as any).refresh?.(); } catch { /* panel ya reconstruido */ } };
     fCli.addButton({ title: "🗑 Limpiar comandos" }).on("click", () => {
       ta.value = "";
       (window as any).__hekatanCliScript = "";
@@ -5867,7 +5888,7 @@ function buildParamsPane() {
         : fetch(urlHeks).then((r) => {
             if (!r.ok) throw new Error(r.status + " " + r.statusText);
             return r.text();
-          }))
+          }).then((t) => csiAHeks(t, urlHeks)))   // .e2k/.s2k/.f2k por enlace → .heks
         .then((txt) => {
           // Se aplica CUANTO ANTES. El retraso de 1500 ms era para que el
           // ejemplo por defecto no pisara el modelo; ya no hace falta porque
@@ -6207,7 +6228,9 @@ Impórtalo en SAFE 20.x: File → Import → SAFE .f2k Text File`);
         console.error(e);
       }
     });
-    fF2K.addButton({ title: "📥 Importar F2K…" }).on("click", () => {
+    // (25-dic-2026) antes «📥 Importar F2K…»: ese nombre es ahora el del importador GENERAL (carpeta «SAFE · importar»),
+    // el que usa el APK al tocar un .f2k. Este solo pasa las medidas de UNA zapata a los sliders del ejemplo.
+    fF2K.addButton({ title: "📥 Cargar F2K en esta zapata…" }).on("click", () => {
       const input = document.createElement("input");
       input.type = "file";
       input.accept = ".f2k,.txt";
@@ -7161,6 +7184,27 @@ Impórtalo en SAFE 20.x: File → Import → SAFE .f2k Text File`);
   if (currentExample) {
     const fEtabs = pane.addFolder({ title: "ETABS", expanded: false });
     const fSap   = pane.addFolder({ title: "SAP",   expanded: false });
+    // ── F2K de SAFE, CUALQUIERA (25-dic-2026): f2kAHeks → .heks calculable, como el E2K. Jorge: «un e2k s2k f2k se
+    // debe poder abrir en el móvil para ver sus resultados». El APK pulsa este botón al tocar un .f2k.
+    const fSafeImp = pane.addFolder({ title: "SAFE · importar", expanded: false });
+    fSafeImp.addButton({ title: "📥 Importar F2K…" }).on("click", () => {
+      const input = document.createElement("input");
+      input.type = "file"; input.accept = ".f2k,.txt";
+      input.onchange = async (ev: any) => {
+        const file = ev.target.files?.[0]; if (!file) return;
+        try {
+          const r = f2kAHeks(await file.text(), file.name);
+          const abrirHeks = (window as any).__hekatanAbrirHeks as ((t: string) => void) | undefined;
+          if (!abrirHeks) throw new Error("este modelo no admite abrir un .heks");
+          (window as any).__hekatanUltimoF2kHeks = r.heks;
+          console.log(`✅ F2K importado y listo para calcular: ${file.name} — ${r.resumen}` + (r.avisos.length ? ` · avisos: ${r.avisos.join(" | ")}` : ""));
+          abrirHeks(r.heks);
+        } catch (e: any) {
+          alert(`Error importando F2K: ${e?.message ?? e}`); console.error(e);
+        }
+      };
+      input.click();
+    });
     // Columnas CFT al .s2k: SAP2000 no tiene "Filled Steel Tube" (ETABS si). Por defecto
     // van como Section Designer (lo mas parecido a ETABS: SAP recalcula A, I, As, J de las
     // formas); "General" escribe las propiedades que calcula Hekatan tal cual.
@@ -7342,6 +7386,26 @@ Impórtalo en SAFE 20.x: File → Import → SAFE .f2k Text File`);
         try {
           const text = await file.text();
           const model = parseS2k(text);
+          // ── CALCULABLE (25-dic-2026), como el E2K: el s2k pasa a .heks (modeloAHeks, con sus muelles) y se abre como
+          // #h=: estático, colores, modal y «Compartir enlace». Antes iba a «Importar CSI», que calculaba sin pintar
+          // y sin enlace. Si algo falla, se cae al visor de antes.
+          const abrirHeksS = (window as any).__hekatanAbrirHeks as ((t: string) => void) | undefined;
+          if (abrirHeksS) {
+            try {
+              const st = { nodes: { val: model.nodes }, elements: { val: model.elements },
+                           nodeInputs: { val: model.nodeInputs }, elementInputs: { val: model.elementInputs } };
+              const heks = modeloAHeks(st, { nombre: file.name, directivas: ["comportamiento sap2000"],
+                                             springs: ((model.nodeInputs as any)?.springs ?? []) });
+              if (heks) {
+                (window as any).__hekatanUltimoS2kHeks = heks;
+                console.log(`✅ S2K importado y listo para calcular: ${file.name} — ${model.nodes.length} nudos, ${model.elements.length} elementos`);
+                abrirHeksS(heks);
+                return;
+              }
+            } catch (e: any) {
+              console.warn("[Importar S2K] no se pudo pasar a .heks, se abre solo para MIRAR:", e?.message ?? e);
+            }
+          }
           // ── Igual que «Importar E2K»: el modelo ENTERO a «Importar CSI» ──────
           // Hasta el 24-sep-2026 solo viajaban nudos y líneas a `new-blank` y se
           // perdían las CARGAS (FRAME LOADS, AREA LOADS, peso propio), los apoyos y

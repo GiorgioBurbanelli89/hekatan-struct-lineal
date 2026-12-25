@@ -462,6 +462,16 @@ export function e2kAHeks(texto: string, nombre = "modelo.e2k", opc: OpcionesE2kH
     for (const [i, s] of sup) L.push(`support ${i + 1} ${s.map((b) => (b ? 1 : 0)).join(" ")}`);
     L.push("");
   }
+  // ── Muelles de punto (POINTSPRING + SPRINGPROP): el SUELO. Hasta el 25-dic-2026 no se escribían y una cimentación
+  // sobre Winkler llegaba sin suelo: matriz singular, Uz de 1e13 mm (cim. 9 zapatas leída por la app y el APK).
+  const spr = (ni.springs ?? []) as Array<{ node: number; dof: number; k: number }>;
+  const sprNod = spr.filter((s) => s.node >= 0 && s.k > 0);
+  if (sprNod.length) {
+    const DOF = ["ux", "uy", "uz", "rx", "ry", "rz"];
+    L.push("# muelles de punto (Winkler): spring nudo gdl k   (kN/m)");
+    for (const s of sprNod) L.push(`spring ${s.node + 1} ${DOF[s.dof] ?? "uz"} ${N(s.k)}`);
+    L.push("");
+  }
   if (m.diafragmas?.size) {
     L.push("# diafragma rígido por planta: diaph grupo G nudos…");
     const porGrupo = new Map<number, number[]>();
