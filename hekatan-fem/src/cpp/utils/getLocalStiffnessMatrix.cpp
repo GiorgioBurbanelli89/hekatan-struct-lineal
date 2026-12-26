@@ -1,6 +1,7 @@
 #include "plateDKT.h"
 #include "plateDKQ.h"
 #include "recuperacionJoints.h"
+#include "plateWilsonCSI.h"
 #include "../data-model.h"
 #include <vector>
 #include <cmath>
@@ -1080,6 +1081,52 @@ extern "C" int q4_recovery(int thick, int modo, const double *xy, const double *
             for (int k = 0; k < 4; ++k) Mj[j] += (((1 + esq[k][0] * R) * (1 + esq[k][1] * S)) / 4.0) * Mg[k];
         }
     };
+    if (thick == 2)
+    {
+        // Shell-Thick de CSI (plateFormulations 8, hkplaca::kShellThickCSI), 26-dic-2026: el elemento tiene 22 GDL
+        // (12 nodales + 8 de lado + 2 de burbuja). Se RECUPERAN los 10 internos (a = -Kaa^-1 Kau u) y el momento
+        // sale de SU campo de curvatura (B-barra en las columnas internas), no del bilineal de MITC4.
+        //   modo 0 = Gauss 2x2 extrapolado · modo 1 = evaluado en la esquina · modo 2 = 4 puntos de esquina ITW extrapolados
+        using namespace hkplaca;
+        const Eigen::MatrixXd K = csi::k22(x, y, E, nu, t);
+        Eigen::Matrix<double, 22, 1> U = Eigen::Matrix<double, 22, 1>::Zero();
+        U.head<12>() = u;
+        const Eigen::MatrixXd Kaa = K.block(12, 12, 10, 10), Kau = K.block(12, 0, 10, 12);
+        U.tail<10>() = -Kaa.completeOrthogonalDecomposition().solve(Kau * u);
+        Eigen::Matrix<double, 4, 22> G; double L[4];
+        csi::cortantesDeLado(x, y, G, L);
+        double P[8][2], W[8]; csi::puntos8(P, W);
+        Eigen::Matrix<double, 3, 10> media = Eigen::Matrix<double, 3, 10>::Zero(); double sw = 0.0;
+        for (int p = 0; p < 8; ++p)
+        {
+            Eigen::Matrix<double, 5, 22> B; Eigen::Matrix<double, 22, 1> v; double adj;
+            csi::BYDiv(x, y, P[p][0], P[p][1], G, L, B, v, adj);
+            media += B.block<3, 10>(0, 12) * (W[p] * adj); sw += W[p] * adj;
+        }
+        media /= sw;
+        auto McsI = [&](double r, double sq) -> Eigen::Vector3d {
+            Eigen::Matrix<double, 5, 22> B; Eigen::Matrix<double, 22, 1> v; double adj;
+            csi::BYDiv(x, y, r, sq, G, L, B, v, adj);
+            B.block<3, 10>(0, 12) -= media;
+            return Db * (B.topRows<3>() * U);
+        };
+        Eigen::Vector3d Mg2[4], Mj2[4];
+        if (modo == 1) for (int j = 0; j < 4; ++j) Mj2[j] = McsI(esq[j][0], esq[j][1]);
+        else
+        {
+            const double a = (modo == 2) ? std::sqrt(7.0 / 9.0) : g;
+            for (int k = 0; k < 4; ++k) Mg2[k] = McsI(esq[k][0] * a, esq[k][1] * a);
+            for (int j = 0; j < 4; ++j)
+            {
+                const double R = esq[j][0] / a, S = esq[j][1] / a;
+                Mj2[j].setZero();
+                for (int k = 0; k < 4; ++k) Mj2[j] += (((1 + esq[k][0] * R) * (1 + esq[k][1] * S)) / 4.0) * Mg2[k];
+            }
+        }
+        for (int j = 0; j < 4; ++j) for (int c = 0; c < 3; ++c) out[3 * j + c] = -Mj2[j](c);
+        for (int i = 12; i < 20; ++i) out[i] = 0.0;
+        return 0;
+    }
     Eigen::Vector3d Mg[4], Mj[4];
     for (int k = 0; k < 4; ++k) Mg[k] = Men(esq[k][0] * g, esq[k][1] * g);
     if (!thick && modo == 1) for (int j = 0; j < 4; ++j) Mj[j] = Men(esq[j][0], esq[j][1]);

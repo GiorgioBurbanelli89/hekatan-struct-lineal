@@ -28,16 +28,17 @@ export function triRecovery(
  * Esfuerzos del Q4 de placa en los 4 joints, signo de CSI (ya aplicado). El cálculo vive en C++ (`q4_recovery`).
  *   thick = false → DKQ (Shell-Thin): M en Gauss 2×2 extrapolado ("gauss") o en la esquina ("esquinas") y V13/V23 de la receta de CSI
  *   thick = true  → MITC4 (Shell-Thick): curvatura bilineal en Gauss extrapolada; sin V
+ *   thick = 2     → Shell-Thick de CSI (formulación 8): recupera los 10 GDL internos y usa su campo; sin V
  */
 export function q4Recovery(
-  thick: boolean, xl: number[], yl: number[], u12: number[], E: number, nu: number, t: number, modo: "gauss" | "esquinas" = "gauss"
+  thick: boolean | 2, xl: number[], yl: number[], u12: number[], E: number, nu: number, t: number, modo: "gauss" | "esquinas" | "itw" = "gauss"
 ): { M: number[][]; V: number[][] | null } {
   const m = mod_ as any;
   const entrada = [xl[0], yl[0], xl[1], yl[1], xl[2], yl[2], xl[3], yl[3], ...u12];
   const pIn = m._malloc(8 * entrada.length), pOut = m._malloc(8 * 20);
   try {
     m.HEAPF64.set(entrada, pIn / 8);
-    const hayV = m._q4_recovery(thick ? 1 : 0, modo === "esquinas" ? 1 : 0, pIn, pIn + 8 * 8, E, nu, t, pOut);
+    const hayV = m._q4_recovery(thick === 2 ? 2 : thick ? 1 : 0, modo === "esquinas" ? 1 : modo === "itw" ? 2 : 0, pIn, pIn + 8 * 8, E, nu, t, pOut);
     const o = Array.from(m.HEAPF64.subarray(pOut / 8, pOut / 8 + 20)) as number[];
     return {
       M: [0, 1, 2, 3].map((j) => o.slice(3 * j, 3 * j + 3)),

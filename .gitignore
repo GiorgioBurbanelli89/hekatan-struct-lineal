@@ -139,3 +139,10 @@ validation/04-cimentaciones-safe/radier-mod002/
 validation/modelos/privado/
 registros/*quispe*
 cli/sap2000_trab/
+
+# Escritorio y motor nativo: salidas de compilacion y binarios (26-dic-2026)
+escritorio/bin/
+escritorio/obj/
+escritorio/lib/
+hekatan-fem/nativo/obj/
+hekatan-fem/nativo/*.exe

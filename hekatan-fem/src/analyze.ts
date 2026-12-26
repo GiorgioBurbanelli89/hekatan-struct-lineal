@@ -709,7 +709,10 @@ function computeQ4ShellStresses(
         Mj = atJointMoments(xl, yl, u12, E, nu, t).map((m) => m.map((v) => SIGNO_CSI * v));
       } else {
         // El elemento vive en C++ (q4_recovery): DKQ para Shell-Thin (con V13/V23 de la receta de CSI), MITC4 para Shell-Thick.
-        const rq = q4Recovery(esPlacaGruesa, xl, yl, u12, E, nu, t, modoDKQ);
+        // 8 = Shell-Thick de CSI: su propio campo (10 GDL internos recuperados), no el bilineal de MITC4 (26-dic-2026)
+        const rq = pf === 8
+          ? q4Recovery(2, xl, yl, u12, E, nu, t, (globalThis as any).__hekatanThickJoints ?? "itw")   // "itw" = ETABS 22 a 0.0000 % (gauss 0.019 %, esquinas 0.009 %)
+          : q4Recovery(esPlacaGruesa, xl, yl, u12, E, nu, t, modoDKQ);
         Mj = rq.M;
         if (rq.V) Vj = rq.V;
       }

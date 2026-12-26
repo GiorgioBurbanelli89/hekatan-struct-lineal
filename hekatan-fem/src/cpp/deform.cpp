@@ -13,6 +13,10 @@
 #include <iostream>
 #include <stdexcept>
 
+#ifdef HK_PARDISO
+#include "pardisoMKL.h"
+#endif
+
 extern "C"
 {
     void deform(
@@ -267,6 +271,21 @@ extern "C"
             }
             if (!solved) std::cerr << "Warning: CG no convergio; se intenta LDLT" << std::endl;
         }
+#ifdef HK_PARDISO
+        // ESCRITORIO (nativo, 26-dic-2026): Intel MKL PARDISO, simetrica indefinida (mtype -2), triangulo superior CSR.
+        // Fases 11 (analisis) + 22 (factorizacion) + 33 (sustitucion) y 2 pasos de refinamiento. Si falla sigue la LDLT.
+        if (!solved)
+        {
+            Eigen::VectorXd xp;
+            std::string msg;
+            if (hkPardisoSolve(K_reduced, F_reduced, xp, msg) && xp.allFinite())
+            {
+                U_reduced = xp;
+                solved = true;
+            }
+            std::cout << "deform: " << msg << std::endl;
+        }
+#endif
         if (!solved)
         {
             Eigen::SimplicialLDLT<Eigen::SparseMatrix<double>> chol;

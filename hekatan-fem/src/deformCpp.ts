@@ -10,7 +10,7 @@ import {
 } from "./data-model.js";
 import createModule from "./cpp/built/deform.js";
 import { releasesA12 } from "./utils/releasesA12";
-import { fijarAlabeoWasm } from "./utils/alabeoShell";
+import { fijarAlabeoWasm, alabeoActivo } from "./utils/alabeoShell";
 
 // @ts-ignore, load wasm
 const mod = await createModule();
@@ -308,7 +308,7 @@ function deformCppBase(
 
   // 2- Call C++ Function
   fijarAlabeoWasm(mod, elementInputs);   // enlace rigido de alabeo de las cascaras Q4 (opcion `alabeo`)
-  mod._deform(
+  const argsDeform: number[] = [
     nodesPtr,
     nodes.length,
     elementsPtr,
@@ -407,7 +407,25 @@ function deformCppBase(
     endOffKeysPtr,
     endOffValuesPtr,
     endOffKeys.length
-  );
+  ];
+  // MOTOR NATIVO (escritorio, 26-dic-2026): si el anfitrion instala `globalThis.__hekatanNativo`, el estatico lo resuelve
+  // el ejecutable nativo (mismo C++ + Intel MKL PARDISO) con ESTOS argumentos y esta memoria; devuelve los dos vectores
+  // planos y aqui se dejan en el heap como los habria dejado el WASM. Sin gancho: el WASM de siempre.
+  const nativo = (globalThis as any).__hekatanNativo as
+    | undefined
+    | ((args: number[], heap: Uint8Array, alabeo: number) => { def: Float64Array; rea: Float64Array } | null);
+  let hechoNativo = false;
+  if (typeof nativo === "function") {
+    const r = nativo(argsDeform, mod.HEAPU8, alabeoActivo(elementInputs) ? 1 : 0);
+    if (r && r.def.length) {
+      const pd = mod._malloc(8 * Math.max(1, r.def.length)), pr = mod._malloc(8 * Math.max(1, r.rea.length));
+      mod.HEAPF64.set(r.def, pd / 8); mod.HEAPF64.set(r.rea, pr / 8);
+      mod.HEAPU32[deformationsDataPtrOutPtr / 4] = pd; mod.HEAPU32[deformationsSizeOutPtr / 4] = r.def.length;
+      mod.HEAPU32[reactionsDataPtrOutPtr / 4] = pr; mod.HEAPU32[reactionsSizeOutPtr / 4] = r.rea.length;
+      hechoNativo = true;
+    }
+  }
+  if (!hechoNativo) (mod._deform as any)(...argsDeform);
 
   // 3- Read Output Data
   // Read the pointers and sizes written by C++

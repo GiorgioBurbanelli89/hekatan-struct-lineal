@@ -252,6 +252,10 @@ export const edificioAporticado: ExampleDef = {
     // Formulacion de la losa: ETABS la pone Shell-Thin por defecto (y las 8 plantillas
     // cierran con ETABS en Thin); Thick = el Shell-Thick de CSI.
     slabForm: PE("Avanzado", "Formulación losa", 1, { "Thin (ETABS)": 1, "Thick": 0 }),
+    // Muro: 8 = Shell-Thick de CSI (DEFECTO; regla de Jorge 26-dic-2026: muros Thick, losas Thin). Con el 8 el edificio
+    // da 0.0000 % contra ETABS 22 joint a joint, 6 componentes. · 1 = Thin · 0 = Thick MITC4 + Wilson (publicado; difiere
+    // de CSI en M11/M22/M12 de muro hasta ~50 %).
+    muroForm: PE("Avanzado", "Formulación muro", 8, { "Thick (CSI)": 8, "Thin": 1, "Thick MITC4": 0 }),
     slabT:    P("Avanzado", "t losa (m)", 0.15, 0.08, 0.30, 0.01),
     // Muros de corte de CASCARA (Q4 verticales): el primer vano, en las dos
     // fachadas, de la base a la cubierta. Antes "muros" eran las diagonales
@@ -962,6 +966,7 @@ export const edificioAporticado: ExampleDef = {
         // Densidad: si Mass Source = Loads, usar ρ equivalente (q/t)
         densities.set(i, rho_slab_equiv);
       } else if (muroIdx.has(i)) {
+        plateFormulations.set(i, Math.round(p.muroForm ?? 8));
         // hormigon, espesor tMuro, sin modificadores (los de losa NO le tocan)
         elasticities.set(i, Ec); shearModuli.set(i, Gc); poissons.set(i, nu_c);
         thicknesses.set(i, p.tMuro ?? 0.25);

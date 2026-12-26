@@ -1,0 +1,23 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <!-- Hekatan Struct de ESCRITORIO: la interfaz web de Struct en una ventana WebView2; el estatico lo resuelve el motor
+       NATIVO (hekatan-fem/nativo/hekatan_struct_nativo.exe: el C++ del WASM + Intel MKL PARDISO). 26-dic-2026. -->
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType>
+    <TargetFramework>net8.0-windows</TargetFramework>
+    <UseWPF>true</UseWPF>
+    <AssemblyName>HekatanStruct</AssemblyName>
+    <Nullable>disable</Nullable>
+    <ImplicitUsings>disable</ImplicitUsings>
+    <Platforms>x64</Platforms>
+    <PlatformTarget>x64</PlatformTarget>
+    <RuntimeIdentifier>win-x64</RuntimeIdentifier>
+    <SelfContained>false</SelfContained>
+    <EnableDefaultPageItems>false</EnableDefaultPageItems>
+  </PropertyGroup>
+  <ItemGroup>
+    <Reference Include="Microsoft.Web.WebView2.Core"><HintPath>lib\Microsoft.Web.WebView2.Core.dll</HintPath></Reference>
+    <Reference Include="Microsoft.Web.WebView2.Wpf"><HintPath>lib\Microsoft.Web.WebView2.Wpf.dll</HintPath></Reference>
+    <None Include="lib\runtimes\win-x64\native\WebView2Loader.dll" Link="WebView2Loader.dll"><CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory></None>
+    <None Include="..\hekatan-fem\nativo\hekatan_struct_nativo.exe" Link="motor\hekatan_struct_nativo.exe"><CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory></None>
+  </ItemGroup>
+</Project>

@@ -215,7 +215,24 @@ export function robustRange(valid: number[]): [number, number] {
   let vMax = recortar ? q(0.99) : s[s.length - 1];
   if (vMin >= 0 && vMax > 0) vMin = 0;
   if (vMax <= 0 && vMin < 0) vMax = 0;
-  return [vMin, vMax];
+  return escalaCsi(vMin, vMax);
+}
+
+/** ESCALA DE CSI (26-dic-2026, Jorge: «mira la diferencia con el map color de ETABS y SAP2000»). Con valores de los dos
+ *  signos, ETABS y SAP2000 NO van del mínimo al máximo: el CERO cae siempre en el borde 7 de las 15 bandas (7 negativas,
+ *  8 positivas; el cero queda en el amarillo) y el paso es un número redondo. Medido en ETABS 22, edificio de muros:
+ *  F22 −121.70…92.86 → barra −140…160 (paso 20); M11 −0.5023…0.6048 → −0.56…0.64 (paso 0.08). SAP2000 24: paso 16.
+ *  Paso = el redondo ≥ máx(|mín|/7, máx/8). Solo con paleta CSI y dos signos; `window.__hkEscalaCsi = false` lo apaga. */
+const PASOS_CSI = [1, 1.2, 1.5, 1.6, 2, 2.5, 3, 4, 5, 6, 8, 10];
+export function escalaCsi(vMin: number, vMax: number): [number, number] {
+  if (!(vMin < 0 && vMax > 0) || campoEsDesplazamiento || !isDiscreteCsiPalette(colorMapPalette.val)) return [vMin, vMax];
+  if ((globalThis as any).__hkEscalaCsi === false) return [vMin, vMax];
+  const bruto = Math.max(-vMin / 7, vMax / 8);
+  if (!(bruto > 0) || !Number.isFinite(bruto)) return [vMin, vMax];
+  const dec = Math.pow(10, Math.floor(Math.log10(bruto)));
+  const m = bruto / dec;
+  const paso = (PASOS_CSI.find((x) => x >= m * (1 - 1e-9)) ?? 10) * dec;
+  return [-7 * paso, 8 * paso];
 }
 
 export function getColorMap(
