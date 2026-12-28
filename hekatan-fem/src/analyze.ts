@@ -391,7 +391,27 @@ export function analyze(
         }));
       shearXs[pos] = avgV(0, analyzeOutputsElements.tranverseShearX);
       shearYs[pos] = avgV(1, analyzeOutputsElements.tranverseShearY);
-      vmStress[pos] = avgField(analyzeOutputsElements.vonMises);
+      // von Mises: como F11/M11, con el valor que cada vecino tiene EN SU ESQUINA (el joint de CSI), no el de su
+      // centro. Con el centro, el pico salía bajo: muro de Manabí en membrana 15.1 kgf/cm² contra 23.7 de SAP2000
+      // (27-dic-2026). Un vecino sin joints aporta su valor de centro, como antes.
+      // Como en los sólidos (tensionEnNudos): primero se promedian las tensiones de cada cara, después el von Mises.
+      const caras = elementIndicies.map((ei) => {
+        const nj = jointMembrane.get(ei), mj = jointBending.get(ei);
+        const p2 = elements[ei].indexOf(nodeIndex);
+        if (p2 < 0 || (!nj && !mj)) return null;
+        const t = elementInputs.thicknesses?.get(ei) ?? 1;
+        const c = (m: Map<number, number>) => m.get(ei) ?? 0;
+        const N = nj ? nj[p2] : [c(analyzeOutputsElements.membraneXX), c(analyzeOutputsElements.membraneYY), c(analyzeOutputsElements.membraneXY)];
+        const M = mj ? mj[p2] : [c(analyzeOutputsElements.bendingXX), c(analyzeOutputsElements.bendingYY), c(analyzeOutputsElements.bendingXY)];
+        return [1, -1].map((s) => [0, 1, 2].map((k) => N[k] / t + s * 6 * M[k] / (t * t)));
+      });
+      if (caras.length && caras.every((c) => c)) {
+        const vmCara = (cara: number) => {
+          const [x, y, xy] = [0, 1, 2].map((k) => mean(caras.map((c) => c![cara][k])));
+          return Math.sqrt(x * x - x * y + y * y + 3 * xy * xy);
+        };
+        vmStress[pos] = Math.max(vmCara(0), vmCara(1));
+      } else vmStress[pos] = avgField(analyzeOutputsElements.vonMises);
     });
 
     analyzeOutputs.membraneXX!.set(elementIndex, membraneXXs);

@@ -32,7 +32,7 @@ import { iniciarDiagrama2D } from "./diagram2d";
 import "./styles.css";
 import { getLegend } from "../color-map/getLegend";
 import { unidades as unidadesVista, M_POR, KPA_POR } from "../unidades";
-import { colorMapScope, robustRange, setCampoEsDesplazamiento, shellAveraging, colorMapEsquinas, contornosContinuos } from "../color-map/getColorMap";
+import { colorMapScope, colorMapPalette, robustRange, setCampoEsDesplazamiento, shellAveraging, colorMapEsquinas, contornosContinuos } from "../color-map/getColorMap";
 import { getTheme, onThemeChange, ThemeColors } from "../theme";
 
 export interface ViewerContext3D {
@@ -1557,7 +1557,8 @@ function getColorMapValues(mesh: Mesh, settings: Settings): State<number[]> {
     // COLORES FIJOS: el rango del 1.er cálculo (por campo, unidad y familia) se conserva en los recálculos
     void versionColoresFijos.val;
     if ((window as any).__hkFijos?.colores !== false && !(Array.isArray(r) && r.length === 2) && (field !== "none" || useSolid)) {
-      const clave = `${field}|${solidField ?? ""}|${unit}|${scopeSel}`;
+      // la paleta entra en la clave: «sap2000» arma la barra con otra regla (escalaSap2000)
+      const clave = `${field}|${solidField ?? ""}|${unit}|${scopeSel}|${colorMapPalette.val}`;
       const g = rangosFijos.get(clave);
       if (g) fixedColorMapRange.val = g;
       else {

@@ -210,6 +210,11 @@ export function robustRange(valid: number[]): [number, number] {
   // momentos): una carga puntual o una esquina crean un pico SINGULAR que se come la escala (bulbo de presiones,
   // conexiones, placas base: todo magenta, revision por fotogramas 23-sep-2026) -> p1-p99.
   const sc = colorMapScope.val;
+  // Paleta «sap2000»: la barra se arma como la de SAP2000 24 (ver escalaSap2000): mín/máx REAL, sin forzar el cero.
+  if (colorMapPalette.val === "sap2000" && sc !== "robusto" && (globalThis as any).__hkEscalaCsi !== false) {
+    const r = escalaSap2000(s[0], s[s.length - 1]);
+    if (r) return r;
+  }
   const recortar = s.length >= 20 && (sc === "robusto" || (sc !== "real" && !campoEsDesplazamiento));
   let vMin = recortar ? q(0.01) : s[0];
   let vMax = recortar ? q(0.99) : s[s.length - 1];
@@ -223,6 +228,28 @@ export function robustRange(valid: number[]): [number, number] {
  *  8 positivas; el cero queda en el amarillo) y el paso es un número redondo. Medido en ETABS 22, edificio de muros:
  *  F22 −121.70…92.86 → barra −140…160 (paso 20); M11 −0.5023…0.6048 → −0.56…0.64 (paso 0.08). SAP2000 24: paso 16.
  *  Paso = el redondo ≥ máx(|mín|/7, máx/8). Solo con paleta CSI y dos signos; `window.__hkEscalaCsi = false` lo apaga. */
+/** ESCALA DE SAP2000 24 (27-dic-2026, muro de Manabí en 3 formas, 9 mapas medidos en la GUI): el paso es el redondo
+ *  ≥ (máx−mín)/15, el borde de abajo es el múltiplo del paso por debajo del mínimo y son 15 bandas; si así no llega al
+ *  máximo, se pasa al siguiente paso redondo. El cero NO se fuerza ni cae en un borde fijo. Medido: Ux −2.80…−0.5175 →
+ *  paso 0.16; Ux −2.94…−0.537 → 0.17; SVM 2.9…2327.5 → 160; SVM 2.9…2247.4 → 150; S22 −2436.6…2543.4 → 350;
+ *  S33 −2325.6…2346.3 → 350; M11 −38.13…23.84 → 4.5 (9 negativas, 6 positivas); M22 −61.62…4.77 → 5 (13 y 2).
+ *  Pasos vistos: 1.5, 1.6, 1.7, 3.5, 4.5, 5; el resto de la lista es supuesto. Solo con la paleta «sap2000». */
+const PASOS_SAP = [1, 1.2, 1.5, 1.6, 1.7, 2, 2.5, 3, 3.5, 4, 4.5, 5, 6, 8, 10];
+export function escalaSap2000(vMin: number, vMax: number): [number, number] | null {
+  const bruto = (vMax - vMin) / 15;
+  if (!(bruto > 0) || !Number.isFinite(bruto)) return null;
+  let dec = Math.pow(10, Math.floor(Math.log10(bruto)));
+  let i = PASOS_SAP.findIndex((x) => x >= (bruto / dec) * (1 - 1e-9));
+  if (i < 0) i = PASOS_SAP.length - 1;
+  for (let k = 0; k < 40; k++) {
+    const paso = PASOS_SAP[i] * dec;
+    const abajo = Math.floor(vMin / paso + 1e-9) * paso;
+    if (abajo + 15 * paso >= vMax - 1e-9 * paso) return [abajo, abajo + 15 * paso];
+    if (++i >= PASOS_SAP.length - 1) { i = 0; dec *= 10; }   // el 10 es el 1 de la década siguiente
+  }
+  return null;
+}
+
 const PASOS_CSI = [1, 1.2, 1.5, 1.6, 2, 2.5, 3, 4, 5, 6, 8, 10];
 export function escalaCsi(vMin: number, vMax: number): [number, number] {
   if (!(vMin < 0 && vMax > 0) || campoEsDesplazamiento || !isDiscreteCsiPalette(colorMapPalette.val)) return [vMin, vMax];

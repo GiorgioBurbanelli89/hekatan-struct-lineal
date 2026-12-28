@@ -736,12 +736,20 @@ function paramsCambiados(): Record<string, number> {
   if (Object.keys(out).length && Object.values(currentExample?.params ?? {}).some((d: any) => d.unitType)) (out as any)._si = 1;
   return out;
 }
+// Base del enlace para compartir: dentro de un APK (appassets.androidplatform.net), file: o localhost la dirección solo existe
+// en ese equipo → se usa la web PÚBLICA (25-dic-2026: Compartir desde el celular daba un enlace que nadie más podía abrir).
+const WEB_PUBLICA_STRUCT = "https://giorgioburbanelli89.github.io/hekatan-struct-lineal/workspace/index.html";
+function baseCompartir(): URL {
+  const local = !/^https?:$/.test(location.protocol) || /androidplatform\.net$|^localhost$|^127\.|^192\.168\./.test(location.hostname);
+  return new URL(local ? WEB_PUBLICA_STRUCT : window.location.origin + window.location.pathname);
+}
+(window as any).__hekatanBaseCompartir = baseCompartir;
 async function enlaceEjemplo(): Promise<{ url: string; tipo: "ejemplo" | "modelo" }> {
   const id = currentExample?.id;
   const sinParams = !id || id === "new-blank" || id === "cli-modeler" || !!URL_HEKS;
   const conModelo = (window as any).__hekatanEnlaceModelo as (() => Promise<string>) | undefined;
   if (sinParams && conModelo) return { url: await conModelo(), tipo: "modelo" };
-  const u = new URL(window.location.origin + window.location.pathname);
+  const u = baseCompartir();
   if (id) u.searchParams.set("t", id);
   const cambiados = paramsCambiados();
   if (Object.keys(cambiados).length) u.searchParams.set("p", aB64(JSON.stringify(cambiados)));
@@ -1973,8 +1981,13 @@ function campoSegunElModelo() {
   // …y los campos que el modelo calcula: al pasar de membrana a cáscara aparece la presión del terreno
   const ao: any = states.analyzeOutputs.rawVal ?? {};
   const campos = Object.keys(ao).filter((k) => ao[k] instanceof Map && ao[k].size > 0).sort().join(",");
-  const composicion = `${currentExample.id}|${haySolidos}|${hayCascaras}|${campos}`;
+  // …y la «forma» del ejemplo (parámetro `modelo` de muro-manabi): membrana y cáscara son las dos de Q4
+  const forma = (currentParams as any)?.modelo ?? "";
+  const composicion = `${currentExample.id}|${haySolidos}|${hayCascaras}|${campos}|${forma}`;
   if (composicion === composicionAnterior) return;
+  // MODELO DE OTRO TIPO: los «colores fijos» del anterior no valen (27-dic-2026: la cáscara del muro de Manabí
+  // salía con la barra de la membrana, 0…−2.80 mm con el pico real en −2.94; SAP2000 marca −2.94).
+  if (composicionAnterior) { try { (window as any).__hkReiniciarColoresFijos?.(); } catch { /* no-op */ } }
   composicionAnterior = composicion;
   if (s.solidResults) {
     if (!haySolidos) s.solidResults.val = "none";
@@ -5833,8 +5846,7 @@ function buildParamsPane() {
       const gen = (window as any).__hekatanModeloAHeks as (() => string) | undefined;
       const texto = ta.value.trim() ? ta.value : (gen?.() ?? ta.value);
       if (!texto.trim()) throw new Error("no hay modelo que compartir");
-      const u = new URL(window.location.href);
-      u.search = "";
+      const u = baseCompartir();   // sin ?…: el modelo va en k= o h=
       const nModal = (window as any).__hekatanCliModalModes;
       if (nModal) u.searchParams.set("modal", String(nModal));
       const datos = await comprimirHeks(texto);

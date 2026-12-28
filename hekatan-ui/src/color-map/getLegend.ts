@@ -95,5 +95,7 @@ function fmtLegend(v: number): string {
   if (!Number.isFinite(v)) return "—";
   if (v === 0) return "0";
   const a = Math.abs(v);
-  return (a < 1e-3 || a >= 1e5) ? v.toExponential(2) : v.toPrecision(3);
+  if (a < 1e-3 || a >= 1e5) return v.toExponential(2);
+  // toPrecision(3) escribe 2450 como «2.45e+3»: de 1000 para arriba se muestra el número entero
+  return a >= 1000 ? String(Number(v.toPrecision(4))) : v.toPrecision(3);
 }
