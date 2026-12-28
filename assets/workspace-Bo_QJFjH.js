@@ -1,7 +1,7 @@
-const __vite__mapDeps=(i,m=__vite__mapDeps,d=(m.f||(m.f=["assets/cimentacionImportadaUI-DMdR8zH-.js","assets/aiAgent-7TlG9xu-.js","assets/aiAgent-BhY8c8nT.css","assets/cimentacionPlanta-CmQDxbTA.js","assets/__vite-browser-external-D7Ct-6yo.js","assets/tutorFem-U2zmxP9a.js"])))=>i.map(i=>d[i]);
-import { g as aN, d as Jt, a as Kt, c as Ah, b as Eh, m as Ln, t as zA, e as Sh, s as Rf, p as p3, B as gn, F as Mh, L as Jn, f as pn, j as Vd, v as wn, G as Ni, V as Pt, h as pu, i as Rn, C as qd, k as yd, S as Jd, l as Wd, n as p0, M as HA, o as Li, q as sN, r as f3, P as iN, u as Uu, w as XA, x as GA, H as rN, y as lN, z as fa, D as cs, R as Zd, A as yn, E as cN, I as Cd, T as UA, J as h3, _ as ca, K as Pf, N as Wn, O as dN, Q as jA, U as gh, W as go, X as mN, Y as uN, Z as Ih, $ as o0, a0 as A3, a1 as bh, a2 as pN, a3 as fN, a4 as hN, a5 as jl, a6 as Xo, a7 as AN, a8 as fs, a9 as VA, aa as EN, ab as SN, ac as MN, ad as xh, ae as E3, af as S3, ag as M3, ah as g3, ai as qA, aj as ds, ak as I3, al as gN, am as kf, an as IN, ao as JA, ap as WA, aq as ZA, ar as ju, as as bN, at as xN, au as NN, av as TN, aw as KA, ax as b3, ay as yN, az as CN, aA as _N, aB as vN, aC as Kd, aD as LN, aE as wN, aF as ON, aG as RN, __tla as __tla_0 } from "./aiAgent-7TlG9xu-.js";
+const __vite__mapDeps=(i,m=__vite__mapDeps,d=(m.f||(m.f=["assets/cimentacionImportadaUI-BnnIBJxX.js","assets/aiAgent-r8ZpTCd9.js","assets/aiAgent-BhY8c8nT.css","assets/cimentacionPlanta-BaWE9Lv-.js","assets/__vite-browser-external-D7Ct-6yo.js","assets/tutorFem-BkpaA0Ho.js"])))=>i.map(i=>d[i]);
+import { g as aN, d as Jt, a as Kt, c as Ah, b as Eh, m as Ln, t as zA, e as Sh, s as Pf, p as p3, B as gn, F as Mh, L as Jn, f as pn, j as Vd, v as wn, G as Ni, V as Pt, h as fu, i as Rn, C as qd, k as yd, S as Jd, l as Wd, n as p0, M as HA, o as Li, q as sN, r as f3, P as iN, u as ju, w as XA, x as GA, H as rN, y as lN, z as fa, D as cs, R as Zd, A as yn, E as cN, I as Cd, T as UA, J as h3, _ as ca, K as kf, N as Wn, O as dN, Q as jA, U as gh, W as go, X as mN, Y as uN, Z as Ih, $ as o0, a0 as A3, a1 as bh, a2 as pN, a3 as fN, a4 as hN, a5 as jl, a6 as Xo, a7 as AN, a8 as fs, a9 as VA, aa as EN, ab as SN, ac as MN, ad as xh, ae as E3, af as S3, ag as M3, ah as g3, ai as qA, aj as ds, ak as I3, al as gN, am as $f, an as IN, ao as JA, ap as WA, aq as ZA, ar as Vu, as as bN, at as xN, au as NN, av as TN, aw as KA, ax as b3, ay as yN, az as CN, aA as _N, aB as vN, aC as Kd, aD as LN, aE as wN, aF as ON, aG as RN, __tla as __tla_0 } from "./aiAgent-r8ZpTCd9.js";
 import { _ as PN } from "./__vite-browser-external-D7Ct-6yo.js";
-let mo, CP, bS, RI, jC, Au, fB, VC;
+let mo, CP, bS, RI, jC, Eu, fB, VC;
 let __tla = Promise.all([
   (() => {
     try {
@@ -11,7 +11,7 @@ let __tla = Promise.all([
   })()
 ]).then(async () => {
   var _a2, _b2, _c2;
-  const Vu = aN(PN), QA = 9.80665, kN = () => [
+  const qu = aN(PN), QA = 9.80665, kN = () => [
     0,
     0,
     0,
@@ -411,7 +411,7 @@ let __tla = Promise.all([
     1,
     1
   ];
-  function qu(e, t) {
+  function Ju(e, t) {
     const n = [
       -1,
       1,
@@ -460,14 +460,14 @@ let __tla = Promise.all([
     }, () => new Array(4).fill(0));
     let l = 0, c = 0, d = 0, u = 0, p = 0;
     if (a) {
-      const { dN_dxi: h, dN_deta: E } = qu(0, 0);
+      const { dN_dxi: h, dN_deta: E } = Ju(0, 0);
       let A = 0, M = 0, g = 0, S = 0;
       for (let I = 0; I < 4; I++) A += h[I] * e[I], M += E[I] * e[I], g += h[I] * t[I], S += E[I] * t[I];
       p = A * S - M * g, l = S / p, c = -g / p, d = -M / p, u = A / p;
     }
     let m = [], f = 0;
     for (let h = 0; h < 4; h++) {
-      const [E, A] = HN[h], { dN_dxi: M, dN_deta: g } = qu(E, A);
+      const [E, A] = HN[h], { dN_dxi: M, dN_deta: g } = Ju(E, A);
       let S = 0, I = 0, x = 0, b = 0;
       for (let F = 0; F < 4; F++) S += M[F] * e[F], I += g[F] * e[F], x += M[F] * t[F], b += g[F] * t[F];
       const N = S * b - I * x;
@@ -549,7 +549,7 @@ let __tla = Promise.all([
       }
     }
     {
-      const { dN_dxi: h, dN_deta: E } = qu(0, 0);
+      const { dN_dxi: h, dN_deta: E } = Ju(0, 0);
       let A = 0, M = 0, g = 0, S = 0;
       for (let v = 0; v < 4; v++) A += h[v] * e[v], M += E[v] * e[v], g += h[v] * t[v], S += E[v] * t[v];
       const I = A * S - M * g, x = S / I, b = -g / I, N = -M / I, T = A / I, _ = Array.from({
@@ -959,7 +959,7 @@ let __tla = Promise.all([
       1 / Math.sqrt(3)
     ]
   ];
-  function $f(e, t) {
+  function Ff(e, t) {
     const n = [
       0.25 * (1 - e) * (1 - t),
       0.25 * (1 + e) * (1 - t),
@@ -982,7 +982,7 @@ let __tla = Promise.all([
       dNdeta: a
     };
   }
-  function Ff(e, t, n, o) {
+  function Df(e, t, n, o) {
     let a = 0, s = 0, i = 0, r = 0;
     for (let d = 0; d < 4; d++) a += n[d] * e[d], s += n[d] * t[d], i += o[d] * e[d], r += o[d] * t[d];
     const l = a * r - s * i, c = [
@@ -1003,7 +1003,7 @@ let __tla = Promise.all([
   function KN(e, t, n) {
     const o = n.A, a = n.B, s = n.D, i = n.As, r = Array(20).fill(0).map(() => Array(20).fill(0));
     for (const [l, c] of ZN) {
-      const { dNdxi: d, dNdeta: u } = $f(l, c), { detJ: p, invJ: m } = Ff(e, t, d, u), f = new Array(4), h = new Array(4);
+      const { dNdxi: d, dNdeta: u } = Ff(l, c), { detJ: p, invJ: m } = Df(e, t, d, u), f = new Array(4), h = new Array(4);
       for (let S = 0; S < 4; S++) f[S] = m[0][0] * d[S] + m[0][1] * u[S], h[S] = m[1][0] * d[S] + m[1][1] * u[S];
       const E = Array(3).fill(0).map(() => Array(20).fill(0));
       for (let S = 0; S < 4; S++) {
@@ -1023,7 +1023,7 @@ let __tla = Promise.all([
       eE(r, g, M, Math.abs(p));
     }
     {
-      const { N: l, dNdxi: c, dNdeta: d } = $f(0, 0), { detJ: u, invJ: p } = Ff(e, t, c, d), m = new Array(4), f = new Array(4);
+      const { N: l, dNdxi: c, dNdeta: d } = Ff(0, 0), { detJ: u, invJ: p } = Df(e, t, c, d), m = new Array(4), f = new Array(4);
       for (let E = 0; E < 4; E++) m[E] = p[0][0] * c[E] + p[0][1] * d[E], f[E] = p[1][0] * c[E] + p[1][1] * d[E];
       const h = Array(2).fill(0).map(() => Array(20).fill(0));
       for (let E = 0; E < 4; E++) {
@@ -1172,7 +1172,7 @@ let __tla = Promise.all([
       thetaX: h[x * 5 + 3],
       thetaY: h[x * 5 + 4]
     })), A = c.map((I) => {
-      const x = I.nodes.map((K) => l[K].x), b = I.nodes.map((K) => l[K].y), { dNdxi: N, dNdeta: T } = $f(0, 0), { invJ: _ } = Ff(x, b, N, T), v = new Array(4), L = new Array(4);
+      const x = I.nodes.map((K) => l[K].x), b = I.nodes.map((K) => l[K].y), { dNdxi: N, dNdeta: T } = Ff(0, 0), { invJ: _ } = Df(x, b, N, T), v = new Array(4), L = new Array(4);
       for (let K = 0; K < 4; K++) v[K] = _[0][0] * N[K] + _[0][1] * T[K], L[K] = _[1][0] * N[K] + _[1][1] * T[K];
       let O = 0, C = 0, y = 0, w = 0, P = 0, F = 0;
       for (let K = 0; K < 4; K++) {
@@ -5044,7 +5044,7 @@ ${(performance.now() - S).toFixed(0)} ms \xB7 como SAP2000`, s.modo = 1, a.refre
       folder: a
     };
   }
-  const Ju = [
+  const Wu = [
     {
       nombre: "Cami\xF3n HL-93 (35/145/145 kN \xB7 4.3/4.3 m)",
       ejes: [
@@ -5106,7 +5106,7 @@ ${(performance.now() - S).toFixed(0)} ms \xB7 como SAP2000`, s.modo = 1, a.refre
       title: "\u{1F69A} Carga m\xF3vil (Multi-step Static \xB7 Moving Load)",
       expanded: false
     }), a = {};
-    Ju.forEach((A, M) => a[A.nombre] = M);
+    Wu.forEach((A, M) => a[A.nombre] = M);
     const s = {
       veh: 0,
       v: 1,
@@ -5184,7 +5184,7 @@ ${(performance.now() - S).toFixed(0)} ms \xB7 como SAP2000`, s.modo = 1, a.refre
       }
       const x = Nh(A, M, {
         barras: I
-      }), b = Th(x), N = Ju[s.veh], T = N.sep.reduce((y, w) => y + w, 0), _ = Math.ceil((b + T) / s.v / s.dt) * s.dt, v = performance.now();
+      }), b = Th(x), N = Wu[s.veh], T = N.sep.reduce((y, w) => y + w, 0), _ = Math.ceil((b + T) / s.v / s.dt) * s.dt, v = performance.now();
       try {
         const w = [
           {
@@ -5245,7 +5245,7 @@ ${(performance.now() - v).toFixed(0)} ms \xB7 como SAP2000`, s.paso = 1, o.refre
         s.info = "\u2717 no hay barras horizontales para el carril", o.refresh();
         return;
       }
-      const x = Ju[s.veh], b = performance.now(), N = s.carril93 ? 9.3 : 0;
+      const x = Wu[s.veh], b = performance.now(), N = s.carril93 ? 9.3 : 0;
       try {
         u = L3(A, M, g, S, {
           barras: I
@@ -5676,7 +5676,7 @@ ${c}${l.length > 8 ? `
       }
       const N = c(), T = performance.now();
       try {
-        const v = Rf(S, I, x, b, {
+        const v = Pf(S, I, x, b, {
           frecuencias: r(),
           dK: s.dK,
           dM: s.dM,
@@ -5818,7 +5818,7 @@ ${(performance.now() - T).toFixed(0)} ms \xB7 como SAP2000 Steady State`, a.refr
     function g() {
       if (!i && (d(), !i)) return;
       o(), M(true);
-      const S = s.fver > 0 ? s.fver : p().f, I = t.nodes.rawVal, x = Rf(I, t.elements.val, t.nodeInputs.val, t.elementInputs.val, {
+      const S = s.fver > 0 ? s.fver : p().f, I = t.nodes.rawVal, x = Pf(I, t.elements.val, t.nodeInputs.val, t.elementInputs.val, {
         frecuencias: [
           S
         ],
@@ -5876,7 +5876,7 @@ ${(performance.now() - T).toFixed(0)} ms \xB7 como SAP2000 Steady State`, a.refr
   function cr(e) {
     return 4700 * Math.sqrt(e) * 1e3;
   }
-  function fu(e) {
+  function hu(e) {
     return {
       moiZ: e.Iz,
       moiY: e.Iy
@@ -5909,7 +5909,7 @@ ${(performance.now() - T).toFixed(0)} ms \xB7 como SAP2000 Steady State`, a.refr
       J: l
     };
   }
-  function hu(e, t, n, o, a = t, s = n) {
+  function Au(e, t, n, o, a = t, s = n) {
     const i = e - n - s, r = t * n, l = a * s, c = i * o, d = r + l + c, u = (l * s / 2 + c * (s + i / 2) + r * (e - n / 2)) / d, p = a * s ** 3 / 12 + l * (s / 2 - u) ** 2 + o * i ** 3 / 12 + c * (s + i / 2 - u) ** 2 + t * n ** 3 / 12 + r * (e - n / 2 - u) ** 2, m = (n * t ** 3 + s * a ** 3 + i * o ** 3) / 12, f = (E, A) => E * A ** 3 / 3 * (1 - 0.63 * A / E), h = f(t, n) + f(a, s) + f(i, o);
     return {
       A: d,
@@ -6234,7 +6234,7 @@ ${(performance.now() - T).toFixed(0)} ms \xB7 como SAP2000 Steady State`, a.refr
       abrir: () => ME(t).abrir()
     };
   }
-  let d1 = null, Wu = [];
+  let d1 = null, Zu = [];
   function qT() {
     var _a3, _b3;
     return ((_a3 = document.querySelector("#viewer")) == null ? void 0 : _a3.__ctx) ?? ((_b3 = [
@@ -6245,8 +6245,8 @@ ${(performance.now() - T).toFixed(0)} ms \xB7 como SAP2000 Steady State`, a.refr
     var _a3;
     const n = qT();
     if (!n) return;
-    for (const l of Wu) n.scene.remove(l), (_a3 = l.geometry) == null ? void 0 : _a3.dispose();
-    if (Wu = [], !t.length) {
+    for (const l of Zu) n.scene.remove(l), (_a3 = l.geometry) == null ? void 0 : _a3.dispose();
+    if (Zu = [], !t.length) {
       n.render();
       return;
     }
@@ -6274,7 +6274,7 @@ ${(performance.now() - T).toFixed(0)} ms \xB7 como SAP2000 Steady State`, a.refr
       transparent: true,
       opacity: 0.95
     }));
-    r.renderOrder = 9999, n.scene.add(r), Wu.push(r), n.render();
+    r.renderOrder = 9999, n.scene.add(r), Zu.push(r), n.render();
   }
   function ME(e) {
     if (d1) return d1;
@@ -6384,7 +6384,7 @@ ${(performance.now() - T).toFixed(0)} ms \xB7 como SAP2000 Steady State`, a.refr
           ].forEach(N);
           let T;
           if ((I == null ? void 0 : I.value) === "I") {
-            const _ = hu(x("ex-h"), x("ex-b"), x("ex-tf"), x("ex-tw"));
+            const _ = Au(x("ex-h"), x("ex-b"), x("ex-tf"), x("ex-tw"));
             T = {
               A: _.A,
               I33: _.Iz,
@@ -7151,7 +7151,7 @@ ${(performance.now() - T).toFixed(0)} ms \xB7 como SAP2000 Steady State`, a.refr
     }
     return Math.sqrt(Math.max(a, 0));
   }
-  const Df = 9.80665;
+  const Bf = 9.80665;
   function r4(e, t, n = 0.05) {
     let o = 0;
     for (let a = 0; a < e.length; a++) for (let s = 0; s < e.length; s++) o += X3(t[a], t[s], n) * e[a] * e[s];
@@ -7188,7 +7188,7 @@ ${(performance.now() - T).toFixed(0)} ms \xB7 como SAP2000 Steady State`, a.refr
     }), M = [], g = t.map(() => []), S = A.map((_) => _.map(() => [])), I = A.map((_) => _.map(() => [])), x = 1 - i;
     m.forEach((_, v) => {
       var _a3, _b3, _c3;
-      const L = n.modeShapes[v], O = ((_a3 = n.modeScales) == null ? void 0 : _a3[v]) ?? 1, C = ((_c3 = (_b3 = n.participationFactors) == null ? void 0 : _b3[v]) == null ? void 0 : _c3[i]) ?? 0, y = s * a(_) * Df, w = (2 * Math.PI * p[v]) ** 2, P = t.map(() => 0);
+      const L = n.modeShapes[v], O = ((_a3 = n.modeScales) == null ? void 0 : _a3[v]) ?? 1, C = ((_c3 = (_b3 = n.participationFactors) == null ? void 0 : _b3[v]) == null ? void 0 : _c3[i]) ?? 0, y = s * a(_) * Bf, w = (2 * Math.PI * p[v]) ** 2, P = t.map(() => 0);
       let F = 0;
       e.forEach(($, Y) => {
         const D = o[Y][i] * L[6 * Y + i] * O * C * y;
@@ -7204,7 +7204,7 @@ ${(performance.now() - T).toFixed(0)} ms \xB7 como SAP2000 Steady State`, a.refr
     let N;
     d && (N = e.map((_, v) => Nl(m.map((L, O) => {
       var _a3, _b3, _c3;
-      const C = s * a(m[O]) * Df, y = (2 * Math.PI * p[O]) ** 2;
+      const C = s * a(m[O]) * Bf, y = (2 * Math.PI * p[O]) ** 2;
       return n.modeShapes[O][6 * v + i] * (((_a3 = n.modeScales) == null ? void 0 : _a3[O]) ?? 1) * (((_c3 = (_b3 = n.participationFactors) == null ? void 0 : _b3[O]) == null ? void 0 : _c3[i]) ?? 0) * C / y;
     }), m, c, u)));
     const T = t.map((_, v) => {
@@ -7226,11 +7226,11 @@ ${(performance.now() - T).toFixed(0)} ms \xB7 como SAP2000 Steady State`, a.refr
       modal: u
     };
   }
-  function Zu(e, t, n, o, a, s, i = "CQC", r = 0.05) {
+  function Ku(e, t, n, o, a, s, i = "CQC", r = 0.05) {
     const l = t.frequencies ?? [], c = l.map((d) => d > 0 ? 1 / d : 0);
     return e.map((d, u) => Nl(c.map((p, m) => {
       var _a3, _b3, _c3;
-      const f = o * n(p) * Df, h = (2 * Math.PI * l[m]) ** 2;
+      const f = o * n(p) * Bf, h = (2 * Math.PI * l[m]) ** 2;
       return t.modeShapes[m][6 * u + s] * (((_a3 = t.modeScales) == null ? void 0 : _a3[m]) ?? 1) * (((_c3 = (_b3 = t.participationFactors) == null ? void 0 : _b3[m]) == null ? void 0 : _c3[a]) ?? 0) * f / h;
     }), c, r, i));
   }
@@ -7400,7 +7400,7 @@ ${(performance.now() - T).toFixed(0)} ms \xB7 como SAP2000 Steady State`, a.refr
         return e.forEach((xt, dt) => {
           Ze += c[dt][2] * _e[6 * dt + 2] * Ie * Ne * le;
         }), Ze;
-      }), ge = Zu(e, p, g.Sa, re, 2, 2, G), oe = Zu(e, p, g.Sa, L, 0, 2, G), W = Zu(e, p, g.Sa, L, 1, 2, G), ie = (a.direccional ?? "independiente") === "independiente" ? "SRSS" : a.direccional;
+      }), ge = Ku(e, p, g.Sa, re, 2, 2, G), oe = Ku(e, p, g.Sa, L, 0, 2, G), W = Ku(e, p, g.Sa, L, 1, 2, G), ie = (a.direccional ?? "independiente") === "independiente" ? "SRSS" : a.direccional;
       z = {
         FZ: Math.abs(Nl(ce, j, 0.05, G)),
         uzMax: Math.max(...ge),
@@ -8414,20 +8414,20 @@ ${m("recomendaciones", "Recomendaciones: (escribir aqu\xED las del calculista)."
     ">": "&gt;",
     '"': "&quot;"
   })[t]);
-  let Ku = null;
+  let Qu = null;
   function I4(e) {
     if (typeof document > "u") return;
     const t = U3.find((r) => r.id === e);
     if (!t) return;
-    Ku == null ? void 0 : Ku();
+    Qu == null ? void 0 : Qu();
     const n = document.createElement("div");
     n.id = "hk-fund-card", n.style.cssText = "position:fixed;z-index:1001;top:70px;left:50%;transform:translateX(-50%);width:min(560px,92vw);max-height:78vh;overflow:auto;background:rgba(24,28,34,.98);color:#e8e8e8;border:1px solid #4a7fb0;border-radius:6px;font:13px/1.5 sans-serif;padding:8px;box-shadow:0 8px 24px rgba(0,0,0,.5)";
     const o = t.referencias.map((r) => `<li>${fr(r)}</li>`).join(""), a = t.donde.map((r) => `<li><code style="color:#9cd">${fr(r.ruta)}</code>${r.nota ? ` \u2014 ${fr(r.nota)}` : ""}</li>`).join("");
     n.innerHTML = `<div style="display:flex;justify-content:space-between;align-items:center"><b>${fr(t.icono)} ${fr(t.titulo)}</b><button id="hk-fund-x" title="Cerrar (Esc)" style="background:none;border:0;color:#e8e8e8;font-size:16px;cursor:pointer">\u2715</button></div><div style="opacity:.7;font-size:11px;margin:2px 0 6px">${fr(t.grupo)} \xB7 Estado: ${fr(t.estado)}</div><div style="color:#9cc;margin-top:4px">Qu\xE9 es</div><div>${fr(t.que)}</div><div style="color:#9cc;margin-top:8px">Referencia</div><ul style="margin:2px 0 0 18px;padding:0">${o}</ul><div style="color:#9cc;margin-top:8px">D\xF3nde se usa en Struct</div><ul style="margin:2px 0 0 18px;padding:0">${a}</ul>`, document.body.appendChild(n);
     const s = () => {
-      n.remove(), document.removeEventListener("keydown", i, true), Ku = null;
+      n.remove(), document.removeEventListener("keydown", i, true), Qu = null;
     };
-    Ku = s;
+    Qu = s;
     const i = (r) => {
       r.key === "Escape" && s();
     };
@@ -8914,7 +8914,7 @@ la zapata (SAFE y OpenSees).`);
   function _4() {
     Lh();
   }
-  Au = function(e) {
+  Eu = function(e) {
     const t = rd.diseno;
     t.some((n) => n.id === e.id) || (t.push(e), t.sort((n, o) => n.orden - o.orden)), Lh();
   };
@@ -8996,10 +8996,10 @@ la zapata (SAFE y OpenSees).`);
       const f = document.getElementById("hk-back-btn");
       f && (f.style.display = m ? "" : "none");
     }, document.addEventListener("click", (m) => {
-      s0 && !s0.contains(m.target) && Bf();
+      s0 && !s0.contains(m.target) && Yf();
     });
   }
-  function Bf() {
+  function Yf() {
     s0 == null ? void 0 : s0.remove(), s0 = null;
   }
   async function v4(e) {
@@ -9031,7 +9031,7 @@ la zapata (SAFE y OpenSees).`);
   }
   function L4(e, t) {
     const n = (s0 == null ? void 0 : s0.dataset.menu) === e;
-    if (Bf(), n) return;
+    if (Yf(), n) return;
     const o = document.createElement("div");
     o.dataset.menu = e, o.id = `hk-${e}-menu`, o.style.cssText = "position:fixed;z-index:1000;width:360px;max-height:calc(100vh - 220px);overflow:auto;background:rgba(24,28,34,.98);color:#e8e8e8;border:1px solid #4a7fb0;border-radius:6px;font:12px sans-serif;padding:6px;box-shadow:0 6px 18px rgba(0,0,0,.4)";
     const a = rd[e].length === 0 ? '<div style="padding:8px;opacity:.8;line-height:1.5">Todav\xEDa no hay nada aqu\xED.<br>Las opciones de dise\xF1o las trae el modelo: abre una plantilla o un ejemplo con cimentaci\xF3n o zapata y volver\xE1n a aparecer en este men\xFA.</div>' : "";
@@ -9042,7 +9042,7 @@ la zapata (SAFE y OpenSees).`);
       const r = i.style.background;
       i.onmouseenter = () => i.style.background = "#1f3b5a", i.onmouseleave = () => i.style.background = r, i.onclick = () => {
         var _a3;
-        Bf(), (_a3 = rd[e].find((l) => l.id === i.dataset.id)) == null ? void 0 : _a3.abrir();
+        Yf(), (_a3 = rd[e].find((l) => l.id === i.dataset.id)) == null ? void 0 : _a3.abrir();
       };
     }), document.body.appendChild(o);
     const s = t.getBoundingClientRect();
@@ -9092,9 +9092,9 @@ la zapata (SAFE y OpenSees).`);
     on: false,
     jueces: false
   };
-  let vE = 0, Qu = [], LE = () => {
+  let vE = 0, ep = [], LE = () => {
   }, wE = false;
-  function Yf(e) {
+  function zf(e) {
     const t = e.irregularidades, n = t.lista.filter((a) => a.valor).map((a) => a.clave + (a.manual ? "*" : "")), o = e.sitio.norma === "NEC-15" ? `\u03C6P ${t.phiP.toFixed(2)} \xB7 \u03C6E ${t.phiE.toFixed(2)}` : t.Ax ? `Ax m\xE1x X ${Math.max(...t.Ax.X).toFixed(2)} \xB7 Y ${Math.max(...t.Ax.Y).toFixed(2)}` : "Ax = 1";
     return `Irregularidades: ${n.length ? n.join(" ") : "ninguna"} \u2192 ${o}`;
   }
@@ -9322,7 +9322,7 @@ la zapata (SAFE y OpenSees).`);
     };
     n.addButton({
       title: "\u{1F4C4} Memoria t\xE9cnica (PDF)"
-    }).on("click", c), Au({
+    }).on("click", c), Eu({
       id: "memoria",
       orden: 0,
       icono: "\u{1F4C4}",
@@ -9383,12 +9383,12 @@ la zapata (SAFE y OpenSees).`);
         OE().mostrar({
           pisos: L,
           cr: C
-        }, S, I, Qu, performance.now() - x), Qu = [
+        }, S, I, ep, performance.now() - x), ep = [
           C.map((y) => [
             y[0],
             y[1]
           ]),
-          ...Qu
+          ...ep
         ].slice(0, 6);
       } catch (b) {
         console.warn("[CM/CR en vivo]", b);
@@ -9506,7 +9506,7 @@ T reducido ${v.T.slice(0, 3).map((L) => L.toFixed(4)).join(" \xB7 ")} s \xB7 mod
 Din: Vx ${T.X.V.toFixed(1)} (${(T.escX.relacion * 100).toFixed(1)} %) \xB7 Vy ${T.Y.V.toFixed(1)} (${(T.escY.relacion * 100).toFixed(1)} %) \xB7 m\xEDn ${T.minimo * 100} %
 Escala: X \xD7${T.escX.factor.toFixed(3)} \xB7 Y \xD7${T.escY.factor.toFixed(3)}
 Torsi\xF3n m\xE1x/prom: X ${b.torsional.peorX.toFixed(3)} \xB7 Y ${b.torsional.peorY.toFixed(3)} ${b.torsional.X || b.torsional.Y ? "\u2717 IRREGULAR (> 1.2)" : "\u2713 \u2264 1.2"}
-${Yf(b)}
+${zf(b)}
 Masa \u03A3Ux ${(b.sumaMasa.ux * 100).toFixed(1)} % \xB7 \u03A3Uy ${(b.sumaMasa.uy * 100).toFixed(1)} % ${b.sumaMasa.ux >= 0.9 && b.sumaMasa.uy >= 0.9 ? "\u2713 \u2265 90 %" : "\u2717 < 90 %"} \xB7 Q m\xE1x ${b.estabilidad.max.toFixed(3)} ${b.estabilidad.max <= 0.1 ? "\u2713 \u2264 0.10" : "\u2717 P-\u0394"}
 ${b.chequeoModos.map((_) => _.split(" (")[0]).join(" \xB7 ")}  (${((performance.now() - x) / 1e3).toFixed(1)} s)`, g(b);
       } catch (b) {
@@ -9645,7 +9645,7 @@ ${b.chequeoModos.map((_) => _.split(" (")[0]).join(" \xB7 ")}  (${((performance.
  <b>Derivas</b> inel\xE1sticas \u2264 ${(h.limiteDeriva * 100).toFixed(1)} % (el peor de sin/\xB15 % de excentricidad) \xB7 <b>Torsi\xF3n</b> m\xE1x/prom > 1.2 = irregular (rojo)<br>
  <b>Modos</b>: ${h.chequeoModos.join(" \xB7 ")}<br>
  <b>Irregularidades</b> (${h.sitio.norma === "NEC-15" ? "NEC-15 Tablas 13-14" : "borrador Tablas 5.1-5.2"}; * = corregida a mano): ${h.irregularidades.lista.map((v) => `<span style="color:${v.valor ? "#f87171" : "#94a3b8"}" title="${v.detalle}">${v.clave} ${v.nombre}${v.valor ? " \u2717" : " \u2713"}${v.manual ? "*" : ""}</span>`).join(" \xB7 ")}
- \u2192 ${Yf(h).split("\u2192 ")[1]}<br>
+ \u2192 ${zf(h).split("\u2192 ")[1]}<br>
  <b>Combinaci\xF3n</b>: modal ${S.X.modal} \xB7 direccional ${h.dirDerivas.metodo} \u2192 deriva din\xE1mica m\xE1x X ${(Math.max(...h.dirDerivas.X) * 100).toFixed(2)} % \xB7 Y ${(Math.max(...h.dirDerivas.Y) * 100).toFixed(2)} %<br>
 ${h.espVertical ? ` <b>Componente vertical</b> (U3 = \u2154\xB7Sa, ${S.X.modal}): FZ basal ${h.espVertical.FZ.toFixed(1)} ${h.unidad} \xB7 Uz m\xE1x ${(h.espVertical.uzMax * 1e3).toFixed(2)} mm sola \xB7 ${(h.espVertical.uzComb * 1e3).toFixed(2)} mm con X e Y (${h.espVertical.metodo})<br>` : ""}
  <b>Sismo vertical</b> en voladizos (${h.sitio.norma === "NEC-15" ? "NEC-15 \xA73.4.4: F_rev = \u2154\xB7I\xB7\u03B7\xB7Z\xB7Fa\xB7Wp" : "borrador ec. 3.9: F_rev = \u2154\xB7Ie\xB72.4\xB7Z\xB7Fa\xB7W_vol"}) = ${h.vertical.coef.toFixed(3)}\xB7Wp: ${h.vertical.pisos.some((v) => v.nudos) ? h.vertical.pisos.filter((v) => v.nudos).map((v) => `P${v.k} Wp ${v.Wp.toFixed(1)} \u2192 F_rev \xB1${v.Frev.toFixed(1)} ${h.unidad}`).join(" \xB7 ") : "no hay voladizos (todo dentro de las columnas y muros)"} \xB7 Ev \u2265 \u2154\xB7Eh \xB7 NEC-11 \xA72.7.6 (sin \u03B7): \u2154\xB7Z\xB7I\xB7Fa = ${h.vertical.coefNEC11.toFixed(3)}\xB7Wp<br>
@@ -9694,7 +9694,7 @@ ${c([
         "V/Vbase"
       ], S)}
 ${v}
-<div style="font-size:12px;margin-top:6px">${Yf(h)} \xB7 <b>Q</b> m\xE1x ${h.estabilidad.max.toFixed(4)} (\u2264 0.10: sin P-\u0394) \xB7 inercias ${h.agrietadas ? "agrietadas" : "brutas"}</div>`, e.style.display = "block";
+<div style="font-size:12px;margin-top:6px">${zf(h)} \xB7 <b>Q</b> m\xE1x ${h.estabilidad.max.toFixed(4)} (\u2264 0.10: sin P-\u0394) \xB7 inercias ${h.agrietadas ? "agrietadas" : "brutas"}</div>`, e.style.display = "block";
     }
     function p(h, E) {
       n.textContent = `An\xE1lisis din\xE1mico espectral \u2014 ${E}`;
@@ -10124,7 +10124,7 @@ ${PE(h)}
     const S = Math.max(...a, ...s, ...i, ...r) <= l;
     return E += `<text x="${A}" y="${p.t + 106}" fill="${S ? "#4ade80" : "#f87171"}" font-size="12" font-weight="700">${S ? "cumple" : "NO cumple"} el l\xEDmite</text></svg>`, E;
   }
-  const zf = {
+  const Hf = {
     kN: 1,
     N: 1e-3,
     MN: 1e3,
@@ -10134,7 +10134,7 @@ ${PE(h)}
     kip: 4.4482216,
     lb: 0.0044482216,
     lbf: 0.0044482216
-  }, vm = {
+  }, Lm = {
     m: 1,
     cm: 0.01,
     mm: 1e-3,
@@ -10217,7 +10217,7 @@ ${PE(h)}
       for (let c of i.split(/[·*]/)) {
         let d = 1;
         const u = c.slice(-1);
-        DE[u] && (d = DE[u], c = c.slice(0, -1)), zf[c] !== void 0 ? (t *= zf[c] ** (l * d), n += l * d) : vm[c] !== void 0 ? (t *= vm[c] ** (l * d), o += l * d, (c === "m" || c === "ft") && (a = true)) : s = false;
+        DE[u] && (d = DE[u], c = c.slice(0, -1)), Hf[c] !== void 0 ? (t *= Hf[c] ** (l * d), n += l * d) : Lm[c] !== void 0 ? (t *= Lm[c] ** (l * d), o += l * d, (c === "m" || c === "ft") && (a = true)) : s = false;
       }
     }), s && (n !== 0 || o !== 0) ? {
       si: t,
@@ -10227,7 +10227,7 @@ ${PE(h)}
     } : null;
   }
   function P4(e, t) {
-    const n = zf[t.F], o = vm[t.L], a = vm[t.LS], s = (i) => i === 1 ? "" : {
+    const n = Hf[t.F], o = Lm[t.L], a = Lm[t.LS], s = (i) => i === 1 ? "" : {
       2: "\xB2",
       3: "\xB3",
       4: "\u2074"
@@ -10258,12 +10258,12 @@ ${PE(h)}
       si: a ** e.dL
     } : null;
   }
-  function Eu(e, t) {
+  function Su(e, t) {
     const n = e.match(/^(.*?)\s*\(([^()]+)\)\s*$/);
     if (!n) return null;
     const o = n[2].match(/^(.*?)(\/(?:nodo|nudo|barra|pilote|columna))$/);
     if (o) {
-      const r = Eu(`${n[1]} (${o[1]})`, t);
+      const r = Su(`${n[1]} (${o[1]})`, t);
       return r ? {
         ...r,
         u: r.u + o[2]
@@ -10280,7 +10280,7 @@ ${PE(h)}
       k: i
     };
   }
-  function Hf(e) {
+  function Xf(e) {
     if (!(e > 0)) return e;
     const t = Math.floor(Math.log10(e)), n = e / 10 ** t;
     return (n < 1.5 ? 1 : n < 3.5 ? 2 : n < 7.5 ? 5 : 10) * 10 ** t;
@@ -10298,22 +10298,22 @@ ${PE(h)}
   wn.derive(() => {
     localStorage.setItem("hk_dispUnit", ms.val), f0(), window.__hekatanDispUnit = ms.val;
   });
-  const Su = {
+  const Mu = {
     kN: 1,
     tonf: 9.80665,
     kip: 4.4482216
   };
   function k4(e, t) {
-    return e * Su[oo.val];
+    return e * Mu[oo.val];
   }
   function vd(e, t) {
-    return e / Su[t ?? oo.val];
+    return e / Mu[t ?? oo.val];
   }
   function j3(e) {
     return 1 / V3[dr.val];
   }
   function Oh(e, t) {
-    return Su[oo.val] * j3();
+    return Mu[oo.val] * j3();
   }
   function $4(e, t) {
     return e * Oh();
@@ -10354,7 +10354,7 @@ ${PE(h)}
   function F4() {
     return `(${ms.val})`;
   }
-  function Lm(e) {
+  function wm(e) {
     return e.replace(/\s*\((kN|tonf|kip)(·m|·ft)?\)\s*$/i, "").replace(/\s*\((mm|cm|m|in|ft|µm|um)\)\s*$/i, "").trim();
   }
   const D4 = 9.80665, B4 = {
@@ -10419,13 +10419,13 @@ ${PE(h)}
       lengthStructure: "ft"
     }
   };
-  function Xf(e) {
+  function Gf(e) {
     const t = Ph[e];
     oo.val = t.force, ms.val = t.disp, us.val = t.stress, Dr.val = t.subgrade, Ld.val = t.stiffTrans, Br.val = t.lengthSection, dr.val = t.lengthStructure, localStorage.setItem("hk_unitsPreset", e), window.__hekatanForceUnit = oo.val, window.__hekatanDispUnit = ms.val, window.__hekatanStressUnit = us.val;
   }
   (() => {
     const e = localStorage.getItem("hk_unitsPreset");
-    e ? e !== "Custom" && e in Ph ? Xf(e) : (window.__hekatanForceUnit = oo.val, window.__hekatanDispUnit = ms.val, window.__hekatanStressUnit = us.val) : Xf("Metric MKS");
+    e ? e !== "Custom" && e in Ph ? Gf(e) : (window.__hekatanForceUnit = oo.val, window.__hekatanDispUnit = ms.val, window.__hekatanStressUnit = us.val) : Gf("Metric MKS");
   })();
   function ec() {
     for (const [e, t] of Object.entries(Ph)) if (t.force === oo.val && t.disp === ms.val && t.stress === us.val && t.subgrade === Dr.val && t.stiffTrans === Ld.val && t.lengthSection === Br.val && t.lengthStructure === dr.val) return e;
@@ -10433,18 +10433,18 @@ ${PE(h)}
   }
   function z4(e, t) {
     if (e.unitType === "force") return {
-      etq: `${Lm(t)} ${W3()}`,
+      etq: `${wm(t)} ${W3()}`,
       k: 1
     };
     if (e.unitType === "moment") return {
-      etq: `${Lm(t)} ${Z3()}`,
+      etq: `${wm(t)} ${Z3()}`,
       k: 1
     };
     if (e.unitType || e.options || e.boolean) return {
       etq: t,
       k: 1
     };
-    const n = Eu(t, {
+    const n = Su(t, {
       F: oo.val,
       L: dr.val,
       LS: Br.val,
@@ -10459,7 +10459,7 @@ ${PE(h)}
       k: 1
     };
   }
-  const BE = (e) => Number.isFinite(e) ? Number(e.toPrecision(6)) : e, ep = "#7f96b3", K3 = "hk_acceso_", ui = window, g1 = (e, t) => {
+  const BE = (e) => Number.isFinite(e) ? Number(e.toPrecision(6)) : e, tp = "#7f96b3", K3 = "hk_acceso_", ui = window, g1 = (e, t) => {
     try {
       return localStorage.getItem(K3 + e) ?? t;
     } catch {
@@ -10470,7 +10470,7 @@ ${PE(h)}
       localStorage.setItem(K3 + e, t);
     } catch {
     }
-  }, Mu = (e) => ((e == null ? void 0 : e.textContent) || "").replace(/\s+/g, " ").trim(), H4 = /carga|^loads?$|momento|axial|s[ií]sm|masa|empuje|viento|presi/i, X4 = /geometr|secci|column|viga|piso|rejilla|muro|hueco|cimiento|losa|posici|cubierta|amarre|zapata|planta|dimens/i, Q3 = /material|malla|mesh|solver|avanzad|export|modifier|ver por tipo|time history|suelo avanzado|pernos|soldadura|apoyo|cimentaci/i, G4 = /carga|load|fuerza|kN(?!\/m³)|viva|muerta|sobrecarga|\bq\b|\bF[xyz]\b|presi|empuje|viento|kPa|sismo|factor z|axial|\(tonf\)|\(kN\)|tonf·m|kN·m|^M[xyz]\b/i, U4 = /luz|vano|piso|altura|entrepiso|eje|secci|column|viga|espesor|canto|ancho|longitud|largo|\bb\b|\bh\b|dimens|radio|di[aá]metro|\(m\)|\(cm\)|\(mm\)|n[º°] /i;
+  }, gu = (e) => ((e == null ? void 0 : e.textContent) || "").replace(/\s+/g, " ").trim(), H4 = /carga|^loads?$|momento|axial|s[ií]sm|masa|empuje|viento|presi/i, X4 = /geometr|secci|column|viga|piso|rejilla|muro|hueco|cimiento|losa|posici|cubierta|amarre|zapata|planta|dimens/i, Q3 = /material|malla|mesh|solver|avanzad|export|modifier|ver por tipo|time history|suelo avanzado|pernos|soldadura|apoyo|cimentaci/i, G4 = /carga|load|fuerza|kN(?!\/m³)|viva|muerta|sobrecarga|\bq\b|\bF[xyz]\b|presi|empuje|viento|kPa|sismo|factor z|axial|\(tonf\)|\(kN\)|tonf·m|kN·m|^M[xyz]\b/i, U4 = /luz|vano|piso|altura|entrepiso|eje|secci|column|viga|espesor|canto|ancho|longitud|largo|\bb\b|\bh\b|dimens|radio|di[aá]metro|\(m\)|\(cm\)|\(mm\)|n[º°] /i;
   function j4(e, t) {
     const n = t.folder ?? "", o = t.label ?? e;
     return Q3.test(n) || /f'c|\bfy\b|material|hormig[oó]n \(|acero \(/i.test(o) ? null : H4.test(n) ? "cargas" : X4.test(n) ? "dim" : G4.test(o) ? "cargas" : U4.test(o) ? "dim" : null;
@@ -10487,7 +10487,7 @@ ${PE(h)}
     for (const o of n) {
       const a = document.querySelector(o);
       if (a) {
-        for (const s of a.querySelectorAll(".tp-lblv")) if (Mu(s.querySelector(".tp-lblv_l")) === e) return s;
+        for (const s of a.querySelectorAll(".tp-lblv")) if (gu(s.querySelector(".tp-lblv_l")) === e) return s;
       }
     }
     return null;
@@ -10497,7 +10497,7 @@ ${PE(h)}
     return false;
   }
   function q4(e) {
-    for (const t of document.querySelectorAll(".tp-btnv_b")) if (Mu(t).includes(e)) return t;
+    for (const t of document.querySelectorAll(".tp-btnv_b")) if (gu(t).includes(e)) return t;
     return null;
   }
   function tc(e, t) {
@@ -10505,7 +10505,7 @@ ${PE(h)}
     if (n) {
       const s = [
         ...n.options
-      ].findIndex((i) => i.value === String(t) || Mu(i) === String(t));
+      ].findIndex((i) => i.value === String(t) || gu(i) === String(t));
       return s < 0 ? false : (n.selectedIndex = s, n.dispatchEvent(new Event("change", {
         bubbles: true
       })), true);
@@ -10560,7 +10560,7 @@ ${PE(h)}
 #hk-acceso{position:fixed;left:30px;top:100px;width:272px;max-height:calc(100vh - 170px);overflow:auto;z-index:90;
  background:rgba(18,22,30,.94);border:1px solid rgba(127,150,179,.35);border-radius:8px;color:#e2e8f0;
  font:12px/1.4 system-ui,"Segoe UI",sans-serif;box-shadow:0 6px 22px rgba(0,0,0,.45)}
-#hk-acceso .ar-cab{display:flex;align-items:center;gap:6px;padding:7px 9px;border-bottom:1px solid rgba(127,150,179,.25);font-weight:600;color:${ep}}
+#hk-acceso .ar-cab{display:flex;align-items:center;gap:6px;padding:7px 9px;border-bottom:1px solid rgba(127,150,179,.25);font-weight:600;color:${tp}}
 #hk-acceso .ar-cab .ar-esp{flex:1}
 #hk-acceso button{font:inherit;color:#e2e8f0;background:rgba(127,150,179,.14);border:1px solid rgba(127,150,179,.3);border-radius:5px;padding:2px 7px;cursor:pointer}
 #hk-acceso button:hover{background:rgba(127,150,179,.3)}
@@ -10575,14 +10575,14 @@ ${PE(h)}
 #hk-acceso .ar-f{display:grid;grid-template-columns:1fr 112px;align-items:center;gap:6px;margin:4px 0}
 #hk-acceso .ar-f label{color:#cbd5e1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 #hk-acceso .ar-f input[type=number],#hk-acceso .ar-f select{width:100%;box-sizing:border-box;background:#0f141b;color:#e2e8f0;border:1px solid #334155;border-radius:4px;padding:2px 4px;font:inherit}
-#hk-acceso .ar-f input[type=range]{grid-column:1/3;width:100%;accent-color:${ep};margin:0}
+#hk-acceso .ar-f input[type=range]{grid-column:1/3;width:100%;accent-color:${tp};margin:0}
 #hk-acceso .ar-bt{display:flex;flex-wrap:wrap;gap:5px;margin-top:6px}
 #hk-acceso .ar-nada{color:#94a3b8;font-style:italic;margin:4px 0}
 #hk-acceso .ar-mas{margin-top:6px;padding:6px;border:1px dashed #475569;border-radius:5px;display:none}
 #hk-acceso .ar-mas.abierto{display:block}
 #hk-acceso .ar-mas label{display:block;color:#cbd5e1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 #hk-acceso-boton{position:fixed;left:30px;bottom:70px;z-index:90;display:none;font:600 13px system-ui,sans-serif;color:#e2e8f0;
- background:rgba(18,22,30,.94);border:1px solid ${ep};border-radius:8px;padding:6px 10px;cursor:pointer}
+ background:rgba(18,22,30,.94);border:1px solid ${tp};border-radius:8px;padding:6px 10px;cursor:pointer}
 @media (max-width:600px){#hk-acceso{left:0;right:0;width:auto;top:auto;bottom:0;max-height:55vh;border-radius:10px 10px 0 0}}
 `;
   function Z4() {
@@ -10653,7 +10653,7 @@ ${PE(h)}
           const P = ((_a3 = Object.entries(b.options).find(([, $]) => $ === y)) == null ? void 0 : _a3[0]) ?? String(y);
           [
             ...document.querySelectorAll("#hk-pane-host .tp-lblv")
-          ].filter(($) => Mu($.querySelector(".tp-lblv_l")) === T).some(($) => tc($, P)) || ((_b3 = ui.__hekatanSetParam) == null ? void 0 : _b3.call(ui, x, y));
+          ].filter(($) => gu($.querySelector(".tp-lblv_l")) === T).some(($) => tc($, P)) || ((_b3 = ui.__hekatanSetParam) == null ? void 0 : _b3.call(ui, x, y));
           return;
         }
         const w = La(T, "params");
@@ -10671,12 +10671,12 @@ ${PE(h)}
         y.type = "checkbox", y.checked = !!O, y.dataset.k = x, y.onchange = () => C(y.checked ? 1 : 0), N.append(v, y);
       } else if (typeof O == "number") {
         const y = document.createElement("input");
-        if (y.type = "number", y.value = String(O), y.dataset.k = x, y.dataset.fk = String(_), b.step && (y.step = String(_ === 1 ? b.step : Hf(b.step * _))), y.onchange = () => {
+        if (y.type = "number", y.value = String(O), y.dataset.k = x, y.dataset.fk = String(_), b.step && (y.step = String(_ === 1 ? b.step : Xf(b.step * _))), y.onchange = () => {
           const w = Number(y.value);
           isFinite(w) && C(w);
         }, N.append(v, y), b.min !== void 0 && b.max !== void 0) {
           const w = document.createElement("input");
-          w.type = "range", w.min = String(b.min * _), w.max = String(b.max * _), w.step = String(b.step ? _ === 1 ? b.step : Hf(b.step * _) : (b.max - b.min) * _ / 100), w.value = String(O), w.dataset.k = x, w.dataset.fk = String(_);
+          w.type = "range", w.min = String(b.min * _), w.max = String(b.max * _), w.step = String(b.step ? _ === 1 ? b.step : Xf(b.step * _) : (b.max - b.min) * _ / 100), w.value = String(O), w.dataset.k = x, w.dataset.fk = String(_);
           let P = false;
           w.oninput = () => {
             y.value = w.value, !P && (P = true, requestAnimationFrame(() => {
@@ -11223,7 +11223,7 @@ body.hk-revit-on #hk-barra.visible{display:flex}
       desequilibrio: Math.hypot(M[0], M[1], M[2]) / (g || 1)
     };
   }
-  const tp = 9.80665;
+  const np = 9.80665;
   function ty(e, t) {
     const n = e.addFolder({
       title: "\u2702 Corte de secci\xF3n (fuerzas totales)",
@@ -11264,7 +11264,7 @@ body.hk-revit-on #hk-barra.visible{display:flex}
         o.info = "\u2717 el plano no corta ninguna c\xE1scara", n.refresh();
         return;
       }
-      const d = (p) => (p / tp).toFixed(3), u = [
+      const d = (p) => (p / np).toFixed(3), u = [
         "X",
         "Y",
         "Z"
@@ -11273,8 +11273,8 @@ body.hk-revit-on #hk-barra.visible{display:flex}
 Centro del corte: (${c.P.map((p) => p.toFixed(3)).join(", ")}) m
 Fuerza (lado +${u} sobre \u2212${u}), tonf: Fx ${d(c.F[0])} \xB7 Fy ${d(c.F[1])} \xB7 Fz ${d(c.F[2])}
 Momento en el centro, tonf\xB7m: Mx ${d(c.M[0])} \xB7 My ${d(c.M[1])} \xB7 Mz ${d(c.M[2])}
-Por metro de corte (tonf/m, tonf\xB7m/m): F ${c.F.map((p) => (p / tp / c.L).toFixed(3)).join(" \xB7 ")}
-   M ${c.M.map((p) => (p / tp / c.L).toFixed(3)).join(" \xB7 ")}  (= la MEDIA de F22, M22\u2026 a lo largo del corte)
+Por metro de corte (tonf/m, tonf\xB7m/m): F ${c.F.map((p) => (p / np / c.L).toFixed(3)).join(" \xB7 ")}
+   M ${c.M.map((p) => (p / np / c.L).toFixed(3)).join(" \xB7 ")}  (= la MEDIA de F22, M22\u2026 a lo largo del corte)
 ${c.desequilibrio > 1e-6 ? "\u26A0 el modelo no cierra el equilibrio con sus cargas nodales (" + c.desequilibrio.toExponential(1) + "): faltan cargas internas" : "Equilibrio del modelo: \u2713"}`, n.refresh(), window.__hekatanUltimoCorte = c, ny(o.info);
     }
     return {
@@ -11464,7 +11464,7 @@ ${c.desequilibrio > 1e-6 ? "\u26A0 el modelo no cierra el equilibrio con sus car
     return e.length > 0 && e.every((o) => /^N[+-]/.test(o.label)) || e.length === 0 ? `N${t >= 0 ? "+" : ""}${t.toFixed(2)}` : `Nivel ${e.length + 1}`;
   }
   let UE = -1;
-  const np = [];
+  const op = [];
   function tI() {
     const e = window.__hekatanGridConfig;
     if (!e) return null;
@@ -11510,18 +11510,18 @@ ${c.desequilibrio > 1e-6 ? "\u26A0 el modelo no cierra el equilibrio con sus car
         return;
       }
       const A = l.info.render.frame;
-      A !== UE && (UE = A, np.length = 0), l.getSize(r);
+      A !== UE && (UE = A, op.length = 0), l.getSize(r);
       const M = e.userData.escalaPantalla, g = M[1] * r.y * 1.2, S = M[0] * r.y * 1.2, I = (s.x * 0.5 + 0.5) * r.x + (0.5 - e.center.x) * S, x = (-s.y * 0.5 + 0.5) * r.y - (0.5 - e.center.y) * g, b = [
         I - S / 2,
         x - g / 2,
         I + S / 2,
         x + g / 2
       ];
-      if (np.some((N) => b[0] < N[2] && b[2] > N[0] && b[1] < N[3] && b[3] > N[1])) {
+      if (op.some((N) => b[0] < N[2] && b[2] > N[0] && b[1] < N[3] && b[3] > N[1])) {
         E.opacity = 0;
         return;
       }
-      np.push(b);
+      op.push(b);
     };
   }
   function uy(e) {
@@ -11541,7 +11541,7 @@ ${c.desequilibrio > 1e-6 ? "\u26A0 el modelo no cierra el equilibrio con sus car
     const c = n.clone().addScaledVector(a, -r), d = o.clone().addScaledVector(a, i), u = new gn().setFromPoints([
       c,
       d
-    ]), p = new pu({
+    ]), p = new fu({
       color: ay,
       transparent: true,
       opacity: 0.55,
@@ -11571,7 +11571,7 @@ ${c.desequilibrio > 1e-6 ? "\u26A0 el modelo no cierra el equilibrio con sus car
     ], s = tI(), i = s ? Math.min(s[0], o) - nI : o - Math.max(1.2, 0.1 * (a - o)), r = new gn().setFromPoints([
       new Pt(i, 0, e.z),
       new Pt(a, 0, e.z)
-    ]), l = new pu({
+    ]), l = new fu({
       color: cy,
       transparent: true,
       opacity: 0.7,
@@ -13407,7 +13407,7 @@ ${c.desequilibrio > 1e-6 ? "\u26A0 el modelo no cierra el equilibrio con sus car
       Je.images = [], Ot();
     };
     const vt = () => {
-      const U = Uu(Je.providerId);
+      const U = ju(Je.providerId);
       if (!U) return;
       Lt && Lt.dispose();
       const ue = {};
@@ -13441,7 +13441,7 @@ ${c.desequilibrio > 1e-6 ? "\u26A0 el modelo no cierra el equilibrio con sus car
     });
     const me = document.createElement("button");
     return me.textContent = "\u{1F50C} Test conexi\xF3n", me.style.cssText = "padding:4px 8px;background:#444;color:#ddd;border:none;border-radius:3px;cursor:pointer;font-size:11px;margin-top:4px;", me.onclick = async () => {
-      const U = Uu(Je.providerId);
+      const U = ju(Je.providerId);
       if (U) {
         me.textContent = "\u23F3 Probando...";
         try {
@@ -13472,7 +13472,7 @@ Inici\xE1 Ollama o instalalo desde ollama.com`);
         }
       }
     }, St.appendChild(me), ye.onclick = async () => {
-      const U = Uu(Je.providerId);
+      const U = ju(Je.providerId);
       if (!U) {
         alert("Provider no encontrado.");
         return;
@@ -15124,14 +15124,14 @@ Inici\xE1 Ollama o instalalo desde ollama.com`);
       p = false;
     };
   }
-  const aI = "hk_ribbon_extra", op = (e) => ((e == null ? void 0 : e.textContent) || "").replace(/\s+/g, " ").trim();
+  const aI = "hk_ribbon_extra", ap = (e) => ((e == null ? void 0 : e.textContent) || "").replace(/\s+/g, " ").trim();
   function My(e, t) {
     const n = [], o = (a) => {
       const s = [];
       let i = a.parentElement;
       for (; i && i !== e; ) {
         if (i.classList.contains("tp-fldv")) {
-          const r = op(i.querySelector(":scope > .tp-fldv_b"));
+          const r = ap(i.querySelector(":scope > .tp-fldv_b"));
           r && s.unshift(r);
         }
         i = i.parentElement;
@@ -15142,7 +15142,7 @@ Inici\xE1 Ollama o instalalo desde ollama.com`);
       ].filter(Boolean).join(" \u203A ");
     };
     return e.querySelectorAll(".tp-btnv_b").forEach((a) => {
-      const s = op(a);
+      const s = ap(a);
       if (!s) return;
       const i = o(a);
       n.push({
@@ -15153,7 +15153,7 @@ Inici\xE1 Ollama o instalalo desde ollama.com`);
         el: a
       });
     }), e.querySelectorAll(".tp-lblv").forEach((a) => {
-      const s = op(a.querySelector(".tp-lblv_l"));
+      const s = ap(a.querySelector(".tp-lblv_l"));
       if (!s || a.closest(".tp-btnv")) return;
       const i = o(a);
       n.push({
@@ -15165,7 +15165,7 @@ Inici\xE1 Ollama o instalalo desde ollama.com`);
       });
     }), n;
   }
-  function ap() {
+  function sp() {
     try {
       const e = JSON.parse(localStorage.getItem(aI) || "[]");
       return Array.isArray(e) ? e.filter((t) => typeof t == "string") : [];
@@ -15217,7 +15217,7 @@ Inici\xE1 Ollama o instalalo desde ollama.com`);
       return l;
     }, d = () => {
       n.innerHTML = "";
-      const A = ap();
+      const A = sp();
       l.length || c();
       let M = 0;
       for (const g of A) {
@@ -15246,7 +15246,7 @@ Inici\xE1 Ollama o instalalo desde ollama.com`);
         return;
       }
       i(), c();
-      const A = new Set(ap());
+      const A = new Set(sp());
       u = document.createElement("div"), u.id = "hk-ribbon-extras-lista", u.style.cssText = "position:absolute;right:0;z-index:80;width:420px;max-height:420px;overflow:auto;padding:8px 10px;background:rgba(15,23,42,.97);border:1px solid #1e3a4a;border-radius:8px;box-shadow:0 8px 24px rgba(0,0,0,.5);font:12px system-ui,sans-serif;color:#cbd5e1;", u.style.top = e.barra.getBoundingClientRect().height + 6 + "px";
       const M = document.createElement("div");
       M.style.cssText = "display:flex;align-items:center;gap:8px;margin-bottom:6px;", M.innerHTML = '<b style="color:#22d3ee">A\xF1adir a la cinta</b><span style="color:#64748b;font-size:11px">marc\xE1 lo que us\xE1s; los mandos se despliegan al pulsarlos</span>';
@@ -15266,7 +15266,7 @@ Inici\xE1 Ollama o instalalo desde ollama.com`);
             L.style.cssText = "display:flex;align-items:center;gap:7px;padding:2px 4px;border-radius:4px;cursor:pointer;";
             const O = document.createElement("input");
             O.type = "checkbox", O.checked = A.has(v.clave), O.addEventListener("change", () => {
-              const y = ap(), w = O.checked ? [
+              const y = sp(), w = O.checked ? [
                 ...y.filter((P) => P !== v.clave),
                 v.clave
               ] : y.filter((P) => P !== v.clave);
@@ -18305,7 +18305,7 @@ Inici\xE1 Ollama o instalalo desde ollama.com`);
       }
     }, it = new Ni();
     it.name = "hk-revit-datos";
-    const Ot = new pu({
+    const Ot = new fu({
       color: 9741240,
       dashSize: 0.35,
       gapSize: 0.18,
@@ -19008,7 +19008,7 @@ Inici\xE1 Ollama o instalalo desde ollama.com`);
       }
     };
   }
-  const Ro = () => window, Ny = 64, sp = 10;
+  const Ro = () => window, Ny = 64, ip = 10;
   function Ty() {
     if (Ro().__hkTactil) return;
     Ro().__hkTactil = {
@@ -19224,7 +19224,7 @@ Inici\xE1 Ollama o instalalo desde ollama.com`);
           tipo: k.pointerType
         };
         A.set(k.pointerId, z), r() || (F = window.setTimeout(() => {
-          if (M !== "orbita" || A.size !== 1 || Math.hypot(z.x - z.x0, z.y - z.y0) > sp) return;
+          if (M !== "orbita" || A.size !== 1 || Math.hypot(z.x - z.x0, z.y - z.y0) > ip) return;
           M = "hoverOrb", $(true);
           const G = N(z);
           Y(G.x, G.y), D(G.x, G.y, z.tipo);
@@ -19286,13 +19286,13 @@ Inici\xE1 Ollama o instalalo desde ollama.com`);
         return;
       }
       if (M === "editar") {
-        Math.hypot(H.x - H.x0, H.y - H.y0) > sp && (I = true);
+        Math.hypot(H.x - H.x0, H.y - H.y0) > ip && (I = true);
         const z = N(H);
         (_b3 = (_a3 = Ro().__hkEditar) == null ? void 0 : _a3.mover) == null ? void 0 : _b3.call(_a3, z.x, z.y, H.x, H.y), ((_d2 = (_c3 = Ro().__hkEditar) == null ? void 0 : _c3.arrastrando) == null ? void 0 : _d2.call(_c3)) && L(z.x, z.y);
         return;
       }
       if (M === "dibujo") {
-        Math.hypot(H.x - H.x0, H.y - H.y0) > sp && (I = true), !r() && H.tipo === "touch" && $(true);
+        Math.hypot(H.x - H.x0, H.y - H.y0) > ip && (I = true), !r() && H.tipo === "touch" && $(true);
         const z = N(H);
         b("pointermove", z.x, z.y, H.tipo), r() || H.tipo === "pen" ? L(z.x, z.y) : I && Y(z.x, z.y);
       }
@@ -21505,18 +21505,18 @@ Inici\xE1 Ollama o instalalo desde ollama.com`);
     };
     return M(), setInterval(M, 250), e.__hekatanStatusBarRefresh = M, t;
   }
-  function gu(e, t = e) {
+  function Iu(e, t = e) {
     return Array.from({
       length: e
     }, () => new Array(t).fill(0));
   }
   function _y(e) {
-    const t = e.length, n = e[0].length, o = gu(n, t);
+    const t = e.length, n = e[0].length, o = Iu(n, t);
     for (let a = 0; a < t; a++) for (let s = 0; s < n; s++) o[s][a] = e[a][s];
     return o;
   }
   function VE(e, t) {
-    const n = e.length, o = t[0].length, a = t.length, s = gu(n, o);
+    const n = e.length, o = t[0].length, a = t.length, s = Iu(n, o);
     for (let i = 0; i < n; i++) for (let r = 0; r < o; r++) {
       let l = 0;
       for (let c = 0; c < a; c++) l += e[i][c] * t[c][r];
@@ -21525,7 +21525,7 @@ Inici\xE1 Ollama o instalalo desde ollama.com`);
     return s;
   }
   function vy(e, t) {
-    const { E: n, G: o, A: a, Iy: s, Iz: i, J: r } = e, l = gu(12), c = n * a / t;
+    const { E: n, G: o, A: a, Iy: s, Iz: i, J: r } = e, l = Iu(12), c = n * a / t;
     l[0][0] = c, l[6][6] = c, l[0][6] = -c, l[6][0] = -c;
     const d = o * r / t;
     l[3][3] = d, l[9][9] = d, l[3][9] = -d, l[9][3] = -d;
@@ -21579,7 +21579,7 @@ Inici\xE1 Ollama o instalalo desde ollama.com`);
     };
   }
   function wy(e) {
-    const t = gu(12);
+    const t = Iu(12);
     for (let n = 0; n < 4; n++) {
       const o = n * 3;
       for (let a = 0; a < 3; a++) for (let s = 0; s < 3; s++) t[o + a][o + s] = e[a][s];
@@ -22075,7 +22075,7 @@ Inici\xE1 Ollama o instalalo desde ollama.com`);
       borderTop: "1px solid rgba(255,255,255,0.1)",
       background: "rgba(255,255,255,0.03)"
     });
-    const c = ip("\u25C0"), d = ip("\u25B6"), u = ip("\u25B6\u25B6");
+    const c = rp("\u25C0"), d = rp("\u25B6"), u = rp("\u25B6\u25B6");
     l.appendChild(c), l.appendChild(d), l.appendChild(u);
     const p = document.createElement("input");
     p.type = "range", p.min = "1", p.max = "1", p.value = "1", Object.assign(p.style, {
@@ -22156,7 +22156,7 @@ Inici\xE1 Ollama o instalalo desde ollama.com`);
     };
     return I;
   }
-  function ip(e) {
+  function rp(e) {
     const t = document.createElement("button");
     return t.textContent = e, Object.assign(t.style, {
       background: "rgba(165,180,252,0.1)",
@@ -22459,19 +22459,19 @@ Inici\xE1 Ollama o instalalo desde ollama.com`);
     return o;
   }
   function rI(e, t) {
-    return typeof t == "number" ? e ? `${e} = ${wm(t)}` : `${wm(t)}` : Array.isArray(t) ? e ? `${e} = ${WE(t)}` : WE(t) : t && typeof t.toArray == "function" ? rI(e, t.toArray()) : e ? `${e} = \\text{${String(t)}}` : `\\text{${String(t)}}`;
+    return typeof t == "number" ? e ? `${e} = ${Om(t)}` : `${Om(t)}` : Array.isArray(t) ? e ? `${e} = ${WE(t)}` : WE(t) : t && typeof t.toArray == "function" ? rI(e, t.toArray()) : e ? `${e} = \\text{${String(t)}}` : `\\text{${String(t)}}`;
   }
-  function wm(e) {
+  function Om(e) {
     return Math.abs(e) < 1e-12 ? "0" : Math.abs(e) >= 1e6 || Math.abs(e) < 1e-3 ? e.toExponential(4).replace(/e([+-]?\d+)/, " \\times 10^{$1}") : parseFloat(e.toFixed(6)).toString();
   }
   function WE(e) {
     if (e.length === 0) return "[]";
     if (!Array.isArray(e[0])) {
-      const s = e.map((i) => typeof i == "number" ? wm(i) : String(i));
+      const s = e.map((i) => typeof i == "number" ? Om(i) : String(i));
       return e.length > 8 ? `\\begin{bmatrix} ${s.slice(0, 4).join(" \\\\ ")} \\\\ \\vdots \\\\ ${s.slice(-2).join(" \\\\ ")} \\end{bmatrix}_{${e.length}\\times1}` : `\\begin{bmatrix} ${s.join(" \\\\ ")} \\end{bmatrix}`;
     }
     const t = e, n = t.length, o = t[0].length;
-    return n > 8 || o > 8 ? `\\text{Matriz } ${n} \\times ${o}\\text{ (truncada)}` : `\\begin{bmatrix} ${t.map((s) => s.map((i) => typeof i == "number" ? wm(i) : String(i)).join(" & ")).join(" \\\\ ")} \\end{bmatrix}`;
+    return n > 8 || o > 8 ? `\\text{Matriz } ${n} \\times ${o}\\text{ (truncada)}` : `\\begin{bmatrix} ${t.map((s) => s.map((i) => typeof i == "number" ? Om(i) : String(i)).join(" & ")).join(" \\\\ ")} \\end{bmatrix}`;
   }
   function Jy(e) {
     const t = {};
@@ -23286,7 +23286,7 @@ High-level generators:
   function s6(e) {
     var _a3, _b3, _c3, _d2, _e, _f2, _g2, _h2, _i2, _j, _k2;
     const { nodes: t, elements: n, nodeInputs: o, elementInputs: a, deformOutputs: s, modalOutputs: i } = e, r = [];
-    r.push('<!DOCTYPE html><html><head><meta charset="utf-8">'), r.push(`<title>${rp(e.title || "FEM Report")}</title>`), r.push('<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.10/dist/katex.min.css">'), r.push('<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.10/dist/katex.min.js"><\/script>'), r.push('<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.10/dist/contrib/auto-render.min.js" onload="renderMathInElement(document.body)"><\/script>'), r.push(`<style>
+    r.push('<!DOCTYPE html><html><head><meta charset="utf-8">'), r.push(`<title>${lp(e.title || "FEM Report")}</title>`), r.push('<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.10/dist/katex.min.css">'), r.push('<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.10/dist/katex.min.js"><\/script>'), r.push('<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.10/dist/contrib/auto-render.min.js" onload="renderMathInElement(document.body)"><\/script>'), r.push(`<style>
     body { font-family: ui-sans-serif, system-ui, sans-serif; max-width: 1100px; margin: 24px auto; padding: 0 24px; color: #1e293b; line-height: 1.55; }
     h1 { color: #1a4d8c; border-bottom: 3px solid #1a4d8c; padding-bottom: 8px; }
     h2 { color: #1a4d8c; margin-top: 32px; padding-bottom: 4px; border-bottom: 1px solid #cbd5e1; }
@@ -23308,7 +23308,7 @@ High-level generators:
     }
     .toolbar { position: sticky; top: 0; background: white; padding: 10px 0; border-bottom: 1px solid #cbd5e1; margin-bottom: 16px; }
     .btn { background: #1a4d8c; color: white; border: none; padding: 6px 14px; border-radius: 4px; cursor: pointer; font-size: 13px; margin-right: 8px; }
-  </style>`), r.push("</head><body>"), r.push('<div class="toolbar no-print">'), r.push('  <button class="btn" onclick="window.print()">\u{1F5A8} Imprimir / PDF</button>'), r.push('  <button class="btn" onclick="window.close()">\u2715 Cerrar</button>'), r.push("</div>"), r.push(`<h1>${rp(e.title || "Finite Element Analysis \u2014 Step-by-Step Report")}</h1>`), e.subtitle && r.push(`<p style="color:#64748b;font-style:italic">${rp(e.subtitle)}</p>`), r.push('<p style="color:#64748b">Complete FEM derivation from element formulation to final results.</p>'), r.push("<h2>1. Input Data</h2>");
+  </style>`), r.push("</head><body>"), r.push('<div class="toolbar no-print">'), r.push('  <button class="btn" onclick="window.print()">\u{1F5A8} Imprimir / PDF</button>'), r.push('  <button class="btn" onclick="window.close()">\u2715 Cerrar</button>'), r.push("</div>"), r.push(`<h1>${lp(e.title || "Finite Element Analysis \u2014 Step-by-Step Report")}</h1>`), e.subtitle && r.push(`<p style="color:#64748b;font-style:italic">${lp(e.subtitle)}</p>`), r.push('<p style="color:#64748b">Complete FEM derivation from element formulation to final results.</p>'), r.push("<h2>1. Input Data</h2>");
     const l = n.filter((p) => p.length === 2).length, c = n.filter((p) => p.length === 3 || p.length === 4).length, d = n.filter((p) => p.length === 8).length, u = t.length * 6;
     r.push(`<table style="width:auto"><tr><td style="text-align:left">Number of nodes</td><td>${t.length}</td></tr>`), r.push(`<tr><td style="text-align:left">Number of elements</td><td>${n.length} (${l} frames, ${c} shells, ${d} solids)</td></tr>`), r.push('<tr><td style="text-align:left">DOFs per node</td><td>6 (u<sub>x</sub>, u<sub>y</sub>, u<sub>z</sub>, \u03B8<sub>x</sub>, \u03B8<sub>y</sub>, \u03B8<sub>z</sub>)</td></tr>'), r.push(`<tr><td style="text-align:left">Total DOFs</td><td>${u}</td></tr></table>`), r.push("<h3>1.1 Node Coordinates</h3>"), r.push("<table><tr><th>Node</th><th>x</th><th>y</th><th>z</th></tr>");
     for (let p = 0; p < Math.min(t.length, 50); p++) {
@@ -23428,7 +23428,7 @@ High-level generators:
     for (const a of t) o.push(`<tr>${a.map((s) => `<td style="font-size:9px">${Math.abs(s) < 1e-10 ? "0" : s.toExponential(2)}</td>`).join("")}</tr>`);
     return o.push("</table></div>"), o.join("");
   }
-  function rp(e) {
+  function lp(e) {
     return e.replace(/[&<>"']/g, (t) => ({
       "&": "&amp;",
       "<": "&lt;",
@@ -23616,9 +23616,9 @@ High-level generators:
       return this._cli;
     }
   }
-  let lp = null;
+  let cp = null;
   function l6() {
-    return lp || (lp = new r6()), lp;
+    return cp || (cp = new r6()), cp;
   }
   function c6(e, t, n = {}) {
     var _a3;
@@ -24109,10 +24109,10 @@ High-level generators:
     ceil: Math.ceil,
     pow: Math.pow,
     PI: Math.PI
-  }, Om = /* @__PURE__ */ new Map();
+  }, Rm = /* @__PURE__ */ new Map();
   function Qr(e, t) {
-    let n = Om.get(e);
-    n || (n = new Function("sc", `with (sc) { return (${e}); }`), Om.set(e, n));
+    let n = Rm.get(e);
+    n || (n = new Function("sc", `with (sc) { return (${e}); }`), Rm.set(e, n));
     const o = n({
       ...pI,
       ...t
@@ -24121,13 +24121,13 @@ High-level generators:
     return o;
   }
   function I6(e, t) {
-    let n = Om.get("?" + e);
-    return n || (n = new Function("sc", `with (sc) { return (${e}); }`), Om.set("?" + e, n)), !!n({
+    let n = Rm.get("?" + e);
+    return n || (n = new Function("sc", `with (sc) { return (${e}); }`), Rm.set("?" + e, n)), !!n({
       ...pI,
       ...t
     });
   }
-  function cp(e) {
+  function dp(e) {
     const t = [];
     let n = 0, o = 0;
     for (let a = 0; a < e.length; a++) {
@@ -24136,7 +24136,7 @@ High-level generators:
     }
     return t.push(e.slice(o)), t.map((a) => a.trim()).filter(Boolean);
   }
-  const dp = "[A-Za-z_]\\w*(?:\\[[^\\]]*\\])?";
+  const mp = "[A-Za-z_]\\w*(?:\\[[^\\]]*\\])?";
   function fI(e, t = {}) {
     const n = {}, o = [], a = /* @__PURE__ */ new Map(), s = [], i = [], r = {}, l = e.split(/\r?\n/);
     let c = 0;
@@ -24184,7 +24184,7 @@ High-level generators:
           if (!I) throw new Error(`referencia \xAB${g}\xBB mal escrita`);
           return I[2] === void 0 ? I[1] : `${I[1]}[${Math.round(Qr(I[2], S))}]`;
         };
-        if (f === "param") for (const g of cp(h)) {
+        if (f === "param") for (const g of dp(h)) {
           const S = /^([A-Za-z_]\w*)\s*=\s*(.+)$/.exec(g);
           if (!S) throw new Error(`par\xE1metro \xAB${g}\xBB: use nombre=valor`);
           n[S[1]] = S[1] in t && Number.isFinite(t[S[1]]) ? t[S[1]] : Qr(S[2], n);
@@ -24192,7 +24192,7 @@ High-level generators:
         else if (f === "nudo") {
           const { cuerpo: g, cond: S, rango: I } = E(h), x = /^([A-Za-z_]\w*(?:\[[^\]]*\])?)\s*=\s*(.+)$/.exec(g);
           if (!x) throw new Error("nudo: use  NOMBRE[i] = x , z");
-          const b = cp(x[2]);
+          const b = dp(x[2]);
           if (b.length !== 2) throw new Error("nudo: d\xE9 dos valores  x , z");
           A(I, S, (N) => {
             const T = M(x[1], N);
@@ -24204,7 +24204,7 @@ High-level generators:
             });
           });
         } else if (f === "barra") {
-          const { cuerpo: g, cond: S, rango: I } = E(h), x = new RegExp(`^(${dp})\\s*-\\s*(${dp})\\s+(\\w+)$`).exec(g);
+          const { cuerpo: g, cond: S, rango: I } = E(h), x = new RegExp(`^(${mp})\\s*-\\s*(${mp})\\s+(\\w+)$`).exec(g);
           if (!x) throw new Error("barra: use  NUDO-NUDO  grupo");
           A(I, S, (b) => {
             const N = M(x[1], b), T = M(x[2], b), _ = a.get(N), v = a.get(T);
@@ -24217,7 +24217,7 @@ High-level generators:
             });
           });
         } else if (f === "apoyo") {
-          const { cuerpo: g, cond: S, rango: I } = E(h), x = new RegExp(`^(${dp})\\s+(\\w+)$`).exec(g);
+          const { cuerpo: g, cond: S, rango: I } = E(h), x = new RegExp(`^(${mp})\\s+(\\w+)$`).exec(g);
           if (!x) throw new Error("apoyo: use  NUDO  tipo");
           if (![
             "empotrado",
@@ -24233,7 +24233,7 @@ High-level generators:
               tipo: x[2]
             });
           });
-        } else if (f === "opcion") for (const g of cp(h)) {
+        } else if (f === "opcion") for (const g of dp(h)) {
           const S = /^(\w+)\s*=\s*(.+)$/.exec(g);
           if (!S) throw new Error("opcion: use nombre=valor");
           r[S[1]] = Qr(S[2], n);
@@ -24526,7 +24526,7 @@ apoyo A[0] articulado                                                    # al mu
 apoyo B[0] horizontal                                                    # \u2026y arriba solo empuje horizontal
 `
     }
-  }, Gf = {
+  }, Uf = {
     tipo: "pratt",
     nCerchas: 1,
     sep: 4,
@@ -24560,10 +24560,10 @@ apoyo B[0] horizontal                                                    # \u202
   function b6(e = {}) {
     var _a3, _b3, _c3, _d2, _e, _f2, _g2, _h2, _i2, _j, _k2;
     const t = window, n = {
-      ...Gf,
+      ...Uf,
       ...e,
       tubos: {
-        ...Gf.tubos,
+        ...Uf.tubos,
         ...e.tubos ?? {}
       }
     }, o = n.spec ?? ((_a3 = hI[n.tipo ?? "pratt"]) == null ? void 0 : _a3.spec) ?? "", a = fI(o, n.sobre ?? {});
@@ -25587,7 +25587,7 @@ ${x.join(`
         ...((_b3 = n.springs) == null ? void 0 : _b3.length) ? {
           springs: n.springs
         } : {}
-      }, l.comportamiento ?? (l.comportamiento = n.fuente === "S2K" ? "sap2000" : n.fuente === "E2K" ? "etabs" : n.fuente === "F2K" ? "safe" : void 0), t.elementInputs.val = l, ((_c3 = n.springs) == null ? void 0 : _c3.length) && !e.cubierta && ca(() => import("./cimentacionImportadaUI-DMdR8zH-.js").then(async (m10) => {
+      }, l.comportamiento ?? (l.comportamiento = n.fuente === "S2K" ? "sap2000" : n.fuente === "E2K" ? "etabs" : n.fuente === "F2K" ? "safe" : void 0), t.elementInputs.val = l, ((_c3 = n.springs) == null ? void 0 : _c3.length) && !e.cubierta && ca(() => import("./cimentacionImportadaUI-BnnIBJxX.js").then(async (m10) => {
         await m10.__tla;
         return m10;
       }), __vite__mapDeps([0,1,2,3,4])).then((E) => E.montarEditorImportado(t, n.archivo ?? "modelo")).catch((E) => console.warn("[Zapatas]", E));
@@ -25599,7 +25599,7 @@ ${x.join(`
           E.push(g[0], g[1], g[2], S[0], S[1], S[2], I[0], I[1], I[2]), E.push(g[0], g[1], g[2], I[0], I[1], I[2], x[0], x[1], x[2]);
         }
         const A = new gn();
-        A.setAttribute("position", new Mh(E, 3)), A.computeVertexNormals(), p.push(new yn(A, new Pf({
+        A.setAttribute("position", new Mh(E, 3)), A.computeVertexNormals(), p.push(new yn(A, new kf({
           color: tS.AREA,
           transparent: true,
           opacity: 0.5,
@@ -25667,7 +25667,7 @@ ${x.join(`
         p,
         m
       ]);
-      const f = new yn(new Wn(r.bc, r.bc, 0.5), new Pf({
+      const f = new yn(new Wn(r.bc, r.bc, 0.5), new kf({
         color: 8421504
       }));
       f.position.set(r.xCol, r.yCol, i + 0.25), a.push(f);
@@ -25678,7 +25678,7 @@ ${x.join(`
         const c = l.z ?? i, d = l.x2 - l.x1, u = l.y2 - l.y1, p = Math.hypot(d, u);
         if (p < 1e-6) continue;
         r.push(new Pt(l.x1, l.y1, c)), r.push(new Pt(l.x2, l.y2, c));
-        const m = new yn(new Wn(l.b, p, l.h), new Pf({
+        const m = new yn(new Wn(l.b, p, l.h), new kf({
           color: 2282478,
           transparent: true,
           opacity: 0.35
@@ -25706,7 +25706,7 @@ ${x.join(`
   }
   const Oc = /* @__PURE__ */ new Set();
   let Lr = -1, EI = false, oc = true;
-  function mp(e) {
+  function up(e) {
     EI = e;
     const t = document.getElementById("hk-ifc-objs"), n = document.getElementById("hk-ifc-tab");
     t && (t.style.transition = "transform .25s ease, opacity .25s ease", t.style.transform = e ? "translateX(-50%) translateY(130%)" : "translateX(-50%)", t.style.opacity = e ? "0" : "", t.style.pointerEvents = e ? "none" : ""), n && (n.style.display = e ? "block" : "none");
@@ -25715,7 +25715,7 @@ ${x.join(`
     let t = document.getElementById("hk-ifc-objs");
     if (t || (t = document.createElement("div"), t.id = "hk-ifc-objs", t.style.cssText = "position:fixed;left:50%;bottom:calc(var(--hk-cmd-hueco, 66px) + 14px);transform:translateX(-50%);z-index:120;background:rgba(16,22,30,0.96);color:#cde;border:1px solid rgba(255,255,255,0.12);border-radius:8px;padding:7px 9px;font:11px system-ui,sans-serif;max-height:38vh;overflow:auto;box-shadow:0 6px 24px rgba(0,0,0,.5);min-width:220px;", document.body.appendChild(t)), !document.getElementById("hk-ifc-tab")) {
       const i = document.createElement("button");
-      i.id = "hk-ifc-tab", i.textContent = "\u{1F3DB} Objetos IFC \u27E9", i.title = "Mostrar objetos IFC", i.style.cssText = "position:fixed;left:50%;bottom:calc(var(--hk-cmd-hueco, 66px) + 14px);transform:translateX(-50%);z-index:121;display:none;padding:6px 12px;border:1px solid #3a4a5f;border-radius:8px;background:rgba(30,40,55,0.96);color:#9ce;cursor:pointer;font:11px system-ui;box-shadow:0 2px 8px rgba(0,0,0,.4)", i.onclick = () => mp(false), document.body.appendChild(i);
+      i.id = "hk-ifc-tab", i.textContent = "\u{1F3DB} Objetos IFC \u27E9", i.title = "Mostrar objetos IFC", i.style.cssText = "position:fixed;left:50%;bottom:calc(var(--hk-cmd-hueco, 66px) + 14px);transform:translateX(-50%);z-index:121;display:none;padding:6px 12px;border:1px solid #3a4a5f;border-radius:8px;background:rgba(30,40,55,0.96);color:#9ce;cursor:pointer;font:11px system-ui;box-shadow:0 2px 8px rgba(0,0,0,.4)", i.onclick = () => up(false), document.body.appendChild(i);
     }
     const n = oc ? "" : e.map((i, r) => {
       const l = i.color.map((u) => Math.round(u * 255)), c = Math.round(i.positions.length / 9), d = !Oc.has(r) && (Lr < 0 || Lr === r);
@@ -25740,7 +25740,7 @@ ${x.join(`
     };
     t.querySelector("#hk-ifc-min").onclick = () => {
       oc = !oc, SI(e);
-    }, t.querySelector("#hk-ifc-slide").onclick = () => mp(true), t.querySelectorAll("[data-ifc-vis]").forEach((i) => {
+    }, t.querySelector("#hk-ifc-slide").onclick = () => up(true), t.querySelectorAll("[data-ifc-vis]").forEach((i) => {
       i.onchange = () => {
         const r = +i.dataset.ifcVis;
         Lr = -1, i.checked ? Oc.delete(r) : Oc.add(r), a();
@@ -25754,7 +25754,7 @@ ${x.join(`
     const s = t.querySelector("#hk-ifc-all");
     s && (s.onclick = () => {
       Oc.clear(), Lr = -1, a();
-    }), mp(EI);
+    }), up(EI);
   }
   function k6() {
     var _a3, _b3;
@@ -25933,7 +25933,7 @@ ${x.join(`
     e[0] - t[0],
     e[1] - t[1],
     e[2] - t[2]
-  ], up = (e, t) => [
+  ], pp = (e, t) => [
     e[0] + t[0],
     e[1] + t[1],
     e[2] + t[2]
@@ -25941,7 +25941,7 @@ ${x.join(`
     e[0] * t,
     e[1] * t,
     e[2] * t
-  ], tl = (e, t) => e[0] * t[0] + e[1] * t[1] + e[2] * t[2], pp = (e, t) => [
+  ], tl = (e, t) => e[0] * t[0] + e[1] * t[1] + e[2] * t[2], fp = (e, t) => [
     e[1] * t[2] - e[2] * t[1],
     e[2] * t[0] - e[0] * t[2],
     e[0] * t[1] - e[1] * t[0]
@@ -25954,15 +25954,15 @@ ${x.join(`
     ];
   }
   function D6(e, t, n) {
-    const o = wr(t, e), a = wr(n, e), s = pp(o, a), i = tl(s, s);
+    const o = wr(t, e), a = wr(n, e), s = fp(o, a), i = tl(s, s);
     if (!(i > 1e-24 * tl(o, o) * tl(a, a))) return zc(e, n);
-    const r = pp(wr(el(a, tl(o, o)), el(o, tl(a, a))), s), l = up(e, el(r, 1 / (2 * i))), c = kh(wr(e, l)), d = el(wr(e, l), 1 / c), u = el(s, 1 / Math.sqrt(i)), p = pp(u, d), m = (A) => {
+    const r = fp(wr(el(a, tl(o, o)), el(o, tl(a, a))), s), l = pp(e, el(r, 1 / (2 * i))), c = kh(wr(e, l)), d = el(wr(e, l), 1 / c), u = el(s, 1 / Math.sqrt(i)), p = fp(u, d), m = (A) => {
       const M = wr(A, l), g = Math.atan2(tl(M, p), tl(M, d));
       return g < 0 ? g + 2 * Math.PI : g;
     }, f = m(t), h = m(n), E = f < h ? h : h - 2 * Math.PI;
     return (A) => {
       const M = E * A;
-      return up(l, up(el(d, c * Math.cos(M)), el(p, c * Math.sin(M))));
+      return pp(l, pp(el(d, c * Math.cos(M)), el(p, c * Math.sin(M))));
     };
   }
   function B6(e) {
@@ -26008,7 +26008,7 @@ ${x.join(`
       2
     ].map((c) => (1 - o) * a[c] + o * s[c] + (1 - n) * i[c] + n * r[c] - l[c]);
   }
-  const Uf = (e, t) => [
+  const jf = (e, t) => [
     e[0] - t[0],
     e[1] - t[1],
     e[2] - t[2]
@@ -26046,10 +26046,10 @@ ${x.join(`
       0
     ];
     for (let l = 0; l < e.length; l++) {
-      const c = Uf(e[(l + 1) % e.length], e[l]), d = II(c);
+      const c = jf(e[(l + 1) % e.length], e[l]), d = II(c);
       d > a && (a = d, s = c);
     }
-    const i = nS(Uf(s, [
+    const i = nS(jf(s, [
       o[0] * ld(s, o),
       o[1] * ld(s, o),
       o[2] * ld(s, o)
@@ -26061,8 +26061,8 @@ ${x.join(`
       n: o
     };
   }
-  const fp = (e, t) => {
-    const n = Uf(t, e.O);
+  const hp = (e, t) => {
+    const n = jf(t, e.O);
     return [
       ld(n, e.u),
       ld(n, e.v)
@@ -26087,7 +26087,7 @@ ${x.join(`
     }
     return n;
   }
-  const jf = (e, t, n) => aS(e, n) && !t.some((o) => aS(o, n));
+  const Vf = (e, t, n) => aS(e, n) && !t.some((o) => aS(o, n));
   function bI(e, t, n) {
     const o = n[0] - t[0], a = n[1] - t[1], s = o * o + a * a, i = s > 0 ? Math.max(0, Math.min(1, ((e[0] - t[0]) * o + (e[1] - t[1]) * a) / s)) : 0;
     return Math.hypot(e[0] - t[0] - i * o, e[1] - t[1] - i * a);
@@ -26126,7 +26126,7 @@ ${x.join(`
         p[M]
       ]), f.set(g, S)), S;
     }, E = [];
-    for (let A = 0; A + 1 < u.length; A++) for (let M = 0; M + 1 < p.length; M++) jf(e, t, [
+    for (let A = 0; A + 1 < u.length; A++) for (let M = 0; M + 1 < p.length; M++) Vf(e, t, [
       (u[A] + u[A + 1]) / 2,
       (p[M] + p[M + 1]) / 2
     ]) && E.push([
@@ -26263,11 +26263,11 @@ ${x.join(`
         O + 1e-6 * a * Math.sin(7 * f + O),
         L + 1e-6 * a * Math.cos(3 * f + L)
       ];
-      jf(e, t, C) && (l.some(([y, w]) => bI(C, y, w) < 0.5 * a) || s.push(C));
+      Vf(e, t, C) && (l.some(([y, w]) => bI(C, y, w) < 0.5 * a) || s.push(C));
     }
     let h = [], E = 0;
     for (let L = 0; L < 6; L++) {
-      h = V6(s).filter(([y, w, P]) => jf(e, t, [
+      h = V6(s).filter(([y, w, P]) => Vf(e, t, [
         (s[y][0] + s[w][0] + s[P][0]) / 3,
         (s[y][1] + s[w][1] + s[P][1]) / 3
       ]));
@@ -26373,9 +26373,9 @@ ${x.join(`
     if (!(t > 0)) throw new Error("pavimentar: tam debe ser > 0");
     if (e.contorno.length < 3) throw new Error("pavimentar: el contorno necesita 3 v\xE9rtices o m\xE1s");
     const o = X6(e.contorno);
-    let a = e.contorno.map((d) => fp(o, d));
+    let a = e.contorno.map((d) => hp(o, d));
     G6(a) < 0 && (a = a.reverse());
-    const s = e.huecos.filter((d) => d.length >= 3).map((d) => d.map((u) => fp(o, u)));
+    const s = e.huecos.filter((d) => d.length >= 3).map((d) => d.map((u) => hp(o, u)));
     let i = 0;
     for (const d of a) i = Math.max(i, Math.abs(d[0]), Math.abs(d[1]));
     const r = 1e-9 * Math.max(1, i), l = [
@@ -26383,7 +26383,7 @@ ${x.join(`
       ...s
     ];
     if (!n.forzarDelaunay && U6(l, r)) {
-      const d = j6(a, s, t, r, (e.extras ?? []).map((p) => fp(o, p))), u = /* @__PURE__ */ new Set();
+      const d = j6(a, s, t, r, (e.extras ?? []).map((p) => hp(o, p))), u = /* @__PURE__ */ new Set();
       return d.nudos.forEach((p, m) => {
         l.some((f) => f.some((h, E) => bI(p, h, f[(E + 1) % f.length]) < r)) && u.add(m);
       }), {
@@ -26429,11 +26429,11 @@ ${x.join(`
       ]));
     }), i;
   }
-  const Vf = [
+  const qf = [
     -Math.sqrt(3 / 5),
     0,
     Math.sqrt(3 / 5)
-  ], qf = [
+  ], Jf = [
     5 / 9,
     8 / 9,
     5 / 9
@@ -26462,7 +26462,7 @@ ${x.join(`
     let h = 0, E = 0, A = 0, M = 0, g = 0, S = 0;
     const I = (o - n) / 2, x = (o + n) / 2;
     for (let b = 0; b < 3; b++) {
-      const N = x + I * Vf[b], T = I * qf[b], _ = a + (s - a) * (N - n) / (o - n), v = N / c;
+      const N = x + I * qf[b], T = I * Jf[b], _ = a + (s - a) * (N - n) / (o - n), v = N / c;
       h += T * _ * (1 - 3 * v * v + 2 * v ** 3), E += T * _ * c * v * (1 - v) ** 2, A += T * _ * (3 * v * v - 2 * v ** 3), M += T * _ * c * v * v * (v - 1), g += T * _ * (1 - v), S += T * _ * v;
     }
     for (let b = 0; b < 3; b++) d[b] = h * m[b] + g * p * u[b], d[3 + b] = E * f[b], d[6 + b] = A * m[b] + S * p * u[b], d[9 + b] = M * f[b];
@@ -26478,7 +26478,7 @@ ${x.join(`
     const [m, f, h] = mN(e, t, r), E = (v, L) => v[0] * L[0] + v[1] * L[1] + v[2] * L[2], A = E(m, i), M = E(f, i), g = E(h, i), S = (o - n) / 2, I = (o + n) / 2, x = (v) => {
       let L = 0, O = 0, C = 0, y = 0;
       for (let w = 0; w < 3; w++) {
-        const P = I + S * Vf[w], F = S * qf[w], $ = a + (s - a) * (P - n) / (o - n), Y = P / u, D = 1 / (1 + v);
+        const P = I + S * qf[w], F = S * Jf[w], $ = a + (s - a) * (P - n) / (o - n), Y = P / u, D = 1 / (1 + v);
         L += F * $ * D * (1 + v - v * Y - 3 * Y * Y + 2 * Y ** 3), O += F * $ * D * u * ((1 + v / 2) * Y - (2 + v / 2) * Y * Y + Y ** 3), C += F * $ * D * (v * Y + 3 * Y * Y - 2 * Y ** 3), y += F * $ * D * u * (-(v / 2) * Y - (1 - v / 2) * Y * Y + Y ** 3);
       }
       return [
@@ -26490,7 +26490,7 @@ ${x.join(`
     };
     let b = 0, N = 0;
     for (let v = 0; v < 3; v++) {
-      const L = I + S * Vf[v], O = S * qf[v], C = a + (s - a) * (L - n) / (o - n);
+      const L = I + S * qf[v], O = S * Jf[v], C = a + (s - a) * (L - n) / (o - n);
       b += O * C * (1 - L / u), N += O * C * (L / u);
     }
     const T = x(l), _ = x(c);
@@ -26515,7 +26515,7 @@ ${x.join(`
     for (let l = 0; l < 12; l++) r[l] -= s[l];
     t.set(n, r);
   }
-  const Iu = [
+  const bu = [
     {
       pf: 0,
       clave: "thick",
@@ -26609,10 +26609,10 @@ ${x.join(`
   ];
   function Z6(e) {
     const t = (e ?? "").toLowerCase();
-    return Iu.find((n) => n.clave === t || n.alias.includes(t));
+    return bu.find((n) => n.clave === t || n.alias.includes(t));
   }
-  function Rm(e) {
-    return Iu.find((t) => t.pf === e);
+  function Pm(e) {
+    return bu.find((t) => t.pf === e);
   }
   function dm() {
     const e = globalThis.__hekatanFactoresPatron;
@@ -26772,7 +26772,7 @@ ${x.join(`
     }
     return n;
   }
-  const Jf = {
+  const Wf = {
     ux: 0,
     uy: 1,
     uz: 2,
@@ -26786,7 +26786,7 @@ ${x.join(`
     my: 4,
     mz: 5
   };
-  function Wf(e) {
+  function Zf(e) {
     const t = e.toLowerCase().trim();
     if (t === "fixed" || t === "empotrado") return [
       true,
@@ -26823,7 +26823,7 @@ ${x.join(`
     if (o.length > 1 && o.length <= 6 && o.every((a) => a === "0" || a === "1")) return o.forEach((a, s) => {
       n[s] = a === "1";
     }), n;
-    for (const a of o) Jf[a] !== void 0 && (n[Jf[a]] = true);
+    for (const a of o) Wf[a] !== void 0 && (n[Wf[a]] = true);
     if (/^[01]+$/.test(t) && t.length <= 6) for (let a = 0; a < t.length; a++) n[a] = t[a] === "1";
     return n;
   }
@@ -26980,7 +26980,7 @@ ${x.join(`
       }
       if (n === "supports" && /^\d/.test(u[0])) {
         const f = parseInt(u[0], 10), h = u.slice(1).join(" ");
-        t.supports.set(f, Wf(h));
+        t.supports.set(f, Zf(h));
         continue;
       }
       n && !/^[\-\d]/.test(u[0]) && (n = null);
@@ -27675,7 +27675,7 @@ ${x.join(`
             if (!isFinite(h)) break;
             const M = Z6(A);
             if (!M) {
-              t.errors.push(`shelltype ${h}: se esperaba ${Iu.map((S) => S.clave).join(", ")}`);
+              t.errors.push(`shelltype ${h}: se esperaba ${bu.map((S) => S.clave).join(", ")}`);
               break;
             }
             if (!M.enWasm) {
@@ -27756,7 +27756,7 @@ ${x.join(`
           case "support":
           case "fix": {
             const f = parseInt(u[1], 10), h = u.findIndex((A, M) => M >= 2 && A.startsWith("#")), E = u.slice(2, h < 0 ? void 0 : h).join(" ");
-            t.supports.set(f, Wf(E));
+            t.supports.set(f, Zf(E));
             break;
           }
           case "grounddisp":
@@ -27821,7 +27821,7 @@ ${x.join(`
             break;
           }
           case "spring": {
-            const f = parseInt(u[1], 10), h = (u[2] ?? "uz").toLowerCase(), E = Jf[h] ?? 2, A = parseFloat(u[3] ?? "1000"), M = u.slice(4).some((S) => /^(compresion|compression|compressiononly|solocompresion)$/i.test(S)), g = !M && u.slice(4).some((S) => /^(traccion|tension|tensiononly|solotraccion|hook)$/i.test(S));
+            const f = parseInt(u[1], 10), h = (u[2] ?? "uz").toLowerCase(), E = Wf[h] ?? 2, A = parseFloat(u[3] ?? "1000"), M = u.slice(4).some((S) => /^(compresion|compression|compressiononly|solocompresion)$/i.test(S)), g = !M && u.slice(4).some((S) => /^(traccion|tension|tensiononly|solotraccion|hook)$/i.test(S));
             t.springs.push({
               node: f,
               dof: E,
@@ -28272,7 +28272,7 @@ solve
           M[1] + x * S[1],
           M[2] + x * S[2]
         ])) < 1e-6) {
-          e.supports.set(h, Wf(p.spec));
+          e.supports.set(h, Zf(p.spec));
           break;
         }
       }
@@ -28680,7 +28680,7 @@ solve
         qe && g.set(Ee, qe);
         const be = o.frameISec.get(Z.id);
         if (be) {
-          const Ye = hu(be.d, be.bf, be.tf, be.tw, be.t2b, be.tfb);
+          const Ye = Au(be.d, be.bf, be.tf, be.tw, be.t2b, be.tfb);
           u.set(Ee, Ye.A), m.set(Ee, Ye.Iz), p.set(Ee, Ye.Iy), f.set(Ee, Ye.J), w.set(Ee, Ye.As2), y.set(Ee, Ye.As3), E.set(Ee, be.d), A.set(Ee, Math.max(be.bf, be.t2b));
           const et = (lt) => Math.round(lt * 1e4) / 10;
           M.set(Ee, {
@@ -30017,7 +30017,7 @@ solve
   }
   const za = (e, t, n) => Array.from({
     length: n + 1
-  }, (o, a) => e + (t - e) * a / n), Hs = (e) => e.map((t, n) => ((n > 0 ? e[n] - e[n - 1] : 0) + (n < e.length - 1 ? e[n + 1] - e[n] : 0)) / 2), bu = (e) => [
+  }, (o, a) => e + (t - e) * a / n), Hs = (e) => e.map((t, n) => ((n > 0 ? e[n] - e[n - 1] : 0) + (n < e.length - 1 ? e[n + 1] - e[n] : 0)) / 2), xu = (e) => [
     ...new Set(e.map((t) => +t.toFixed(6)))
   ].sort((t, n) => t - n), Fh = (e) => Math.tan((45 - e / 2) * Math.PI / 180) ** 2, rC = (e, t, n, o) => {
     const a = e - 2 * o, s = t - 2 * n, i = (e - o) * (t - n);
@@ -30125,7 +30125,7 @@ solve
   function mC(e) {
     const t = new t1(), n = Math.round(e.nx), o = Math.round(e.nz), a = Fh(e.phi);
     t.L.push(`# Muro de contenci\xF3n (\xE1reas Q4) \xB7 H ${e.H} m \xB7 largo ${e.Lm} m \xB7 pantalla ${e.t} m \xB7 zapata ${e.tz} m \xB7 Ka ${a.toFixed(3)}`), t.L.push("selfweight 1");
-    const s = za(0, e.Lm, n), i = za(0, e.H, o), r = bu([
+    const s = za(0, e.Lm, n), i = za(0, e.H, o), r = xu([
       ...za(-e.puntera, 0, Math.max(1, Math.round(e.puntera / e.H * o))),
       ...za(0, e.talon, Math.max(2, Math.round(e.talon / e.H * o)))
     ]);
@@ -30145,7 +30145,7 @@ solve
   function uC(e) {
     const t = new t1(), n = Math.round(e.nx), o = Math.round(e.nz), a = Fh(e.phi), s = e.t;
     t.L.push(`# Muro de contenci\xF3n (s\xF3lidos H8) \xB7 H ${e.H} m \xB7 largo ${e.Lm} m \xB7 pantalla ${s} m \xB7 zapata ${e.tz} m \xB7 Ka ${a.toFixed(3)}`), t.L.push("selfweight 1");
-    const i = za(0, e.Lm, n), r = za(0, e.H, o), l = za(-e.tz, 0, 2), c = za(-s / 2, s / 2, 2), d = bu([
+    const i = za(0, e.Lm, n), r = za(0, e.H, o), l = za(-e.tz, 0, 2), c = za(-s / 2, s / 2, 2), d = xu([
       ...za(-e.puntera, -s / 2, Math.max(1, Math.round(e.puntera / e.H * o))),
       ...c,
       ...za(s / 2, e.talon, Math.max(2, Math.round(e.talon / e.H * o)))
@@ -30178,7 +30178,7 @@ solve
   function pC(e) {
     const t = new t1(), n = Math.round(e.nx), o = Math.round(e.nz), a = Fh(e.phi);
     t.L.push(`# Estribo de puente (\xE1reas Q4) \xB7 ancho ${e.B} m \xB7 alto ${e.H} m \xB7 aletas ${e.La} m \xB7 Rv ${e.Rv} kN \xB7 frenado ${e.Fh} kN`), t.L.push("selfweight 1");
-    const s = za(0, e.B, n), i = za(0, e.H, o), r = Math.max(2, Math.round(e.La / e.B * n)), l = za(0, e.La, r), c = bu([
+    const s = za(0, e.B, n), i = za(0, e.H, o), r = Math.max(2, Math.round(e.La / e.B * n)), l = za(0, e.La, r), c = xu([
       ...za(-e.puntera, 0, Math.max(1, Math.round(e.puntera / e.B * n))),
       ...l
     ]);
@@ -30220,7 +30220,7 @@ solve
     t.L.push(`# Puente losa-vigas \xB7 luz ${e.L} m \xB7 ${n} vigas ${e.bV}\xD7${e.hV} m cada ${e.sep} m \xB7 losa ${e.tL} m \xB7 ancho ${a.toFixed(2)} m`), t.L.push("selfweight 1");
     const s = za(0, e.L, o), i = Array.from({
       length: n
-    }, (E, A) => e.volado + A * e.sep), r = bu([
+    }, (E, A) => e.volado + A * e.sep), r = xu([
       0,
       ...i,
       a,
@@ -30344,9 +30344,9 @@ solve
     return Un;
   }
   function MC() {
-    Un = NI(), xu();
+    Un = NI(), Nu();
   }
-  function xu() {
+  function Nu() {
     const e = [
       "# CAD Drawer \u2014 modelo dibujado con mouse",
       "# (estos comandos se generan automaticamente cuando dibujas con CAD)",
@@ -30366,7 +30366,7 @@ solve
       id: t,
       pos: e
     };
-    return Un.model.nodes.set(t, n), xu(), n;
+    return Un.model.nodes.set(t, n), Nu(), n;
   }
   function IC(e, t, n = "frame") {
     const o = Un.nextLineId++, a = {
@@ -30375,7 +30375,7 @@ solve
       nJ: t,
       kind: n
     };
-    return Un.model.lines.set(o, a), xu(), a;
+    return Un.model.lines.set(o, a), Nu(), a;
   }
   function Dh(e, t = "shell") {
     const n = Un.nextAreaId++, o = {
@@ -30383,7 +30383,7 @@ solve
       pts: e,
       kind: t
     };
-    return Un.model.areas.set(n, o), xu(), o;
+    return Un.model.areas.set(n, o), Nu(), o;
   }
   function Bh() {
     const e = /* @__PURE__ */ new Map();
@@ -30426,7 +30426,7 @@ solve
     }
     return a;
   }
-  const Pm = (e) => e.slice().sort((t, n) => t - n).join("-");
+  const km = (e) => e.slice().sort((t, n) => t - n).join("-");
   function hS(e) {
     return Un.workPlane === "xy" ? [
       e[0],
@@ -30455,10 +30455,10 @@ solve
   function NC() {
     const e = new Set([
       ...Un.model.areas.values()
-    ].map((n) => Pm(n.pts)));
+    ].map((n) => km(n.pts)));
     let t = 0;
     for (const n of Bh()) {
-      const o = Pm(n);
+      const o = km(n);
       e.has(o) || (Dh(n, "shell"), e.add(o), t++);
     }
     return t;
@@ -30473,10 +30473,10 @@ solve
       r < o && (o = r, n = s);
     }
     if (!n) return null;
-    const a = Pm(n);
+    const a = km(n);
     return [
       ...Un.model.areas.values()
-    ].some((s) => Pm(s.pts) === a) ? null : Dh(n, "shell");
+    ].some((s) => km(s.pts) === a) ? null : Dh(n, "shell");
   }
   function yC(e) {
     Un.tool = e, Un.pendingNodes = [];
@@ -30552,7 +30552,7 @@ solve
         thicknesses: h
       }, t.objects3D.val = [], console.log(`[CAD Draw] tool=${n.tool} | snap=${n.snap}m | plane=${n.workPlane}@z=${n.workZ}m | nodes=${n.model.nodes.size} lines=${n.model.lines.size} areas=${n.model.areas.size}`);
     }
-  }, vC = 9.81, hp = 24 / vC, sc = (e, t, n, o, a, s) => ({
+  }, vC = 9.81, Ap = 24 / vC, sc = (e, t, n, o, a, s) => ({
     default: n,
     min: o,
     max: a,
@@ -30587,7 +30587,7 @@ solve
     },
     computedLabels(e, t) {
       var _a3, _b3;
-      const n = e.fc * 0.0981, o = cr(n), a = e.b * e.h, s = e.b * e.h ** 3 / 12, i = o * s, r = hp * a, l = e.ks * e.b, d = Math.sqrt(l / r) / (2 * Math.PI), u = {
+      const n = e.fc * 0.0981, o = cr(n), a = e.b * e.h, s = e.b * e.h ** 3 / 12, i = o * s, r = Ap * a, l = e.ks * e.b, d = Math.sqrt(l / r) / (2 * Math.PI), u = {
         "EI (kN\xB7m\xB2)": i.toExponential(3),
         "A (m\xB2)": a.toFixed(4),
         "\u03C1A (ton/m)": r.toFixed(4),
@@ -30622,7 +30622,7 @@ solve
         $ + 1
       ]);
       const f = /* @__PURE__ */ new Map(), h = /* @__PURE__ */ new Map(), E = /* @__PURE__ */ new Map(), A = /* @__PURE__ */ new Map(), M = /* @__PURE__ */ new Map(), g = /* @__PURE__ */ new Map(), S = /* @__PURE__ */ new Map(), I = /* @__PURE__ */ new Map();
-      for (let $ = 0; $ < o; $++) f.set($, i), h.set($, l), E.set($, c), A.set($, d), M.set($, d), g.set($, u), S.set($, hp), I.set($, r);
+      for (let $ = 0; $ < o; $++) f.set($, i), h.set($, l), E.set($, c), A.set($, d), M.set($, d), g.set($, u), S.set($, Ap), I.set($, r);
       const x = /* @__PURE__ */ new Map(), b = Math.round(e.bcType ?? 0);
       (_b3 = (_a3 = {
         0: () => {
@@ -30742,7 +30742,7 @@ solve
       var _a3, _b3, _c3;
       const o = t.nodes.val, a = t.elements.val, s = t.nodeInputs.val, i = t.elementInputs.val;
       if (!(!o.length || !a.length || !((_a3 = i.densities) == null ? void 0 : _a3.size))) try {
-        const r = Math.round(e.N), l = Math.min(10, Math.max(4, r)), c = Ln(o, a, s, i, l), d = e.ks * e.b, u = e.b * e.h, p = hp * u, m = d / p, f = c.frequencies.map((E) => {
+        const r = Math.round(e.N), l = Math.min(10, Math.max(4, r)), c = Ln(o, a, s, i, l), d = e.ks * e.b, u = e.b * e.h, p = Ap * u, m = d / p, f = c.frequencies.map((E) => {
           const A = 2 * Math.PI * E;
           return Math.sqrt(A * A + m) / (2 * Math.PI);
         }), h = {
@@ -30765,7 +30765,7 @@ solve
         console.warn("Modal viga error:", (r == null ? void 0 : r.message) ?? r);
       }
     }
-  }, Rc = 2004e4, J0 = 0.2, AS = Rc / (2 * (1 + J0)), OC = 9.81, Ap = 24 / OC, RC = 0.2, PC = 0.035, ES = 8, kC = 0.04, $C = new pn({
+  }, Rc = 2004e4, J0 = 0.2, AS = Rc / (2 * (1 + J0)), OC = 9.81, Ep = 24 / OC, RC = 0.2, PC = 0.035, ES = 8, kC = 0.04, $C = new pn({
     color: 16711731,
     linewidth: 2
   }), FC = new pn({
@@ -31109,7 +31109,7 @@ solve
           ce[De][Ge + 1],
           ce[De + 1][Ge + 1],
           ce[De + 1][Ge]
-        ]), H.set(Je, c), X.set(Je, Rc), R.set(Je, J0), Q.set(Je, Ap);
+        ]), H.set(Je, c), X.set(Je, Rc), R.set(Je, J0), Q.set(Je, Ep);
       }
       const ge = [];
       for (let De = 0; De < P.length; De++) {
@@ -31124,7 +31124,7 @@ solve
           ge[De][Ge + 1],
           ge[De + 1][Ge + 1],
           ge[De + 1][Ge]
-        ]), H.set(Je, c), X.set(Je, Rc), R.set(Je, J0), Q.set(Je, Ap);
+        ]), H.set(Je, c), X.set(Je, Rc), R.set(Je, J0), Q.set(Je, Ep);
       }
       const oe = re(N, T, 0), W = re(_, v, 0), ie = [];
       for (const De of C) De >= N - 1e-6 && ie.push(re(De, T, 0));
@@ -31137,7 +31137,7 @@ solve
         $.push([
           Ge,
           Je
-        ]), X.set(Ye, Rc), R.set(Ye, J0), G.set(Ye, AS), k.set(Ye, s * i), B.set(Ye, s * i ** 3 / 12), J.set(Ye, i * s ** 3 / 12), z.set(Ye, 0.28 * s * i ** 3), Q.set(Ye, Ap), j.set(Ye, {
+        ]), X.set(Ye, Rc), R.set(Ye, J0), G.set(Ye, AS), k.set(Ye, s * i), B.set(Ye, s * i ** 3 / 12), J.set(Ye, i * s ** 3 / 12), z.set(Ye, 0.28 * s * i ** 3), Q.set(Ye, Ep), j.set(Ye, {
           type: "rect",
           b: s,
           h: i
@@ -31402,7 +31402,7 @@ Abrilo en SAFE 20.x: File \u2192 Import \u2192 SAFE Text File (.f2k)`), console.
         alert(`\u274C Error exportando F2K: ${_.message}`), console.error(_);
       }
     }
-  }, DC = 9.81, Ui = 25e6, dl = 0.2, BC = Ui / (2 * (1 + dl)), SS = 24 / DC, Ns = 9.80665, km = [
+  }, DC = 9.81, Ui = 25e6, dl = 0.2, BC = Ui / (2 * (1 + dl)), SS = 24 / DC, Ns = 9.80665, $m = [
     {
       name: "Custom",
       q_adm: 20,
@@ -31600,7 +31600,7 @@ Abrilo en SAFE 20.x: File \u2192 Import \u2192 SAFE Text File (.f2k)`), console.
       soilType: {
         default: 6,
         label: "Tipo de suelo",
-        options: Object.fromEntries(km.map((e, t) => [
+        options: Object.fromEntries($m.map((e, t) => [
           e.name,
           t
         ]))
@@ -32004,7 +32004,7 @@ Abrilo en SAFE 20.x: File \u2192 Import \u2192 SAFE Text File (.f2k)`), console.
       if (e === "soilType") {
         const o = Math.round(t.soilType ?? 0);
         if (o >= 0) {
-          const a = km[o];
+          const a = $m[o];
           t.q_adm = a.q_adm, t.ks_factor = a.ks_factor, t.su = a.su, t.phi = a.phi, t.gamma = a.gamma, t.N_SPT = a.N_SPT, t.E_soil = a.E_soil, t.ks = MS(t);
         }
       }
@@ -32329,7 +32329,7 @@ Abrilo en SAFE 20.x: File \u2192 Import \u2192 SAFE Text File (.f2k)`), console.
       titulo: t
     };
   }
-  let _I, vI, LI, wI, Zf;
+  let _I, vI, LI, wI, Kf;
   _I = `# Cimentaciones con no linealidad: levantamiento de zapatas (suelo sin tracci\xF3n)
 
 #: Pregunta que lleg\xF3 de un usuario: \xABhay situaciones en que las zapatas incurren en rango no lineal, como cuando las columnas son demasiado exc\xE9ntricas\xBB. S\xED: el suelo EMPUJA pero no TIRA. Cuando la carga cae lejos del centro, una parte de la zapata se despega del suelo y el problema deja de ser lineal. Esta hoja lo explica con el libro de Braja M. Das, *Principles of Foundation Engineering*, 9.\xAA ed. (2019), \xA76.10\u20136.12, p. 235\u2013249 (en espa\xF1ol: *Fundamentos de ingenier\xEDa de cimentaciones*, 7.\xAA ed., \xA73.9\u20133.11, p. 157\u2013171), y lo compara con el c\xE1lculo por elementos finitos de Hekatan Struct, SAP2000, SAFE y ETABS.
@@ -32422,7 +32422,7 @@ Ac = dec(0.5*(L1c + L2c)*Bd, 4)
 #: Hasta e/L = 1/6 el problema es lineal y todo coincide; m\xE1s all\xE1, el FEM sigue a la f\xF3rmula del tri\xE1ngulo con el borde levantado. Hekatan y SAP2000 quedan a menos de 0.06 % (lo que queda es la tolerancia de convergencia de SAP2000, 1e-4).
 `;
   vI = (...e) => {
-    ca(() => import("./tutorFem-U2zmxP9a.js").then(async (m) => {
+    ca(() => import("./tutorFem-BkpaA0Ho.js").then(async (m) => {
       await m.__tla;
       return m;
     }), __vite__mapDeps([5,1,2,4])).then((t) => t.herramientasZapata(...e));
@@ -32454,14 +32454,14 @@ Ac = dec(0.5*(L1c + L2c)*Bd, 4)
     n: 30
   };
   jC = (e) => 15100 * Math.sqrt(e) * LI;
-  Zf = (e) => [
+  Kf = (e) => [
     ...new Set(e.map((t) => +t.toFixed(9)))
   ].sort((t, n) => t - n);
   function xS(e, t, n, o) {
     const a = Array.from({
       length: t + 1
     }, (s, i) => e * i / t);
-    return Zf([
+    return Kf([
       ...a,
       n - o / 2,
       n + o / 2
@@ -32487,7 +32487,7 @@ Ac = dec(0.5*(L1c + L2c)*Bd, 4)
         exL: h,
         eyB: E
       };
-    }), s = Zf(a.flatMap((f) => xS(n.Lx, n.n, f.xc, n.c))), i = Zf(a.flatMap((f) => xS(n.Ly, n.n, f.yc, n.c))), r = jC(n.fc), l = n.ks * bS, c = -(n.P * bS) / (n.c * n.c), d = [];
+    }), s = Kf(a.flatMap((f) => xS(n.Lx, n.n, f.xc, n.c))), i = Kf(a.flatMap((f) => xS(n.Ly, n.n, f.yc, n.c))), r = jC(n.fc), l = n.ks * bS, c = -(n.P * bS) / (n.c * n.c), d = [];
     d.push("# Cimentaciones con no linealidad: levantamiento de zapatas (suelo sin tracci\xF3n)"), d.push(`# Zapata ${n.Lx} x ${n.Ly} x ${n.t} m, f'c ${n.fc} kgf/cm2 (E = ${r.toFixed(0)} kN/m2), ks ${n.ks} tonf/m3 (${l.toFixed(3)} kN/m3)`);
     for (const f of a) d.push(`# ${f.nom}: columna ${n.c} x ${n.c} m, P = ${n.P} tonf en ex = ${(f.exL * n.Lx).toFixed(4)} m (e/L = ${+f.exL.toFixed(6)}), ey = ${(f.eyB * n.Ly).toFixed(4)} m (e/B = ${+f.eyB.toFixed(6)})`);
     d.push("# Unidades kN, m. El muelle de \xE1rea lleva \xABcompresion\xBB: el suelo no tira (ley Gap de CSI).");
@@ -32843,7 +32843,7 @@ Ac = dec(0.5*(L1c + L2c)*Bd, 4)
         default: 0,
         label: "Tipo de suelo",
         folder: "Suelo",
-        options: Object.fromEntries(km.map((e, t) => [
+        options: Object.fromEntries($m.map((e, t) => [
           e.name,
           t
         ]))
@@ -32860,7 +32860,7 @@ Ac = dec(0.5*(L1c + L2c)*Bd, 4)
     },
     onParamChange(e, t) {
       if (e !== "soilType") return;
-      const n = km[Math.round(t.soilType)];
+      const n = $m[Math.round(t.soilType)];
       !n || n.name === "Custom" || (t.q_adm = n.q_adm, t.ks = +(n.q_adm * n.ks_factor).toFixed(0));
     },
     build(e, t, n) {
@@ -33923,7 +33923,7 @@ Ac = dec(0.5*(L1c + L2c)*Bd, 4)
         e[`modo ${n + 1}: \u03BB`] = o !== void 0 ? `${t.toFixed(4)}  \xB7 SAP2000 ${o.toFixed(4)}  (${(100 * (t / o - 1)).toFixed(4)} %)` : `${t.toFixed(4)}  \xB7 SAP2000 \u2014`;
       }), e["\u03BB\u2081"] = Ar.lam[0] > 1 ? "> 1: aguanta las cargas" : "< 1: PANDEA antes", e.Referencia = Ar.ref ? "SAP2000 24, mismo modelo (validation/pandeo)" : "sin referencia de SAP2000 con estos trozos (use 1 o 4)", e);
     }
-  }, Kf = 2e8, Qf = 0.3, d_ = {
+  }, Qf = 2e8, e2 = 0.3, d_ = {
     placa_4x2: [
       9.062891,
       11.307982,
@@ -34108,7 +34108,7 @@ Ac = dec(0.5*(L1c + L2c)*Bd, 4)
         0
       ];
       M.forEach((S, I) => g[I] += S), p.set(A, g);
-    }, f = Kf * o ** 3 / (12 * (1 - Qf ** 2));
+    }, f = Qf * o ** 3 / (12 * (1 - e2 ** 2));
     let h = 0;
     if (e === 1) {
       for (let M = 0; M <= s; M++) u.set(c(M, 0), [
@@ -34226,8 +34226,8 @@ Ac = dec(0.5*(L1c + L2c)*Bd, 4)
       nombre: E
     };
   }
-  let Ep = null;
-  const Sp = 6, f_ = {
+  let Sp = null;
+  const Mp = 6, f_ = {
     id: "pandeo-cascara-sap2000",
     name: "Pandeo de muros y losas (Buckling de c\xE1scaras) \u2014 igual que SAP2000",
     category: "2\uFE0F\u20E3 Shells \xB7 \u2705 Validaci\xF3n CSI",
@@ -34304,7 +34304,7 @@ Ac = dec(0.5*(L1c + L2c)*Bd, 4)
         label: "Modo que se dibuja",
         folder: "Pandeo",
         min: 1,
-        max: Sp,
+        max: Mp,
         step: 1
       }
     },
@@ -34339,10 +34339,10 @@ Ac = dec(0.5*(L1c + L2c)*Bd, 4)
         m,
         u
       ])), r = {
-        elasticities: i(Kf),
-        poissonsRatios: i(Qf),
+        elasticities: i(Qf),
+        poissonsRatios: i(e2),
         thicknesses: i(e.t),
-        shearModuli: i(Kf / (2 * (1 + Qf))),
+        shearModuli: i(Qf / (2 * (1 + e2))),
         plateFormulations: i(1),
         densities: i(0),
         etabsWallJoint: false
@@ -34355,7 +34355,7 @@ Ac = dec(0.5*(L1c + L2c)*Bd, 4)
       try {
         const u = Jt(s.nodes, s.elements, t.nodeInputs.val, r);
         t.analyzeOutputs.val = Kt(s.nodes, s.elements, r, u);
-        const p = Sh(s.nodes, s.elements, t.nodeInputs.val, r, void 0, Sp + 2, u.deformations);
+        const p = Sh(s.nodes, s.elements, t.nodeInputs.val, r, void 0, Mp + 2, u.deformations);
         if (!p || !p.factors.length) throw new Error("sin modos (\xBFno hay compresi\xF3n?)");
         const m = p.factors.map((g, S) => S).sort((g, S) => {
           const I = Math.abs(p.factors[g]), x = Math.abs(p.factors[S]);
@@ -34364,7 +34364,7 @@ Ac = dec(0.5*(L1c + L2c)*Bd, 4)
         s.nodes.forEach((g, S) => M.set(S, A.slice(6 * S, 6 * S + 6))), t.deformOutputs.val = {
           deformations: M,
           reactions: /* @__PURE__ */ new Map()
-        }, Ep = {
+        }, Sp = {
           lam: f,
           ref: c ? d_[s.nombre] : void 0,
           timo: s.lamTimoshenko,
@@ -34372,7 +34372,7 @@ Ac = dec(0.5*(L1c + L2c)*Bd, 4)
           ms: performance.now() - d
         };
       } catch (u) {
-        console.warn("[pandeo-cascara]", u), Ep = {
+        console.warn("[pandeo-cascara]", u), Sp = {
           lam: [],
           timo: s.lamTimoshenko,
           nombre: s.nombre,
@@ -34383,8 +34383,8 @@ Ac = dec(0.5*(L1c + L2c)*Bd, 4)
       t.objects3D.val = [];
     },
     computedLabels() {
-      const e = {}, t = Ep;
-      for (let n = 0; n < Sp; n++) {
+      const e = {}, t = Sp;
+      for (let n = 0; n < Mp; n++) {
         const o = t == null ? void 0 : t.lam[n];
         if (o === void 0) {
           e[`modo ${n + 1}: \u03BB`] = "\u2014";
@@ -35924,7 +35924,7 @@ Ac = dec(0.5*(L1c + L2c)*Bd, 4)
     let n = Math.abs(e - t) % 360;
     return n > 180 ? 360 - n : n;
   };
-  let Mp = null;
+  let gp = null;
   function RS(e, t, n) {
     return e === 0 ? Math.hypot(t, n) : e === 1 ? W0(t, n) : e === 2 ? t : n;
   }
@@ -36126,7 +36126,7 @@ Ac = dec(0.5*(L1c + L2c)*Bd, 4)
           });
           p.raiz = m.raizPSD.get(o), p.rms = m.rms.get(o);
         } else {
-          const m = Rf(n.nodes, s, t.nodeInputs.val, a, {
+          const m = Pf(n.nodes, s, t.nodeInputs.val, a, {
             frecuencias: u,
             dK: e.dK,
             dM: 0,
@@ -36144,14 +36144,14 @@ Ac = dec(0.5*(L1c + L2c)*Bd, 4)
           });
           p.re = m.re.get(o), p.im = m.im.get(o), p.sapRe = l === 1 ? Da.acelRe : Da.re, p.sapIm = l === 1 ? Da.acelIm : Da.im;
         }
-        Mp = p, t._ss = p;
+        gp = p, t._ss = p;
         try {
           I_(p);
         } catch (m) {
           console.warn("[estacionario-sap2000] gr\xE1fica:", m);
         }
       } catch (d) {
-        console.warn("[estacionario-sap2000]", d), Mp = null;
+        console.warn("[estacionario-sap2000]", d), gp = null;
       }
       t.objects3D.val = [];
     },
@@ -36166,7 +36166,7 @@ Ac = dec(0.5*(L1c + L2c)*Bd, 4)
         "Referencia"
       ], t = {};
       e.forEach((A) => t[A] = "\u2014");
-      const n = Mp;
+      const n = gp;
       if (!n) return t.Referencia = "\u2717 no se pudo calcular", t;
       const o = n.comp, a = "u" + "xyz"[o], s = (A, M) => `(${(100 * (A / M - 1)).toFixed(4)} %)`;
       if (n.caso === 1) {
@@ -39857,7 +39857,7 @@ solve
     Ftu: 29e4,
     Fcy: 241e3
   };
-  function e2(e = pa.Fcy, t = pa.E) {
+  function t2(e = pa.Fcy, t = pa.E) {
     const o = e / 6894.757, a = t / 6894.757, s = o * (1 + Math.sqrt(o / 2250)), i = s / 10 * Math.sqrt(s / a), r = 0.41 * s / i, l = (s - o) / i;
     return {
       Bc: s * 6894.757,
@@ -39866,7 +39866,7 @@ solve
       S1: l
     };
   }
-  const $m = [
+  const Fm = [
     [
       88.9,
       3.2
@@ -39923,7 +39923,7 @@ solve
       J: 2 * i
     };
   }
-  const t2 = [
+  const n2 = [
     "Cord\xF3n exterior",
     "Cord\xF3n interior",
     "Diagonal",
@@ -40416,7 +40416,7 @@ solve
     u: 0.85
   };
   function zh(e, t, n = 1) {
-    const o = e.A, a = Math.min(kS.y * pa.Fty * o, kS.u * pa.Ftu * o), s = e2(), i = n * t / e.r, r = i / Math.PI * Math.sqrt(pa.Fcy / pa.E), l = Math.min(0.95, r <= 1.2 ? 1 - 0.21 * r : 0.14 * r + 0.58), c = i <= s.S1 ? pa.Fcy : i <= s.Cc ? s.Bc - s.Dc * i : Math.PI ** 2 * pa.E / (i * i), d = l * c * o;
+    const o = e.A, a = Math.min(kS.y * pa.Fty * o, kS.u * pa.Ftu * o), s = t2(), i = n * t / e.r, r = i / Math.PI * Math.sqrt(pa.Fcy / pa.E), l = Math.min(0.95, r <= 1.2 ? 1 - 0.21 * r : 0.14 * r + 0.58), c = i <= s.S1 ? pa.Fcy : i <= s.Cc ? s.Bc - s.Dc * i : Math.PI ** 2 * pa.E / (i * i), d = l * c * o;
     return {
       Pt: a,
       Pc: d,
@@ -40585,7 +40585,7 @@ solve
     };
   }
   function G_(e, t, n, o = 0.95, a = 88.9, s = 457, i = 10) {
-    const r = $m.filter(([p]) => p >= a - 0.05 && p <= s + 0.05).map(([p, m]) => ml(p, m)), l = e.elements.length, c = new Int8Array(l);
+    const r = Fm.filter(([p]) => p >= a - 0.05 && p <= s + 0.05).map(([p, m]) => ml(p, m)), l = e.elements.length, c = new Int8Array(l);
     let d = null, u = 0;
     for (; u < i; u++) {
       const p = Array.from(c, (f) => r[f]);
@@ -41463,7 +41463,7 @@ solve
   function Vt(e) {
     return e === 0 || Math.abs(e) < 1e-15 ? "0" : Math.abs(e) >= 1e6 || Math.abs(e) < 1e-3 && Math.abs(e) > 0 ? e.toExponential(8) : parseFloat(e.toPrecision(10)).toString();
   }
-  const gp = {
+  const Ip = {
     clave: '[{"R":88.79,"f":38,"n":34,"h":1.5,"patron":0,"mapeo":0},{"zona":4,"suelo":1,"U":1.3,"R":4,"qD":0.15,"qL":0.3,"nModos":60,"escala":0.9},1,0.95,88.9,457,168.3,5.6,141.3,4.5,114.3,4,114.3,4]',
     idx: "AAAGBwAGAAUABQAEAAMAAQAAAAAAAAAAAAAAAQABAAIAAgACAAIAAQABAAAAAAAAAAAAAAABAAMABAAFAAUABgAHBgAABwYFBQEFAAQAAwADAAEAAAAAAAAAAQACAAIAAwADAAMAAwADAAMAAwADAAIAAgABAAAAAAAAAAEAAwADAAQABQEFBQYHBgAFAQMDAAMAAwACAAEAAQABAAEAAgADAAMAAwADAAQABAAEAAQAAwADAAMAAwACAAEAAQABAAEAAgADAAMAAwMBBQAGBQAEAAMAAQEAAQABAQEBAQEBAAIAAgADAAMAAwAEAAQABAAEAAQABAADAAMAAwACAAIAAQEBAQEBAQABAAEBAAMABAAFBQADAAMAAQABAQEBAQEBAQEBAQIBAwADAAMAAwAEAAQABAAEAAQABAADAAMAAwADAQIBAQEBAQEBAQEBAQABAAMAAwAFBAADAAIAAQABAQICAQECAgICAgIBAwEDAAMAAwAEAAQABAAEAAQABAADAAMAAwEDAQICAgICAgEBAgIBAQABAAIAAwAEAwABAAEAAQEBAQEBAgICAgMCAgMCAwEDAQMAAwADAAQABAAEAAQAAwADAAMBAwEDAgMCAgMCAgICAQEBAQEBAAEAAQADAQAAAAEAAQEBAQICAgIDAwMDAgMCAwIDAQMBAwADAAMABAAEAAMAAwADAQMBAwIDAgMCAwMDAwICAgIBAQEBAAEAAAABAAAAAAEAAQEBAQICAgMDAwMDAwMCAwIDAgMBAwEDAAMAAwADAAMAAwEDAQMCAwIDAgMDAwMDAwMCAgIBAQEBAAEAAAAAAAAAAAEAAgACAQICAwIDAgMDAwMDAwIDAgMCAwIDAQMBAwEDAQMBAwIDAgMCAwIDAwMDAwMCAwIDAgIBAgACAAEAAAAAAAABAAIAAgADAQMBAwIDAgMCAwMDAwMDAwMDAwIDAgMCAwIDAgMCAwIDAwMDAwMDAwMDAgMCAwIDAQMBAwACAAIAAQAAAAACAAMAAwADAAMBAwEDAgMCAwIDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwIDAgMCAwEDAQMAAwADAAMAAgAAAAACAAMAAwADAAMAAwEDAQMCAwIDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwIDAgMBAwEDAAMAAwADAAMAAgAAAQADAAMAAwADAAMAAwADAQMBAwIDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwIDAQMBAwADAAMAAwADAAMAAwABAQADAAMABAAEAAQAAwADAAMBAwIDAgMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMCAwIDAQMAAwADAAQABAAEAAMAAwABAgADAAQABAAEAAQABAADAAMAAwEDAgMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMCAwEDAAMAAwAEAAQABAAEAAQAAwACAgADAAQABAAEAAQABAAEAAMAAwEDAgMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMCAwEDAAMABAAEAAQABAAEAAQAAwACAgADAAQABAAEAAQABAAEAAMAAwEDAgMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMCAwEDAAMABAAEAAQABAAEAAQAAwACAgADAAQABAAEAAQABAADAAMAAwEDAgMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMCAwEDAAMAAwAEAAQABAAEAAQAAwACAQADAAMABAAEAAQAAwADAAMAAwEDAgMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMCAwEDAAMAAwADAAQABAAEAAMAAwABAQADAAMAAwADAAMAAwADAAMBAwIDAgMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMCAwIDAQMAAwADAAMAAwADAAMAAwABAAACAAMAAwADAAMAAwADAQMBAwIDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwIDAQMBAwADAAMAAwADAAMAAgAAAAACAAMAAwADAAMAAwEDAQMCAwIDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwIDAgMBAwEDAAMAAwADAAMAAgAAAAABAAIAAgADAAMBAwEDAgMCAwIDAwMDAwMDAwIDAgMCAwIDAgMCAwIDAwMDAwMDAwIDAgMCAwEDAQMAAwACAAIAAQAAAAAAAAEAAgACAQIBAwIDAgMCAwMDAwIDAgMCAwIDAQMBAwEDAQMBAwIDAgMCAwIDAwMDAgMCAwIDAQIBAgACAAEAAAAAAAAAAAEAAQABAQICAgIDAgMDAwMCAwIDAgMBAwEDAAMAAwADAAMAAwEDAQMCAwIDAgMDAwMCAwICAgIBAQABAAEAAAAAAQAAAAEAAQEBAQICAgMDAwMDAgMCAwIDAQMBAwADAAMAAwADAAMAAwADAQMBAwIDAgMCAwMDAwMCAgIBAQEBAAEAAAABAwABAAEAAQEBAQECAgICAwMDAgMCAwEDAQMAAwADAAMABAAEAAMAAwADAAMBAwEDAgMCAwMDAgICAgEBAQEBAAEAAQADBAADAAIAAQEBAQIBAQICAgICAgMBAwEDAAMAAwADAAQABAAEAAQAAwADAAMAAwEDAQMCAgICAgIBAQIBAQEBAAIAAwAEBQADAAMAAQABAQECAQEBAgECAQIBAwADAAMAAwAEAAQABAAEAAQABAADAAMAAwADAQIBAgECAQEBAgEBAQABAAMAAwAFBQAEAAMAAQAAAQABAQEBAQEBAAIAAwADAAMAAwAEAAQABAAEAAQABAADAAMAAwADAAIAAQEBAQEBAQABAAABAAMABAAFBgAFAAMAAAEAAQABAAEAAQABAAIAAgADAAMAAwAEAAQABAAEAAQABAADAAMAAwACAAIAAQABAAEAAQABAAEAAAMABQAGBwAFAQEDAAMAAwACAAEAAQABAAEAAgADAAMAAwADAAQABAAEAAQAAwADAAMAAwACAAEAAQABAAEAAgADAAMAAwEBBQAHAAYGBQAFAAQAAwADAAEAAAAAAAAAAQACAAIAAwADAAMAAwADAAMAAwADAAIAAgABAAAAAAAAAAEAAwADAAQABQAFBgYAAAcGBQUEAwEAAAAAAAEBAgICAgEBAAAAAAABAwQFBQYHAAAABQUDBQEFAAUABQAFAAUABQAEAAMAAwABAAAAAQACAAIAAgABAAAAAQADAAMABAAFAAUABQAFAAUABQEFAwUFAAAFBQUFBAUDBQEFAAUABQAEAAQABAADAAMAAQAAAAAAAAAAAAAAAAAAAAEAAwADAAQABAAEAAUABQAFAQUDBQQFBQUFBQMFBAQEAwQCBAEEAAQABAAEAAMAAwACAAEAAAAAAAAAAAAAAAAAAAABAAIAAwADAAQABAAEAAQBBAIEAwQEBAUDBQUBBQMEAwMDAwMBAwADAAMAAwADAAMAAgABAQABAAEAAQABAAEAAQABAQACAAMAAwADAAMAAwADAQMDAwMDBAMFAQUFAAUBBAIDAwMDAgMBAwADAAMAAwADAQIBAQEAAgACAAIAAgACAAIAAQEBAgEDAAMAAwADAAMBAwIDAwMDAgQBBQAFBQAFAAQBAwEDAgICAgMBAwEDAQMBAwECAgICAQIAAgACAAIAAgACAQICAgIBAwEDAQMBAwEDAgICAgMBAwEEAAUABQUABQAEAAMAAwEDAgICAgMCAwEDAQMCAgICAgICAQIBAgECAQIBAgICAgICAgMBAwEDAgMCAgICAwEDAAMABAAFAAUFAAQABAADAAMAAwEDAgMDAgICAgIDAgICAgICAgIDAgMBAwIDAgICAgICAgIDAgICAgIDAwIDAQMAAwADAAQABAAFBQAEAAQAAwADAAMBAwICAgICAgICAwIDAgIDAgMCAwIDAgMCAwIDAgMCAgMCAwICAgICAgICAwEDAAMAAwAEAAQABQQABAADAAMAAwADAQMBAgICAgICAgICAwMDAwMDAgMCAwIDAgMCAwMDAwMDAgICAgICAgICAQMBAwADAAMAAwAEAAQDAAMAAwADAAMAAwEDAQMCAwICAgMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwICAgMCAwEDAQMAAwADAAMAAwADAwADAAIAAgACAQIBAgICAgMCAwIDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMCAwIDAgICAgECAQIAAgACAAMAAwEAAQABAAEAAQECAgICAgICAgMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMCAgICAgICAgEBAAEAAQABAAEAAAAAAAAAAQABAQICAgICAgMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwICAgICAgEBAAEAAAAAAAAAAQAAAAAAAAEAAgACAQICAgIDAgMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAgMCAgICAQIAAgABAAAAAAAAAQIAAAAAAAABAAIAAgECAgMCAwIDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwIDAgMCAgECAAIAAQAAAAAAAAICAAAAAAAAAQACAAIBAgEDAgMCAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMCAwIDAQIBAgACAAEAAAAAAAACAgAAAAAAAAEAAgACAQICAwIDAgMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAgMCAwICAQIAAgABAAAAAAAAAgEAAAAAAAABAAIAAgECAgMCAwIDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwIDAgMCAgECAAIAAQAAAAAAAAEAAAAAAAAAAQACAQICAgICAgMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwICAgICAgECAAEAAAAAAAAAAQABAAEAAQEBAQICAgICAgIDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMCAgICAgICAQEBAQABAAEAAQMAAwACAAIAAgECAgICAgIDAgMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMCAwICAgICAgECAAIAAgADAAMDAAMAAwADAAMBAwEDAgMCAwICAgMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwICAgMCAwIDAQMBAwADAAMAAwADBAAEAAMAAwADAAMBAwECAgICAgICAwIDAwMDAwMDAwMDAwMDAwMDAwMDAwMCAwICAgICAgIBAwEDAAMAAwADAAQABAUABAAEAAMAAwADAQMBAgICAgICAgICAwIDAwMDAgMCAwIDAgMCAwMDAwIDAgICAgICAgICAQMBAwADAAMABAAEAAUFAAQABAADAAMAAwEDAgMCAgICAgIDAgMCAgICAgIDAgMCAwIDAgICAgICAwIDAgICAgICAwIDAQMAAwADAAQABAAFBQAFAAQAAwADAAMBAgICAwICAQIBAwICAgICAgICAgICAQICAgICAgICAgICAwECAQICAwICAgEDAAMAAwAEAAUABQUABQAEAAMAAwECAgICAQMBAwEDAQMBAgICAgICAQIBAgECAQIBAgICAgICAQMBAwEDAQMBAgICAgEDAAMABAAFAAUFAAUABAEDAQMCAgIBAwADAAMAAwADAQIBAgEBAgACAAIAAgACAAIBAQIBAgEDAAMAAwADAAMBAgICAwEDAQQABQAFBQAFAQQCAwMDAwEDAAMAAwADAAMAAwACAAEBAAEAAQABAAEAAQABAAEBAAIAAwADAAMAAwADAAMBAwMDAwIEAQUABQUBBQMEAwMDAgMBAwADAAMAAwADAAMAAgABAAAAAAAAAAAAAAAAAAAAAQACAAMAAwADAAMAAwADAQMCAwMDBAMFAQUFAwUEBAQDBAEEAAQABAAEAAQAAwADAAIAAQAAAAAAAAAAAAAAAAAAAAEAAgADAAMABAAEAAQABAAEAQQDBAQEBQMFAAUFBQMFAQUABQAFAAUABAAEAAQAAwADAAEAAAAAAAAAAAAAAAAAAAABAAMAAwAEAAQABAAFAAUABQAFAQUDBQUFAAAFBQUFBQUFBQQDAwEAAQICAgEAAQMDBAUFBQUFBQUFAAAAAAMABAUEBAQDAgMCAgICAQACAQAAAQEAAAEAAAABAAAAAQAAAAEAAAABAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAEAAAABAAAAAQAAAAEAAAABAQAAAQEAAAICAQICAwIDAgQEBQQABAADAAAABQQEBQUFBQQEBAQEBAMDAwMCAwMCAQMCAQADAQEAAwEAAAIBAAACAQAAAgAAAAEAAAABAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAQAAAAEAAAACAQAAAgEAAAIBAAADAQEAAwIBAQMDAgIDAwMDAwQEBAQEBAUFBQUEBAAFBAMEAgQEBAQEBAQEBAMDBAMDAwMDAwIDAwIBAwMBAQMCAQACAgAAAgEAAAIBAAACAQAAAQAAAAEAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAQAAAAEBAAACAQAAAgEAAAICAAACAgEBAwMBAQMDAgIDAwMDAwMDAwQEAwQEBAQEBAQEBAIEAwMCAgIEAwQDBAMDBAMDAwQDAwMDAwMDAwMCAgMDAQEDAgEAAwIAAAICAAACAQAAAgEAAAEAAAABAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAEAAAABAQAAAgEAAAICAAACAgAAAwIBAQMDAQIDAwIDAwMDAwMDAwMEAwMDBAQDBAMEAwICAwICAAECAwIDAwMDAwMDAwMDAwMDAwMCAgMDAgIDAwEBAwMBAAMCAAACAgAAAgIAAAIBAAABAQAAAQAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAABAQAAAQEAAAICAAACAgAAAgIAAAMDAQEDAwECAwMCAgMDAgMDAwMDAwMDAwMDAwMDAwIBAgIAAQAAAQMBAgMDAgMDAwMDAwMCAgMDAgIDAwICAwMBAQMDAAACAgAAAgIAAAICAAACAQAAAgEAAAEAAAABAAAAAAAAAAAAAAAAAAAAAAABAAAAAQEAAAIBAAACAgAAAgIAAAICAAACAwABAwMBAgMDAgIDAwICAwMCAwMDAwMDAwICAwMBAAEBAAEAAAECAAEDAwECAwMCAgMDAgIDAwICAwMBAQMDAQEDAwAAAgIAAAICAAACAgAAAgEAAAIBAAABAAAAAQAAAAAAAAAAAAAAAAAAAAAAAQAAAAEBAAACAQAAAgIAAAICAAACAgAAAgMAAQMDAQEDAwECAwMCAgMDAgIDAwICAwMBAQMCAAABAQAAAAABAQABAwMBAQMDAQEDAwEBAwMBAQMDAQEDAwAAAgIAAAMCAAACAgAAAgIAAAICAAACAQAAAQEAAAEAAAAAAAAAAAAAAAAAAAAAAAEBAAABAQAAAgIAAAICAAACAgAAAgIAAAMCAAACAwABAwMBAQMDAQEDAwEBAwMBAQMDAQEDAQAAAQAAAAAAAQEAAAICAAECAgABAwMAAQMDAAACAwAAAgIAAAMDAAADAgAAAgIAAAICAAACAgAAAgEAAAEBAAABAAAAAAAAAAAAAAAAAAAAAAABAQAAAQEAAAICAAACAgAAAgIAAAICAAADAwAAAwIAAAIDAAACAwABAwMAAQMCAAECAgAAAgEAAAEAAAAAAAEBAAACAgAAAgIAAAICAAACAgAAAgIAAAICAAACAgAAAgIAAAICAAACAgAAAgIAAAIBAAABAQAAAQAAAAAAAAAAAAAAAAAAAAAAAQEAAAEBAAACAgAAAgIAAAICAAACAgAAAgIAAAICAAACAgAAAgIAAAICAAACAgAAAgIAAAIBAAABAAAAAAABAQAAAgEAAAICAAACAgAAAgIAAAICAAACAgAAAgIAAAICAAACAgAAAgIAAAICAAACAQAAAQEAAAEAAAAAAAAAAAAAAAAAAAAAAAEBAAABAQAAAgIAAAICAAACAgAAAgIAAAICAAACAgAAAgIAAAICAAACAgAAAgIAAAIBAAACAQAAAQAAAAAAAAAAAAEBAAACAQAAAgIAAAICAAACAgAAAgIAAAICAAACAgAAAgIAAAICAAACAQAAAQEAAAEBAAABAAAAAAAAAAAAAAAAAAAAAAABAQAAAQEAAAEBAAACAgAAAgIAAAICAAACAgAAAgIAAAICAAACAgAAAgIAAAIBAAACAQAAAQAAAAAAAAAAAAAAAAABAQAAAQEAAAEBAAABAQAAAgEAAAICAAACAgAAAgIAAAICAAACAQAAAQEAAAEBAAABAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAEBAAABAQAAAQEAAAICAAACAgAAAgIAAAICAAACAQAAAgEAAAEBAAABAQAAAQEAAAEAAAAAAAAAAAAAAAAAAAAAAAEAAAABAQAAAQEAAAEBAAABAQAAAQEAAAEBAAABAQAAAQEAAAEBAAABAQAAAQAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAABAQAAAQEAAAEBAAABAQAAAQEAAAEBAAABAQAAAQEAAAEBAAABAQAAAQAAAAEAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAABAAAAAQEAAAEBAAABAQAAAQEAAAEBAAABAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAABAQAAAQEAAAEBAAABAQAAAQEAAAEAAAABAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAQAAAAEAAAEBAAABAQAAAQEAAAEBAAABAQAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAQAAAQEAAAEBAAABAQAAAQEAAAEBAAAAAQAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAEAAAABAAABAQAAAQEAAAEBAAABAQAAAQEAAAEBAAABAQAAAQEAAAEBAAABAQAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAABAAABAQAAAQEAAAEBAAABAQAAAQEAAAEBAAABAQAAAQEAAAEBAAABAQAAAAEAAAAAAAAAAAAAAAAAAAAAAAEAAAEBAAABAQAAAQEAAAECAAABAgAAAgIAAAICAAACAgAAAgIAAAEBAAABAQAAAQEAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAQAAAQEAAAEBAAABAgAAAgIAAAICAAACAgAAAgIAAAECAAABAQAAAQEAAAEBAAABAQAAAAAAAAAAAAAAAAABAAABAgAAAQIAAAICAAACAgAAAgIAAAICAAACAgAAAgIAAAICAAACAgAAAQEAAAEBAAABAQAAAAAAAAAAAAAAAAAAAAAAAQAAAQEAAAEBAAABAgAAAgIAAAICAAACAgAAAgIAAAICAAACAgAAAgIAAAICAAABAgAAAQEAAAAAAAAAAAABAAABAgAAAQIAAAICAAACAgAAAgIAAAICAAACAgAAAgIAAAICAAACAgAAAgIAAAICAAABAQAAAQEAAAAAAAAAAAAAAAAAAAAAAAEAAAEBAAABAgAAAgIAAAICAAACAgAAAgIAAAICAAACAgAAAgIAAAICAAACAgAAAgIAAAECAAABAQAAAAAAAQAAAQIAAAICAAACAgAAAgIAAAICAAACAgAAAgIAAAICAAACAgAAAgIAAAICAAACAgAAAQEAAAEBAAAAAAAAAAAAAAAAAAAAAAABAAABAQAAAQIAAAICAAACAgAAAgIAAAICAAACAgAAAgIAAAICAAACAgAAAgIAAAICAAACAgAAAQEAAAAAAAEAAAECAAACAgEAAgMBAAMDAQADAgAAAwIAAAIDAAADAwAAAgIAAAICAAACAgAAAgIAAAEBAAABAQAAAAAAAAAAAAAAAAAAAAAAAQAAAQEAAAECAAACAgAAAgIAAAICAAACAwAAAwMAAAICAAADAgAAAwMBAAMDAQACAgEAAgIAAAEBAAAAAAABAAABAwEBAwMBAQMDAQEDAwEBAwMBAQMDAQADAgAAAgMAAAICAAACAgAAAgIAAAICAAABAQAAAQEAAAAAAAAAAAAAAAAAAAAAAAEAAAEBAAABAgAAAgIAAAICAAACAgAAAgMAAAICAAADAwEBAwMBAQMDAQEDAwEBAwMBAQMDAQABAQAAAAABAQAAAgMBAQMDAgIDAwICAwMCAgMDAgEDAwEBAwMBAAMCAAACAgAAAgIAAAICAAABAgAAAQEAAAABAAAAAAAAAAAAAAAAAAAAAAABAAAAAQAAAQIAAAECAAACAgAAAgIAAAICAAADAwEBAwMBAQMDAgIDAwICAwMCAgMDAgEDAwEAAgEAAAEAAQEAAQMDAgIDAwMDAwMDAgMDAgIDAwICAwMCAQMDAQADAgAAAgIAAAICAAACAgAAAQIAAAEBAAAAAQAAAAAAAAAAAAAAAAAAAAAAAQAAAAEAAAECAAABAgAAAgIAAAICAAACAgAAAwMBAQMDAgIDAwICAwMCAgMDAwMDAwMCAwMCAQMBAAABAAICAQIDAwMDAwMDAwMDAwMDAwMCAwMCAgMDAgEDAwEBAwMAAAICAAACAgAAAgIAAAEBAAABAQAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAABAAABAQAAAQIAAAICAAACAgAAAgMAAQMDAQEDAwICAwMCAgMDAwMDAwMDAwMDAwMDAwIDAgEAAgIDAgIDBAMEAwQEAwMDBAMDAwMDAwMDAwIDAwIBAwMBAQIDAAACAgAAAgIAAAECAAABAQAAAAEAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAQAAAAEAAAECAAABAgAAAgIAAAIDAAECAwEBAwMCAgMDAwMDAwMDAwQDAwMEAwMEAwQDBAICAgMDBAIEBAQEBAQEBAQDBAQDAwMDAwMDAwICAwMBAQMDAQECAgAAAgIAAAECAAABAgAAAQEAAAABAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAEAAAABAAABAgAAAQIAAAECAAACAgABAgMBAQMDAQIDAwIDAwMDAwMEAwMEBAQEBAQEBAQCBAMEBQAEBAUFBQUEBAQEBAQDAwMDAwICAwMBAQIDAAEBAwAAAQIAAAECAAABAgAAAAEAAAABAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAQAAAAEAAAACAAABAgAAAQIAAAEDAAEBAwABAgMBAgMDAgMDAwMEBAQEBAQFBQUFBAQFAAAAAwAEAAQFBAQCAwIDAgIBAgIAAAEBAAABAQAAAAEAAAABAAAAAQAAAAEAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAQAAAAEAAAABAAAAAQAAAAEAAAEBAAABAgABAgICAgMCAwQEBAUEAAMAAAA=",
     iter: 6
@@ -41530,9 +41530,9 @@ solve
     }
     const s = performance.now(), i = $_(t);
     let r, l, c = 1;
-    if (e.dimensionar && o === gp.clave) {
-      const u = atob(gp.idx), p = $m.filter(([m]) => m >= e.Dmin - 0.05 && m <= e.Dmax + 0.05).map(([m, f]) => ml(m, f));
-      r = Array.from(u, (m) => p[m.charCodeAt(0)]), l = md(i, r, i.apoyos6, n), c = gp.iter;
+    if (e.dimensionar && o === Ip.clave) {
+      const u = atob(Ip.idx), p = Fm.filter(([m]) => m >= e.Dmin - 0.05 && m <= e.Dmax + 0.05).map(([m, f]) => ml(m, f));
+      r = Array.from(u, (m) => p[m.charCodeAt(0)]), l = md(i, r, i.apoyos6, n), c = Ip.iter;
     } else if (e.dimensionar) {
       const u = G_(i, i.apoyos6, n, e.objetivo, e.Dmin, e.Dmax);
       r = Array.from(u.idx, (p) => u.cat[p]), l = u.res, c = u.iter;
@@ -41640,7 +41640,7 @@ solve
       Hc
     ];
   }
-  const io = (e, t = 1) => Number.isFinite(e) ? e.toFixed(t) : "\u2014", Ip = (e) => e / Pr * 1e3;
+  const io = (e, t = 1) => Number.isFinite(e) ? e.toFixed(t) : "\u2014", bp = (e) => e / Pr * 1e3;
   function XI(e, t) {
     var _a3, _b3, _c3;
     const n = "cupula-panel";
@@ -41680,7 +41680,7 @@ solve
       length: u
     }, (I, x) => x).sort((I, x) => r.ratio[x] - r.ratio[I]).slice(0, 12).map((I, x) => {
       const b = e.sec[I], N = zh(b, r.L[I]);
-      return `<tr style="${x === 0 ? "background:#7a1f5c;font-weight:600" : ""}"><td>${I + 1}</td><td>${t2[i.grupo[I]]}</td><td>\xD8${b.D}\xD7${b.t}</td><td>${io(r.L[I], 2)}</td><td>${io(r.Nu[I], 1)}</td><td>${um[r.combo[I]]}</td><td>${io(r.Nu[I] >= 0 ? N.Pt : N.Pc, 1)}</td><td><b>${r.ratio[I].toFixed(3)}</b></td></tr>`;
+      return `<tr style="${x === 0 ? "background:#7a1f5c;font-weight:600" : ""}"><td>${I + 1}</td><td>${n2[i.grupo[I]]}</td><td>\xD8${b.D}\xD7${b.t}</td><td>${io(r.L[I], 2)}</td><td>${io(r.Nu[I], 1)}</td><td>${um[r.combo[I]]}</td><td>${io(r.Nu[I] >= 0 ? N.Pt : N.Pc, 1)}</td><td><b>${r.ratio[I].toFixed(3)}</b></td></tr>`;
     }).join(""), f = r.modos.T, h = /* @__PURE__ */ new Map();
     e.sec.forEach((I) => h.set(I.D, (h.get(I.D) ?? 0) + 1));
     const E = [
@@ -41706,7 +41706,7 @@ solve
       <tr><td>P s\xEDsmico (D + 0.25L)</td><td>${io(r.pesoSismico, 0)} kN</td></tr>
       <tr><td>T1 \xB7 T2 \xB7 T3 (Ritz, ${f.length} vectores)</td><td>${f.slice(0, 3).map((I) => I.toFixed(4)).join(" \xB7 ")} s</td></tr>
       <tr><td>Masa participante X / Y / Z</td><td>${r.masaPart.map((I) => (100 * I).toFixed(1) + " %").join(" / ")}</td></tr>
-      <tr><td>V din\xE1mico \u2192 escalado (X)</td><td>${io(Ip(r.Vdin[0]), 0)} \u2192 ${io(Ip(r.Vdin[0] * r.fEsc[0]), 0)} kgf (est. ${io(Ip(r.Vest[0]), 0)}, \xD7${io(r.fEsc[0], 3)})</td></tr>
+      <tr><td>V din\xE1mico \u2192 escalado (X)</td><td>${io(bp(r.Vdin[0]), 0)} \u2192 ${io(bp(r.Vdin[0] * r.fEsc[0]), 0)} kgf (est. ${io(bp(r.Vest[0]), 0)}, \xD7${io(r.fEsc[0], 3)})</td></tr>
       <tr><td>Uz m\xE1x por D</td><td>${io(-Math.min(...Array.from({
       length: i.nodes.length
     }, (I, x) => r.uD[3 * x + 2])) * 1e3, 1)} mm</td></tr>
@@ -41724,7 +41724,7 @@ solve
     <div style="margin-top:6px;opacity:.8;font-size:11px">
       AA-LRFD 2000: tracci\xF3n min(0.95\xB7Fty, 0.85\xB7Ftu)\xB7Ag (Ft = 0.85\xB7Ftu, como la correcci\xF3n de la publicaci\xF3n);
       compresi\xF3n K = 1, S = KL/r, \u03BB = (S/\u03C0)\u221A(Fcy/E), \u03C6cc = 1 \u2212 0.21\u03BB \u2264 0.95 (\u03BB \u2264 1.2) \xF3 0.14\u03BB + 0.58;
-      Fn = Fcy (S \u2264 S1 = ${io(e2().S1, 1)}), Bc \u2212 Dc\xB7S (S \u2264 Cc = ${io(e2().Cc, 1)}), \u03C0\xB2E/S\xB2 (Tabla 3.3-4, T6).
+      Fn = Fcy (S \u2264 S1 = ${io(t2().S1, 1)}), Bc \u2212 Dc\xB7S (S \u2264 Cc = ${io(t2().Cc, 1)}), \u03C0\xB2E/S\xB2 (Tabla 3.3-4, T6).
       E.030: Z ${Z0(K0(t)).Z}, U ${t.U}, S ${Z0(K0(t)).S}, Tp ${Z0(K0(t)).Tp} s, TL ${Z0(K0(t)).TL} s, R ${t.Rcoef}; CQC 5 %; V \u2265 ${Math.round(100 * t.escala)} % del est\xE1tico (Art. 29.4.3).
     </div>
     <div style="margin-top:6px;display:flex;gap:6px;flex-wrap:wrap">
@@ -41750,7 +41750,7 @@ solve
         N + 1,
         x + 1,
         b + 1,
-        t2[i.grupo[N]],
+        n2[i.grupo[N]],
         e.sec[N].D,
         e.sec[N].t,
         r.L[N].toFixed(4),
@@ -41991,7 +41991,7 @@ solve
         default: 88.9,
         label: "\xD8 m\xEDnimo (mm)",
         folder: "Secciones",
-        options: Object.fromEntries($m.map(([e]) => [
+        options: Object.fromEntries(Fm.map(([e]) => [
           `\xD8${e}`,
           e
         ])),
@@ -42001,7 +42001,7 @@ solve
         default: 457,
         label: "\xD8 m\xE1ximo (mm)",
         folder: "Secciones",
-        options: Object.fromEntries($m.map(([e]) => [
+        options: Object.fromEntries(Fm.map(([e]) => [
           `\xD8${e}`,
           e
         ])),
@@ -42118,7 +42118,7 @@ solve
       o.elements.forEach((p, m) => {
         var _a3, _b3;
         const f = a[m];
-        l.sectionLabels.set(m, `${t2[o.grupo[m]]} \xB7 tubo \xD8${f.D}\xD7${f.t} mm (6061-T6)
+        l.sectionLabels.set(m, `${n2[o.grupo[m]]} \xB7 tubo \xD8${f.D}\xD7${f.t} mm (6061-T6)
 ratio ${s.ratio[m].toFixed(3)} (${um[s.combo[m]]}), Nu = ${s.Nu[m].toFixed(1)} kN
 N: D ${s.ND[m].toFixed(1)} \xB7 L ${s.NL[m].toFixed(1)} \xB7 Ex \xB1${(((_a3 = s.NE[0]) == null ? void 0 : _a3[m]) ?? 0).toFixed(1)} \xB7 Ey \xB1${(((_b3 = s.NE[1]) == null ? void 0 : _b3[m]) ?? 0).toFixed(1)} kN`);
       });
@@ -42577,7 +42577,7 @@ N: D ${s.ND[m].toFixed(1)} \xB7 L ${s.NL[m].toFixed(1)} \xB7 Ex \xB1${(((_a3 = s
     for (const n of e) t[n.classification.state]++;
     return t;
   }
-  const bp = 9.80665;
+  const xp = 9.80665;
   function jI(e, t, n, o, a = 0.01) {
     const s = Math.abs(e) < a, i = Math.abs(e - n) < a, r = Math.abs(t) < a, l = Math.abs(t - o) < a, c = [
       s,
@@ -42603,7 +42603,7 @@ N: D ${s.ND[m].toFixed(1)} \xB7 L ${s.NL[m].toFixed(1)} \xB7 Ex \xB1${(((_a3 = s
       fueraKern: false,
       status: "UPLIFT"
     };
-    const d = s * bp, u = Math.abs(o / t), p = Math.abs(n / t), m = d * 0.95;
+    const d = s * xp, u = Math.abs(o / t), p = Math.abs(n / t), m = d * 0.95;
     let f = Math.max(r, Math.sqrt(t / d)), h = f, E = 1 / 0, A = 0, M = false;
     for (let N = 0; N < 50 && f <= l; N++) {
       const T = a === "esquinera" ? 0.3 : a === "lindero" ? 0.2 : 0, _ = f + T, v = h + T, L = _ * v, O = Math.max(u, p), C = O === u ? _ : v;
@@ -42625,8 +42625,8 @@ N: D ${s.ND[m].toFixed(1)} \xB7 L ${s.NL[m].toFixed(1)} \xB7 Ex \xB1${(((_a3 = s
       A: g,
       ex: u,
       ey: p,
-      sigmaMax_tonf: E / bp,
-      sigmaMin_tonf: A / bp,
+      sigmaMax_tonf: E / xp,
+      sigmaMin_tonf: A / xp,
       ratio: I,
       delta_mm: b,
       fueraKern: M,
@@ -43415,7 +43415,7 @@ N: D ${s.ND[m].toFixed(1)} \xB7 L ${s.NL[m].toFixed(1)} \xB7 Ex \xB1${(((_a3 = s
         };
       }, xt = (U, ue = false) => {
         if (Ne) {
-          const Xe = ue ? e.vigSecH ?? 0.3 : le[U] ?? e.vigaH, Qe = ue ? e.vigSecB ?? 0.2 : q[U] ?? e.vigaB, ot = Math.min(ue ? e.vigSecTf ?? 8e-3 : e.vigaTf ?? 0.012, Xe / 2 - 1e-3), At = Math.min(ue ? e.vigSecTw ?? 6e-3 : e.vigaTw ?? 8e-3, Qe - 1e-3), st = hu(Xe, Qe, ot, At);
+          const Xe = ue ? e.vigSecH ?? 0.3 : le[U] ?? e.vigaH, Qe = ue ? e.vigSecB ?? 0.2 : q[U] ?? e.vigaB, ot = Math.min(ue ? e.vigSecTf ?? 8e-3 : e.vigaTf ?? 0.012, Xe / 2 - 1e-3), At = Math.min(ue ? e.vigSecTw ?? 6e-3 : e.vigaTw ?? 8e-3, Qe - 1e-3), st = Au(Xe, Qe, ot, At);
           return {
             A: st.A,
             Iy: st.Iz,
@@ -45795,7 +45795,7 @@ N: D ${s.ND[m].toFixed(1)} \xB7 L ${s.NL[m].toFixed(1)} \xB7 Ex \xB1${(((_a3 = s
       Er
     ]
   ];
-  function Nu(e, t, n, o, a, s, i = s) {
+  function Tu(e, t, n, o, a, s, i = s) {
     const r = o - s / 2, l = o + s / 2, c = a - i / 2, d = a + i / 2, u = 1e-9, p = [];
     let m = 0;
     const f = (A) => {
@@ -45884,7 +45884,7 @@ N: D ${s.ND[m].toFixed(1)} \xB7 L ${s.NL[m].toFixed(1)} \xB7 Ex \xB1${(((_a3 = s
     };
   }
   function Mc(e, t, n, o, a, s, i, r, l, c, d) {
-    const { nxn: u, nyn: p, dx: m, dy: f, nodes: h, elements: E } = qI(t, n, l, c), A = [], M = [], S = Nu(h, E, r, t / 2, n / 2, d).pointLoads, I = (C, y, w, P) => {
+    const { nxn: u, nyn: p, dx: m, dy: f, nodes: h, elements: E } = qI(t, n, l, c), A = [], M = [], S = Tu(h, E, r, t / 2, n / 2, d).pointLoads, I = (C, y, w, P) => {
       if (A.push({
         node: C,
         dof: 0,
@@ -46418,7 +46418,7 @@ N: D ${s.ND[m].toFixed(1)} \xB7 L ${s.NL[m].toFixed(1)} \xB7 Ex \xB1${(((_a3 = s
         const B = A[J][0], z = A[J][1];
         Math.abs(B - b) <= e.col_size / 2 + 1e-6 && Math.abs(z - N) <= e.col_size / 2 + 1e-6 && _.push(J);
       }
-      const v = Nu(A, M, u, b, N, e.col_size, e.col_size), L = p / _.length, O = [
+      const v = Tu(A, M, u, b, N, e.col_size, e.col_size), L = p / _.length, O = [
         ...v.pointLoads
       ];
       for (const J of _) O.push({
@@ -46779,7 +46779,7 @@ N: D ${s.ND[m].toFixed(1)} \xB7 L ${s.NL[m].toFixed(1)} \xB7 Ex \xB1${(((_a3 = s
         const G = S[z][0], Q = S[z][1];
         Math.abs(G - _) <= e.col_x / 2 + 1e-6 && Math.abs(Q - v) <= e.col_y / 2 + 1e-6 && L.push(z);
       }
-      const O = Nu(S, I, f, _, v, e.col_x, e.col_y), C = h / L.length, y = [
+      const O = Tu(S, I, f, _, v, e.col_x, e.col_y), C = h / L.length, y = [
         ...O.pointLoads
       ];
       for (const z of L) y.push({
@@ -47130,7 +47130,7 @@ N: D ${s.ND[m].toFixed(1)} \xB7 L ${s.NL[m].toFixed(1)} \xB7 Ex \xB1${(((_a3 = s
         const G = S[z][0], Q = S[z][1];
         Math.abs(G - _) <= e.col_x / 2 + 1e-6 && Math.abs(Q - v) <= e.col_y / 2 + 1e-6 && L.push(z);
       }
-      const O = Nu(S, I, f, _, v, e.col_x, e.col_y), C = h / L.length, y = [
+      const O = Tu(S, I, f, _, v, e.col_x, e.col_y), C = h / L.length, y = [
         ...O.pointLoads
       ];
       for (const z of L) y.push({
@@ -48101,7 +48101,7 @@ N: D ${s.ND[m].toFixed(1)} \xB7 L ${s.NL[m].toFixed(1)} \xB7 Ex \xB1${(((_a3 = s
         "\u0394 vs SAFE libro": `${((a - i) / i * 100).toFixed(1)} %`
       };
     }
-  }, Al = 0.0254, JI = 0.3048, aL = 0.04788, sL = 6894.76, n2 = 30, o2 = 20, a2 = 8, R0 = n2 * JI, P0 = o2 * JI, P1 = a2 * Al, xp = 3e3 * sL, Np = 0.3, JS = [
+  }, Al = 0.0254, JI = 0.3048, aL = 0.04788, sL = 6894.76, o2 = 30, a2 = 20, s2 = 8, R0 = o2 * JI, P0 = a2 * JI, P1 = s2 * Al, Np = 3e3 * sL, Tp = 0.3, JS = [
     {
       x: 60,
       y: 60,
@@ -48183,8 +48183,8 @@ N: D ${s.ND[m].toFixed(1)} \xB7 L ${s.NL[m].toFixed(1)} \xB7 Ex \xB1${(((_a3 = s
     },
     build(e, t) {
       const n = Math.round(e.theoryType), o = Math.round(e.mesh), a = o, s = o, i = 100 * aL, r = fs({
-        E: xp,
-        nu: Np,
+        E: Np,
+        nu: Tp,
         thickness: P1,
         theoryType: n,
         meshLx: R0,
@@ -48203,7 +48203,7 @@ N: D ${s.ND[m].toFixed(1)} \xB7 L ${s.NL[m].toFixed(1)} \xB7 Ex \xB1${(((_a3 = s
       c.forEach((y, w) => d.set(w, P1));
       const u = /* @__PURE__ */ new Map(), p = /* @__PURE__ */ new Map(), m = /* @__PURE__ */ new Map();
       c.forEach((y, w) => {
-        u.set(w, xp), p.set(w, Np), m.set(w, 24 / 9.81);
+        u.set(w, Np), p.set(w, Tp), m.set(w, 24 / 9.81);
       });
       const f = /* @__PURE__ */ new Map(), h = /* @__PURE__ */ new Map(), E = R0 / a, A = P0 / s, M = E * A;
       l.forEach((y, w) => {
@@ -48297,7 +48297,7 @@ N: D ${s.ND[m].toFixed(1)} \xB7 L ${s.NL[m].toFixed(1)} \xB7 Ex \xB1${(((_a3 = s
         return (1 - $) * (1 - Y) * H + $ * (1 - Y) * J + $ * Y * B + (1 - $) * Y * z;
       }
       console.log(`
-[SAFE Ex.1 \xB7 ${a}\xD7${s} ${n === 1 ? "Thin (Kirchhoff)" : "Thick (Mindlin)"}]  Geom ${n2}'\xD7${o2}'\xD7${a2}"  E=${(xp / 1e6).toFixed(1)} GPa  \u03BD=${Np}`), console.log(`              UL = ${i.toFixed(3)} kN/m\xB2 (= 100 psf)`), console.log("  Punto             X (in)  Y (in)  w_Hek (in)   w_Navier (in)  \u0394%   (bilineal)");
+[SAFE Ex.1 \xB7 ${a}\xD7${s} ${n === 1 ? "Thin (Kirchhoff)" : "Thick (Mindlin)"}]  Geom ${o2}'\xD7${a2}'\xD7${s2}"  E=${(Np / 1e6).toFixed(1)} GPa  \u03BD=${Tp}`), console.log(`              UL = ${i.toFixed(3)} kN/m\xB2 (= 100 psf)`), console.log("  Punto             X (in)  Y (in)  w_Hek (in)   w_Navier (in)  \u0394%   (bilineal)");
       for (const y of JS) {
         const w = y.x * Al, P = y.y * Al, F = O(w, P), $ = Math.abs(F) / Al, Y = y.label.split(" ")[0], D = WS[Y], X = ($ / D - 1) * 100;
         console.log(`  ${y.label.padEnd(36)}  ${y.x.toString().padStart(3)}  ${y.y.toString().padStart(3)}   ${$.toFixed(4)}        ${D.toFixed(4)}     ${X >= 0 ? "+" : ""}${X.toFixed(2)}%`);
@@ -48326,7 +48326,7 @@ N: D ${s.ND[m].toFixed(1)} \xB7 L ${s.NL[m].toFixed(1)} \xB7 Ex \xB1${(((_a3 = s
       if (!(!o.length || !a.length || !((_a3 = s.supports) == null ? void 0 : _a3.size) || !((_b3 = i.densities) == null ? void 0 : _b3.size))) try {
         const r = Ln(o, a, s, i, 12);
         n.render(r, {
-          title: `SAFE Ex.1 SS Plate ${n2}'\xD7${o2}'\xD7${a2}"`,
+          title: `SAFE Ex.1 SS Plate ${o2}'\xD7${a2}'\xD7${s2}"`,
           properties: [
             "E=20.7 GPa  \u03BD=0.3  \u03C1=24 kN/m\xB3"
           ]
@@ -48335,7 +48335,7 @@ N: D ${s.ND[m].toFixed(1)} \xB7 L ${s.NL[m].toFixed(1)} \xB7 Ex \xB1${(((_a3 = s
         console.warn("Modal SAFE Ex.1 error:", r.message);
       }
     }
-  }, El = 0.0254, WI = 0.3048, rL = 0.04788, lL = 6894.76, s2 = 30, i2 = 20, r2 = 8, Tp = s2 * WI, ZS = i2 * WI, ZI = r2 * El, Pc = 3e3 * lL, nd = 0.3, cL = Pc * ZI ** 3 / (12 * (1 - nd ** 2)), KS = 100 * rL, QS = [
+  }, El = 0.0254, WI = 0.3048, rL = 0.04788, lL = 6894.76, i2 = 30, r2 = 20, l2 = 8, yp = i2 * WI, ZS = r2 * WI, ZI = l2 * El, Pc = 3e3 * lL, nd = 0.3, cL = Pc * ZI ** 3 / (12 * (1 - nd ** 2)), KS = 100 * rL, QS = [
     {
       x: 180,
       y: 120,
@@ -48403,7 +48403,7 @@ N: D ${s.ND[m].toFixed(1)} \xB7 L ${s.NL[m].toFixed(1)} \xB7 Ex \xB1${(((_a3 = s
       }
     },
     build(e, t) {
-      const n = e.lambda, o = n * Tp * cL / Pc, a = Math.round(e.mesh), s = a, i = a, r = Tp / s, l = ZS / i, c = [];
+      const n = e.lambda, o = n * yp * cL / Pc, a = Math.round(e.mesh), s = a, i = a, r = yp / s, l = ZS / i, c = [];
       for (let y = 0; y <= i; y++) for (let w = 0; w <= s; w++) c.push([
         w * r,
         y * l,
@@ -48514,7 +48514,7 @@ N: D ${s.ND[m].toFixed(1)} \xB7 L ${s.NL[m].toFixed(1)} \xB7 Ex \xB1${(((_a3 = s
         t.deformOutputs.val = Jt(t.nodes.val, t.elements.val, t.nodeInputs.val, t.elementInputs.val), t.analyzeOutputs.val = Kt(t.nodes.val, t.elements.val, t.elementInputs.val, t.deformOutputs.val);
         const w = t.deformOutputs.val.deformations;
         console.log(`
-[SAFE Ex.4 \xB7 ${s}\xD7${i}]  Geom ${s2}'\xD7${i2}'\xD7${r2}"  E=${(Pc / 1e6).toFixed(1)} GPa  \u03BD=${nd}`), console.log(`  q = ${KS.toFixed(3)} kN/m\xB2 (= 100 psf)`), console.log(`  \u03BB = ${n} \u2192 Ib = ${(o * 1e6).toFixed(2)} \xD7 10\u207B\u2076 m\u2074 \u2192 viga ${(T * 100).toFixed(1)}cm \xD7 ${(_ * 100).toFixed(0)}cm (J\u22480)`), console.log("  Punto                          X(in) Y(in) w_Hek(in)  w_Teor(in) \u0394%");
+[SAFE Ex.4 \xB7 ${s}\xD7${i}]  Geom ${i2}'\xD7${r2}'\xD7${l2}"  E=${(Pc / 1e6).toFixed(1)} GPa  \u03BD=${nd}`), console.log(`  q = ${KS.toFixed(3)} kN/m\xB2 (= 100 psf)`), console.log(`  \u03BB = ${n} \u2192 Ib = ${(o * 1e6).toFixed(2)} \xD7 10\u207B\u2076 m\u2074 \u2192 viga ${(T * 100).toFixed(1)}cm \xD7 ${(_ * 100).toFixed(0)}cm (J\u22480)`), console.log("  Punto                          X(in) Y(in) w_Hek(in)  w_Teor(in) \u0394%");
         for (const P of QS) {
           const F = P.x * El, $ = P.y * El, Y = y(F, $), D = Math.abs(Y) / El, X = P.label.split(" ")[0], R = eM[X], k = (D / R - 1) * 100;
           console.log(`  ${P.label.padEnd(40)} ${P.x.toString().padStart(3)} ${P.y.toString().padStart(3)}  ${D.toFixed(4)}     ${R.toFixed(4)}    ${k >= 0 ? "+" : ""}${k.toFixed(2)}%`);
@@ -48528,7 +48528,7 @@ N: D ${s.ND[m].toFixed(1)} \xB7 L ${s.NL[m].toFixed(1)} \xB7 Ex \xB1${(((_a3 = s
       var _a3;
       const n = {}, o = (_a3 = t.deformOutputs.val) == null ? void 0 : _a3.deformations;
       if (!o) return n;
-      const a = Math.round(e.mesh), s = a, i = a, r = Tp / s, l = ZS / i;
+      const a = Math.round(e.mesh), s = a, i = a, r = yp / s, l = ZS / i;
       function c(d, u) {
         var _a4, _b3, _c3, _d2;
         const p = Math.min(s - 1, Math.max(0, Math.floor(d / r))), m = Math.min(i - 1, Math.max(0, Math.floor(u / l))), f = (d - p * r) / r, h = (u - m * l) / l, E = m * (s + 1) + p, A = m * (s + 1) + p + 1, M = (m + 1) * (s + 1) + p + 1, g = (m + 1) * (s + 1) + p, S = ((_a4 = o.get(E)) == null ? void 0 : _a4[2]) ?? 0, I = ((_b3 = o.get(A)) == null ? void 0 : _b3[2]) ?? 0, x = ((_c3 = o.get(M)) == null ? void 0 : _c3[2]) ?? 0, b = ((_d2 = o.get(g)) == null ? void 0 : _d2[2]) ?? 0;
@@ -48552,7 +48552,7 @@ N: D ${s.ND[m].toFixed(1)} \xB7 L ${s.NL[m].toFixed(1)} \xB7 Ex \xB1${(((_a3 = s
           densities: r
         }, 12);
         n.render(l, {
-          title: `SAFE Ex.4 Placa+Vigas ${s2}'\xD7${i2}'\xD7${r2}"  \u03BB=${e.lambda}`,
+          title: `SAFE Ex.4 Placa+Vigas ${i2}'\xD7${r2}'\xD7${l2}"  \u03BB=${e.lambda}`,
           properties: [
             "E=20.7 GPa  \u03BD=0.3"
           ]
@@ -49678,7 +49678,7 @@ N: D ${s.ND[m].toFixed(1)} \xB7 L ${s.NL[m].toFixed(1)} \xB7 Ex \xB1${(((_a3 = s
       for (const [W, ie] of M) oe.push(...xL(W, ie, 0, i + r, l));
       t.objects3D.val = oe;
     }
-  }, yp = 9.80665;
+  }, Cp = 9.80665;
   function yL(e, t, n, o, a, s = 16747520) {
     const i = [], r = new pn({
       color: s,
@@ -49933,7 +49933,7 @@ N: D ${s.ND[m].toFixed(1)} \xB7 L ${s.NL[m].toFixed(1)} \xB7 Ex \xB1${(((_a3 = s
       };
     },
     build(e, t) {
-      const n = e.L, o = e.Bz, a = e.t_zap, s = e.b_viga, i = e.h_viga, r = e.h_ped, l = e.b_ped, c = e.ks_tonfm3 * yp, d = Math.round(e.nx), u = d + 1, p = n / d, m = o / 2, f = [
+      const n = e.L, o = e.Bz, a = e.t_zap, s = e.b_viga, i = e.h_viga, r = e.h_ped, l = e.b_ped, c = e.ks_tonfm3 * Cp, d = Math.round(e.nx), u = d + 1, p = n / d, m = o / 2, f = [
         [
           e.x1,
           m
@@ -49955,12 +49955,12 @@ N: D ${s.ND[m].toFixed(1)} \xB7 L ${s.NL[m].toFixed(1)} \xB7 Ex \xB1${(((_a3 = s
         e.P2,
         e.P3,
         e.P4
-      ].map((z) => z * yp), E = [
+      ].map((z) => z * Cp), E = [
         e.M1,
         e.M2,
         e.M3,
         e.M4
-      ].map((z) => z * yp), A = [];
+      ].map((z) => z * Cp), A = [];
       for (let z = 0; z < u; ++z) A.push([
         z * p,
         m,
@@ -50048,19 +50048,19 @@ N: D ${s.ND[m].toFixed(1)} \xB7 L ${s.NL[m].toFixed(1)} \xB7 Ex \xB1${(((_a3 = s
       for (const [z, G] of f) B.push(...CL(z, G, a + i, r, l));
       t.objects3D.val = B;
     }
-  }, Tu = Cn.params, yu = {
-    ...Tu
+  }, yu = Cn.params, Cu = {
+    ...yu
   };
-  yu.slabOn = {
-    ...Tu.slabOn,
+  Cu.slabOn = {
+    ...yu.slabOn,
     default: 1
   };
-  yu.bracesMode = {
-    ...Tu.bracesMode,
+  Cu.bracesMode = {
+    ...yu.bracesMode,
     default: 0
   };
-  yu.slabT = {
-    ...Tu.slabT,
+  Cu.slabT = {
+    ...yu.slabT,
     default: 0.15
   };
   const vL = {
@@ -50090,7 +50090,7 @@ N: D ${s.ND[m].toFixed(1)} \xB7 L ${s.NL[m].toFixed(1)} \xB7 Ex \xB1${(((_a3 = s
       "displacementZ"
     ],
     hasModal: true,
-    params: yu,
+    params: Cu,
     build: Cn.build,
     runModal: Cn.runModal,
     computedLabels: Cn.computedLabels
@@ -50597,7 +50597,7 @@ N: D ${s.ND[m].toFixed(1)} \xB7 L ${s.NL[m].toFixed(1)} \xB7 Ex \xB1${(((_a3 = s
         const k = Y(a(Pa / 2, 0))[1] - 0.1, H = Y(a(Pa / 2, Pi))[1] + 0.1, J = new Rn(new gn().setFromPoints([
           new Pt(0, 0, k),
           new Pt(0, 0, H)
-        ]), new pu({
+        ]), new fu({
           color: 16098596,
           dashSize: 0.08,
           gapSize: 0.06
@@ -50611,7 +50611,7 @@ N: D ${s.ND[m].toFixed(1)} \xB7 L ${s.NL[m].toFixed(1)} \xB7 Ex \xB1${(((_a3 = s
       console.log(`[Deep Beam FEA] modos incompatibles=${e.incomp ? "s\xED" : "no"} \xB7 ux(esquina)=${(C(0, 0).ux * 1e6).toFixed(3)}e-3 mm \xB7 uy(l/2,0)=${(C(Pa / 2, 0).uy * 1e6).toFixed(3)}e-3 mm \xB7 uy(l/2,h)=${(C(Pa / 2, Pi).uy * 1e6).toFixed(3)}e-3 mm`);
     }
   };
-  function Cu(e, t, n = 0.25) {
+  function _u(e, t, n = 0.25) {
     setTimeout(() => {
       var _a3;
       const o = (_a3 = document.querySelector("#viewer")) == null ? void 0 : _a3.__settings;
@@ -50631,7 +50631,7 @@ N: D ${s.ND[m].toFixed(1)} \xB7 L ${s.NL[m].toFixed(1)} \xB7 Ex \xB1${(((_a3 = s
     "bendingYY",
     "bendingXY",
     "transverseShearMax"
-  ], Cp = 1e8, qi = 1, l2 = 1, PL = 1, kL = {
+  ], _p = 1e8, qi = 1, c2 = 1, PL = 1, kL = {
     id: "macneal-harder-1985-placa-rectangular",
     name: "SAP2000 2-005 \xB7 Shell \u2013 Rectangular plate with static loads (MacNeal & Harder 1985, Timoshenko 1959)",
     category: "2\uFE0F\u20E3 Shells \xB7 \u{1F9F1} Placas",
@@ -50679,7 +50679,7 @@ N: D ${s.ND[m].toFixed(1)} \xB7 L ${s.NL[m].toFixed(1)} \xB7 Ex \xB1${(((_a3 = s
       }
     },
     build(e, t) {
-      const n = Math.round(e.form), o = Math.round(e.malla), a = 1 * qi, s = Math.round(e.largo) * qi, i = Math.round(e.borde) === 1, r = 17472e3 * l2 * Cp, l = 0.3, c = 1e-4 * qi, d = (g, S) => g * (o + 1) + S, u = [], p = [];
+      const n = Math.round(e.form), o = Math.round(e.malla), a = 1 * qi, s = Math.round(e.largo) * qi, i = Math.round(e.borde) === 1, r = 17472e3 * c2 * _p, l = 0.3, c = 1e-4 * qi, d = (g, S) => g * (o + 1) + S, u = [], p = [];
       for (let g = 0; g <= o; g++) for (let S = 0; S <= o; S++) u.push([
         a * g / o,
         s * S / o,
@@ -50707,13 +50707,13 @@ N: D ${s.ND[m].toFixed(1)} \xB7 L ${s.NL[m].toFixed(1)} \xB7 Ex \xB1${(((_a3 = s
       if (Math.round(e.carga) === 2) f.set(d(0, 0), [
         0,
         0,
-        -4e-4 * PL * Cp / 4,
+        -4e-4 * PL * _p / 4,
         0,
         0,
         0
       ]);
       else {
-        const g = -1e-4 * l2 * Cp, S = a / o * (s / o);
+        const g = -1e-4 * c2 * _p, S = a / o * (s / o);
         for (let I = 0; I <= o; I++) for (let x = 0; x <= o; x++) {
           const b = (I === 0 || I === o ? 0.5 : 1) * (x === 0 || x === o ? 0.5 : 1);
           f.set(d(I, x), [
@@ -50746,7 +50746,7 @@ N: D ${s.ND[m].toFixed(1)} \xB7 L ${s.NL[m].toFixed(1)} \xB7 Ex \xB1${(((_a3 = s
       }, E);
       t.deformOutputs.val = A;
       const M = A.deformations.get(d(0, 0));
-      Cu(Math.max(a, s), Math.abs(M[2])), console.log(`[SAP 2-005] formulaci\xF3n pf=${n} \xB7 malla ${o}\xD7${o} \xB7 cuarto ${a}\xD7${s} \xB7 ${i ? "empotrado" : "simple"} \xB7 Uz(centro) = ${(Math.abs(M[2]) / qi).toFixed(4)} in`);
+      _u(Math.max(a, s), Math.abs(M[2])), console.log(`[SAP 2-005] formulaci\xF3n pf=${n} \xB7 malla ${o}\xD7${o} \xB7 cuarto ${a}\xD7${s} \xB7 ${i ? "empotrado" : "simple"} \xB7 Uz(centro) = ${(Math.abs(M[2]) / qi).toFixed(4)} in`);
     }
   }, $L = {
     id: "roark-young-1975-placa-anular",
@@ -50772,7 +50772,7 @@ N: D ${s.ND[m].toFixed(1)} \xB7 L ${s.NL[m].toFixed(1)} \xB7 Ex \xB1${(((_a3 = s
       }
     },
     build(e, t) {
-      const n = Math.round(e.form), o = Math.round(e.v13), a = 1.4 * qi, s = 2 * qi, i = 1.8 * qi, r = 0.5 * qi, l = 18e6 * l2, c = 0.3, d = 6, u = 96, p = [], m = [], f = [];
+      const n = Math.round(e.form), o = Math.round(e.v13), a = 1.4 * qi, s = 2 * qi, i = 1.8 * qi, r = 0.5 * qi, l = 18e6 * c2, c = 0.3, d = 6, u = 96, p = [], m = [], f = [];
       for (let b = 0; b <= d; b++) {
         m.push([]);
         const N = a + (s - a) * b / d;
@@ -50853,7 +50853,7 @@ N: D ${s.ND[m].toFixed(1)} \xB7 L ${s.NL[m].toFixed(1)} \xB7 Ex \xB1${(((_a3 = s
       t.deformOutputs.val = I;
       let x = 0;
       for (const b of m[d]) x += I.deformations.get(b)[2];
-      Cu(2 * s, Math.abs(x / m[d].length)), console.log(`[SAP 2-012] pf=${n} v13=v23=${o} \xB7 Uz borde exterior = ${(x / m[d].length / qi).toExponential(6)} in (Roark: flexi\xF3n \u22120.00521, suma \u22120.00534)`);
+      _u(2 * s, Math.abs(x / m[d].length)), console.log(`[SAP 2-012] pf=${n} v13=v23=${o} \xB7 Uz borde exterior = ${(x / m[d].length / qi).toExponential(6)} in (Roark: flexi\xF3n \u22120.00521, suma \u22120.00534)`);
     }
   }, $1 = [
     [
@@ -50929,7 +50929,7 @@ N: D ${s.ND[m].toFixed(1)} \xB7 L ${s.NL[m].toFixed(1)} \xB7 Ex \xB1${(((_a3 = s
     3,
     4,
     5
-  ], _p = (e, t) => [
+  ], vp = (e, t) => [
     1e-3 * (e + t / 2),
     1e-3 * (t + e / 2),
     1e-3 * (e * e + e * t + t * t) / 2,
@@ -50995,7 +50995,7 @@ N: D ${s.ND[m].toFixed(1)} \xB7 L ${s.NL[m].toFixed(1)} \xB7 Ex \xB1${(((_a3 = s
           true,
           false
         ]);
-        const g = _p(...$1[M]), S = [
+        const g = vp(...$1[M]), S = [
           0,
           0,
           0,
@@ -51034,10 +51034,10 @@ N: D ${s.ND[m].toFixed(1)} \xB7 L ${s.NL[m].toFixed(1)} \xB7 Ex \xB1${(((_a3 = s
       }
       let h = 0;
       for (const M of DL) {
-        const g = m.deformations.get(M), S = _p(...$1[M]), I = Math.max(...$1.map(([x, b]) => Math.abs(_p(x, b)[r[0]])));
+        const g = m.deformations.get(M), S = vp(...$1[M]), I = Math.max(...$1.map(([x, b]) => Math.abs(vp(x, b)[r[0]])));
         for (const x of r) h = Math.max(h, Math.abs(g[x] - S[x]) / I * 100);
       }
-      Cu(0.24, Math.max(...l.map((M, g) => Math.abs(m.deformations.get(g)[r[0]]))), 0.1);
+      _u(0.24, Math.max(...l.map((M, g) => Math.abs(m.deformations.get(g)[r[0]]))), 0.1);
       const E = (M) => {
         var _a4;
         return (_a4 = f == null ? void 0 : f[M]) == null ? void 0 : _a4.get(0);
@@ -51175,7 +51175,7 @@ N: D ${s.ND[m].toFixed(1)} \xB7 L ${s.NL[m].toFixed(1)} \xB7 Ex \xB1${(((_a3 = s
         console.error("[SAP 2-007] analyze:", S);
       }
       const M = A.deformations.get(d(0, 0))[0], g = A.deformations.get(d(0, o))[1];
-      Cu(a, Math.abs(M), 0.15), console.log(`[SAP 2-007] pf=${n} \xB7 malla ${o}\xD7${o} \xB7 Ux(1) = ${M.toFixed(4)} ft \xB7 Uy(9) = ${g.toFixed(4)} ft (SAP2000 thin 0.0939 / thick 0.0927 \xB7 MacNeal-Harder 0.0940)`);
+      _u(a, Math.abs(M), 0.15), console.log(`[SAP 2-007] pf=${n} \xB7 malla ${o}\xD7${o} \xB7 Ux(1) = ${M.toFixed(4)} ft \xB7 Uy(9) = ${g.toFixed(4)} ft (SAP2000 thin 0.0939 / thick 0.0927 \xB7 MacNeal-Harder 0.0940)`);
     }
   }, QI = 24, zL = 9.81, aM = QI / zL, HL = {
     id: "membrana-csi",
@@ -52874,7 +52874,7 @@ N: D ${s.ND[m].toFixed(1)} \xB7 L ${s.NL[m].toFixed(1)} \xB7 Ex \xB1${(((_a3 = s
     ]);
     return m;
   }
-  function _u(e) {
+  function vu(e) {
     return /* @__PURE__ */ new Map();
   }
   function or(e, t, n) {
@@ -52999,7 +52999,7 @@ N: D ${s.ND[m].toFixed(1)} \xB7 L ${s.NL[m].toFixed(1)} \xB7 Ex \xB1${(((_a3 = s
           0,
           e.H
         ]
-      ], n, 1, o, a), i = _u(o.length);
+      ], n, 1, o, a), i = vu(o.length);
       or(i, s[0][0], [
         0,
         2
@@ -53116,7 +53116,7 @@ N: D ${s.ND[m].toFixed(1)} \xB7 L ${s.NL[m].toFixed(1)} \xB7 Ex \xB1${(((_a3 = s
           0,
           e.H
         ]
-      ], n, o, a, s), r = _u(a.length);
+      ], n, o, a, s), r = vu(a.length);
       for (let p = 0; p <= o; p++) or(r, i[p][0], [
         0,
         2,
@@ -53219,7 +53219,7 @@ N: D ${s.ND[m].toFixed(1)} \xB7 L ${s.NL[m].toFixed(1)} \xB7 Ex \xB1${(((_a3 = s
           0,
           44
         ]
-      ], n, n, o, a), i = _u(o.length);
+      ], n, n, o, a), i = vu(o.length);
       for (let u = 0; u <= n; u++) or(i, s[u][0], [
         0,
         2,
@@ -53471,7 +53471,7 @@ N: D ${s.ND[m].toFixed(1)} \xB7 L ${s.NL[m].toFixed(1)} \xB7 Ex \xB1${(((_a3 = s
           2,
           3
         ]
-      ], a = _u(n.length);
+      ], a = vu(n.length);
       or(a, 0, [
         0,
         2
@@ -55514,7 +55514,7 @@ N: D ${s.ND[m].toFixed(1)} \xB7 L ${s.NL[m].toFixed(1)} \xB7 Ex \xB1${(((_a3 = s
       `  MATERIAL  "${e}"    FC 2855.205`
     ];
   }
-  function Fm(e) {
+  function Dm(e) {
     const t = [];
     let n = `  FRAMESECTION  "${e.name}"  MATERIAL "${e.material}"  SHAPE "${e.shape}"`;
     e.D !== void 0 && (n += `  D ${uo(e.D)}`), e.B !== void 0 && (n += ` B ${uo(e.B)}`), e.TF !== void 0 && (n += ` TF ${uo(e.TF)}`), e.TW !== void 0 && (n += ` TW ${uo(e.TW)}`), e.T !== void 0 && (n += ` T ${uo(e.T)}`), e.fillMaterial && (n += ` FILLMATERIAL "${e.fillMaterial}"  `), t.push(n);
@@ -55658,7 +55658,7 @@ N: D ${s.ND[m].toFixed(1)} \xB7 L ${s.NL[m].toFixed(1)} \xB7 Ex \xB1${(((_a3 = s
     r.push('  STORY "Base"  ELEV 0 '), r.push(""), r.push("$ GRIDS"), r.push('  GRIDSYSTEM "G1"  TYPE "CARTESIAN"  BUBBLESIZE 1.25 '), r.push(""), r.push("$ DIAPHRAGM NAMES"), r.push('  DIAPHRAGM "D1"    TYPE RIGID'), r.push(""), r.push("$ MATERIAL PROPERTIES"), e.materialType === "Steel" ? r.push(...Wh("A992Fy50", e.E / 9.80665, e.gamma / 9.80665)) : r.push(...tb("concrete", e.E / 9.80665, e.gamma / 9.80665)), r.push(""), r.push("$ FRAME SECTIONS");
     for (let l = 0; l < n; l++) {
       const c = Math.pow(12 * i[l], 0.25);
-      r.push(...Fm({
+      r.push(...Dm({
         name: `COL_S${l + 1}`,
         material: e.materialType === "Steel" ? "A992Fy50" : "concrete",
         shape: e.materialType === "Steel" ? "Steel I/Wide Flange" : "Concrete Rectangular",
@@ -55668,7 +55668,7 @@ N: D ${s.ND[m].toFixed(1)} \xB7 L ${s.NL[m].toFixed(1)} \xB7 Ex \xB1${(((_a3 = s
         TW: 0.012
       }));
     }
-    r.push(...Fm({
+    r.push(...Dm({
       name: "BEAM_RIGID",
       material: e.materialType === "Steel" ? "A992Fy50" : "concrete",
       shape: "Concrete Rectangular",
@@ -55763,7 +55763,7 @@ N: D ${s.ND[m].toFixed(1)} \xB7 L ${s.NL[m].toFixed(1)} \xB7 Ex \xB1${(((_a3 = s
     e.materialType === "Steel" ? n.push(...Wh(e.materialName, r.E / 9.80665, r.rho * 9.80665 / 9.80665)) : n.push(...tb(e.materialName, r.E / 9.80665, r.rho * 9.80665 / 9.80665)), n.push("");
     const l = /* @__PURE__ */ new Set();
     n.push("$ FRAME SECTIONS");
-    for (const p of e.sectionByElement) l.has(p.e2kName) || (l.add(p.e2kName), n.push(...Fm({
+    for (const p of e.sectionByElement) l.has(p.e2kName) || (l.add(p.e2kName), n.push(...Dm({
       name: p.e2kName,
       material: e.materialName,
       shape: p.e2kShape,
@@ -55874,7 +55874,7 @@ N: D ${s.ND[m].toFixed(1)} \xB7 L ${s.NL[m].toFixed(1)} \xB7 Ex \xB1${(((_a3 = s
     }
     return o;
   }
-  function c2(e, t, n = 1) {
+  function d2(e, t, n = 1) {
     return e.map((o, a) => o.map((s, i) => s + n * t[a][i]));
   }
   function rs(e) {
@@ -55957,7 +55957,7 @@ N: D ${s.ND[m].toFixed(1)} \xB7 L ${s.NL[m].toFixed(1)} \xB7 Ex \xB1${(((_a3 = s
     };
   }
   function ar(e) {
-    const { M: t, K: n, loadFunc: o, u0: a, v0: s, dt: i, nSteps: r } = e, l = t.length, c = e.C ?? rs(l), d = e.gamma ?? 0.5, u = e.beta ?? 0.25, p = o(0), m = B1(c, s), f = B1(n, a), h = p.map((v, L) => v - m[L] - f[L]), E = e.a0 === "cero" ? new Array(l).fill(0) : cM(t, h), A = 1 / (u * i * i), M = d / (u * i), g = c2(c2(n, t, A), c, M), S = [
+    const { M: t, K: n, loadFunc: o, u0: a, v0: s, dt: i, nSteps: r } = e, l = t.length, c = e.C ?? rs(l), d = e.gamma ?? 0.5, u = e.beta ?? 0.25, p = o(0), m = B1(c, s), f = B1(n, a), h = p.map((v, L) => v - m[L] - f[L]), E = e.a0 === "cero" ? new Array(l).fill(0) : cM(t, h), A = 1 / (u * i * i), M = d / (u * i), g = d2(d2(n, t, A), c, M), S = [
       0
     ], I = [
       a.slice()
@@ -55987,7 +55987,7 @@ N: D ${s.ND[m].toFixed(1)} \xB7 L ${s.NL[m].toFixed(1)} \xB7 Ex \xB1${(((_a3 = s
   function Hr(e, t, n) {
     return (o) => o >= t && o <= n ? e : 0;
   }
-  function vu(e, t, n) {
+  function Lu(e, t, n) {
     return (o) => {
       const a = new Array(n).fill(0);
       return a[t] = e(o), a;
@@ -56003,9 +56003,9 @@ N: D ${s.ND[m].toFixed(1)} \xB7 L ${s.NL[m].toFixed(1)} \xB7 Ex \xB1${(((_a3 = s
       M: a
     };
   }
-  function Lu(e, t, n, o, a, s = a) {
+  function wu(e, t, n, o, a, s = a) {
     const i = o * o - n * n, r = 2 * n * o * (a * o - s * n) / i, l = 2 * (s * o - a * n) / i;
-    return c2(e.map((c) => c.map((d) => r * d)), t, l);
+    return d2(e.map((c) => c.map((d) => r * d)), t, l);
   }
   const $0 = {
     DLF_max: 1.9,
@@ -56181,7 +56181,7 @@ N: D ${s.ND[m].toFixed(1)} \xB7 L ${s.NL[m].toFixed(1)} \xB7 Ex \xB1${(((_a3 = s
         [
           2 * e.xi * Math.sqrt(s * a)
         ]
-      ], p = vu(Hr(e.F0_lb, 0, e.td_s), 0, 1), m = Math.floor(e.tEnd_s / e.dt_s), f = ar({
+      ], p = Lu(Hr(e.F0_lb, 0, e.td_s), 0, 1), m = Math.floor(e.tEnd_s / e.dt_s), f = ar({
         M: c,
         K: d,
         C: u,
@@ -56862,7 +56862,7 @@ N: D ${s.ND[m].toFixed(1)} \xB7 L ${s.NL[m].toFixed(1)} \xB7 Ex \xB1${(((_a3 = s
         f += `    Mode 1: {${S.map((C) => C.toFixed(3)).join(", ")}}  (libro {1.000, 1.263})
 `, f += `    Mode 2: {${I.map((C) => C.toFixed(3)).join(", ")}}  (libro {1.000, -1.629})
 `;
-        const x = Math.sqrt(h.omega2[0]), b = Math.sqrt(h.omega2[1]), N = Lu(m, p, x, b, e.xi), T = vu(Hr(e.F0_lb, 0, e.pulseDur_s), 1, 2), _ = Math.floor(e.tEnd_s / e.dt_s), v = ar({
+        const x = Math.sqrt(h.omega2[0]), b = Math.sqrt(h.omega2[1]), N = wu(m, p, x, b, e.xi), T = Lu(Hr(e.F0_lb, 0, e.pulseDur_s), 1, 2), _ = Math.floor(e.tEnd_s / e.dt_s), v = ar({
           M: m,
           K: p,
           C: N,
@@ -57250,7 +57250,7 @@ N: D ${s.ND[m].toFixed(1)} \xB7 L ${s.NL[m].toFixed(1)} \xB7 Ex \xB1${(((_a3 = s
       let M = `[Paz 8.1] 2-DOF triangular impulse
 `;
       try {
-        const g = Gl(p, m), S = Math.sqrt(g.omega2[0]), I = Math.sqrt(g.omega2[1]), x = Lu(m, p, S, I, e.xi), b = Math.floor(e.tEnd_s / e.dt_s), N = ar({
+        const g = Gl(p, m), S = Math.sqrt(g.omega2[0]), I = Math.sqrt(g.omega2[1]), x = wu(m, p, S, I, e.xi), b = Math.floor(e.tEnd_s / e.dt_s), N = ar({
           M: m,
           K: p,
           C: x,
@@ -57596,7 +57596,7 @@ N: D ${s.ND[m].toFixed(1)} \xB7 L ${s.NL[m].toFixed(1)} \xB7 Ex \xB1${(((_a3 = s
           r += `    f${g + 1} = ${M.toFixed(4)} Hz  (libro ${S.toFixed(2)}, \u0394 ${I.toFixed(3)}%)
 `;
         });
-        const c = Math.sqrt(l.omega2[0]), d = Math.sqrt(l.omega2[l.omega2.length - 1]), u = Lu(i, s, c, d, e.xi), p = vu(Hr(e.F0_lb, 0, e.pulseDur_s), 3, 4), m = Math.floor(e.tEnd_s / e.dt_s), E = ar({
+        const c = Math.sqrt(l.omega2[0]), d = Math.sqrt(l.omega2[l.omega2.length - 1]), u = wu(i, s, c, d, e.xi), p = Lu(Hr(e.F0_lb, 0, e.pulseDur_s), 3, 4), m = Math.floor(e.tEnd_s / e.dt_s), E = ar({
           M: i,
           K: s,
           C: u,
@@ -58079,7 +58079,7 @@ N: D ${s.ND[m].toFixed(1)} \xB7 L ${s.NL[m].toFixed(1)} \xB7 Ex \xB1${(((_a3 = s
       for (let Ie = 0; Ie < n; Ie++) for (let Ne = 0; Ne < 4; Ne++) for (let Ze = 0; Ze < 4; Ze++) R[2 * Ie + Ne][2 * Ie + Ze] += $[Ne][Ze], k[2 * Ie + Ne][2 * Ie + Ze] += D[Ne][Ze];
       const H = [];
       for (let Ie = 2; Ie < X - 2; Ie++) H.push(Ie);
-      const J = H.map((Ie) => H.map((Ne) => R[Ie][Ne])), B = H.map((Ie) => H.map((Ne) => k[Ie][Ne])), z = H.indexOf(2 * M), G = Gl(J, B), Q = Math.sqrt(G.omega2[0]), j = Math.sqrt(G.omega2[1] ?? G.omega2[0] * 9), K = e.xi > 0 ? Lu(B, J, Q, j, e.xi) : void 0, re = Q / (2 * Math.PI), ce = 1 / re, ge = 192 * e.E_psi * e.I_in4 / Math.pow(o, 3), oe = (Ie) => Ie < 0 ? [
+      const J = H.map((Ie) => H.map((Ne) => R[Ie][Ne])), B = H.map((Ie) => H.map((Ne) => k[Ie][Ne])), z = H.indexOf(2 * M), G = Gl(J, B), Q = Math.sqrt(G.omega2[0]), j = Math.sqrt(G.omega2[1] ?? G.omega2[0] * 9), K = e.xi > 0 ? wu(B, J, Q, j, e.xi) : void 0, re = Q / (2 * Math.PI), ce = 1 / re, ge = 192 * e.E_psi * e.I_in4 / Math.pow(o, 3), oe = (Ie) => Ie < 0 ? [
         0
       ] : Ie <= e.t1_s ? [
         e.F_lb
@@ -58204,7 +58204,7 @@ N: D ${s.ND[m].toFixed(1)} \xB7 L ${s.NL[m].toFixed(1)} \xB7 Ex \xB1${(((_a3 = s
       units: "TONF M",
       title1: "Paz 10.7 Fixed-Fixed Beam",
       title2: "Validation"
-    })), s.push("$ STORIES - IN SEQUENCE FROM TOP"), s.push('  STORY "Story1"  HEIGHT 0.001 MASTERSTORY "Yes"  '), s.push('  STORY "Base"  ELEV -0.001 '), s.push(""), s.push("$ GRIDS"), s.push('  GRIDSYSTEM "G1"  TYPE "CARTESIAN"  BUBBLESIZE 1.25 '), s.push(""), s.push("$ DIAPHRAGM NAMES"), s.push('  DIAPHRAGM "D1"    TYPE RIGID'), s.push(""), s.push("$ MATERIAL PROPERTIES"), s.push(...Wh("A992Fy50", n, 7.849)), s.push(""), s.push("$ FRAME SECTIONS"), s.push(...Fm({
+    })), s.push("$ STORIES - IN SEQUENCE FROM TOP"), s.push('  STORY "Story1"  HEIGHT 0.001 MASTERSTORY "Yes"  '), s.push('  STORY "Base"  ELEV -0.001 '), s.push(""), s.push("$ GRIDS"), s.push('  GRIDSYSTEM "G1"  TYPE "CARTESIAN"  BUBBLESIZE 1.25 '), s.push(""), s.push("$ DIAPHRAGM NAMES"), s.push('  DIAPHRAGM "D1"    TYPE RIGID'), s.push(""), s.push("$ MATERIAL PROPERTIES"), s.push(...Wh("A992Fy50", n, 7.849)), s.push(""), s.push("$ FRAME SECTIONS"), s.push(...Dm({
       name: "BEAM_PAZ10_7",
       material: "A992Fy50",
       shape: "Steel I/Wide Flange",
@@ -58809,7 +58809,7 @@ N: D ${s.ND[m].toFixed(1)} \xB7 L ${s.NL[m].toFixed(1)} \xB7 Ex \xB1${(((_a3 = s
           });
           const r = Math.sqrt(i.omega2[0]), l = Math.sqrt(i.omega2[Math.min(5, i.omega2.length - 1)]), c = rs(6), d = 2 * e.xi * r * l / (r + l), u = 2 * e.xi / (r + l);
           for (let S = 0; S < 6; S++) for (let I = 0; I < 6; I++) c[S][I] = d * s[S][I] + u * a[S][I];
-          const p = vu(Hr(e.F0_lb, 0, e.pulseDur_s), 2, 6), m = Math.floor(e.tEnd_s / e.dt_s), E = ar({
+          const p = Lu(Hr(e.F0_lb, 0, e.pulseDur_s), 2, 6), m = Math.floor(e.tEnd_s / e.dt_s), E = ar({
             M: s,
             K: a,
             C: c,
@@ -59489,7 +59489,7 @@ N: D ${s.ND[m].toFixed(1)} \xB7 L ${s.NL[m].toFixed(1)} \xB7 Ex \xB1${(((_a3 = s
       t.deformOutputs.val = Y, t.analyzeOutputs.val = Kt(i, u, $, Y);
     }
   }, Qh = 64, Fw = (e) => e * Math.PI / 180;
-  function vp(e, t = Qh) {
+  function Lp(e, t = Qh) {
     switch (e.tipo) {
       case "rect": {
         const { d: n, b: o } = e;
@@ -59754,14 +59754,14 @@ N: D ${s.ND[m].toFixed(1)} \xB7 L ${s.NL[m].toFixed(1)} \xB7 Ex \xB1${(((_a3 = s
     return [];
   }
   function Bw(e, t = Qh) {
-    return e.tipo === "tube" ? vp({
+    return e.tipo === "tube" ? Lp({
       tipo: "rect",
       d: e.d,
       b: e.b
-    }) : e.tipo === "pipe" ? vp({
+    }) : e.tipo === "pipe" ? Lp({
       tipo: "circle",
       d: e.d
-    }, t) : vp(e, t);
+    }, t) : Lp(e, t);
   }
   function Yw(e) {
     let t = 0, n = 0, o = 0, a = 0, s = 0, i = 0;
@@ -60071,7 +60071,7 @@ N: D ${s.ND[m].toFixed(1)} \xB7 L ${s.NL[m].toFixed(1)} \xB7 Ex \xB1${(((_a3 = s
     };
   }
   const MM = (e) => e === void 0 || !isFinite(e) ? "0" : Number(e.toPrecision(7)).toString();
-  function d2(e, t, n) {
+  function m2(e, t, n) {
     var _a3, _b3, _c3, _d2, _e, _f2;
     const o = e.elementInputs;
     return n.length >= 3 ? `t=${MM((_a3 = o.thicknesses) == null ? void 0 : _a3.get(t))}` : [
@@ -60108,7 +60108,7 @@ N: D ${s.ND[m].toFixed(1)} \xB7 L ${s.NL[m].toFixed(1)} \xB7 Ex \xB1${(((_a3 = s
           ...n
         ]
       ])),
-      secClave: e.elements.map((t, n) => d2(e, n, t))
+      secClave: e.elements.map((t, n) => m2(e, n, t))
     };
   }
   const qw = {
@@ -60162,7 +60162,7 @@ N: D ${s.ND[m].toFixed(1)} \xB7 L ${s.NL[m].toFixed(1)} \xB7 Ex \xB1${(((_a3 = s
       const le = (_a4 = M.get(E(V))) == null ? void 0 : _a4.find((_e) => !S.has(_e));
       le !== void 0 && (g[q] = le, S.add(le));
     });
-    const I = n.elements.map((V, q) => q).filter((V) => !S.has(V)), x = r.map((V, q) => q).filter((V) => g[V] < 0), b = r.map((V, q) => q).filter((V) => g[V] >= 0 && d2({
+    const I = n.elements.map((V, q) => q).filter((V) => !S.has(V)), x = r.map((V, q) => q).filter((V) => g[V] < 0), b = r.map((V, q) => q).filter((V) => g[V] >= 0 && m2({
       elementInputs: e.elementInputs
     }, V, r[V]) !== n.secClave[g[V]]), N = !p.length && !m.length && !f.length && !I.length && !x.length && !b.length, T = /* @__PURE__ */ new Map();
     for (const [V, q] of t.rawSections ?? []) T.set(V, [
@@ -60282,7 +60282,7 @@ N: D ${s.ND[m].toFixed(1)} \xB7 L ${s.NL[m].toFixed(1)} \xB7 Ex \xB1${(((_a3 = s
     const Q = /* @__PURE__ */ new Map();
     function j(V, q) {
       var _a4, _b3, _c3, _d2, _e2, _f2, _g2, _h2;
-      const le = d2({
+      const le = m2({
         elementInputs: e.elementInputs
       }, V, r[V]), _e = z.get(le) ?? Q.get(le);
       if (_e) return _e;
@@ -60555,7 +60555,7 @@ N: D ${s.ND[m].toFixed(1)} \xB7 L ${s.NL[m].toFixed(1)} \xB7 Ex \xB1${(((_a3 = s
       AsZ: o * e * 5 / 6
     };
   }
-  function Lp(e, t) {
+  function wp(e, t) {
     const n = t.map((o) => {
       const a = e.match(new RegExp(`(?:^|\\s)${o}\\s+([-\\d.,eE+]+)`));
       return a ? parseFloat(a[1].replace(",", ".")) : void 0;
@@ -60768,7 +60768,7 @@ N: D ${s.ND[m].toFixed(1)} \xB7 L ${s.NL[m].toFixed(1)} \xB7 Ex \xB1${(((_a3 = s
           Se && (Pe.modI2 = parseFloat(Se[1]));
           const Te = te.match(/I3MOD\s+([\d.eE+-]+)/);
           Te && (Pe.modI3 = parseFloat(Te[1]));
-          const Ve = Lp(te, tO);
+          const Ve = wp(te, tO);
           Ve && (Pe.mods = Ve.map((Rt, Ht) => {
             var _a4;
             return Rt ?? ((_a4 = Pe.mods) == null ? void 0 : _a4[Ht]) ?? 1;
@@ -60927,7 +60927,7 @@ N: D ${s.ND[m].toFixed(1)} \xB7 L ${s.NL[m].toFixed(1)} \xB7 Ex \xB1${(((_a3 = s
           ne && (ve.angle = parseFloat(ne[1]));
           const fe = te.match(/SPRINGPROP\s+"([^"]+)"/);
           fe && (ve.spring = fe[1]), ve.mallaEnCruces = /MESHATINTERSECTIONS\s+"?YES/i.test(te), ve.luzLibre = /SELFWEIGHTOPTION\s+"Clear Length"/i.test(te);
-          const Oe = Lp(te, nO);
+          const Oe = wp(te, nO);
           Oe && (ve.mods = Oe.map((Le) => Le ?? 1)), b.set(`${de[1]}@${de[2]}`, ve);
         }
       }
@@ -61185,7 +61185,7 @@ N: D ${s.ND[m].toFixed(1)} \xB7 L ${s.NL[m].toFixed(1)} \xB7 Ex \xB1${(((_a3 = s
             return Pe ? parseFloat(Pe[1]) : void 0;
           })(),
           addRestraint: /ADDRESTRAINT\s+"Yes"/i.test(te) || void 0,
-          mods: (_o2 = Lp(te, oO)) == null ? void 0 : _o2.map((Pe) => Pe ?? 1)
+          mods: (_o2 = wp(te, oO)) == null ? void 0 : _o2.map((Pe) => Pe ?? 1)
         });
         const ve = te.match(/AREAASSIGN\s+"([^"]+)"\s+"([^"]+)"\s+.*\bOPENING\s+"Yes"/i);
         ve && !de && ((p.get(ve[1]) ?? p.set(ve[1], []).get(ve[1])).push(ve[2]), h.orificios.leidos++);
@@ -61463,7 +61463,7 @@ N: D ${s.ND[m].toFixed(1)} \xB7 L ${s.NL[m].toFixed(1)} \xB7 Ex \xB1${(((_a3 = s
           Tt = Math.PI * Pe ** 2 / 4, ne = fe = Math.PI * Pe ** 4 / 64, Oe = Math.PI * Pe ** 4 / 32, Le = Se = 0.9 * Tt, Te = "circ";
           break;
         case "Steel I/Wide Flange": {
-          const $t = hu(Pe, nt, Et, Mt);
+          const $t = Au(Pe, nt, Et, Mt);
           Tt = $t.A, ne = $t.Iz, fe = $t.Iy, Oe = $t.J, Se = $t.As2, Le = $t.As3, Oe = (2 * nt * Et ** 3 + (Pe - Et) * Mt ** 3) / 3, Te = "I";
           break;
         }
@@ -62162,7 +62162,7 @@ N: D ${s.ND[m].toFixed(1)} \xB7 L ${s.NL[m].toFixed(1)} \xB7 Ex \xB1${(((_a3 = s
       }
     }
     {
-      const se = m2(q, et);
+      const se = u2(q, et);
       se.nPiezasFlotantes && console.warn(`[e2kParser] ${se.nPiezasFlotantes} trozos (${se.nNudosFlotantes} nudos) no llegan a ningun apoyo: la matriz sale SINGULAR y el modelo no resuelve. En ETABS los sujetan links, muelles de pilote o diafragmas, que este lector aun no importa.`);
     }
     const zn = /* @__PURE__ */ new Map(), Pn = [], En = () => {
@@ -62415,7 +62415,7 @@ N: D ${s.ND[m].toFixed(1)} \xB7 L ${s.NL[m].toFixed(1)} \xB7 Ex \xB1${(((_a3 = s
       planosRef: X,
       springProps: N,
       info: {
-        ...m2(q, et),
+        ...u2(q, et),
         nNodes: G.length,
         nFrames: q.length - ue.length,
         nAreas: d.length,
@@ -62635,7 +62635,7 @@ N: D ${s.ND[m].toFixed(1)} \xB7 L ${s.NL[m].toFixed(1)} \xB7 Ex \xB1${(((_a3 = s
     }
     return f;
   }
-  function m2(e, t) {
+  function u2(e, t) {
     const n = /* @__PURE__ */ new Map();
     for (const l of e) for (const c of l) for (const d of l) c !== d && (n.has(c) || n.set(c, []), n.get(c).push(d));
     const o = /* @__PURE__ */ new Set();
@@ -63332,7 +63332,7 @@ N: D ${s.ND[m].toFixed(1)} \xB7 L ${s.NL[m].toFixed(1)} \xB7 Ex \xB1${(((_a3 = s
     }
     return f;
   }
-  function u2(e) {
+  function p2(e) {
     const t = uO(e), n = e.nodeInputs.supports ?? /* @__PURE__ */ new Map();
     let o = 0, a = 0;
     for (const s of t.lista) {
@@ -63364,7 +63364,7 @@ N: D ${s.ND[m].toFixed(1)} \xB7 L ${s.NL[m].toFixed(1)} \xB7 Ex \xB1${(((_a3 = s
     ])) : o;
     return t;
   }
-  function wp(e, t) {
+  function Op(e, t) {
     const n = [], o = e.elements.filter((s, i) => t(s, i) ? (n.push(i), true) : false), a = {};
     for (const [s, i] of Object.entries(e.elementInputs)) {
       if (!(i instanceof Map)) {
@@ -63406,7 +63406,7 @@ N: D ${s.ND[m].toFixed(1)} \xB7 L ${s.NL[m].toFixed(1)} \xB7 Ex \xB1${(((_a3 = s
     }
     return i;
   }
-  function Op(e, t) {
+  function Rp(e, t) {
     const n = /* @__PURE__ */ new Set();
     for (const c of e.elements) for (const d of c) n.add(d);
     const o = /* @__PURE__ */ new Map(), a = [];
@@ -63446,7 +63446,7 @@ N: D ${s.ND[m].toFixed(1)} \xB7 L ${s.NL[m].toFixed(1)} \xB7 Ex \xB1${(((_a3 = s
     let a = o, s = 0, i = true;
     if (t.cortarBajo !== void 0) {
       const h = t.cortarBajo, E = a.nodes;
-      a = wp(a, (g) => !g.some((S) => E[S][2] < h - 1e-6));
+      a = Op(a, (g) => !g.some((S) => E[S][2] < h - 1e-6));
       const A = /* @__PURE__ */ new Set();
       for (const g of a.elements) for (const S of g) A.add(S);
       const M = a.nodeInputs.supports ?? /* @__PURE__ */ new Map();
@@ -63479,10 +63479,10 @@ N: D ${s.ND[m].toFixed(1)} \xB7 L ${s.NL[m].toFixed(1)} \xB7 Ex \xB1${(((_a3 = s
       reaccionApoyos: 0,
       reaccionMuelles: 0
     };
-    l.size && (a = wp(a, (h) => !h.some((E) => l.has(E))), c.podados = l.size, r = i ? Am(a).muelles : []), u2(a);
+    l.size && (a = Op(a, (h) => !h.some((E) => l.has(E))), c.podados = l.size, r = i ? Am(a).muelles : []), p2(a);
     const d = t.vueltasMecanismo, u = /* @__PURE__ */ new Set();
     for (let h = 0; h < d; h++) {
-      const E = Op(a, r);
+      const E = Rp(a, r);
       let A = false;
       try {
         const L = n(E.nodes, E.elements, E.nodeInputs, E.elementInputs, E.muelles);
@@ -63500,7 +63500,7 @@ N: D ${s.ND[m].toFixed(1)} \xB7 L ${s.NL[m].toFixed(1)} \xB7 Ex \xB1${(((_a3 = s
         const C = a.nodes[L[0]], y = a.nodes[L[1]], w = Math.hypot(y[0] - C[0], y[1] - C[1], y[2] - C[2]), P = (_a4 = a.elementInputs.elasticities) == null ? void 0 : _a4.get(O), F = (_b3 = a.elementInputs.areas) == null ? void 0 : _b3.get(O);
         P > 0 && F > 0 && w > 0 && M.push(P * F / w);
       }), M.sort((L, O) => L - O);
-      const g = (M[Math.floor(M.length / 2)] || 1e6) * 1e-8, S = Op(a, r), I = S.muelles.slice();
+      const g = (M[Math.floor(M.length / 2)] || 1e6) * 1e-8, S = Rp(a, r), I = S.muelles.slice();
       for (let L = 0; L < S.nodes.length; L++) for (let O = 0; O < 6; O++) I.push({
         node: L,
         dof: O,
@@ -63549,10 +63549,10 @@ N: D ${s.ND[m].toFixed(1)} \xB7 L ${s.NL[m].toFixed(1)} \xB7 Ex \xB1${(((_a3 = s
       const _ = T[Math.floor(T.length / 2)].m, v = T.filter((L) => L.m > _ * 100);
       if (!v.length) break;
       for (const L of v) u.add(L.orig);
-      a = wp(a, (L) => !L.some((O) => u.has(O))), r = i ? Am(a).muelles : [], u2(a), c.vueltas = h + 1;
+      a = Op(a, (L) => !L.some((O) => u.has(O))), r = i ? Am(a).muelles : [], p2(a), c.vueltas = h + 1;
     }
     c.deMecanismos = u.size;
-    const p = Op(a, r), m = p.elements;
+    const p = Rp(a, r), m = p.elements;
     c.nudos = p.nodes.length, c.barras = m.filter((h) => h.length === 2).length, c.shells = m.length - c.barras, c.muelles = p.muelles.length;
     const f = p.nodeInputs.supports;
     c.apoyos = f ? [
@@ -66709,7 +66709,7 @@ $ LOAD CASES
     },
     computedLabels(e, t) {
       var _a3, _b3, _c3, _d2;
-      const n = ((_a3 = t.elements) == null ? void 0 : _a3.val) ?? [], o = ((_b3 = t.nodes) == null ? void 0 : _b3.val) ?? [], a = n.filter((l) => l.length === 2).length, s = (_d2 = (_c3 = t.nodeInputs) == null ? void 0 : _c3.val) == null ? void 0 : _d2.supports, i = m2(n, s), r = o.map((l) => l[2]);
+      const n = ((_a3 = t.elements) == null ? void 0 : _a3.val) ?? [], o = ((_b3 = t.nodes) == null ? void 0 : _b3.val) ?? [], a = n.filter((l) => l.length === 2).length, s = (_d2 = (_c3 = t.nodeInputs) == null ? void 0 : _c3.val) == null ? void 0 : _d2.supports, i = u2(n, s), r = o.map((l) => l[2]);
       return {
         "nudos \xB7 barras \xB7 c\xE1scaras": `${o.length} \xB7 ${a} \xB7 ${n.length - a}`,
         cotas: o.length ? `${Math.min(...r).toFixed(2)} a ${Math.max(...r).toFixed(2)} m` : "\u2014",
@@ -66798,28 +66798,28 @@ $ LOAD CASES
       s.onend = l, s.onerror = l, setTimeout(l, o + 4e3), t === Ii ? n.speak(s) : l();
     });
   }
-  let Ji = null, Qi = null, oi = null, Ha = null, Dm = 300, Bm = 300, rb = 0, gi = null;
-  const wu = "http://www.w3.org/2000/svg";
+  let Ji = null, Qi = null, oi = null, Ha = null, Bm = 300, Ym = 300, rb = 0, gi = null;
+  const Ou = "http://www.w3.org/2000/svg";
   function gO() {
     if (Ji) return;
-    Ji = document.createElement("div"), Ji.innerHTML = '<svg width="34" height="34" viewBox="0 0 24 24"><path d="M3 2l7 19 2.5-7.5L20 11z" fill="#fff" stroke="#000" stroke-width="1.4"/></svg>', Ji.style.cssText = "position:fixed;z-index:9700;pointer-events:none;left:0;top:0;filter:drop-shadow(0 3px 4px #000c)", Qi = document.createElement("div"), Qi.style.cssText = "position:fixed;z-index:9690;pointer-events:none;border:3px solid #22d3ee;border-radius:12px;box-shadow:0 0 0 5px #22d3ee40;transition:all .7s ease;opacity:0", oi = document.createElement("div"), oi.style.cssText = "position:fixed;z-index:9710;pointer-events:none;background:#111827;color:#cffafe;border:1px solid #22d3ee;border-radius:8px;padding:5px 9px;font:600 14px system-ui;transition:left .7s ease,top .7s ease,opacity .3s;opacity:0;white-space:nowrap", Ha = document.createElementNS(wu, "svg"), Ha.setAttribute("style", "position:fixed;left:0;top:0;width:100vw;height:100vh;z-index:9680;pointer-events:none"), Ha.innerHTML = '<defs><marker id="hk-fl" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#22d3ee"/></marker></defs>', document.body.append(Ha, Qi, Ji, oi);
+    Ji = document.createElement("div"), Ji.innerHTML = '<svg width="34" height="34" viewBox="0 0 24 24"><path d="M3 2l7 19 2.5-7.5L20 11z" fill="#fff" stroke="#000" stroke-width="1.4"/></svg>', Ji.style.cssText = "position:fixed;z-index:9700;pointer-events:none;left:0;top:0;filter:drop-shadow(0 3px 4px #000c)", Qi = document.createElement("div"), Qi.style.cssText = "position:fixed;z-index:9690;pointer-events:none;border:3px solid #22d3ee;border-radius:12px;box-shadow:0 0 0 5px #22d3ee40;transition:all .7s ease;opacity:0", oi = document.createElement("div"), oi.style.cssText = "position:fixed;z-index:9710;pointer-events:none;background:#111827;color:#cffafe;border:1px solid #22d3ee;border-radius:8px;padding:5px 9px;font:600 14px system-ui;transition:left .7s ease,top .7s ease,opacity .3s;opacity:0;white-space:nowrap", Ha = document.createElementNS(Ou, "svg"), Ha.setAttribute("style", "position:fixed;left:0;top:0;width:100vw;height:100vh;z-index:9680;pointer-events:none"), Ha.innerHTML = '<defs><marker id="hk-fl" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#22d3ee"/></marker></defs>', document.body.append(Ha, Qi, Ji, oi);
     const e = document.createElement("style");
-    e.id = "hk-tutor-st", e.textContent = "@keyframes hkOnda{from{transform:translate(-50%,-50%) scale(.2);opacity:.9}to{transform:translate(-50%,-50%) scale(2.4);opacity:0}}", document.head.appendChild(e), p2(Dm, Bm), lb();
+    e.id = "hk-tutor-st", e.textContent = "@keyframes hkOnda{from{transform:translate(-50%,-50%) scale(.2);opacity:.9}to{transform:translate(-50%,-50%) scale(2.4);opacity:0}}", document.head.appendChild(e), f2(Bm, Ym), lb();
   }
   function IO() {
     var _a3;
     cancelAnimationFrame(rb), Ji == null ? void 0 : Ji.remove(), Qi == null ? void 0 : Qi.remove(), oi == null ? void 0 : oi.remove(), Ha == null ? void 0 : Ha.remove(), (_a3 = document.getElementById("hk-tutor-st")) == null ? void 0 : _a3.remove(), Ji = Qi = oi = null, Ha = null, gi = null;
   }
-  function p2(e, t) {
-    e = Math.min(Math.max(e, 4), innerWidth - 30), t = Math.min(Math.max(t, 34), innerHeight - 30), Dm = e, Bm = t, Ji && (Ji.style.transform = `translate(${e - 3}px,${t - 2}px)`);
+  function f2(e, t) {
+    e = Math.min(Math.max(e, 4), innerWidth - 30), t = Math.min(Math.max(t, 34), innerHeight - 30), Bm = e, Ym = t, Ji && (Ji.style.transform = `translate(${e - 3}px,${t - 2}px)`);
   }
   let Em = null;
-  function Rp(e, t) {
-    const n = Math.hypot(e - Dm, t - Bm), o = Math.min(1300, 450 + n * 0.9);
+  function Pp(e, t) {
+    const n = Math.hypot(e - Bm, t - Ym), o = Math.min(1300, 450 + n * 0.9);
     return new Promise((a) => {
       Em = {
-        x0: Dm,
-        y0: Bm,
+        x0: Bm,
+        y0: Ym,
         x1: e,
         y1: t,
         t0: performance.now(),
@@ -66839,12 +66839,12 @@ $ LOAD CASES
       const t = Em, n = Math.min(1, (e - t.t0) / t.ms), o = n < 0.5 ? 2 * n * n : 1 - Math.pow(-2 * n + 2, 2) / 2, a = (t.x0 + t.x1) / 2, s = (t.y0 + t.y1) / 2;
       Math.hypot(t.x1 - t.x0, t.y1 - t.y0);
       const i = a - (t.y1 - t.y0) * 0.12, r = s + (t.x1 - t.x0) * 0.12, l = 1 - o;
-      p2(l * l * t.x0 + 2 * l * o * i + o * o * t.x1, l * l * t.y0 + 2 * l * o * r + o * o * t.y1), n >= 1 && (Em = null, bO(t.x1, t.y1), t.ok());
+      f2(l * l * t.x0 + 2 * l * o * i + o * o * t.x1, l * l * t.y0 + 2 * l * o * r + o * o * t.y1), n >= 1 && (Em = null, bO(t.x1, t.y1), t.ok());
       return;
     }
     if (gi) {
       const t = e / 900, n = Math.max(8, gi.width * 0.3), o = Math.max(6, gi.height * 0.3);
-      p2(gi.left + gi.width / 2 + n * Math.cos(t), gi.top + gi.height / 2 + o * Math.sin(t));
+      f2(gi.left + gi.width / 2 + n * Math.cos(t), gi.top + gi.height / 2 + o * Math.sin(t));
     }
   }
   function pd(e) {
@@ -66955,7 +66955,7 @@ $ LOAD CASES
       ] : m, M = Math.hypot(A[0] - E[0], A[1] - E[1]) || 1;
       let g = -(A[1] - E[1]) / M, S = (A[0] - E[0]) / M;
       g * ((E[0] + A[0]) / 2 - s) + S * ((E[1] + A[1]) / 2 - i) < 0 && (g = -g, S = -S);
-      const I = document.createElementNS(wu, "g");
+      const I = document.createElementNS(Ou, "g");
       I.innerHTML = yO(E, A, f, g, S, h), I.style.opacity = "0", I.style.transition = "opacity .5s", Ha.appendChild(I), requestAnimationFrame(() => I.style.opacity = "1");
     }
   }
@@ -66963,7 +66963,7 @@ $ LOAD CASES
     if (Ha) for (const [t, n] of e ?? []) {
       const o = cb(t);
       if (!o) continue;
-      const a = o.left + o.width / 2, s = o.top + o.height / 2, i = document.createElementNS(wu, "g");
+      const a = o.left + o.width / 2, s = o.top + o.height / 2, i = document.createElementNS(Ou, "g");
       i.innerHTML = `<circle cx="${a}" cy="${s}" r="13" fill="#1e3a8a" stroke="#93c5fd" stroke-width="1.5"/><text x="${a}" y="${s + 5}" fill="#fff" font-family="system-ui" font-weight="700" font-size="13" text-anchor="middle">${n}</text>`, i.style.opacity = "0", i.style.transition = "opacity .5s", Ha.appendChild(i), requestAnimationFrame(() => i.style.opacity = "1");
     }
   }
@@ -66973,16 +66973,16 @@ $ LOAD CASES
       const i = document.getElementById("hk-pane-toggle");
       if (i) {
         const r = i.getBoundingClientRect();
-        Qi.style.opacity = "0", oi.style.opacity = "0", await Rp(r.left + r.width / 2, r.top + r.height / 2), i.click(), Pp = true, LM(true), await Zi(700);
+        Qi.style.opacity = "0", oi.style.opacity = "0", await Pp(r.left + r.width / 2, r.top + r.height / 2), i.click(), kp = true, LM(true), await Zi(700);
       }
-    } else Pp && (e === void 0 || typeof e != "string" || e === "modelo" || e.startsWith("[data-cuerpo]")) && (f2(), Pp = false, LM(false), await Zi(700));
+    } else kp && (e === void 0 || typeof e != "string" || e === "modelo" || e.startsWith("[data-cuerpo]")) && (h2(), kp = false, LM(false), await Zi(700));
     const n = e === void 0 ? null : typeof e == "string" ? xO(e) : cb(e.nudos);
     gi = null;
     const o = typeof e == "string" && e !== "modelo" && !e.startsWith("[data-cuerpo]");
     if (Ha && (Ha.style.transition = "opacity .3s", Ha.style.opacity = o ? "0" : "1"), !n) {
       if (Qi.style.opacity = "0", oi.style.opacity = "0", Fo) {
         const i = Fo.getBoundingClientRect();
-        await Rp(i.right - 50, i.bottom - 70);
+        await Pp(i.right - 50, i.bottom - 70);
       }
       return;
     }
@@ -66992,7 +66992,7 @@ $ LOAD CASES
       for (const i of e.nudos) {
         const r = pd(i);
         if (!r) continue;
-        const l = document.createElementNS(wu, "circle");
+        const l = document.createElementNS(Ou, "circle");
         l.setAttribute("data-punto", "1"), l.setAttribute("cx", `${r[0]}`), l.setAttribute("cy", `${r[1]}`), l.setAttribute("r", "7"), l.setAttribute("fill", "#22d3ee"), l.setAttribute("stroke", "#000"), l.setAttribute("stroke-width", "1.5"), l.innerHTML = '<animate attributeName="r" values="5;10;5" dur="1.2s" repeatCount="indefinite"/>', Ha.appendChild(l);
       }
     } else Object.assign(Qi.style, {
@@ -67011,10 +67011,10 @@ $ LOAD CASES
         opacity: "1"
       });
     } else oi.style.opacity = "0";
-    await Rp(a, s), gi = typeof e == "string" ? n : new DOMRect(a - 20, s - 14, 40, 28);
+    await Pp(a, s), gi = typeof e == "string" ? n : new DOMRect(a - 20, s - 14, 40, 28);
   }
   async function CM(e) {
-    !e || !qo().__hekatanParams || !qo().__hekatanRebuild || (Object.assign(qo().__hekatanParams(), e), qo().__hekatanRebuild(), await Zi(500), zm(), await Zi(250));
+    !e || !qo().__hekatanParams || !qo().__hekatanRebuild || (Object.assign(qo().__hekatanParams(), e), qo().__hekatanRebuild(), await Zi(500), Hm(), await Zi(250));
   }
   function _M() {
     if (!Fo) return;
@@ -67055,9 +67055,9 @@ $ LOAD CASES
     const e = Fo == null ? void 0 : Fo.querySelector("[data-auto]");
     e && (e.textContent = zs ? "\u23F8 Pausa" : "\u25B6 Reproducir");
   }
-  const Ym = "min(44vw, 720px)";
-  let $c = null, Pp = false, vM = false;
-  const kp = () => document.body.classList.contains("hk-pane-oculto"), f2 = () => {
+  const zm = "min(44vw, 720px)";
+  let $c = null, kp = false, vM = false;
+  const $p = () => document.body.classList.contains("hk-pane-oculto"), h2 = () => {
     var _a3;
     return (_a3 = document.getElementById("hk-pane-toggle")) == null ? void 0 : _a3.click();
   };
@@ -67086,7 +67086,7 @@ $ LOAD CASES
     const c = Math.hypot(...a) * 1.6 + 1;
     r.position.set(l.x + (i === 0 ? c : 0), l.y + (i === 1 ? c : 0), l.z + (i === 2 ? c : 0)), r.up.set(0, i === 2 ? 1 : 0, i === 2 ? 0 : 1), r.lookAt(l), r.updateProjectionMatrix(), (_f2 = (_e = e.controls).update) == null ? void 0 : _f2.call(_e), e.render();
   }
-  function zm() {
+  function Hm() {
     var _a3, _b3;
     (_b3 = (_a3 = qo()).__hekatanAutoFit) == null ? void 0 : _b3.call(_a3), setTimeout(() => {
       var _a4, _b4, _c3, _d2;
@@ -67103,18 +67103,18 @@ $ LOAD CASES
     if (!t || $c === null) return;
     (_c3 = document.getElementById("hk-pane-toggle")) == null ? void 0 : _c3.previousElementSibling;
     const n = e ? 450 : 130;
-    t.style.width = `calc(100% - ${Ym} - ${n}px)`, setTimeout(() => {
-      window.dispatchEvent(new Event("resize")), zm();
+    t.style.width = `calc(100% - ${zm} - ${n}px)`, setTimeout(() => {
+      window.dispatchEvent(new Event("resize")), Hm();
     }, 300);
   }
   function wM(e) {
     var _a3, _b3;
     const t = (_b3 = (_a3 = qo()).__hekatanViewerElm) == null ? void 0 : _b3.call(_a3);
-    t && (e ? ($c === null && ($c = t.style.cssText, vM = kp()), kp() || f2(), document.body.classList.add("hk-tutor"), t.style.marginLeft = Ym, t.style.width = `calc(100% - ${Ym} - 130px)`) : $c !== null && (t.style.cssText = $c, $c = null, document.body.classList.remove("hk-tutor"), kp() !== vM && f2()), setTimeout(() => {
-      window.dispatchEvent(new Event("resize")), zm();
-    }, 400), setTimeout(zm, 1100));
+    t && (e ? ($c === null && ($c = t.style.cssText, vM = $p()), $p() || h2(), document.body.classList.add("hk-tutor"), t.style.marginLeft = zm, t.style.width = `calc(100% - ${zm} - 130px)`) : $c !== null && (t.style.cssText = $c, $c = null, document.body.classList.remove("hk-tutor"), $p() !== vM && h2()), setTimeout(() => {
+      window.dispatchEvent(new Event("resize")), Hm();
+    }, 400), setTimeout(Hm, 1100));
   }
-  function $p(e, t, n = false) {
+  function Fp(e, t, n = false) {
     var _a3, _b3;
     Ki = t, sb = e, ls = 0, zs = n;
     try {
@@ -67122,7 +67122,7 @@ $ LOAD CASES
       (a == null ? void 0 : a.shellResults) && (a.shellResults.val = "displacementZ");
     } catch {
     }
-    Fo == null ? void 0 : Fo.remove(), Fo = document.createElement("div"), Fo.style.cssText = `position:fixed;top:32px;left:0;width:${Ym};bottom:92px;overflow-y:auto;overflow-x:hidden;z-index:9500;background:#0f172a;color:#e2e8f0;border-right:2px solid #334155;font:16px system-ui;box-shadow:6px 0 20px #0008`, Fo.innerHTML = '<div style="padding:8px 10px;background:#1e3a8a;border-radius:10px 10px 0 0;display:flex;gap:8px;align-items:center;cursor:move"><b style="flex:1">\u{1F393} Tutor</b><button data-voz title="Voz s\xED / no" style="background:none;border:0;color:#fff;cursor:pointer">\u{1F50A}</button><button data-x title="Cerrar" style="background:none;border:0;color:#fff;cursor:pointer">\u2715</button></div><div style="height:3px;background:#1e293b"><div data-barra style="height:3px;background:#22d3ee;width:0;transition:width .5s"></div></div><div data-cuerpo style="padding:12px 18px;line-height:1.55"></div><div style="display:flex;gap:8px;padding:10px 18px 16px;position:sticky;bottom:0;background:#0f172a;font-size:16px"><button data-ant style="padding:6px 10px">\u25C0</button><button data-auto style="flex:1;padding:6px;background:#16a34a;color:#fff;border:0;border-radius:4px;font-weight:600">\u25B6 Reproducir</button><button data-rep style="padding:6px 10px" title="Repetir este paso">\u21BB</button><button data-sig style="flex:1;padding:6px;background:#2563eb;color:#fff;border:0;border-radius:4px">Siguiente \u25B6</button></div>', document.body.appendChild(Fo), wM(true), fd();
+    Fo == null ? void 0 : Fo.remove(), Fo = document.createElement("div"), Fo.style.cssText = `position:fixed;top:32px;left:0;width:${zm};bottom:92px;overflow-y:auto;overflow-x:hidden;z-index:9500;background:#0f172a;color:#e2e8f0;border-right:2px solid #334155;font:16px system-ui;box-shadow:6px 0 20px #0008`, Fo.innerHTML = '<div style="padding:8px 10px;background:#1e3a8a;border-radius:10px 10px 0 0;display:flex;gap:8px;align-items:center;cursor:move"><b style="flex:1">\u{1F393} Tutor</b><button data-voz title="Voz s\xED / no" style="background:none;border:0;color:#fff;cursor:pointer">\u{1F50A}</button><button data-x title="Cerrar" style="background:none;border:0;color:#fff;cursor:pointer">\u2715</button></div><div style="height:3px;background:#1e293b"><div data-barra style="height:3px;background:#22d3ee;width:0;transition:width .5s"></div></div><div data-cuerpo style="padding:12px 18px;line-height:1.55"></div><div style="display:flex;gap:8px;padding:10px 18px 16px;position:sticky;bottom:0;background:#0f172a;font-size:16px"><button data-ant style="padding:6px 10px">\u25C0</button><button data-auto style="flex:1;padding:6px;background:#16a34a;color:#fff;border:0;border-radius:4px;font-weight:600">\u25B6 Reproducir</button><button data-rep style="padding:6px 10px" title="Repetir este paso">\u21BB</button><button data-sig style="flex:1;padding:6px;background:#2563eb;color:#fff;border:0;border-radius:4px">Siguiente \u25B6</button></div>', document.body.appendChild(Fo), wM(true), fd();
     const o = (a) => Fo.querySelector(a);
     o("[data-x]").addEventListener("click", () => {
       Ii++, zs = false, ud(), Fo == null ? void 0 : Fo.remove(), Fo = null, IO(), wM(false);
@@ -67137,13 +67137,13 @@ $ LOAD CASES
     }), kc();
   }
   function tA(e, t, n) {
-    typeof window > "u" || !qo().__hekatanRebuild || (qo().__hekatanTutorTest = (o) => $p(t, n(), !!o), !qo().__hekatanTutorAuto && new URLSearchParams(location.search).get("tutor") === "1" && (qo().__hekatanTutorAuto = true, setTimeout(() => $p(t, n(), true), 2500)), Au({
+    typeof window > "u" || !qo().__hekatanRebuild || (qo().__hekatanTutorTest = (o) => Fp(t, n(), !!o), !qo().__hekatanTutorAuto && new URLSearchParams(location.search).get("tutor") === "1" && (qo().__hekatanTutorAuto = true, setTimeout(() => Fp(t, n(), true), 2500)), Eu({
       id: "tutor-" + e,
       orden: 5,
       icono: "\u{1F393}",
       titulo: "Tutor del test (paso a paso, con voz)",
       detalle: "Explica este banco: el problema del paper, la soluci\xF3n exacta y cada malla con los n\xFAmeros de Hekatan.",
-      abrir: () => $p(t, n())
+      abrir: () => Fp(t, n())
     }));
   }
   const mb = 9.80665, Va = () => window, Pd = () => Va().__hekatanStates, Mr = (e) => Number.isFinite(e) ? e.toFixed(2) : "\u2014", gr = (e) => Number.isFinite(e) ? e.toFixed(3) : "\u2014", nA = () => {
@@ -67152,7 +67152,7 @@ $ LOAD CASES
   }, LO = () => {
     var _a3;
     return (_a3 = Pd()) == null ? void 0 : _a3._mesaTorsionIdx;
-  }, h2 = () => {
+  }, A2 = () => {
     var _a3, _b3, _c3;
     return ((_c3 = (_b3 = (_a3 = Va()).__hekatanParams) == null ? void 0 : _b3.call(_a3)) == null ? void 0 : _c3.Lx) ?? 6;
   }, sa = () => nA().map((e, t) => [
@@ -67163,7 +67163,7 @@ $ LOAD CASES
     let t = -1, n = 1e9;
     return e.forEach((o, a) => {
       if (o[2] < 1e-9) return;
-      const s = Math.hypot(o[0] - h2() / 2, o[1] - h2() / 2);
+      const s = Math.hypot(o[0] - A2() / 2, o[1] - A2() / 2);
       s < n && (n = s, t = a);
     }), t;
   };
@@ -67178,7 +67178,7 @@ $ LOAD CASES
     }
     return n / mb;
   }
-  function Fp() {
+  function Dp() {
     var _a3, _b3, _c3, _d2;
     const e = (_b3 = (_a3 = Pd()) == null ? void 0 : _a3.analyzeOutputs) == null ? void 0 : _b3.val, t = (_d2 = (_c3 = Pd()) == null ? void 0 : _c3.elements) == null ? void 0 : _d2.val, n = nA(), o = (e == null ? void 0 : e.bendingYYjoint) ?? (e == null ? void 0 : e.bendingYY);
     if (!o || !t) return NaN;
@@ -67202,7 +67202,7 @@ $ LOAD CASES
     ].map(([r, [l, c]]) => ({
       x: n[r][0],
       m: l / c / mb
-    })).sort((r, l) => r.x - l.x), i = h2() / 2;
+    })).sort((r, l) => r.x - l.x), i = A2() / 2;
     for (let r = 0; r < s.length - 1; r++) if (i >= s[r].x - 1e-9 && i <= s[r + 1].x + 1e-9) return s[r].m + (s[r + 1].m - s[r].m) * (i - s[r].x) / (s[r + 1].x - s[r].x);
     return NaN;
   }
@@ -67491,7 +67491,7 @@ $ LOAD CASES
         audio: "tutoriales/mesa_torsion/p7.mp3",
         texto: () => {
           const e = la.length ? la[la.length - 1].f : NaN;
-          return `<p>El torque que la viga ya no toma lo toma la <b>losa</b>. Mapa: momento M22 de la losa (m<sub>yy</sub>).</p><p>Borde sur, centro: <b>m = ${gr(Fp())} tonf\xB7m/m</b> con factor J = ${Va().__hekatanParams().factorJ.toFixed(4)}.</p>` + gc(`Lo que se conserva EXACTO es el momento del corte completo x = L/2: losa + vigas + empuje de p\xF3rtico H\xB7h = 65.681 tonf\xB7m con J bruta y con J reducida (malla 16\xD716); la losa pasa de 8.11 a 13.57. La suma borde + centro en UN punto no es constante (no es una franja sobre apoyos r\xEDgidos). La voz cita ETABS (\u22122.73 \u2192 \u22120.85); factor final de Struct: ${Number.isFinite(e) ? e.toFixed(4) : "\u2014"}.`);
+          return `<p>El torque que la viga ya no toma lo toma la <b>losa</b>. Mapa: momento M22 de la losa (m<sub>yy</sub>).</p><p>Borde sur, centro: <b>m = ${gr(Dp())} tonf\xB7m/m</b> con factor J = ${Va().__hekatanParams().factorJ.toFixed(4)}.</p>` + gc(`Lo que se conserva EXACTO es el momento del corte completo x = L/2: losa + vigas + empuje de p\xF3rtico H\xB7h = 65.681 tonf\xB7m con J bruta y con J reducida (malla 16\xD716); la losa pasa de 8.11 a 13.57. La suma borde + centro en UN punto no es constante (no es una franja sobre apoyos r\xEDgidos). La voz cita ETABS (\u22122.73 \u2192 \u22120.85); factor final de Struct: ${Number.isFinite(e) ? e.toFixed(4) : "\u2014"}.`);
         },
         tiempos: [
           {
@@ -67505,7 +67505,7 @@ $ LOAD CASES
             senalar: () => ({
               nudos: sa().filter((e, t, n) => Math.abs(t - (n.length - 1) / 2) <= 0.5)
             }),
-            globo: () => `J bruta: m_borde = ${Mr(Fp())} tonf\xB7m/m`
+            globo: () => `J bruta: m_borde = ${Mr(Dp())} tonf\xB7m/m`
           },
           {
             voz: "",
@@ -67518,7 +67518,7 @@ $ LOAD CASES
             senalar: () => ({
               nudos: sa().filter((e, t, n) => Math.abs(t - (n.length - 1) / 2) <= 0.5)
             }),
-            globo: () => `J fisurada: m_borde = ${Mr(Fp())} tonf\xB7m/m`
+            globo: () => `J fisurada: m_borde = ${Mr(Dp())} tonf\xB7m/m`
           }
         ]
       },
@@ -69762,7 +69762,7 @@ $ LOAD CASES
     nombre: t,
     ...VO,
     ...n
-  }), A2 = [
+  }), E2 = [
     Zo("R1", "R1  regular 2\xD72 cruj\xEDas de 5 m, 3 pisos", {
       bx: [
         5,
@@ -69912,7 +69912,7 @@ $ LOAD CASES
     Zo("I10", "I10 torsional: columnas r\xEDgidas a un lado, flexibles al otro", {
       colDe: (e, t) => t <= 1 ? 0.6 : 0.3
     })
-  ], qO = Object.fromEntries(A2.map((e, t) => [
+  ], qO = Object.fromEntries(E2.map((e, t) => [
     e.nombre,
     t
   ])), kM = 6, $M = 2, JO = 0.12, fb = 25e6, hb = 0.2, WO = fb / (2 * (1 + hb)), ZO = (e, t) => {
@@ -70040,7 +70040,7 @@ $ LOAD CASES
       zs: i
     };
   }
-  const E2 = 28, QO = [
+  const S2 = 28, QO = [
     {
       D: 1,
       L: 1,
@@ -70176,7 +70176,7 @@ $ LOAD CASES
       }, o);
       a[E] = Kt(t.nodes, t.elements, o, M).torsions ?? /* @__PURE__ */ new Map();
     }
-    const i = e.bb * e.bh, r = 2 * (e.bb + e.bh), l = 0.75 * 0.083 * Math.sqrt(E2) * (i * 1e6) ** 2 / (r * 1e3) / 1e6, c = 0.75 * 0.33 * Math.sqrt(E2) * (i * 1e6) ** 2 / (r * 1e3) / 1e6;
+    const i = e.bb * e.bh, r = 2 * (e.bb + e.bh), l = 0.75 * 0.083 * Math.sqrt(S2) * (i * 1e6) ** 2 / (r * 1e3) / 1e6, c = 0.75 * 0.33 * Math.sqrt(S2) * (i * 1e6) ** 2 / (r * 1e3) / 1e6;
     let d = 0, u = 0, p = "", m = 0, f = 0;
     const h = /* @__PURE__ */ new Map();
     return t.elements.forEach((E, A) => {
@@ -70250,7 +70250,7 @@ $ LOAD CASES
       }
     },
     build(e, t) {
-      const n = A2[Math.max(0, Math.min(A2.length - 1, Math.round(e.tipo)))], o = Math.round(e.punto), a = KO(n), s = Eb(n, a, o), i = Zc({
+      const n = E2[Math.max(0, Math.min(E2.length - 1, Math.round(e.tipo)))], o = Math.round(e.punto), a = KO(n), s = Eb(n, a, o), i = Zc({
         Dead: a.cargas.Dead,
         Live: a.cargas.Live,
         Ex: a.cargas.Ex,
@@ -70290,7 +70290,7 @@ $ LOAD CASES
           };
         })() : {},
         "Vigas con Tu > \u03C6\xB7Tth (umbral de torsi\xF3n)": `${t.sobreUmbral} \u2192 ${n.sobreUmbral} de ${t.nVigas}`,
-        "\u03C6\xB7Tcr de la viga": `${t.Tcr.toFixed(2)} kN\xB7m  (f'c = ${E2} MPa)`
+        "\u03C6\xB7Tcr de la viga": `${t.Tcr.toFixed(2)} kN\xB7m  (f'c = ${S2} MPa)`
       };
     }
   };
@@ -70298,7 +70298,7 @@ $ LOAD CASES
     const t = e / 1e3;
     return 4700 * Math.sqrt(t) * 1e3;
   }
-  function S2(e) {
+  function M2(e) {
     const t = e.shape ?? "circular", n = e.t, o = e.L, a = e.fc, s = e.Fy, i = e.Es ?? 2e8, r = e.rhoSR ?? 0, l = e.K ?? 1;
     let c, d, u, p, m, f, h;
     if (t === "circular") {
@@ -70361,7 +70361,7 @@ $ LOAD CASES
     };
   }
   function BM(e, t, n) {
-    const o = S2(e), a = 0.75, s = 0.9, i = a * o.Pn, r = s * o.Mno, l = t / i;
+    const o = M2(e), a = 0.75, s = 0.9, i = a * o.Pn, r = s * o.Mno, l = t / i;
     let c, d;
     return l >= 0.2 ? (c = l + 8 / 9 * (n / r), d = "Eq. H1-1a (P/Pc \u2265 0.2)") : (c = l / 2 + n / r, d = "Eq. H1-1b (P/Pc < 0.2)"), {
       ratio: c,
@@ -70479,7 +70479,7 @@ $ LOAD CASES
         fc: e.fc,
         Fy: e.Fy,
         K: e.K_eff
-      }, l = S2(r), c = /* @__PURE__ */ new Map();
+      }, l = M2(r), c = /* @__PURE__ */ new Map();
       c.set(0, [
         true,
         true,
@@ -70539,7 +70539,7 @@ $ LOAD CASES
         fc: e.fc,
         Fy: e.Fy,
         K: e.K_eff
-      }, a = S2(o), s = BM(o, e.Pu, e.Mu), i = {
+      }, a = M2(o), s = BM(o, e.Pu, e.Mu), i = {
         "\u2500\u2500 Geometr\xEDa CFT \u2500\u2500": "",
         Forma: n,
         "As acero": `${(a.As * 1e4).toFixed(1)} cm\xB2`,
@@ -73561,7 +73561,7 @@ $ LOAD CASES
         };
     }
   }
-  function Ou(e, t = "sec") {
+  function Ru(e, t = "sec") {
     const n = (s) => (s ?? 0).toFixed(s % 1 ? 1 : 0), o = e[`${t}H`], a = e[`${t}B`];
     switch (Math.round(e[`${t}Forma`] ?? 0)) {
       case ps["Rectangular maciza"]:
@@ -73575,9 +73575,9 @@ $ LOAD CASES
     }
   }
   function sA(e, t = "sec") {
-    const n = Yr(e, t), { moiZ: o, moiY: a } = fu(n);
+    const n = Yr(e, t), { moiZ: o, moiY: a } = hu(n);
     return {
-      Secci\u00F3n: Ou(e, t),
+      Secci\u00F3n: Ru(e, t),
       "A (cm\xB2)": (n.A * 1e4).toFixed(2),
       "I33 fuerte (cm\u2074)": (o * 1e8).toFixed(0),
       "I22 d\xE9bil (cm\u2074)": (a * 1e8).toFixed(0),
@@ -73704,7 +73704,7 @@ $ LOAD CASES
         0,
         0
       ]);
-      const u = /* @__PURE__ */ new Map(), p = /* @__PURE__ */ new Map(), m = /* @__PURE__ */ new Map(), f = /* @__PURE__ */ new Map(), h = /* @__PURE__ */ new Map(), E = /* @__PURE__ */ new Map(), A = /* @__PURE__ */ new Map(), M = /* @__PURE__ */ new Map(), g = Yr(e), S = g.A, { moiZ: I, moiY: x } = fu(g);
+      const u = /* @__PURE__ */ new Map(), p = /* @__PURE__ */ new Map(), m = /* @__PURE__ */ new Map(), f = /* @__PURE__ */ new Map(), h = /* @__PURE__ */ new Map(), E = /* @__PURE__ */ new Map(), A = /* @__PURE__ */ new Map(), M = /* @__PURE__ */ new Map(), g = Yr(e), S = g.A, { moiZ: I, moiY: x } = hu(g);
       for (let N = 0; N < r.length; N++) u.set(N, Sb), p.set(N, M8), M.set(N, Mb), A.set(N, b8), m.set(N, S), f.set(N, I), h.set(N, x), E.set(N, g.J);
       t.nodes.val = s, t.elements.val = r, t.nodeInputs.val = {
         supports: l,
@@ -73731,7 +73731,7 @@ $ LOAD CASES
         n.render(r, {
           title: `Cercha Warren L=${e.span}m h=${e.height}m`,
           properties: [
-            `E=200 GPa (acero)  ${Ou(e)}  A=${(Yr(e).A * 1e4).toFixed(1)} cm\xB2`
+            `E=200 GPa (acero)  ${Ru(e)}  A=${(Yr(e).A * 1e4).toFixed(1)} cm\xB2`
           ]
         });
       } catch (r) {
@@ -73822,7 +73822,7 @@ $ LOAD CASES
             0
           ]
         ]
-      ]), l = /* @__PURE__ */ new Map(), c = /* @__PURE__ */ new Map(), d = /* @__PURE__ */ new Map(), u = /* @__PURE__ */ new Map(), p = /* @__PURE__ */ new Map(), m = /* @__PURE__ */ new Map(), f = /* @__PURE__ */ new Map(), h = /* @__PURE__ */ new Map(), E = Yr(e), A = E.A, { moiZ: M, moiY: g } = fu(E);
+      ]), l = /* @__PURE__ */ new Map(), c = /* @__PURE__ */ new Map(), d = /* @__PURE__ */ new Map(), u = /* @__PURE__ */ new Map(), p = /* @__PURE__ */ new Map(), m = /* @__PURE__ */ new Map(), f = /* @__PURE__ */ new Map(), h = /* @__PURE__ */ new Map(), E = Yr(e), A = E.A, { moiZ: M, moiY: g } = hu(E);
       for (let b = 0; b < s.length; b++) l.set(b, e.E), c.set(b, T8), h.set(b, gb), f.set(b, _8), d.set(b, A), u.set(b, M), p.set(b, g), m.set(b, E.J);
       t.nodes.val = a, t.elements.val = s, t.nodeInputs.val = {
         supports: i,
@@ -73851,7 +73851,7 @@ $ LOAD CASES
         n.render(r, {
           title: `Barra axial L=${e.L}m`,
           properties: [
-            `E=${(e.E / 1e6).toFixed(0)} GPa  ${Ou(e)}  A=${(Yr(e).A * 1e4).toFixed(1)} cm\xB2`
+            `E=${(e.E / 1e6).toFixed(0)} GPa  ${Ru(e)}  A=${(Yr(e).A * 1e4).toFixed(1)} cm\xB2`
           ]
         });
       } catch (r) {
@@ -73859,7 +73859,7 @@ $ LOAD CASES
       }
     }
   }, L8 = 76.97 / 9.80665;
-  function Dp(e, t, n, o) {
+  function Bp(e, t, n, o) {
     const a = e - 2 * n, s = 2 * t * n, i = a * o, r = s + i, l = (e - n) / 2, c = 2 * (t * n ** 3 / 12), d = 2 * (t * n) * l ** 2, u = o * a ** 3 / 12, p = c + d + u, m = 2 * (n * t ** 3 / 12) + a * o ** 3 / 12, f = (2 * t * n ** 3 + a * o ** 3) / 3, h = a * o, E = 5 / 6 * (2 * t * n);
     return {
       A: r,
@@ -73967,7 +73967,7 @@ $ LOAD CASES
       }
     },
     computedLabels(e) {
-      const t = Dp(e.D, e.B, e.TF, e.TW), n = e.Fx * e.L / (e.E * t.A) * 1e3;
+      const t = Bp(e.D, e.B, e.TF, e.TW), n = e.Fx * e.L / (e.E * t.A) * 1e3;
       return {
         A: `${(t.A * 1e4).toFixed(2)} cm\xB2`,
         "I33 (strong)": `${(t.I33 * 1e8).toFixed(2)} cm\u2074`,
@@ -73979,7 +73979,7 @@ $ LOAD CASES
     },
     build(e, t) {
       var _a3, _b3;
-      const n = Dp(e.D, e.B, e.TF, e.TW), o = Math.max(1, Math.round(e.nElem)), a = e.L / o, s = [];
+      const n = Bp(e.D, e.B, e.TF, e.TW), o = Math.max(1, Math.round(e.nElem)), a = e.L / o, s = [];
       for (let T = 0; T <= o; T++) s.push([
         a * T,
         0,
@@ -74043,7 +74043,7 @@ $ LOAD CASES
       var _a3, _b3;
       const o = t.nodes.val, a = t.elements.val, s = t.nodeInputs.val, i = t.elementInputs.val;
       if (!(!o.length || !a.length || !((_a3 = s.supports) == null ? void 0 : _a3.size) || !((_b3 = i.densities) == null ? void 0 : _b3.size))) try {
-        const r = Ln(o, a, s, i, 6), l = Dp(e.D, e.B, e.TF, e.TW);
+        const r = Ln(o, a, s, i, 6), l = Bp(e.D, e.B, e.TF, e.TW);
         n.render(r, {
           title: `W2 Viga axial \u2014 L=${e.L}m  I${(e.D * 1e3).toFixed(0)}`,
           properties: [
@@ -74055,7 +74055,7 @@ $ LOAD CASES
         console.warn("Modal W2 axial error:", r.message);
       }
     }
-  }, Bp = 0.2, O8 = 23.56 / 9.80665, R8 = {
+  }, Yp = 0.2, O8 = 23.56 / 9.80665, R8 = {
     id: "W2_viga_axial_concrete_cantilever",
     name: "Viga axial Hormig\xF3n 30\xD730 cantilever (1 DOF)",
     category: "1\uFE0F\u20E3 Frames \xB7 \u{1F3AF} 1 GDL Axial",
@@ -74132,7 +74132,7 @@ $ LOAD CASES
     },
     build(e, t) {
       var _a3, _b3;
-      const n = e.b * e.h, o = e.b * e.h ** 3 / 12, a = e.b * e.h ** 3 / 12 * 0.3, s = 5 / 6 * n, i = e.E / (2 * (1 + Bp)), r = Math.max(1, Math.round(e.nElem)), l = e.L / r, c = [];
+      const n = e.b * e.h, o = e.b * e.h ** 3 / 12, a = e.b * e.h ** 3 / 12 * 0.3, s = 5 / 6 * n, i = e.E / (2 * (1 + Yp)), r = Math.max(1, Math.round(e.nElem)), l = e.L / r, c = [];
       for (let v = 0; v <= r; v++) c.push([
         l * v,
         0,
@@ -74168,7 +74168,7 @@ $ LOAD CASES
           ]
         ]
       ]), m = /* @__PURE__ */ new Map(), f = /* @__PURE__ */ new Map(), h = /* @__PURE__ */ new Map(), E = /* @__PURE__ */ new Map(), A = /* @__PURE__ */ new Map(), M = /* @__PURE__ */ new Map(), g = /* @__PURE__ */ new Map(), S = /* @__PURE__ */ new Map(), I = /* @__PURE__ */ new Map(), x = /* @__PURE__ */ new Map();
-      for (let v = 0; v < d.length; v++) m.set(v, e.E), f.set(v, i), h.set(v, n), E.set(v, o), A.set(v, o), M.set(v, a), g.set(v, s), S.set(v, s), I.set(v, O8), x.set(v, Bp);
+      for (let v = 0; v < d.length; v++) m.set(v, e.E), f.set(v, i), h.set(v, n), E.set(v, o), A.set(v, o), M.set(v, a), g.set(v, s), S.set(v, s), I.set(v, O8), x.set(v, Yp);
       t.nodes.val = c, t.elements.val = d, t.nodeInputs.val = {
         supports: u,
         loads: p
@@ -74199,7 +74199,7 @@ $ LOAD CASES
         n.render(r, {
           title: `W2 Viga axial Hormig\xF3n ${(e.b * 100).toFixed(0)}\xD7${(e.h * 100).toFixed(0)}cm  L=${e.L}m`,
           properties: [
-            `E=${(e.E / 1e6).toFixed(1)} GPa  \u03BD=${Bp}  (sin peso propio)`
+            `E=${(e.E / 1e6).toFixed(1)} GPa  \u03BD=${Yp}  (sin peso propio)`
           ]
         });
       } catch (r) {
@@ -74598,7 +74598,7 @@ $ LOAD CASES
         console.warn("Modal W2 axial composite encased error:", r.message);
       }
     }
-  }, Yp = 0.2, D8 = 23.56, B8 = D8 / 9.80665, Y8 = {
+  }, zp = 0.2, D8 = 23.56, B8 = D8 / 9.80665, Y8 = {
     id: "W2_viga_flexion_concrete_cantilever",
     name: "Viga flexi\xF3n Hormig\xF3n 30\xD760 cantilever (2 DOF)",
     category: "1\uFE0F\u20E3 Frames \xB7 \u{1F3AF} 2 GDL Flexi\xF3n",
@@ -74664,7 +74664,7 @@ $ LOAD CASES
       }
     },
     computedLabels(e) {
-      const t = e.b * e.h, n = e.b * e.h ** 3 / 12, o = 5 / 6 * t, a = e.E / (2 * (1 + Yp)), s = e.gamma * t, i = s * e.L ** 4 / (8 * e.E * n), r = s * e.L ** 2 / (2 * a * o), l = (i + r) * 1e3, c = s * e.L ** 2 / 2, d = s * e.L;
+      const t = e.b * e.h, n = e.b * e.h ** 3 / 12, o = 5 / 6 * t, a = e.E / (2 * (1 + zp)), s = e.gamma * t, i = s * e.L ** 4 / (8 * e.E * n), r = s * e.L ** 2 / (2 * a * o), l = (i + r) * 1e3, c = s * e.L ** 2 / 2, d = s * e.L;
       return {
         A: `${(t * 1e4).toFixed(2)} cm\xB2`,
         I33: `${(n * 1e8).toFixed(2)} cm\u2074`,
@@ -74677,7 +74677,7 @@ $ LOAD CASES
     },
     build(e, t) {
       var _a3, _b3;
-      const n = e.b * e.h, o = e.b * e.h ** 3 / 12, a = e.h * e.b ** 3 / 12, s = 5 / 6 * n, i = e.b * e.h ** 3 / 12 * 0.3, r = e.E / (2 * (1 + Yp)), l = e.gamma * n, c = Math.max(2, Math.round(e.nElem)), d = e.L / c, u = [];
+      const n = e.b * e.h, o = e.b * e.h ** 3 / 12, a = e.h * e.b ** 3 / 12, s = 5 / 6 * n, i = e.b * e.h ** 3 / 12 * 0.3, r = e.E / (2 * (1 + zp)), l = e.gamma * n, c = Math.max(2, Math.round(e.nElem)), d = e.L / c, u = [];
       for (let C = 0; C <= c; C++) u.push([
         d * C,
         0,
@@ -74713,7 +74713,7 @@ $ LOAD CASES
         ]);
       }
       const h = /* @__PURE__ */ new Map(), E = /* @__PURE__ */ new Map(), A = /* @__PURE__ */ new Map(), M = /* @__PURE__ */ new Map(), g = /* @__PURE__ */ new Map(), S = /* @__PURE__ */ new Map(), I = /* @__PURE__ */ new Map(), x = /* @__PURE__ */ new Map(), b = /* @__PURE__ */ new Map();
-      for (let C = 0; C < p.length; C++) h.set(C, e.E), E.set(C, r), A.set(C, n), M.set(C, o), g.set(C, a), S.set(C, i), I.set(C, s), x.set(C, B8), b.set(C, Yp);
+      for (let C = 0; C < p.length; C++) h.set(C, e.E), E.set(C, r), A.set(C, n), M.set(C, o), g.set(C, a), S.set(C, i), I.set(C, s), x.set(C, B8), b.set(C, zp);
       t.nodes.val = u, t.elements.val = p, t.nodeInputs.val = {
         supports: m,
         loads: f
@@ -74751,7 +74751,7 @@ $ LOAD CASES
         console.warn("Modal W2 hormig\xF3n error:", r.message);
       }
     }
-  }, zp = 0.3, z8 = 76.97, H8 = z8 / 9.80665, X8 = {
+  }, Hp = 0.3, z8 = 76.97, H8 = z8 / 9.80665, X8 = {
     id: "W2_viga_flexion_steel_cantilever",
     name: "Viga flexi\xF3n Acero IPE 300 cantilever (2 DOF)",
     category: "1\uFE0F\u20E3 Frames \xB7 \u{1F3AF} 2 GDL Flexi\xF3n",
@@ -74833,7 +74833,7 @@ $ LOAD CASES
       }
     },
     computedLabels(e) {
-      const t = e.h - 2 * e.TF, n = 2 * e.B * e.TF + t * e.TW, o = (e.h - e.TF) / 2, a = 2 * (e.B * e.TF ** 3 / 12 + e.B * e.TF * o ** 2) + e.TW * t ** 3 / 12, s = 2 * (e.TF * e.B ** 3 / 12) + t * e.TW ** 3 / 12, i = (2 * e.B * e.TF ** 3 + t * e.TW ** 3) / 3, r = e.h * e.TW, l = e.E / (2 * (1 + zp)), c = e.gamma * n, d = c * e.L ** 4 / (8 * e.E * a), u = c * e.L ** 2 / (2 * l * r), p = (d + u) * 1e3, m = c * e.L ** 2 / 2, f = c * e.L;
+      const t = e.h - 2 * e.TF, n = 2 * e.B * e.TF + t * e.TW, o = (e.h - e.TF) / 2, a = 2 * (e.B * e.TF ** 3 / 12 + e.B * e.TF * o ** 2) + e.TW * t ** 3 / 12, s = 2 * (e.TF * e.B ** 3 / 12) + t * e.TW ** 3 / 12, i = (2 * e.B * e.TF ** 3 + t * e.TW ** 3) / 3, r = e.h * e.TW, l = e.E / (2 * (1 + Hp)), c = e.gamma * n, d = c * e.L ** 4 / (8 * e.E * a), u = c * e.L ** 2 / (2 * l * r), p = (d + u) * 1e3, m = c * e.L ** 2 / 2, f = c * e.L;
       return {
         A: `${(n * 1e4).toFixed(2)} cm\xB2`,
         "I33 (strong)": `${(a * 1e8).toFixed(2)} cm\u2074`,
@@ -74848,7 +74848,7 @@ $ LOAD CASES
     },
     build(e, t) {
       var _a3, _b3;
-      const n = e.h - 2 * e.TF, o = 2 * e.B * e.TF + n * e.TW, a = (e.h - e.TF) / 2, s = 2 * (e.B * e.TF ** 3 / 12 + e.B * e.TF * a ** 2) + e.TW * n ** 3 / 12, i = 2 * (e.TF * e.B ** 3 / 12) + n * e.TW ** 3 / 12, r = (2 * e.B * e.TF ** 3 + n * e.TW ** 3) / 3, l = e.h * e.TW, c = 5 / 6 * (2 * e.B * e.TF), d = e.E / (2 * (1 + zp)), u = e.gamma * o, p = Math.max(2, Math.round(e.nElem)), m = e.L / p, f = [];
+      const n = e.h - 2 * e.TF, o = 2 * e.B * e.TF + n * e.TW, a = (e.h - e.TF) / 2, s = 2 * (e.B * e.TF ** 3 / 12 + e.B * e.TF * a ** 2) + e.TW * n ** 3 / 12, i = 2 * (e.TF * e.B ** 3 / 12) + n * e.TW ** 3 / 12, r = (2 * e.B * e.TF ** 3 + n * e.TW ** 3) / 3, l = e.h * e.TW, c = 5 / 6 * (2 * e.B * e.TF), d = e.E / (2 * (1 + Hp)), u = e.gamma * o, p = Math.max(2, Math.round(e.nElem)), m = e.L / p, f = [];
       for (let F = 0; F <= p; F++) f.push([
         m * F,
         0,
@@ -74884,7 +74884,7 @@ $ LOAD CASES
         ]);
       }
       const M = /* @__PURE__ */ new Map(), g = /* @__PURE__ */ new Map(), S = /* @__PURE__ */ new Map(), I = /* @__PURE__ */ new Map(), x = /* @__PURE__ */ new Map(), b = /* @__PURE__ */ new Map(), N = /* @__PURE__ */ new Map(), T = /* @__PURE__ */ new Map(), _ = /* @__PURE__ */ new Map(), v = /* @__PURE__ */ new Map();
-      for (let F = 0; F < h.length; F++) M.set(F, e.E), g.set(F, d), S.set(F, o), I.set(F, s), x.set(F, i), b.set(F, r), N.set(F, l), T.set(F, c), _.set(F, H8), v.set(F, zp);
+      for (let F = 0; F < h.length; F++) M.set(F, e.E), g.set(F, d), S.set(F, o), I.set(F, s), x.set(F, i), b.set(F, r), N.set(F, l), T.set(F, c), _.set(F, H8), v.set(F, Hp);
       t.nodes.val = f, t.elements.val = h, t.nodeInputs.val = {
         supports: E,
         loads: A
@@ -74923,7 +74923,7 @@ $ LOAD CASES
         console.warn("Modal W2 acero error:", r.message);
       }
     }
-  }, Hp = 0.3, G8 = {
+  }, Xp = 0.3, G8 = {
     id: "W2_viga_flexion_composite_slab_cantilever",
     name: "Viga flexi\xF3n Compuesta Slab colaborante cantilever (2 DOF)",
     category: "1\uFE0F\u20E3 Frames \xB7 \u{1F3AF} 2 GDL Flexi\xF3n",
@@ -75037,7 +75037,7 @@ $ LOAD CASES
       }
     },
     computedLabels(e) {
-      const t = e.h_st - 2 * e.TF_st, n = 2 * e.B_st * e.TF_st + t * e.TW_st, o = e.b_eff * e.t_slab, a = e.E_s / e.E_c, s = n + o / a, i = e.h_st / 2, r = e.h_st + e.t_slab / 2, l = (n * i + o / a * r) / s, c = 2 * (e.B_st * e.TF_st ** 3 / 12 + e.B_st * e.TF_st * ((e.h_st - e.TF_st) / 2) ** 2) + e.TW_st * t ** 3 / 12, d = e.b_eff * e.t_slab ** 3 / 12, u = c + n * (l - i) ** 2 + (d + o * (l - r) ** 2) / a, p = e.gamma_s * n + e.gamma_c * o, m = e.E_s / (2 * (1 + Hp)), f = n, h = p * e.L ** 4 / (8 * e.E_s * u), E = p * e.L ** 2 / (2 * m * f), A = (h + E) * 1e3, M = p * e.L ** 2 / 2, g = p * e.L;
+      const t = e.h_st - 2 * e.TF_st, n = 2 * e.B_st * e.TF_st + t * e.TW_st, o = e.b_eff * e.t_slab, a = e.E_s / e.E_c, s = n + o / a, i = e.h_st / 2, r = e.h_st + e.t_slab / 2, l = (n * i + o / a * r) / s, c = 2 * (e.B_st * e.TF_st ** 3 / 12 + e.B_st * e.TF_st * ((e.h_st - e.TF_st) / 2) ** 2) + e.TW_st * t ** 3 / 12, d = e.b_eff * e.t_slab ** 3 / 12, u = c + n * (l - i) ** 2 + (d + o * (l - r) ** 2) / a, p = e.gamma_s * n + e.gamma_c * o, m = e.E_s / (2 * (1 + Xp)), f = n, h = p * e.L ** 4 / (8 * e.E_s * u), E = p * e.L ** 2 / (2 * m * f), A = (h + E) * 1e3, M = p * e.L ** 2 / 2, g = p * e.L;
       return {
         "n = E_s/E_c": a.toFixed(3),
         A_s: `${(n * 1e4).toFixed(2)} cm\xB2`,
@@ -75054,7 +75054,7 @@ $ LOAD CASES
     },
     build(e, t) {
       var _a3, _b3;
-      const n = e.h_st - 2 * e.TF_st, o = 2 * e.B_st * e.TF_st + n * e.TW_st, a = e.b_eff * e.t_slab, s = e.E_s / e.E_c, i = o + a / s, r = e.h_st / 2, l = e.h_st + e.t_slab / 2, c = (o * r + a / s * l) / i, d = 2 * (e.B_st * e.TF_st ** 3 / 12 + e.B_st * e.TF_st * ((e.h_st - e.TF_st) / 2) ** 2) + e.TW_st * n ** 3 / 12, u = e.b_eff * e.t_slab ** 3 / 12, p = d + o * (c - r) ** 2 + (u + a * (c - l) ** 2) / s, m = (2 * e.B_st * e.TF_st ** 3 + n * e.TW_st ** 3) / 3, f = o, h = e.E_s / (2 * (1 + Hp)), E = e.gamma_s * o + e.gamma_c * a, A = a1(t), M = E * A, g = Math.max(2, Math.round(e.nElem)), S = e.L / g, I = [];
+      const n = e.h_st - 2 * e.TF_st, o = 2 * e.B_st * e.TF_st + n * e.TW_st, a = e.b_eff * e.t_slab, s = e.E_s / e.E_c, i = o + a / s, r = e.h_st / 2, l = e.h_st + e.t_slab / 2, c = (o * r + a / s * l) / i, d = 2 * (e.B_st * e.TF_st ** 3 / 12 + e.B_st * e.TF_st * ((e.h_st - e.TF_st) / 2) ** 2) + e.TW_st * n ** 3 / 12, u = e.b_eff * e.t_slab ** 3 / 12, p = d + o * (c - r) ** 2 + (u + a * (c - l) ** 2) / s, m = (2 * e.B_st * e.TF_st ** 3 + n * e.TW_st ** 3) / 3, f = o, h = e.E_s / (2 * (1 + Xp)), E = e.gamma_s * o + e.gamma_c * a, A = a1(t), M = E * A, g = Math.max(2, Math.round(e.nElem)), S = e.L / g, I = [];
       for (let H = 0; H <= g; H++) I.push([
         S * H,
         0,
@@ -75090,7 +75090,7 @@ $ LOAD CASES
         ]);
       }
       const T = E / (i * 9.80665), _ = /* @__PURE__ */ new Map(), v = /* @__PURE__ */ new Map(), L = /* @__PURE__ */ new Map(), O = /* @__PURE__ */ new Map(), C = /* @__PURE__ */ new Map(), y = /* @__PURE__ */ new Map(), w = /* @__PURE__ */ new Map(), P = /* @__PURE__ */ new Map(), F = /* @__PURE__ */ new Map();
-      for (let H = 0; H < x.length; H++) _.set(H, e.E_s), v.set(H, h), L.set(H, i), O.set(H, p), C.set(H, p), y.set(H, m), w.set(H, f), P.set(H, T), F.set(H, Hp);
+      for (let H = 0; H < x.length; H++) _.set(H, e.E_s), v.set(H, h), L.set(H, i), O.set(H, p), C.set(H, p), y.set(H, m), w.set(H, f), P.set(H, T), F.set(H, Xp);
       t.nodes.val = I, t.elements.val = x, t.nodeInputs.val = {
         supports: b,
         loads: N
@@ -75130,7 +75130,7 @@ $ LOAD CASES
         console.warn("Modal W2 flex composite slab error:", r.message);
       }
     }
-  }, Xp = 0.3, U8 = {
+  }, Gp = 0.3, U8 = {
     id: "W2_viga_flexion_composite_encased_cantilever",
     name: "Viga flexi\xF3n Compuesta SRC Encased cantilever (2 DOF)",
     category: "1\uFE0F\u20E3 Frames \xB7 \u{1F3AF} 2 GDL Flexi\xF3n",
@@ -75244,7 +75244,7 @@ $ LOAD CASES
       }
     },
     computedLabels(e) {
-      const t = e.h_st - 2 * e.TF_st, n = 2 * e.B_st * e.TF_st + t * e.TW_st, a = e.D_out * e.B_out - n, s = e.E_s / e.E_c, i = n + a / s, r = 2 * (e.B_st * e.TF_st ** 3 / 12 + e.B_st * e.TF_st * ((e.h_st - e.TF_st) / 2) ** 2) + e.TW_st * t ** 3 / 12, l = e.B_out * e.D_out ** 3 / 12, c = e.B_st * e.h_st ** 3 / 12, d = l - c, u = r + d / s, p = n + a / s, m = e.E_s / (2 * (1 + Xp)), f = e.gamma_s * n + e.gamma_c * a, h = f * e.L ** 4 / (8 * e.E_s * u), E = f * e.L ** 2 / (2 * m * p), A = (h + E) * 1e3, M = f * e.L ** 2 / 2, g = f * e.L;
+      const t = e.h_st - 2 * e.TF_st, n = 2 * e.B_st * e.TF_st + t * e.TW_st, a = e.D_out * e.B_out - n, s = e.E_s / e.E_c, i = n + a / s, r = 2 * (e.B_st * e.TF_st ** 3 / 12 + e.B_st * e.TF_st * ((e.h_st - e.TF_st) / 2) ** 2) + e.TW_st * t ** 3 / 12, l = e.B_out * e.D_out ** 3 / 12, c = e.B_st * e.h_st ** 3 / 12, d = l - c, u = r + d / s, p = n + a / s, m = e.E_s / (2 * (1 + Gp)), f = e.gamma_s * n + e.gamma_c * a, h = f * e.L ** 4 / (8 * e.E_s * u), E = f * e.L ** 2 / (2 * m * p), A = (h + E) * 1e3, M = f * e.L ** 2 / 2, g = f * e.L;
       return {
         "n = E_s/E_c": s.toFixed(3),
         A_s: `${(n * 1e4).toFixed(2)} cm\xB2`,
@@ -75262,7 +75262,7 @@ $ LOAD CASES
     },
     build(e, t) {
       var _a3, _b3;
-      const n = e.h_st - 2 * e.TF_st, o = 2 * e.B_st * e.TF_st + n * e.TW_st, s = e.D_out * e.B_out - o, i = e.E_s / e.E_c, r = o + s / i, l = 2 * (e.B_st * e.TF_st ** 3 / 12 + e.B_st * e.TF_st * ((e.h_st - e.TF_st) / 2) ** 2) + e.TW_st * n ** 3 / 12, c = e.B_out * e.D_out ** 3 / 12, d = e.B_st * e.h_st ** 3 / 12, u = c - d, p = l + u / i, m = r, f = e.B_out * e.D_out ** 3 / 12 * 0.3, h = e.E_s / (2 * (1 + Xp)), E = e.gamma_s * o + e.gamma_c * s, A = a1(t), M = E * A, g = Math.max(2, Math.round(e.nElem)), S = e.L / g, I = [];
+      const n = e.h_st - 2 * e.TF_st, o = 2 * e.B_st * e.TF_st + n * e.TW_st, s = e.D_out * e.B_out - o, i = e.E_s / e.E_c, r = o + s / i, l = 2 * (e.B_st * e.TF_st ** 3 / 12 + e.B_st * e.TF_st * ((e.h_st - e.TF_st) / 2) ** 2) + e.TW_st * n ** 3 / 12, c = e.B_out * e.D_out ** 3 / 12, d = e.B_st * e.h_st ** 3 / 12, u = c - d, p = l + u / i, m = r, f = e.B_out * e.D_out ** 3 / 12 * 0.3, h = e.E_s / (2 * (1 + Gp)), E = e.gamma_s * o + e.gamma_c * s, A = a1(t), M = E * A, g = Math.max(2, Math.round(e.nElem)), S = e.L / g, I = [];
       for (let H = 0; H <= g; H++) I.push([
         S * H,
         0,
@@ -75298,7 +75298,7 @@ $ LOAD CASES
         ]);
       }
       const T = E / (r * 9.80665), _ = /* @__PURE__ */ new Map(), v = /* @__PURE__ */ new Map(), L = /* @__PURE__ */ new Map(), O = /* @__PURE__ */ new Map(), C = /* @__PURE__ */ new Map(), y = /* @__PURE__ */ new Map(), w = /* @__PURE__ */ new Map(), P = /* @__PURE__ */ new Map(), F = /* @__PURE__ */ new Map();
-      for (let H = 0; H < x.length; H++) _.set(H, e.E_s), v.set(H, h), L.set(H, r), O.set(H, p), C.set(H, p), y.set(H, f), w.set(H, m), P.set(H, T), F.set(H, Xp);
+      for (let H = 0; H < x.length; H++) _.set(H, e.E_s), v.set(H, h), L.set(H, r), O.set(H, p), C.set(H, p), y.set(H, f), w.set(H, m), P.set(H, T), F.set(H, Gp);
       t.nodes.val = I, t.elements.val = x, t.nodeInputs.val = {
         supports: b,
         loads: N
@@ -75952,7 +75952,7 @@ $ LOAD CASES
         console.warn("Modal torre 3D error:", r.message);
       }
     }
-  }, M2 = 2e8, g2 = 0.3, XM = M2 / (2 * (1 + g2)), oR = 78, aR = 9.81, sR = oR / aR, Fi = (e, t, n, o, a, s) => ({
+  }, g2 = 2e8, I2 = 0.3, XM = g2 / (2 * (1 + I2)), oR = 78, aR = 9.81, sR = oR / aR, Fi = (e, t, n, o, a, s) => ({
     default: n,
     min: o,
     max: a,
@@ -76121,10 +76121,10 @@ $ LOAD CASES
         const H = e.qCub * A(k) / 4;
         for (const J of k) S(J, H);
       }
-      const I = Yr(e), x = I.A, { moiZ: b, moiY: N } = fu(I), T = /* @__PURE__ */ new Map(), _ = /* @__PURE__ */ new Map(), v = /* @__PURE__ */ new Map(), L = /* @__PURE__ */ new Map(), O = /* @__PURE__ */ new Map(), C = /* @__PURE__ */ new Map(), y = /* @__PURE__ */ new Map(), w = /* @__PURE__ */ new Map(), P = S8(e), F = /* @__PURE__ */ new Map(), $ = /* @__PURE__ */ new Map(), Y = /* @__PURE__ */ new Map();
-      for (let k = 0; k < h; k++) T.set(k, M2), _.set(k, XM), w.set(k, g2), y.set(k, sR), v.set(k, x), L.set(k, b), O.set(k, N), C.set(k, I.J), F.set(k, P);
+      const I = Yr(e), x = I.A, { moiZ: b, moiY: N } = hu(I), T = /* @__PURE__ */ new Map(), _ = /* @__PURE__ */ new Map(), v = /* @__PURE__ */ new Map(), L = /* @__PURE__ */ new Map(), O = /* @__PURE__ */ new Map(), C = /* @__PURE__ */ new Map(), y = /* @__PURE__ */ new Map(), w = /* @__PURE__ */ new Map(), P = S8(e), F = /* @__PURE__ */ new Map(), $ = /* @__PURE__ */ new Map(), Y = /* @__PURE__ */ new Map();
+      for (let k = 0; k < h; k++) T.set(k, g2), _.set(k, XM), w.set(k, I2), y.set(k, sR), v.set(k, x), L.set(k, b), O.set(k, N), C.set(k, I.J), F.set(k, P);
       const D = /* @__PURE__ */ new Map(), X = /* @__PURE__ */ new Map();
-      for (let k = h; k < p.length; k++) T.set(k, M2), _.set(k, XM), w.set(k, g2), $.set(k, f), y.set(k, 0), Y.set(k, 2), D.set(k, 1), X.set(k, 0);
+      for (let k = h; k < p.length; k++) T.set(k, g2), _.set(k, XM), w.set(k, I2), $.set(k, f), y.set(k, 0), Y.set(k, 2), D.set(k, 1), X.set(k, 0);
       t.nodes.val = d, t.elements.val = p, t.nodeInputs.val = {
         supports: M,
         loads: g
@@ -76155,14 +76155,14 @@ $ LOAD CASES
         n.render(r, {
           title: `Galp\xF3n L=${e.span}m largo=${e.length}m`,
           properties: [
-            `Altura ${e.height}m + arco ${e.archRise}m  \xB7  ${Ou(e)}  \xB7  A=${(Yr(e).A * 1e4).toFixed(1)} cm\xB2  acero`
+            `Altura ${e.height}m + arco ${e.archRise}m  \xB7  ${Ru(e)}  \xB7  A=${(Yr(e).A * 1e4).toFixed(1)} cm\xB2  acero`
           ]
         });
       } catch (r) {
         console.warn("Modal galp\xF3n error:", r.message);
       }
     }
-  }, Gp = [
+  }, Up = [
     [
       0,
       0,
@@ -78403,7 +78403,7 @@ $ LOAD CASES
       13.5117,
       8
     ]
-  ], Up = [
+  ], jp = [
     [
       0,
       168
@@ -83734,7 +83734,7 @@ $ LOAD CASES
     446,
     447
   ], _b = 2e8, vb = 0.3, dR = _b / (2 * (1 + vb)), mR = 7.951070336391437;
-  let jp = "";
+  let Vp = "";
   const uR = {
     id: "galpon-bodega",
     name: "Galpon bodega 2 plantas (analitico del DWG)",
@@ -83762,11 +83762,11 @@ $ LOAD CASES
     },
     build(e, t) {
       var _a3;
-      const n = Gp.map((A) => [
+      const n = Up.map((A) => [
         A[0],
         A[1],
         A[2]
-      ]), o = Up.map((A) => [
+      ]), o = jp.map((A) => [
         A[0],
         A[1]
       ]), a = /* @__PURE__ */ new Map();
@@ -83815,22 +83815,22 @@ $ LOAD CASES
       };
       try {
         const A = Jt(n, o, t.nodeInputs.val, t.elementInputs.val);
-        t.deformOutputs.val = A, t.analyzeOutputs.val = Kt(n, o, t.elementInputs.val, A), jp = ((_a3 = A == null ? void 0 : A.deformations) == null ? void 0 : _a3.size) ? "" : "deform() devolvio vacio";
+        t.deformOutputs.val = A, t.analyzeOutputs.val = Kt(n, o, t.elementInputs.val, A), Vp = ((_a3 = A == null ? void 0 : A.deformations) == null ? void 0 : _a3.size) ? "" : "deform() devolvio vacio";
       } catch (A) {
-        jp = String((A == null ? void 0 : A.message) || A).slice(0, 90), console.error("galpon-bodega deform:", A);
+        Vp = String((A == null ? void 0 : A.message) || A).slice(0, 90), console.error("galpon-bodega deform:", A);
       }
       t.objects3D.val = [];
     },
     computedLabels(e, t) {
       var _a3, _b3;
       const n = {
-        Nodos: String(Gp.length),
-        Barras: String(Up.length),
+        Nodos: String(Up.length),
+        Barras: String(jp.length),
         "Uz max (mm)": "-",
         "Ux max (mm)": "-",
         "en el nodo": "-",
         "Suma Rz (kN)": "-",
-        Estado: jp || "ok"
+        Estado: Vp || "ok"
       }, o = (_a3 = t.deformOutputs.val) == null ? void 0 : _a3.deformations;
       if (!o || !o.size) return n;
       let a = 0, s = 0, i = -1;
@@ -83860,7 +83860,7 @@ $ LOAD CASES
         }, n.render(r, {
           title: "Galpon bodega 2 plantas",
           properties: [
-            `${Gp.length} nodos, ${Up.length} barras, acero A36/A500`
+            `${Up.length} nodos, ${jp.length} barras, acero A36/A500`
           ]
         });
       } catch (r) {
@@ -84167,7 +84167,7 @@ $ LOAD CASES
       2.09
     ]
   };
-  function Vp(e, t, n) {
+  function qp(e, t, n) {
     if (e <= t[0]) return n[0];
     if (e >= t[t.length - 1]) return n[n.length - 1];
     for (let o = 0; o < t.length - 1; o++) if (e >= t[o] && e <= t[o + 1]) {
@@ -84183,7 +84183,7 @@ $ LOAD CASES
     return e === "Costa" ? 1.2 : 1;
   }
   function vR(e) {
-    const t = e.Tmax ?? 4, n = e.dT ?? 0.02, o = e.norma === "NEC15", a = o ? MR : xR, s = o ? gR : NR, i = o ? IR : TR, r = o ? bR : yR, l = Vp(e.Z, a, s[e.suelo]), c = Vp(e.Z, a, i[e.suelo]), d = Vp(e.Z, a, r[e.suelo]), u = 0.1 * d * c / l, p = (o ? 0.55 : 0.4) * d * c / l;
+    const t = e.Tmax ?? 4, n = e.dT ?? 0.02, o = e.norma === "NEC15", a = o ? MR : xR, s = o ? gR : NR, i = o ? IR : TR, r = o ? bR : yR, l = qp(e.Z, a, s[e.suelo]), c = qp(e.Z, a, i[e.suelo]), d = qp(e.Z, a, r[e.suelo]), u = 0.1 * d * c / l, p = (o ? 0.55 : 0.4) * d * c / l;
     let m = 2.4 * c;
     o && (e.suelo === "D" || e.suelo === "E") && (m = Math.min(m, 4));
     const f = o ? CR(e.region) : 2.4, h = o ? e.suelo === "E" ? 1.5 : 1 : _R(e.region), E = f * e.Z * l, A = e.R * e.phiP * e.phiE / e.I, M = (x) => o ? x <= u ? e.Z * l * (1 + (f - 1) * (x / u)) : x <= p ? E : E * Math.pow(p / x, h) : x < u ? e.Z * l * (1 + 1.4 * (x / u)) : x < p ? E : x < m ? E * Math.pow(p / x, h) : E * Math.pow(p / m, h) * Math.pow(m / x, 2), g = [], S = [];
@@ -84443,7 +84443,7 @@ $ LOAD CASES
         console.warn("Modal edificio-frame-nec error:", r.message);
       }
     }
-  }, I2 = 25e6, b2 = 0.2, VM = I2 / (2 * (1 + b2)), qp = 24, x2 = 2e8, N2 = 0.3, qM = x2 / (2 * (1 + N2)), JM = 78, va = (e, t, n, o, a, s) => ({
+  }, b2 = 25e6, x2 = 0.2, VM = b2 / (2 * (1 + x2)), Jp = 24, N2 = 2e8, T2 = 0.3, qM = N2 / (2 * (1 + T2)), JM = 78, va = (e, t, n, o, a, s) => ({
     default: n,
     min: o,
     max: a,
@@ -84473,7 +84473,7 @@ $ LOAD CASES
     options: o
   }), FR = (() => {
     const e = {};
-    for (const t of Iu) t.enWasm && (e[`${t.nombre} \u2014 ${t.fuente.split(/[;(]/)[0].trim()}`] = t.pf <= 1 ? t.pf : 10 + t.pf);
+    for (const t of bu) t.enWasm && (e[`${t.nombre} \u2014 ${t.fuente.split(/[;(]/)[0].trim()}`] = t.pf <= 1 ? t.pf : 10 + t.pf);
     return e["Membrana (sin flexi\xF3n)"] = 2, e["Deck (losa colaborante, como ETABS)"] = 3, e;
   })(), G1 = 1, ZM = (e) => e === 0 || e === 1 ? e : e >= 10 ? e - 10 : null, KM = (e) => {
     var _a3, _b3;
@@ -84691,14 +84691,14 @@ $ LOAD CASES
           Math.abs(et) > Math.max(Math.abs(Je), Math.abs(Ye)) ? p.add(Ge) : m.add(Ge);
         }
       }
-      const N = Math.round(e.mat ?? 0), T = N === 0 ? I2 : x2, _ = N === 0 ? VM : qM, v = N === 0 ? b2 : N2, L = N === 0 ? qp : JM, O = Math.round(e.matShell ?? 0), C = O === 0 ? I2 : x2, y = O === 0 ? VM : qM, w = O === 0 ? b2 : N2, P = O === 0 ? qp : JM, F = /* @__PURE__ */ new Map(), $ = /* @__PURE__ */ new Map(), Y = /* @__PURE__ */ new Map(), D = /* @__PURE__ */ new Map(), X = /* @__PURE__ */ new Map(), R = /* @__PURE__ */ new Map(), k = /* @__PURE__ */ new Map(), H = /* @__PURE__ */ new Map(), J = /* @__PURE__ */ new Map(), B = /* @__PURE__ */ new Map(), z = /* @__PURE__ */ new Map(), G = /* @__PURE__ */ new Map(), Q = /* @__PURE__ */ new Map(), j = Math.round(e.formaPlaca ?? G1) === 3, K = {
+      const N = Math.round(e.mat ?? 0), T = N === 0 ? b2 : N2, _ = N === 0 ? VM : qM, v = N === 0 ? x2 : T2, L = N === 0 ? Jp : JM, O = Math.round(e.matShell ?? 0), C = O === 0 ? b2 : N2, y = O === 0 ? VM : qM, w = O === 0 ? x2 : T2, P = O === 0 ? Jp : JM, F = /* @__PURE__ */ new Map(), $ = /* @__PURE__ */ new Map(), Y = /* @__PURE__ */ new Map(), D = /* @__PURE__ */ new Map(), X = /* @__PURE__ */ new Map(), R = /* @__PURE__ */ new Map(), k = /* @__PURE__ */ new Map(), H = /* @__PURE__ */ new Map(), J = /* @__PURE__ */ new Map(), B = /* @__PURE__ */ new Map(), z = /* @__PURE__ */ new Map(), G = /* @__PURE__ */ new Map(), Q = /* @__PURE__ */ new Map(), j = Math.round(e.formaPlaca ?? G1) === 3, K = {
         tc: e.deckTc ?? 0.065,
         hr: e.deckHr ?? 0.055,
         wrt: e.deckWrt ?? 0.15,
         wrb: e.deckWrb ?? 0.1,
         sr: e.deckSr ?? 0.2,
         w: e.deckW ?? 0.11
-      }, re = (qp * (K.tc + (K.sr > 0 ? K.hr * (K.wrt + K.wrb) / 2 / K.sr : 0)) + K.w) / K.tc;
+      }, re = (Jp * (K.tc + (K.sr > 0 ? K.hr * (K.wrt + K.wrb) / 2 / K.sr : 0)) + K.w) / K.tc;
       for (let qe = 0; qe < u.length; qe++) if (f.has(qe)) if (F.set(qe, C), $.set(qe, y), k.set(qe, P), H.set(qe, w), j) J.set(qe, K.tc), k.set(qe, re), z.set(qe, 1), G.set(qe, 0), Q.set(qe, {
         ...K
       });
@@ -85001,7 +85001,7 @@ $ LOAD CASES
           f.has(Ge) ? $e.push(`shell ${Ge + 1} ${Je} ${be(J.get(Ge))} ${be(F.get(Ge))} 0 ${Re(Ge)}`) : $e.push(`frame ${Ge + 1} ${Je} ${be(F.get(Ge))} ${be(Y.get(Ge))} ${be(D.get(Ge))} ${be(X.get(Ge))} ${be(R.get(Ge))} ${be(H.get(Ge))} ${Re(Ge)}`);
         });
         for (const [De, Ge] of B) {
-          const Je = Rm(Ge);
+          const Je = Pm(Ge);
           Je && Ge !== 0 && $e.push(`shelltype ${De + 1} ${Je.clave}`);
         }
         for (const [De, Ge] of G) Ge === 0 && $e.push(`shellmod ${De + 1} ${be(z.get(De) ?? 1)} 0`);
@@ -85098,7 +85098,7 @@ $ LOAD CASES
       let a = 0, s = 0;
       for (const l of t.elements.val) l.length === 4 || l.length === 3 ? s++ : a++;
       n.Stats = `${o} nodos \xB7 ${a} frames \xB7 ${s} shells`;
-      const i = ZM(Math.round(e.formaPlaca ?? G1)), r = i !== null ? Rm(i) : void 0;
+      const i = ZM(Math.round(e.formaPlaca ?? G1)), r = i !== null ? Pm(i) : void 0;
       return r && (n.Placa = `${r.nombre}: ${r.que}. Fuente: ${r.fuente}`), o === 0 && (n["\u{1F4A1} Tip"] = "L\xEDnea = 2 clicks \xB7 Polil\xEDnea = N clicks + click derecho \xB7 \xC1rea = 4 clicks"), n;
     }
   }, BR = {
@@ -85220,7 +85220,7 @@ $ LOAD CASES
       1.9
     ]
   };
-  function Jp(e, t) {
+  function Wp(e, t) {
     if (t <= xr[0]) return e[0];
     if (t >= xr[xr.length - 1]) return e[e.length - 1];
     for (let n = 0; n < xr.length - 1; n++) if (t <= xr[n + 1]) {
@@ -85230,7 +85230,7 @@ $ LOAD CASES
     return e[e.length - 1];
   }
   function iA(e) {
-    const t = Jp(YR[e.soil], e.Z), n = Jp(zR[e.soil], e.Z), o = Jp(HR[e.soil], e.Z), a = BR[e.region], s = e.r ?? (e.soil === "E" ? 1.5 : 1), i = 0.1 * o * n / t, r = 0.55 * o * n / t, l = (u) => (u < 0 && (u = 0), u <= i ? e.Z * t * (1 + (a - 1) * (u / i)) : u <= r ? a * e.Z * t : a * e.Z * t * Math.pow(r / u, s)), c = Math.max(e.R * e.phiP * e.phiE, 1e-6);
+    const t = Wp(YR[e.soil], e.Z), n = Wp(zR[e.soil], e.Z), o = Wp(HR[e.soil], e.Z), a = BR[e.region], s = e.r ?? (e.soil === "E" ? 1.5 : 1), i = 0.1 * o * n / t, r = 0.55 * o * n / t, l = (u) => (u < 0 && (u = 0), u <= i ? e.Z * t * (1 + (a - 1) * (u / i)) : u <= r ? a * e.Z * t : a * e.Z * t * Math.pow(r / u, s)), c = Math.max(e.R * e.phiP * e.phiE, 1e-6);
     return {
       Fa: t,
       Fd: n,
@@ -86105,7 +86105,7 @@ El an\xE1lisis va a tardar ~${Math.round(c)} s y la p\xE1gina queda sin responde
       console.warn("Modal Test M error:", A);
     }
   }
-  const Ru = {
+  const Pu = {
     nbx: {
       default: 2,
       min: 1,
@@ -86295,7 +86295,7 @@ El an\xE1lisis va a tardar ~${Math.round(c)} s y la p\xE1gina queda sin responde
   };
   function mA(e) {
     const t = {
-      ...Ru
+      ...Pu
     }, n = (e.nbx ?? 2) | 0, o = (e.nby ?? 2) | 0, a = (e.nFloors ?? 4) | 0;
     for (let l = 1; l <= n; l++) t[`svx_${l}`] = {
       default: 5,
@@ -86403,7 +86403,7 @@ El an\xE1lisis va a tardar ~${Math.round(c)} s y la p\xE1gina queda sin responde
     name: "\u{1F393} Test M \u2014 Solo p\xF3rticos (sin losa)",
     category: "1\uFE0F\u20E3 Frames \xB7 \u{1F3AF} n GDL Sistemas",
     params: {
-      ...Ru
+      ...Pu
     },
     dynamicParams: mA,
     hasModal: true,
@@ -86425,7 +86425,7 @@ El an\xE1lisis va a tardar ~${Math.round(c)} s y la p\xE1gina queda sin responde
     name: "\u{1F393} Test M \u2014 Solo con losa (p\xF3rtico + losa)",
     category: "4\uFE0F\u20E3 Mixtos \xB7 \u{1F3E2} Edificios",
     params: {
-      ...Ru
+      ...Pu
     },
     dynamicParams: mA,
     hasModal: true,
@@ -86448,7 +86448,7 @@ El an\xE1lisis va a tardar ~${Math.round(c)} s y la p\xE1gina queda sin responde
     name: "\u{1F393} Test M \u2014 Dual (p\xF3rtico + losa + muros)",
     category: "4\uFE0F\u20E3 Mixtos \xB7 \u{1F3E2} Edificios",
     params: {
-      ...Ru
+      ...Pu
     },
     dynamicParams: mA,
     hasModal: true,
@@ -86471,7 +86471,7 @@ El an\xE1lisis va a tardar ~${Math.round(c)} s y la p\xE1gina queda sin responde
         walls: true
       });
     }
-  }, Pu = "2\uFE0F\u20E3 Shells \xB7 \u{1F300} Drilling ITW", Yb = "4\uFE0F\u20E3 Mixtos \xB7 \u{1F300} Drilling ITW", E0 = [
+  }, ku = "2\uFE0F\u20E3 Shells \xB7 \u{1F300} Drilling ITW", Yb = "4\uFE0F\u20E3 Mixtos \xB7 \u{1F300} Drilling ITW", E0 = [
     "vonMises",
     "membraneXX",
     "membraneYY",
@@ -86547,7 +86547,7 @@ El an\xE1lisis va a tardar ~${Math.round(c)} s y la p\xE1gina queda sin responde
     var _a3, _b3, _c3;
     return ((_c3 = (_b3 = (_a3 = e.deformOutputs.val) == null ? void 0 : _a3.deformations) == null ? void 0 : _b3.get(t)) == null ? void 0 : _c3[n]) ?? NaN;
   };
-  function ku(e, t) {
+  function $u(e, t) {
     return {
       "\u03B4 calculado": e.toExponential(5),
       "\u03B4 referencia": t.toExponential(5),
@@ -86557,7 +86557,7 @@ El an\xE1lisis va a tardar ~${Math.round(c)} s y la p\xE1gina queda sin responde
   const dP = {
     id: "itw-test-1-flexion-pura",
     name: "ITW Test I \xB7 Flexi\xF3n pura (\u03B4 = 3.0 exacto)",
-    category: Pu,
+    category: ku,
     benchmark: true,
     defaultShellResult: "membraneXX",
     availableShellResults: E0,
@@ -86634,14 +86634,14 @@ El an\xE1lisis va a tardar ~${Math.round(c)} s y la p\xE1gina queda sin responde
     computedLabels(e, t) {
       const n = Math.round(e.na), o = Math.round(e.nb), a = e.t * Math.pow(e.H, 3) / 12, s = e.M * e.L * e.L / (2 * e.E * a);
       return {
-        ...ku(Math.abs(Gr(t, o * (n + 1) + n, 2)), s),
+        ...$u(Math.abs(Gr(t, o * (n + 1) + n, 2)), s),
         "por qu\xE9": "flexi\xF3n pura = soluci\xF3n EXACTA con cualquier malla"
       };
     }
   }, mP = {
     id: "itw-test-2-voladizo",
     name: "ITW Test II \xB7 Voladizo corto a cortante (\u03B4 = 0.3553)",
-    category: Pu,
+    category: ku,
     benchmark: true,
     defaultShellResult: "vonMises",
     availableShellResults: E0,
@@ -86745,7 +86745,7 @@ El an\xE1lisis va a tardar ~${Math.round(c)} s y la p\xE1gina queda sin responde
         "4x1*": 0.3066
       }, r = n ? "4x1*" : `${o}x${a}`, l = i[r];
       return {
-        ...ku(Math.abs(Gr(t, s * (o + 1) + o, 2)), 0.3553),
+        ...$u(Math.abs(Gr(t, s * (o + 1) + o, 2)), 0.3553),
         "paper M-type": l ? `${l} (${r})` : "\u2014 (usa 4\xD71, 8\xD72, 16\xD74 o la distorsionada)",
         "por qu\xE9": n ? "malla distorsionada: mide si el elemento aguanta trapecios" : "4:1 y malla gruesa: donde un Q4 sin drilling se queda corto"
       };
@@ -87154,7 +87154,7 @@ El an\xE1lisis va a tardar ~${Math.round(c)} s y la p\xE1gina queda sin responde
   const pP = {
     id: "itw-test-3-cook",
     name: "ITW Test III \xB7 Membrana de Cook (\u03B4 = 23.91)",
-    category: Pu,
+    category: ku,
     benchmark: true,
     defaultShellResult: "vonMises",
     availableShellResults: E0,
@@ -87239,7 +87239,7 @@ El an\xE1lisis va a tardar ~${Math.round(c)} s y la p\xE1gina queda sin responde
     computedLabels(e, t) {
       const n = Math.round(e.na), o = Math.round(e.nb), a = Math.round(o / 2);
       return {
-        ...ku(Math.abs(Gr(t, a * (n + 1) + n, 2)), 23.91),
+        ...$u(Math.abs(Gr(t, a * (n + 1) + n, 2)), 23.91),
         "por qu\xE9": "malla distorsionada: ning\xFAn elemento es rectangular"
       };
     }
@@ -87485,7 +87485,7 @@ El an\xE1lisis va a tardar ~${Math.round(c)} s y la p\xE1gina queda sin responde
   const hP = {
     id: "itw-test-4-hemisferio",
     name: "ITW Test IV \xB7 Hemisferio pinchado (\u03B4 = 0.094)",
-    category: Pu,
+    category: ku,
     benchmark: true,
     defaultShellResult: "displacementX",
     availableShellResults: E0,
@@ -87629,7 +87629,7 @@ El an\xE1lisis va a tardar ~${Math.round(c)} s y la p\xE1gina queda sin responde
         16: 0.093488
       }, s = Math.abs(Gr(t, o * (n + 1) + 0, 0)), i = n === o ? a[n] : void 0;
       return {
-        ...ku(s, 0.094),
+        ...$u(s, 0.094),
         "paper (Tabla IV, M-type)": i ? `${i} (${n}\xD7${n}) \xB7 ${((s / i - 1) * 100).toFixed(2)} %` : "4\xD74 \xB7 8\xD78 \xB7 12\xD712 \xB7 16\xD716",
         "SAP2000 8\xD78": "0.093751",
         estado: "converge como el paper; con \u03B3/\u03BC de 0.001 a 1000 cambia < 0.01 % (Tabla V)"
@@ -87989,7 +87989,7 @@ El an\xE1lisis va a tardar ~${Math.round(c)} s y la p\xE1gina queda sin responde
   ], ng = 0, MP = 1, gP = 2, IP = 3, bP = 4, xP = 5, og = 6, bc = (e, t) => Array.from({
     length: Math.max(2, Math.round(e))
   }, (n, o) => o * t);
-  function Wp(e, t) {
+  function Zp(e, t) {
     const n = [];
     for (let o = 0; o < e.length - 1; o++) {
       const a = Math.max(2, Math.ceil((e[o + 1] - e[o]) / Math.max(0.05, t) - 1e-9));
@@ -88247,7 +88247,7 @@ El an\xE1lisis va a tardar ~${Math.round(c)} s y la p\xE1gina queda sin responde
       vigas: I.map((oe) => [
         ...oe
       ])
-    }, typeof document < "u" && !e.__soloModelo && ca(() => import("./cimentacionPlanta-CmQDxbTA.js").then(async (m10) => {
+    }, typeof document < "u" && !e.__soloModelo && ca(() => import("./cimentacionPlanta-BaWE9Lv-.js").then(async (m10) => {
       await m10.__tla;
       return m10;
     }), __vite__mapDeps([3,1,2,4])).then((oe) => oe.montarPanelPlanta(t)).catch(() => {
@@ -88293,7 +88293,7 @@ El an\xE1lisis va a tardar ~${Math.round(c)} s y la p\xE1gina queda sin responde
           Ze
         ]), F.set(xt, o), $.set(xt, a), Y.set(xt, i), D.set(xt, s), X.set(xt, q.A), R.set(xt, q.I22), k.set(xt, q.I33), H.set(xt, q.J);
       }, _e = (Ne, Ze) => G.set(Ne, (G.get(Ne) ?? 0) + oe * Ze / 2), Ie = (Ne, Ze, xt) => {
-        const dt = Wp(Ze, p);
+        const dt = Zp(Ze, p);
         for (let Ct = 0; Ct < dt.length - 1; Ct++) {
           const pe = xt ? P(dt[Ct], Ne, 0) : P(Ne, dt[Ct], 0), ae = xt ? P(dt[Ct + 1], Ne, 0) : P(Ne, dt[Ct + 1], 0), Z = dt[Ct + 1] - dt[Ct];
           le(pe, ae), _e(pe, Z), _e(ae, Z);
@@ -88310,11 +88310,11 @@ El an\xE1lisis va a tardar ~${Math.round(c)} s y la p\xE1gina queda sin responde
       ]), V = W.flatMap((Ne) => [
         Ne.y - Ne.b / 2,
         Ne.y + Ne.b / 2
-      ]), q = (Ne) => Ne.sort((Ze, xt) => Ze - xt).filter((Ze, xt, dt) => xt === 0 || Ze - dt[xt - 1] > 1e-6), le = ag(Wp(q([
+      ]), q = (Ne) => Ne.sort((Ze, xt) => Ze - xt).filter((Ze, xt, dt) => xt === 0 || Ze - dt[xt - 1] > 1e-6), le = ag(Zp(q([
         oe.x0,
         ...W.map((Ne) => Ne.x),
         oe.x1
-      ]), p), ie), _e = ag(Wp(q([
+      ]), p), ie), _e = ag(Zp(q([
         oe.y0,
         ...W.map((Ne) => Ne.y),
         oe.y1
@@ -88437,7 +88437,7 @@ El an\xE1lisis va a tardar ~${Math.round(c)} s y la p\xE1gina queda sin responde
       console.error("[Cimentaci\xF3n] el solver no cerr\xF3:", oe);
     }
   }
-  const sg = 9.80665, od = 0, ig = 1, Xb = 2, Gb = 3, T2 = 4, y2 = 5, C2 = 6, Ub = 10, jb = 8, Vb = 11, qb = 12, Jb = 13, Wb = 14, Zb = 9, Kb = 7;
+  const sg = 9.80665, od = 0, ig = 1, Xb = 2, Gb = 3, y2 = 4, C2 = 5, _2 = 6, Ub = 10, jb = 8, Vb = 11, qb = 12, Jb = 13, Wb = 14, Zb = 9, Kb = 7;
   function Qb(e) {
     if (typeof e != "string") return null;
     const t = e.trim();
@@ -88494,9 +88494,9 @@ El an\xE1lisis va a tardar ~${Math.round(c)} s y la p\xE1gina queda sin responde
         "\u{1F3D7} P\xF3rtico 3D": ig,
         "\u{1F9F1} P\xF3rtico + losa (aporte de losa)": Xb,
         "\u2B1A Solo rejilla (nudos + columnas)": Gb,
-        "\u25AD Losa plana sobre columnas": T2,
-        "\u25A3 Losa con vigas de borde": y2,
-        "\u{1F9F1}\u{1F9F1} P\xF3rtico + losa + muros (dual)": C2,
+        "\u25AD Losa plana sobre columnas": y2,
+        "\u25A3 Losa con vigas de borde": C2,
+        "\u{1F9F1}\u{1F9F1} P\xF3rtico + losa + muros (dual)": _2,
         "\u27CB P\xF3rtico arriostrado (CBF)": Kb,
         "\u25AB Cimentaci\xF3n \xB7 zapata AISLADA": Ub,
         "\u2B13 Cimentaci\xF3n \xB7 zapatas + vigas de amarre": jb,
@@ -88981,7 +88981,7 @@ ${a} va a tardar ~${Math.round(t)} s y la p\xE1gina queda sin responder mientras
       if (o[n] !== void 0) return _P(e, t, o[n]);
       const a = xc(e.ejesX, e.nx, e.sx), s = n === od ? [
         0
-      ] : xc(e.ejesY, e.ny, e.sy), i = rg(e.alturas, e.pisos, e.h, e.h1), r = n !== Gb && n !== T2, l = n === y2, c = n === Xb || n === T2 || n === y2 || n === C2, d = n === C2, u = n === Kb, p = (St, ft, ct) => {
+      ] : xc(e.ejesY, e.ny, e.sy), i = rg(e.alturas, e.pisos, e.h, e.h1), r = n !== Gb && n !== y2, l = n === C2, c = n === Xb || n === y2 || n === C2 || n === _2, d = n === _2, u = n === Kb, p = (St, ft, ct) => {
         const yt = [], ye = [], je = [];
         for (let Ce = 0; Ce < St.length - 1; Ce++) for (let Ke = 0; Ke < ft; Ke++) yt.push(St[Ce] + (St[Ce + 1] - St[Ce]) * Ke / ft), ye.push(Ke === 0), je.push(!!(ct && (Ke === 0 ? ct[Ce] : ct[Ce] || ct[Ce + 1])));
         return yt.push(St[St.length - 1]), ye.push(true), je.push(!!(ct && ct[St.length - 1])), {
@@ -89402,7 +89402,7 @@ ${a} va a tardar ~${Math.round(t)} s y la p\xE1gina queda sin responder mientras
         })()
       };
     }
-  }, Zp = (e) => Math.round(e * 1e6) / 1e6;
+  }, Kp = (e) => Math.round(e * 1e6) / 1e6;
   function $P(e) {
     const t = e.toe + e.t + e.heel, n = e.tf + e.H, o = Math.max(1, Math.round(t / e.ms)), a = Math.max(1, Math.round(e.L / e.ms)), s = Math.max(1, Math.round(n / e.ms)), i = t / o, r = e.L / a, l = n / s, c = Math.round(e.toe / i), d = Math.round((e.toe + e.t) / i), u = Math.round(e.tf / l), p = (v, L) => L < u || v >= c && v < d, m = /* @__PURE__ */ new Map(), f = [], h = e.tTop !== void 0 && e.tTop > 0 && e.tTop < e.t ? e.tTop : e.t, E = (v, L) => {
       if (h === e.t || L < u || v < c || v > d) return v * i;
@@ -89412,9 +89412,9 @@ ${a} va a tardar ~${Math.round(t)} s y la p\xE1gina queda sin responder mientras
       const C = `${v},${L},${O}`;
       let y = m.get(C);
       return y === void 0 && (y = f.length, m.set(C, y), f.push([
-        Zp(E(v, O)),
-        Zp(L * r),
-        Zp(O * l)
+        Kp(E(v, O)),
+        Kp(L * r),
+        Kp(O * l)
       ])), y;
     }, M = [];
     for (let v = 0; v < s; v++) for (let L = 0; L < a; L++) for (let O = 0; O < o; O++) p(O, v) && M.push([
@@ -89638,7 +89638,7 @@ ${a} va a tardar ~${Math.round(t)} s y la p\xE1gina queda sin responder mientras
       solidVonMises: n.vonMises
     } : {}, n;
   }
-  function Hm(e, t) {
+  function Xm(e, t) {
     let n = 1 / 0, o = -1 / 0;
     return e.forEach((a) => a.forEach((s) => {
       const i = s[t];
@@ -89659,7 +89659,7 @@ ${a} va a tardar ~${Math.round(t)} s y la p\xE1gina queda sin responder mientras
     label: t,
     folder: e
   });
-  let Kp = null;
+  let Qp = null;
   const DP = {
     id: "muro-contencion-solido",
     name: "Muro de contenci\xF3n en S\xD3LIDOS H8 (vs SAP2000)",
@@ -89727,22 +89727,22 @@ ${a} va a tardar ~${Math.round(t)} s y la p\xE1gina queda sin responder mientras
         incompatible: Math.round(e.incompatible) === 1,
         rho: e.gammaC / 9.80665
       });
-      Kp = {
+      Qp = {
         malla: n,
         sol: o
       };
     },
     computedLabels: () => {
       var _a3;
-      if (!Kp) return {};
-      const { malla: e, sol: t } = Kp, n = e.nodes.length, o = {
+      if (!Qp) return {};
+      const { malla: e, sol: t } = Qp, n = e.nodes.length, o = {
         Nudos: String(n),
         Hexaedros: String(e.elements.length),
         GDL: String(3 * n),
         "Empuje total": `${e.info.empujeTotal.toFixed(2)} kN`
       };
       if (e.info.pesoPropio > 0 && (o["Peso propio"] = `${e.info.pesoPropio.toFixed(2)} kN`), e.info.pesoRelleno > 0 && (o["Relleno sobre el tal\xF3n"] = `${e.info.pesoRelleno.toFixed(2)} kN`), !t.ok) return o.Solver = `fall\xF3: ${t.error ?? "?"}`, o;
-      const a = ((_a3 = t.desplazamientos.get(e.nudoCoronacion)) == null ? void 0 : _a3[0]) ?? 0, [s, i] = Hm(t.tensiones, 0), [r, l] = Hm(t.tensiones, 2);
+      const a = ((_a3 = t.desplazamientos.get(e.nudoCoronacion)) == null ? void 0 : _a3[0]) ?? 0, [s, i] = Xm(t.tensiones, 0), [r, l] = Xm(t.tensiones, 2);
       return o["ux en la coronaci\xF3n"] = `${(a * 1e3).toFixed(4)} mm`, o["\u03C3xx (Gauss)"] = `${s.toFixed(1)} \u2026 ${i.toFixed(1)} kN/m\xB2`, o["\u03C3zz (Gauss)"] = `${r.toFixed(1)} \u2026 ${l.toFixed(1)} kN/m\xB2`, o["Tiempo de c\xE1lculo"] = `${t.ms.toFixed(0)} ms`, o;
     }
   }, BP = {
@@ -90282,7 +90282,7 @@ ${a} va a tardar ~${Math.round(t)} s y la p\xE1gina queda sin responder mientras
     }
     return l;
   }
-  let Qp = null;
+  let ef = null;
   const dg = (e) => e / 98.0665, j1 = (e) => e / t5, UP = {
     id: "muro-manabi",
     name: "Muro de contenci\xF3n de Manab\xED",
@@ -90408,7 +90408,7 @@ ${a} va a tardar ~${Math.round(t)} s y la p\xE1gina queda sin responder mientras
         ...xo,
         ...e
       }, o = GP(n, e.placa);
-      Qp = {
+      ef = {
         p: n,
         sol: o
       }, t.nodes.val = o.malla.nodes.map((a) => [
@@ -90421,8 +90421,8 @@ ${a} va a tardar ~${Math.round(t)} s y la p\xE1gina queda sin responder mientras
     },
     computedLabels: () => {
       var _a3, _b3, _c3, _d2;
-      if (!Qp) return {};
-      const { p: e, sol: t } = Qp, n = t.malla, o = n.info.suma, a = {
+      if (!ef) return {};
+      const { p: e, sol: t } = ef, n = t.malla, o = n.info.suma, a = {
         "Nudos / elementos": `${n.info.nudos} / ${n.info.elementos}`,
         "Ka (Coulomb)": n.info.Ka.toFixed(4),
         "Kae (Mononobe-Okabe)": n.info.Kae.toFixed(4),
@@ -90532,7 +90532,7 @@ ${a} va a tardar ~${Math.round(t)} s y la p\xE1gina queda sin responder mientras
       cargaTotal: g
     };
   }
-  let ef = null;
+  let tf = null;
   const VP = {
     id: "bulbo-presiones-suelo",
     name: "Bulbo de Presiones \u2014 Serquen SF-70",
@@ -90586,7 +90586,7 @@ ${a} va a tardar ~${Math.round(t)} s y la p\xE1gina queda sin responder mientras
           -e.rango,
           0
         ]
-      }), ef = {
+      }), tf = {
         malla: n,
         sol: o,
         p: e
@@ -90595,15 +90595,15 @@ ${a} va a tardar ~${Math.round(t)} s y la p\xE1gina queda sin responder mientras
       a.__hekatanClip && (a.__hekatanClip.enableY = Math.round(e.rebanada) === 1, a.__hekatanClip.posY = 0, a.__hekatanClip.invertY = true, (_a3 = a.__hekatanClipApply) == null ? void 0 : _a3.call(a));
     },
     computedLabels: () => {
-      if (!ef) return {};
-      const { malla: e, sol: t } = ef, n = e.nodes.length, o = {
+      if (!tf) return {};
+      const { malla: e, sol: t } = tf, n = e.nodes.length, o = {
         Nudos: String(n),
         Hexaedros: String(e.elements.length),
         GDL: String(3 * n),
         "Carga total": `${(-e.cargaTotal).toFixed(1)} kN`
       };
       if (!t.ok) return o.Solver = `fall\xF3: ${t.error ?? "?"}`, o;
-      const [a, s] = Hm(t.tensiones, 2);
+      const [a, s] = Xm(t.tensiones, 2);
       let i = 0;
       return t.desplazamientos.forEach((r) => {
         Math.abs(r[2]) > Math.abs(i) && (i = r[2]);
@@ -90721,7 +90721,7 @@ ${a} va a tardar ~${Math.round(t)} s y la p\xE1gina queda sin responder mientras
     label: t,
     folder: e
   });
-  let tf = null;
+  let nf = null;
   const KP = {
     id: "solid-cube-fem",
     name: "Nudo columna-viga en s\xF3lidos H8",
@@ -90773,15 +90773,15 @@ ${a} va a tardar ~${Math.round(t)} s y la p\xE1gina queda sin responder mientras
         loads: o.loads,
         incompatible: true
       });
-      tf = {
+      nf = {
         p: n,
         malla: o,
         sol: a
       };
     },
     computedLabels: () => {
-      if (!tf) return {};
-      const { p: e, malla: t, sol: n } = tf, o = t.nodes.length, a = (u) => u.toExponential(3), s = {
+      if (!nf) return {};
+      const { p: e, malla: t, sol: n } = nf, o = t.nodes.length, a = (u) => u.toExponential(3), s = {
         Nudos: String(o),
         Hexaedros: `${t.elements.length} (columna ${t.nColumna}, viga ${t.elements.length - t.nColumna})`,
         GDL: String(3 * o),
@@ -90801,7 +90801,7 @@ ${a} va a tardar ~${Math.round(t)} s y la p\xE1gina queda sin responder mientras
           0,
           0
         ];
-      })(), [c, d] = Hm(n.tensiones, 1);
+      })(), [c, d] = Xm(n.tensiones, 1);
       return s["\u03C3yy (Gauss)"] = `${c.toFixed(1)} \u2026 ${d.toFixed(1)} kN/m\xB2`, s["von Mises (Gauss)"] = `${r.toFixed(1)} \u2026 ${l.toFixed(1)} kN/m\xB2`, s["Tiempo de c\xE1lculo"] = `${n.ms.toFixed(0)} ms`, s;
     }
   }, Ad = 2e8, n5 = 0.3, QP = Ad / (2 * (1 + n5)), ek = 7.85, tk = 35e4, mg = 0.2, nk = {
@@ -90992,7 +90992,7 @@ ${a} va a tardar ~${Math.round(t)} s y la p\xE1gina queda sin responder mientras
     label: t,
     folder: e
   });
-  let nf = null;
+  let of = null;
   const ik = {
     id: "columna-cft-h8",
     name: "Columna CFT con s\xF3lidos H8",
@@ -91028,7 +91028,7 @@ ${a} va a tardar ~${Math.round(t)} s y la p\xE1gina queda sin responder mientras
         fc: e.fc,
         Pu: e.Pu
       }, o = ok(n), a = ak(o);
-      nf = {
+      of = {
         p: n,
         malla: o,
         res: a
@@ -91039,8 +91039,8 @@ ${a} va a tardar ~${Math.round(t)} s y la p\xE1gina queda sin responder mientras
       };
     },
     computedLabels: () => {
-      if (!nf) return {};
-      const { p: e, malla: t, res: n } = nf, o = (i) => i.toExponential(3), a = {
+      if (!of) return {};
+      const { p: e, malla: t, res: n } = of, o = (i) => i.toExponential(3), a = {
         Nudos: String(t.nodes.length),
         Elementos: `${t.shellElements.length} c\xE1scaras Q4 (acero) + ${t.concH8.length} H8 (hormig\xF3n)`,
         "Ec = 4700\xB7\u221Af'c": `${(t.Ec / 1e3).toFixed(0)} MPa`
@@ -91049,7 +91049,7 @@ ${a} va a tardar ~${Math.round(t)} s y la p\xE1gina queda sin responder mientras
       const s = sk(e, t, n);
       return a["As acero"] = `${o(s.As)} m\xB2`, a["Ac hormig\xF3n"] = `${o(s.Ac)} m\xB2`, a.Is = `${o(s.Is)} m\u2074`, a.Ic = `${o(s.Ic)} m\u2074`, a["EI_eff = Es\xB7Is + C3\xB7Ec\xB7Ic (AISC \xA7I2.1b)"] = `${o(s.EI_eff)} kN\xB7m\xB2 (C3 = ${s.C3.toFixed(3)})`, a["Pno = Fy\xB7As + 0.85\xB7f'c\xB7Ac (AISC I2-9a)"] = `${s.Pno_AISC.toFixed(0)} kN`, a["Pu / \u03C6Pno (\u03C6 = 0.75)"] = s.demandCap.toFixed(3), a["\u03B4 axial = Pu\xB7Lz/(Es\xB7As + Ec\xB7Ac)"] = `${o(s.uz_axial_an)} m`, a["\u03B4 tope medido (m\xE1x |uz|)"] = `${o(s.uz_top_he)} m`, a["\u0394 vs AISC"] = `${s.errPct.toFixed(1)} %`, a["\u03A3Rz (base)"] = `${s.sumRz.toFixed(2)} kN`, a["Carga por el hormig\xF3n (reacciones)"] = `${s.Nc.toFixed(1)} kN = ${(100 * s.Nc / s.sumRz).toFixed(1)} %`, a["Carga por el acero (reacciones)"] = `${s.Ns.toFixed(1)} kN = ${(100 * s.Ns / s.sumRz).toFixed(1)} %`, a["Reparto por rigidez Ec\xB7Ac/(Es\xB7As + Ec\xB7Ac)"] = `hormig\xF3n ${(100 * s.fracHormigonEA).toFixed(1)} %, acero ${(100 * (1 - s.fracHormigonEA)).toFixed(1)} %`, a["\xCDdem con las \xE1reas de la malla"] = `hormig\xF3n ${(100 * s.fracHormigonEAMalla).toFixed(1)} % (acero = per\xEDmetro interior\xB7t)`, a;
     }
-  }, Xm = 29500, rk = 0.3, _2 = Xm / (2 * (1 + rk)), lk = 180, ck = 114, dk = 240, v2 = 490 / 1e3 / 12 ** 3 / 386.4, L2 = 43, o5 = 5630, a5 = 391, s5 = 34.8, w2 = 24.7, i5 = 928, r5 = 225, l5 = 5.9, mk = 6, uk = [
+  }, Gm = 29500, rk = 0.3, v2 = Gm / (2 * (1 + rk)), lk = 180, ck = 114, dk = 240, L2 = 490 / 1e3 / 12 ** 3 / 386.4, w2 = 43, o5 = 5630, a5 = 391, s5 = 34.8, O2 = 24.7, i5 = 928, r5 = 225, l5 = 5.9, mk = 6, uk = [
     8.8305,
     14.5459,
     24.2336,
@@ -91175,21 +91175,21 @@ ${a} va a tardar ~${Math.round(t)} s y la p\xE1gina queda sin responder mientras
       f,
       f < 4 ? u : p
     ])), c = {
-      elasticities: l(Xm, Xm),
-      shearModuli: l(_2, _2),
-      areas: l(L2, w2),
+      elasticities: l(Gm, Gm),
+      shearModuli: l(v2, v2),
+      areas: l(w2, O2),
       momentsOfInertiaY: l(a5, r5),
       momentsOfInertiaZ: l(o5, i5),
       torsionalConstants: l(s5, l5),
       densities: new Map(s.map((u, p) => [
         p,
-        v2
+        L2
       ]))
     };
     let d = 0;
     return s.forEach((u, p) => {
-      const [m, f] = u, h = Math.hypot(a[f][0] - a[m][0], a[f][1] - a[m][1], a[f][2] - a[m][2]), E = p < 4 ? L2 : w2;
-      d += v2 * E * h;
+      const [m, f] = u, h = Math.hypot(a[f][0] - a[m][0], a[f][1] - a[m][1], a[f][2] - a[m][2]), E = p < 4 ? w2 : O2;
+      d += L2 * E * h;
     }), {
       nodes: a,
       elements: s,
@@ -91267,9 +91267,9 @@ ${a} va a tardar ~${Math.round(t)} s y la p\xE1gina queda sin responder mientras
         n.render(r, {
           title: "Paz & Leigh \u2014 Example 6.3 Space Frame",
           properties: [
-            `E=${Xm} ksi, G=${_2.toFixed(0)} ksi, \u03C1=${v2.toExponential(3)} kip\xB7s\xB2/in\u2074`,
-            `Cols: W24x146 (A=${L2}, Iz=${o5}, Iy=${a5}, J=${s5})`,
-            `Girs: W14x84  (A=${w2}, Iz=${i5}, Iy=${r5}, J=${l5})`
+            `E=${Gm} ksi, G=${v2.toFixed(0)} ksi, \u03C1=${L2.toExponential(3)} kip\xB7s\xB2/in\u2074`,
+            `Cols: W24x146 (A=${w2}, Iz=${o5}, Iy=${a5}, J=${s5})`,
+            `Girs: W14x84  (A=${O2}, Iz=${i5}, Iy=${r5}, J=${l5})`
           ]
         });
       } catch (r) {
@@ -91619,7 +91619,7 @@ ${a} va a tardar ~${Math.round(t)} s y la p\xE1gina queda sin responder mientras
       t.nodes.val = o, t.elements.val = a, t.nodeInputs.val = r, t.elementInputs.val = l, t.deformOutputs.val = c, t.analyzeOutputs.val = d, t.objects3D.val = [];
     },
     computedLabels: (e, t) => gk(t)
-  }, m5 = 2e8, u5 = 0.3, bk = m5 / (2 * (1 + u5)), xk = 7.85, Nk = 8e-3, of = 1e-5;
+  }, m5 = 2e8, u5 = 0.3, bk = m5 / (2 * (1 + u5)), xk = 7.85, Nk = 8e-3, af = 1e-5;
   function Tk(e) {
     const t = Math.round(e.nFloors), n = e.H_floor, o = e.R, a = Math.round(e.nCols), s = e.twistPerFloor, i = e.windFactor, r = [], l = [];
     for (let p = 0; p <= t; p++) {
@@ -91779,15 +91779,15 @@ ${a} va a tardar ~${Math.round(t)} s y la p\xE1gina queda sin responder mientras
         ])),
         momentsOfInertiaY: new Map(a.map((u, p) => [
           p,
-          of
+          af
         ])),
         momentsOfInertiaZ: new Map(a.map((u, p) => [
           p,
-          of
+          af
         ])),
         torsionalConstants: new Map(a.map((u, p) => [
           p,
-          2 * of
+          2 * af
         ])),
         densities: new Map(a.map((u, p) => [
           p,
@@ -91807,7 +91807,7 @@ ${a} va a tardar ~${Math.round(t)} s y la p\xE1gina queda sin responder mientras
       t.nodes.val = o, t.elements.val = a, t.nodeInputs.val = r, t.elementInputs.val = l, t.deformOutputs.val = c, t.analyzeOutputs.val = d, t.objects3D.val = [];
     },
     computedLabels: (e, t) => yk(t)
-  }, p5 = 35e6, f5 = 0.2, _k = p5 / (2 * (1 + f5)), vk = 24 / 9.81, Lk = 0.02, af = 5e-5, rl = 3;
+  }, p5 = 35e6, f5 = 0.2, _k = p5 / (2 * (1 + f5)), vk = 24 / 9.81, Lk = 0.02, sf = 5e-5, rl = 3;
   function wk(e) {
     const t = Math.round(e.nFloors), n = e.H_floor, o = e.baseR, a = e.windFactor, s = [], i = [];
     for (let d = 0; d <= t; d++) {
@@ -91967,15 +91967,15 @@ ${a} va a tardar ~${Math.round(t)} s y la p\xE1gina queda sin responder mientras
         ])),
         momentsOfInertiaY: new Map(a.map((u, p) => [
           p,
-          af
+          sf
         ])),
         momentsOfInertiaZ: new Map(a.map((u, p) => [
           p,
-          af
+          sf
         ])),
         torsionalConstants: new Map(a.map((u, p) => [
           p,
-          2 * af
+          2 * sf
         ])),
         densities: new Map(a.map((u, p) => [
           p,
@@ -92269,7 +92269,7 @@ ${a} va a tardar ~${Math.round(t)} s y la p\xE1gina queda sin responder mientras
       });
       return $k(t, n);
     }
-  }, sf = 4602e-8, rf = 4629e-8, lf = 4582e-8;
+  }, rf = 4602e-8, lf = 4629e-8, cf = 4582e-8;
   function Dk(e) {
     const t = e.W, n = e.H, o = Math.round(e.nx), a = Math.round(e.ny), s = e.P, i = t / o, r = n / a, l = [], c = [];
     for (let E = 0; E <= a; E++) for (let A = 0; A <= o; A++) l.push([
@@ -92424,9 +92424,9 @@ ${a} va a tardar ~${Math.round(t)} s y la p\xE1gina queda sin responder mientras
         const r = i.deformations.get(n.topCenter), l = r ? r[0] : 0, c = Math.abs(l);
         ll = {
           ux: c,
-          errOS: Math.abs(c - sf) / sf * 100,
-          errSAP: Math.abs(c - rf) / rf * 100,
-          errETABS: Math.abs(c - lf) / lf * 100
+          errOS: Math.abs(c - rf) / rf * 100,
+          errSAP: Math.abs(c - lf) / lf * 100,
+          errETABS: Math.abs(c - cf) / cf * 100
         };
       } catch (i) {
         console.warn("shear-wall-q4 deform/analyze:", i);
@@ -92435,9 +92435,9 @@ ${a} va a tardar ~${Math.round(t)} s y la p\xE1gina queda sin responder mientras
     },
     computedLabels: () => ll ? {
       "Ux Hekatan (centro fila superior)": `${ll.ux.toExponential(4)} m`,
-      "Ux OpenSees TCL (ref.)": `${sf.toExponential(3)} m \u2014 \u0394 ${ll.errOS.toFixed(2)} %`,
-      "Ux SAP2000 (ref.)": `${rf.toExponential(3)} m \u2014 \u0394 ${ll.errSAP.toFixed(2)} %`,
-      "Ux ETABS (ref.)": `${lf.toExponential(3)} m \u2014 \u0394 ${ll.errETABS.toFixed(2)} %`
+      "Ux OpenSees TCL (ref.)": `${rf.toExponential(3)} m \u2014 \u0394 ${ll.errOS.toFixed(2)} %`,
+      "Ux SAP2000 (ref.)": `${lf.toExponential(3)} m \u2014 \u0394 ${ll.errSAP.toFixed(2)} %`,
+      "Ux ETABS (ref.)": `${cf.toExponential(3)} m \u2014 \u0394 ${ll.errETABS.toFixed(2)} %`
     } : {
       Solver: "fall\xF3"
     }
@@ -93002,7 +93002,7 @@ ${a} va a tardar ~${Math.round(t)} s y la p\xE1gina queda sin responder mientras
       };
       return Ps.clamped ? e["w Navier (anal\xEDtico)"] = "no aplica \u2014 la serie de Navier es solo para apoyo simple" : (e["w Navier (anal\xEDtico)"] = `${Ps.wNavier.toExponential(4)} m`, e["\u0394 Hekatan vs Navier"] = `${Ps.errNavier.toFixed(2)} %`), e;
     }
-  }, O2 = 2e8, M5 = 0.3, fg = O2 / (2 * (1 + M5)), qk = 7.85;
+  }, R2 = 2e8, M5 = 0.3, fg = R2 / (2 * (1 + M5)), qk = 7.85;
   function Jk(e) {
     const { L: t, hw: n, tw: o, bf_sup: a, tb_sup: s, bf_inf: i, tb_inf: r, P: l } = e, c = Math.round(e.nx), d = Math.round(e.ny_w), u = Math.round(e.ny_f), p = r, m = r + n, f = t / c, h = [], E = [], A = /* @__PURE__ */ new Map(), M = 5;
     function g(Z, ee, Me) {
@@ -93022,7 +93022,7 @@ ${a} va a tardar ~${Math.round(t)} s y la p\xE1gina queda sin responder mientras
         Ee
       ]);
       const He = E.length - 1;
-      I.set(He, xe), x.set(He, O2), b.set(He, M5), N.set(He, qk), T.set(He, fg), _.set(He, 0), v.set(He, 0), L.set(He, 0), O.set(He, 0);
+      I.set(He, xe), x.set(He, R2), b.set(He, M5), N.set(He, qk), T.set(He, fg), _.set(He, 0), v.set(He, 0), L.set(He, 0), O.set(He, 0);
     }
     const I = /* @__PURE__ */ new Map(), x = /* @__PURE__ */ new Map(), b = /* @__PURE__ */ new Map(), N = /* @__PURE__ */ new Map(), T = /* @__PURE__ */ new Map(), _ = /* @__PURE__ */ new Map(), v = /* @__PURE__ */ new Map(), L = /* @__PURE__ */ new Map(), O = /* @__PURE__ */ new Map(), C = n / d, y = [];
     for (let Z = 0; Z <= d; Z++) {
@@ -93082,7 +93082,7 @@ ${a} va a tardar ~${Math.round(t)} s y la p\xE1gina queda sin responder mientras
       densities: N,
       poissonsRatios: b,
       thicknesses: I
-    }, z = i * r, G = o * n, Q = a * s, j = z + G + Q, K = r / 2, re = r + n / 2, ce = r + n + s / 2, ge = (z * K + G * re + Q * ce) / j, oe = i * r ** 3 / 12, W = o * n ** 3 / 12, ie = a * s ** 3 / 12, V = oe + z * (K - ge) ** 2 + W + G * (re - ge) ** 2 + ie + Q * (ce - ge) ** 2, q = l * t, le = r + n + s - ge, _e = ge, Ie = q * le / V, Ne = -(q * _e) / V, Ze = i * r, xt = o * n, dt = a * s, Ct = (xt * n / 2 + dt * n) / (Ze + xt + dt), pe = i * r ** 3 / 12 + Ze * Ct ** 2 + o * n ** 3 / 12 + xt * (n / 2 - Ct) ** 2 + a * s ** 3 / 12 + dt * (n - Ct) ** 2, ae = -(l * t * t * t / (3 * O2 * pe) + l * t / (fg * o * n));
+    }, z = i * r, G = o * n, Q = a * s, j = z + G + Q, K = r / 2, re = r + n / 2, ce = r + n + s / 2, ge = (z * K + G * re + Q * ce) / j, oe = i * r ** 3 / 12, W = o * n ** 3 / 12, ie = a * s ** 3 / 12, V = oe + z * (K - ge) ** 2 + W + G * (re - ge) ** 2 + ie + Q * (ce - ge) ** 2, q = l * t, le = r + n + s - ge, _e = ge, Ie = q * le / V, Ne = -(q * _e) / V, Ze = i * r, xt = o * n, dt = a * s, Ct = (xt * n / 2 + dt * n) / (Ze + xt + dt), pe = i * r ** 3 / 12 + Ze * Ct ** 2 + o * n ** 3 / 12 + xt * (n / 2 - Ct) ** 2 + a * s ** 3 / 12 + dt * (n - Ct) ** 2, ae = -(l * t * t * t / (3 * R2 * pe) + l * t / (fg * o * n));
     return {
       nodes: h,
       elements: E,
@@ -93098,7 +93098,7 @@ ${a} va a tardar ~${Math.round(t)} s y la p\xE1gina queda sin responder mientras
       delta_an: ae
     };
   }
-  let cf = null;
+  let df = null;
   const Ws = (e, t, n, o, a, s) => ({
     default: n,
     min: o,
@@ -93140,7 +93140,7 @@ ${a} va a tardar ~${Math.round(t)} s y la p\xE1gina queda sin responder mientras
       } catch (s) {
         console.warn("Viga doble T asim deform/analyze:", (s == null ? void 0 : s.message) ?? s);
       }
-      cf = {
+      df = {
         malla: n,
         deformOutputs: o,
         analyzeOutputs: a
@@ -93148,8 +93148,8 @@ ${a} va a tardar ~${Math.round(t)} s y la p\xE1gina queda sin responder mientras
     },
     computedLabels: () => {
       var _a3;
-      if (!cf) return {};
-      const { malla: e, deformOutputs: t, analyzeOutputs: n } = cf, o = (c) => c.toExponential(3);
+      if (!df) return {};
+      const { malla: e, deformOutputs: t, analyzeOutputs: n } = df, o = (c) => c.toExponential(3);
       let a = 0;
       const s = n == null ? void 0 : n.vonMises;
       s && s.forEach((c) => c.forEach((d) => {
@@ -93178,7 +93178,7 @@ ${a} va a tardar ~${Math.round(t)} s y la p\xE1gina queda sin responder mientras
         Status: l
       };
     }
-  }, R2 = 2e8, P2 = 0.3, hg = R2 / (2 * (1 + P2)), Ag = 7.85;
+  }, P2 = 2e8, k2 = 0.3, hg = P2 / (2 * (1 + k2)), Ag = 7.85;
   function Zk(e) {
     const { L: t, t_plate: n, d_hole: o, d_bolt: a, L_bolt: s, Pull: i } = e, r = Math.round(e.nRadial), l = Math.round(e.nTheta), c = o / 2, d = t / 2, u = [], p = [], m = /* @__PURE__ */ new Map(), f = /* @__PURE__ */ new Map(), h = /* @__PURE__ */ new Map(), E = /* @__PURE__ */ new Map(), A = /* @__PURE__ */ new Map(), M = /* @__PURE__ */ new Map(), g = /* @__PURE__ */ new Map(), S = /* @__PURE__ */ new Map(), I = /* @__PURE__ */ new Map();
     function x(ce, ge, oe) {
@@ -93196,7 +93196,7 @@ ${a} va a tardar ~${Math.round(t)} s y la p\xE1gina queda sin responder mientras
         W
       ]);
       const V = p.length - 1;
-      m.set(V, ie), f.set(V, R2), h.set(V, P2), E.set(V, Ag), A.set(V, 0), g.set(V, 0), M.set(V, 0), S.set(V, 0), I.set(V, hg);
+      m.set(V, ie), f.set(V, P2), h.set(V, k2), E.set(V, Ag), A.set(V, 0), g.set(V, 0), M.set(V, 0), S.set(V, 0), I.set(V, hg);
     }
     function N(ce, ge, oe, W, ie) {
       p.push([
@@ -93204,7 +93204,7 @@ ${a} va a tardar ~${Math.round(t)} s y la p\xE1gina queda sin responder mientras
         ge
       ]);
       const V = p.length - 1;
-      f.set(V, R2), I.set(V, hg), h.set(V, P2), E.set(V, Ag), A.set(V, oe), g.set(V, W), M.set(V, W), S.set(V, ie), m.set(V, 0);
+      f.set(V, P2), I.set(V, hg), h.set(V, k2), E.set(V, Ag), A.set(V, oe), g.set(V, W), M.set(V, W), S.set(V, ie), m.set(V, 0);
     }
     const T = [];
     for (let ce = 0; ce <= r; ce++) {
@@ -93328,7 +93328,7 @@ ${a} va a tardar ~${Math.round(t)} s y la p\xE1gina queda sin responder mientras
       Pull: i
     };
   }
-  let df = null;
+  let mf = null;
   const Tr = (e, t, n, o, a, s) => ({
     default: n,
     min: o,
@@ -93367,15 +93367,15 @@ ${a} va a tardar ~${Math.round(t)} s y la p\xE1gina queda sin responder mientras
       } catch (s) {
         console.warn("Bolt-hole detail deform/analyze:", (s == null ? void 0 : s.message) ?? s);
       }
-      df = {
+      mf = {
         malla: n,
         deformOutputs: o,
         analyzeOutputs: a
       }, t.nodes.val = n.nodes, t.elements.val = n.elements, t.nodeInputs.val = n.nodeInputs, t.elementInputs.val = n.elementInputs, t.deformOutputs.val = o, t.analyzeOutputs.val = a, t.objects3D.val = n.decorators;
     },
     computedLabels: () => {
-      if (!df) return {};
-      const { malla: e, analyzeOutputs: t } = df, n = t == null ? void 0 : t.vonMises;
+      if (!mf) return {};
+      const { malla: e, analyzeOutputs: t } = mf, n = t == null ? void 0 : t.vonMises;
       let o = 0;
       if (n) {
         const i = new Set(e.holeRing);
@@ -93544,7 +93544,7 @@ ${a} va a tardar ~${Math.round(t)} s y la p\xE1gina queda sin responder mientras
       sigma_d_an: V
     };
   }
-  let mf = null;
+  let uf = null;
   const $a = (e, t, n, o, a, s) => ({
     default: n,
     min: o,
@@ -93591,15 +93591,15 @@ ${a} va a tardar ~${Math.round(t)} s y la p\xE1gina queda sin responder mientras
       } catch (s) {
         console.warn("Conexi\xF3n diafragma:", (s == null ? void 0 : s.message) ?? s);
       }
-      mf = {
+      uf = {
         malla: n,
         deformOutputs: o,
         analyzeOutputs: a
       }, t.nodes.val = n.nodes, t.elements.val = n.elements, t.nodeInputs.val = n.nodeInputs, t.elementInputs.val = n.elementInputs, t.deformOutputs.val = o, t.analyzeOutputs.val = a, t.objects3D.val = [];
     },
     computedLabels: () => {
-      if (!mf) return {};
-      const { malla: e, analyzeOutputs: t } = mf, n = (i) => i.toExponential(3);
+      if (!uf) return {};
+      const { malla: e, analyzeOutputs: t } = uf, n = (i) => i.toExponential(3);
       let o = 0;
       const a = t == null ? void 0 : t.vonMises;
       a && a.forEach((i) => i.forEach((r) => {
@@ -93779,7 +93779,7 @@ ${a} va a tardar ~${Math.round(t)} s y la p\xE1gina queda sin responder mientras
       L: t
     };
   }
-  let uf = null;
+  let pf = null;
   const Zs = (e, t, n, o, a, s) => ({
     default: n,
     min: o,
@@ -93830,7 +93830,7 @@ ${a} va a tardar ~${Math.round(t)} s y la p\xE1gina queda sin responder mientras
       } catch (s) {
         console.warn("tablero-puente:", (s == null ? void 0 : s.message) ?? s);
       }
-      uf = {
+      pf = {
         malla: n,
         deformOutputs: o,
         analyzeOutputs: a
@@ -93838,8 +93838,8 @@ ${a} va a tardar ~${Math.round(t)} s y la p\xE1gina queda sin responder mientras
     },
     computedLabels: () => {
       var _a3, _b3;
-      if (!uf) return {};
-      const { malla: e, deformOutputs: t, analyzeOutputs: n } = uf, o = n;
+      if (!pf) return {};
+      const { malla: e, deformOutputs: t, analyzeOutputs: n } = pf, o = n;
       let a = 0, s = 0;
       const i = o == null ? void 0 : o.bendingsY, r = o == null ? void 0 : o.shearsZ, l = e.nx;
       for (let I = 0; I < e.nx; I++) {
@@ -93879,7 +93879,7 @@ ${a} va a tardar ~${Math.round(t)} s y la p\xE1gina queda sin responder mientras
         "M / (qL\xB2/8)": g.toFixed(3)
       };
     }
-  }, k2 = 2e8, $2 = 0.3, Eg = k2 / (2 * (1 + $2)), Sg = 7.85, c$ = 25e4, d$ = 6e5;
+  }, $2 = 2e8, F2 = 0.3, Eg = $2 / (2 * (1 + F2)), Sg = 7.85, c$ = 25e4, d$ = 6e5;
   function m$(e) {
     const t = e.B, n = e.H, o = e.t_plate, a = e.d_col, s = e.bf_col, i = e.tf_col, r = e.tw_col, l = e.L_col, c = e.d_bolt, d = e.L_bolt, u = e.L_proj, p = e.fc, m = e.sx, f = e.sy, h = Math.max(2, Math.round(e.nBoltsX)), E = Math.max(2, Math.round(e.nBoltsY)), A = e.Pu, M = e.Mu, g = Math.round(e.nx), S = Math.round(e.ny), I = [], x = [], b = /* @__PURE__ */ new Map(), N = /* @__PURE__ */ new Map(), T = /* @__PURE__ */ new Map(), _ = /* @__PURE__ */ new Map(), v = /* @__PURE__ */ new Map(), L = /* @__PURE__ */ new Map(), O = /* @__PURE__ */ new Map(), C = /* @__PURE__ */ new Map(), y = /* @__PURE__ */ new Map();
     function w(ee, Me, Ee) {
@@ -93897,7 +93897,7 @@ ${a} va a tardar ~${Math.round(t)} s y la p\xE1gina queda sin responder mientras
         xe
       ]);
       const Ae = x.length - 1;
-      b.set(Ae, He), N.set(Ae, k2), T.set(Ae, $2), _.set(Ae, Sg), v.set(Ae, 0), O.set(Ae, 0), L.set(Ae, 0), C.set(Ae, 0), y.set(Ae, Eg);
+      b.set(Ae, He), N.set(Ae, $2), T.set(Ae, F2), _.set(Ae, Sg), v.set(Ae, 0), O.set(Ae, 0), L.set(Ae, 0), C.set(Ae, 0), y.set(Ae, Eg);
     }
     function F(ee, Me, Ee, xe, He) {
       x.push([
@@ -93905,7 +93905,7 @@ ${a} va a tardar ~${Math.round(t)} s y la p\xE1gina queda sin responder mientras
         Me
       ]);
       const Ae = x.length - 1;
-      N.set(Ae, k2), y.set(Ae, Eg), T.set(Ae, $2), _.set(Ae, Sg), v.set(Ae, Ee), O.set(Ae, xe), L.set(Ae, xe), C.set(Ae, He), b.set(Ae, 0);
+      N.set(Ae, $2), y.set(Ae, Eg), T.set(Ae, F2), _.set(Ae, Sg), v.set(Ae, Ee), O.set(Ae, xe), L.set(Ae, xe), C.set(Ae, He), b.set(Ae, 0);
     }
     const $ = t / g, Y = n / S, D = [];
     for (let ee = 0; ee <= S; ee++) {
@@ -94129,7 +94129,7 @@ ${a} va a tardar ~${Math.round(t)} s y la p\xE1gina queda sin responder mientras
     label: t,
     folder: e
   });
-  let pf = null;
+  let ff = null;
   const q1 = (e) => e < 1 ? `${e.toFixed(2)} \u2713` : e < 1.2 ? `${e.toFixed(2)} \u26A0` : `${e.toFixed(2)} \u2717`, h$ = {
     id: "placa-base-h",
     name: "Placa Base + Columna H (CBFEM)",
@@ -94180,15 +94180,15 @@ ${a} va a tardar ~${Math.round(t)} s y la p\xE1gina queda sin responder mientras
         console.warn("Placa base deform/analyze:", (u == null ? void 0 : u.message) ?? u);
       }
       const d = u$(n, p$(c));
-      pf = {
+      ff = {
         malla: o,
         bench: d,
         p: n
       }, t.nodes.val = a, t.elements.val = s, t.nodeInputs.val = i, t.elementInputs.val = r, t.deformOutputs.val = l, t.analyzeOutputs.val = c, t.objects3D.val = f$(n, o.boltPositions);
     },
     computedLabels: () => {
-      if (!pf) return {};
-      const { bench: e, p: t } = pf;
+      if (!ff) return {};
+      const { bench: e, p: t } = ff;
       return {
         Demanda: `Pu = ${t.Pu} kN \xB7 Mu = ${t.Mu} kN\xB7m`,
         "\u2500\u2500 Aplastamiento del hormig\xF3n (AISC 360-22 \xA7J8) \u2500\u2500": "",
@@ -94253,7 +94253,7 @@ ${a} va a tardar ~${Math.round(t)} s y la p\xE1gina queda sin responder mientras
     const e = globalThis;
     e.__hekatanClip && (e.__hekatanClip.enableY = true, e.__hekatanClip.posY = 0, e.__hekatanClip.invertY = false, (_a3 = e.__hekatanClipApply) == null ? void 0 : _a3.call(e));
   }
-  const F2 = 2e8, D2 = 0.3, Mg = F2 / (2 * (1 + D2)), gg = 7.85, A$ = 25e4, E$ = 6e5, Bs = 0.04;
+  const D2 = 2e8, B2 = 0.3, Mg = D2 / (2 * (1 + B2)), gg = 7.85, A$ = 25e4, E$ = 6e5, Bs = 0.04;
   function S$(e) {
     const t = e.B, n = e.H, o = e.t_plate, a = e.bc, s = e.hc, i = e.t_col, r = e.L_col, l = Math.round(e.nBoltsX), c = Math.round(e.nBoltsY), d = e.sx, u = e.sy, p = e.d_bolt, m = e.L_bolt, f = e.L_proj, h = e.B_ped, E = e.H_ped, A = e.h_ped, M = e.fc, g = e.Pu, S = e.Mx, I = e.My, x = Math.round(e.nx), b = Math.round(e.ny), N = Math.round(e.nz_col), T = [], _ = [], v = /* @__PURE__ */ new Map(), L = /* @__PURE__ */ new Map(), O = /* @__PURE__ */ new Map(), C = /* @__PURE__ */ new Map(), y = /* @__PURE__ */ new Map(), w = /* @__PURE__ */ new Map(), P = /* @__PURE__ */ new Map(), F = /* @__PURE__ */ new Map(), $ = /* @__PURE__ */ new Map(), Y = /* @__PURE__ */ new Set();
     function D(ye, je, Ce) {
@@ -94271,7 +94271,7 @@ ${a} va a tardar ~${Math.round(t)} s y la p\xE1gina queda sin responder mientras
         Ke
       ]);
       const it = _.length - 1;
-      v.set(it, ht), L.set(it, F2), O.set(it, D2), C.set(it, gg), y.set(it, Mg), w.set(it, 0), F.set(it, 0), P.set(it, 0), $.set(it, 0);
+      v.set(it, ht), L.set(it, D2), O.set(it, B2), C.set(it, gg), y.set(it, Mg), w.set(it, 0), F.set(it, 0), P.set(it, 0), $.set(it, 0);
     }
     function R(ye, je, Ce, Ke, ht) {
       _.push([
@@ -94279,7 +94279,7 @@ ${a} va a tardar ~${Math.round(t)} s y la p\xE1gina queda sin responder mientras
         je
       ]);
       const it = _.length - 1;
-      L.set(it, F2), O.set(it, D2), C.set(it, gg), y.set(it, Mg), w.set(it, Ce), F.set(it, Ke), P.set(it, Ke), $.set(it, ht), v.set(it, 0);
+      L.set(it, D2), O.set(it, B2), C.set(it, gg), y.set(it, Mg), w.set(it, Ce), F.set(it, Ke), P.set(it, Ke), $.set(it, ht), v.set(it, 0);
     }
     const k = t / x, H = n / b, J = [];
     for (let ye = 0; ye <= b; ye++) {
@@ -94540,8 +94540,8 @@ ${a} va a tardar ~${Math.round(t)} s y la p\xE1gina queda sin responder mientras
     label: t,
     folder: e
   });
-  let ff = null;
-  const hf = (e) => e < 1 ? `${e.toFixed(2)} \u2713` : e < 1.2 ? `${e.toFixed(2)} \u26A0` : `${e.toFixed(2)} \u2717`, I$ = {
+  let hf = null;
+  const Af = (e) => e < 1 ? `${e.toFixed(2)} \u2713` : e < 1.2 ? `${e.toFixed(2)} \u26A0` : `${e.toFixed(2)} \u2717`, I$ = {
     id: "placa-base-hueca",
     name: "Placa Base + Columna HSS Hueca (acero)",
     category: "4\uFE0F\u20E3 Mixtos \xB7 \u{1F529} Conexiones",
@@ -94601,33 +94601,33 @@ ${a} va a tardar ~${Math.round(t)} s y la p\xE1gina queda sin responder mientras
       m && (d.colorMapRanges = {
         ...d.colorMapRanges,
         vonMises: m
-      }), ff = {
+      }), hf = {
         malla: o,
         bench: M$(n, u)
       }, t.nodes.val = a, t.elements.val = s, t.nodeInputs.val = i, t.elementInputs.val = r, t.deformOutputs.val = c, t.analyzeOutputs.val = d, t.objects3D.val = g$(n, o.boltPositions), C5();
     },
     computedLabels: () => {
-      if (!ff) return {};
-      const e = ff.bench;
+      if (!hf) return {};
+      const e = hf.bench;
       return {
         "\u2500\u2500 Aplastamiento del hormig\xF3n (AISC 360-22 \xA7J8) \u2500\u2500": "",
         "A1 (AISC \xA7J8)": `${e.A1.toFixed(4)} m\xB2`,
         "A2 (AISC \xA7J8)": `${e.A2.toFixed(4)} m\xB2`,
         "\u03C6Pp (AISC \xA7J8)": `${e.phiPp.toFixed(0)} kN`,
-        "Aplastamiento Pu/\u03C6Pp (AISC \xA7J8)": hf(e.demandCapPp),
+        "Aplastamiento Pu/\u03C6Pp (AISC \xA7J8)": Af(e.demandCapPp),
         "\u2500\u2500 Espesor de la placa (AISC Design Guide 1) \u2500\u2500": "",
         "m voladizo (DG-1)": `${e.m_cant.toFixed(4)} m`,
         "t requerido (DG-1)": `${(e.t_req * 1e3).toFixed(1)} mm`,
-        "Espesor t_req/t (DG-1)": hf(e.demandCapT),
+        "Espesor t_req/t (DG-1)": Af(e.demandCapT),
         "\u2500\u2500 Tracci\xF3n del anclaje (ACI 318-22 \xA717) \u2500\u2500": "",
         "T por perno (ACI 318 \xA717)": `${e.T_anchor.toFixed(1)} kN`,
         "\u03C6Nn (ACI 318 \xA717)": `${e.phiNn.toFixed(1)} kN`,
-        "Tracci\xF3n del anclaje T/\u03C6Nn (ACI 318 \xA717)": hf(e.demandCapAnchor),
+        "Tracci\xF3n del anclaje T/\u03C6Nn (ACI 318 \xA717)": Af(e.demandCapAnchor),
         "\u2500\u2500 FEM \u2500\u2500": "",
         "\u03C3 von Mises m\xE1x del acero": `${e.vmMax.toExponential(3)} kN/m\xB2`
       };
     }
-  }, B2 = 2e8, Y2 = 0.3, Ig = B2 / (2 * (1 + Y2)), bg = 7.85, b$ = 25e4, x$ = 6e5, N$ = 35e4, os = 0.04;
+  }, Y2 = 2e8, z2 = 0.3, Ig = Y2 / (2 * (1 + z2)), bg = 7.85, b$ = 25e4, x$ = 6e5, N$ = 35e4, os = 0.04;
   function T$(e) {
     const t = e.B, n = e.H, o = e.t_plate, a = e.bc, s = e.hc, i = e.t_col, r = e.L_col, l = Math.round(e.nBoltsX), c = Math.round(e.nBoltsY), d = e.sx, u = e.sy, p = e.d_bolt, m = e.L_bolt, f = e.L_proj, E = e.d_hole / 2, A = e.B_ped, M = e.H_ped, g = e.h_ped, S = e.fc, I = e.Pu, x = e.Mx, b = e.My, N = Math.round(e.nx), T = Math.round(e.ny), _ = Math.round(e.nz_col), v = [], L = [], O = /* @__PURE__ */ new Map(), C = /* @__PURE__ */ new Map(), y = /* @__PURE__ */ new Map(), w = /* @__PURE__ */ new Map(), P = /* @__PURE__ */ new Map(), F = /* @__PURE__ */ new Map(), $ = /* @__PURE__ */ new Map(), Y = /* @__PURE__ */ new Map(), D = /* @__PURE__ */ new Map(), X = /* @__PURE__ */ new Set();
     function R(ze, Fe, ut) {
@@ -94645,7 +94645,7 @@ ${a} va a tardar ~${Math.round(t)} s y la p\xE1gina queda sin responder mientras
         at
       ]);
       const gt = L.length - 1;
-      O.set(gt, Nt), C.set(gt, B2), y.set(gt, Y2), w.set(gt, bg), P.set(gt, Ig), F.set(gt, 0), Y.set(gt, 0), $.set(gt, 0), D.set(gt, 0);
+      O.set(gt, Nt), C.set(gt, Y2), y.set(gt, z2), w.set(gt, bg), P.set(gt, Ig), F.set(gt, 0), Y.set(gt, 0), $.set(gt, 0), D.set(gt, 0);
     }
     function H(ze, Fe, ut, at, Nt) {
       L.push([
@@ -94653,7 +94653,7 @@ ${a} va a tardar ~${Math.round(t)} s y la p\xE1gina queda sin responder mientras
         Fe
       ]);
       const gt = L.length - 1;
-      C.set(gt, B2), y.set(gt, Y2), w.set(gt, bg), P.set(gt, Ig), F.set(gt, ut), Y.set(gt, at), $.set(gt, at), D.set(gt, Nt), O.set(gt, 0);
+      C.set(gt, Y2), y.set(gt, z2), w.set(gt, bg), P.set(gt, Ig), F.set(gt, ut), Y.set(gt, at), $.set(gt, at), D.set(gt, Nt), O.set(gt, 0);
     }
     const J = t / N, B = n / T, z = [];
     for (let ze = 0; ze <= T; ze++) {
@@ -94995,7 +94995,7 @@ ${a} va a tardar ~${Math.round(t)} s y la p\xE1gina queda sin responder mientras
     label: t,
     folder: e
   });
-  let Af = null;
+  let Ef = null;
   const J1 = (e) => e < 1 ? `${e.toFixed(2)} \u2713` : e < 1.2 ? `${e.toFixed(2)} \u26A0` : `${e.toFixed(2)} \u2717`, _$ = {
     id: "placa-base-cft",
     name: "Placa Base + Columna CFT (rellena de concreto)",
@@ -95057,14 +95057,14 @@ ${a} va a tardar ~${Math.round(t)} s y la p\xE1gina queda sin responder mientras
       m && (d.colorMapRanges = {
         ...d.colorMapRanges,
         vonMises: m
-      }), Af = {
+      }), Ef = {
         malla: o,
         bench: y$(n, u)
       }, t.nodes.val = a, t.elements.val = s, t.nodeInputs.val = i, t.elementInputs.val = r, t.deformOutputs.val = c, t.analyzeOutputs.val = d, t.objects3D.val = C$(n, o.boltPositions), C5();
     },
     computedLabels: () => {
-      if (!Af) return {};
-      const e = Af.bench;
+      if (!Ef) return {};
+      const e = Ef.bench;
       return {
         "\u2500\u2500 Columna compuesta CFT (AISC 360-22 \xA7I2.1b) \u2500\u2500": "",
         "As acero (AISC \xA7I2.1b)": `${e.As.toExponential(3)} m\xB2`,
@@ -95112,8 +95112,8 @@ ${a} va a tardar ~${Math.round(t)} s y la p\xE1gina queda sin responder mientras
           return s.locateFile ? s.locateFile(be, h) : h + be;
         }
         var A, M, g, S;
-        m ? (p ? h = Vu.dirname(h) + "/" : h = __dirname + "/", A = function(Re, $e) {
-          return g || (g = Vu), S || (S = Vu), Re = S.normalize(Re), g.readFileSync(Re, $e ? null : "utf8");
+        m ? (p ? h = qu.dirname(h) + "/" : h = __dirname + "/", A = function(Re, $e) {
+          return g || (g = qu), S || (S = qu), Re = S.normalize(Re), g.readFileSync(Re, $e ? null : "utf8");
         }, M = function(Re) {
           var $e = A(Re, true);
           return $e.buffer || ($e = new Uint8Array($e)), L($e.buffer), $e;
@@ -95641,7 +95641,7 @@ ${a} va a tardar ~${Math.round(t)} s y la p\xE1gina queda sin responder mientras
     };
     const o = e.slice(0, 3);
     G$(t, e) > 0 && o.reverse();
-    const a = X$(o), s = e.map((p) => kf(IN(a), p)).map((p) => [
+    const a = X$(o), s = e.map((p) => $f(IN(a), p)).map((p) => [
       p[0],
       p[1]
     ]), i = Fc.makeIO({
@@ -95649,7 +95649,7 @@ ${a} va a tardar ~${Math.round(t)} s y la p\xE1gina queda sin responder mientras
       segmentlist: Y$(t)
     }), r = Fc.makeIO();
     Fc.triangulate(`pzQOq30a${n}`, i, r);
-    const { nodes: l, boundaryIndices: c } = H$(r.pointlist, r.pointmarkerlist), d = l.map((p) => kf(a, [
+    const { nodes: l, boundaryIndices: c } = H$(r.pointlist, r.pointmarkerlist), d = l.map((p) => $f(a, [
       p[0],
       p[1],
       0
@@ -95687,13 +95687,13 @@ ${a} va a tardar ~${Math.round(t)} s y la p\xE1gina queda sin responder mientras
   }
   function X$([e, t, n]) {
     const o = JA(t, e), a = JA(n, e), s = WA(o, ZA(o));
-    let i = WA(ju(o, a), ZA(ju(o, a)));
+    let i = WA(Vu(o, a), ZA(Vu(o, a)));
     bN(i, [
       0,
       0,
       1
-    ]) < 0 && (i = kf(i, -1));
-    const l = ju(i, s);
+    ]) < 0 && (i = $f(i, -1));
+    const l = Vu(i, s);
     return [
       [
         s[0],
@@ -96655,7 +96655,7 @@ ${a} va a tardar ~${Math.round(t)} s y la p\xE1gina queda sin responder mientras
     "ry",
     "rz"
   ];
-  function $u(e, t = {}) {
+  function Fu(e, t = {}) {
     var _a3, _b3, _c3, _d2, _e, _f2, _g2, _h2, _i2;
     const n = ((_a3 = e == null ? void 0 : e.nodes) == null ? void 0 : _a3.val) ?? [], o = ((_b3 = e == null ? void 0 : e.elements) == null ? void 0 : _b3.val) ?? [], a = ((_c3 = e == null ? void 0 : e.nodeInputs) == null ? void 0 : _c3.val) ?? {}, s = ((_d2 = e == null ? void 0 : e.elementInputs) == null ? void 0 : _d2.val) ?? {};
     if (!n.length) return "";
@@ -96785,7 +96785,7 @@ ${a} va a tardar ~${Math.round(t)} s y la p\xE1gina queda sin responder mientras
     const t = Object.keys((e == null ? void 0 : e.params) ?? {}).length;
     return (e == null ? void 0 : e.dynamicParams) || t >= AF ? "plantilla" : "ejemplo";
   }
-  function Ef(e) {
+  function Sf(e) {
     return O5(e) === "ejemplo" ? "\u25B6" : "\u{1F4D0}";
   }
   function EF(e, t, n = {}) {
@@ -97280,7 +97280,7 @@ ${a} va a tardar ~${Math.round(t)} s y la p\xE1gina queda sin responder mientras
   function xF(e) {
     return e === 0 || Math.abs(e) < 1e-10 ? "0" : e.toString();
   }
-  function Fu(e) {
+  function Du(e) {
     const t = e.E_concreto_MPa ?? 24855, n = e.ks_kNm3, o = e.Z ?? 0, a = e.zapatas, s = a.length, i = n * Cr, r = t * 1e3 / 9.80665, l = r / (2 * (1 + 0.2)), c = 24 * Cr, d = c / 9.80665, u = (t / 4700) ** 2 * 1e3 / 9.80665, p = xF, m = [];
     m.push(`File "Cimentacion_Edificio_Hekatan.f2k" exportado desde Hekatan Struct Lineal ${(/* @__PURE__ */ new Date()).toISOString().slice(0, 10)} at ${(/* @__PURE__ */ new Date()).toLocaleTimeString()}`), m.push(`File contains ${s} zapatas en un solo modelo SAFE.`), m.push(" "), m.push('TABLE:  "PROGRAM CONTROL"'), m.push('   ProgramName=SAFE   Version=20.3.0   ProgLevel="Post Tensioning"   LicenseNum=3010-*12MBTJ2L34MJLQ5   CurrUnits="tonf, m, C"   CompBmCode="AISC 360-16"   ConcFrmCode="ACI 318-19"   ConcSlbCode="ACI 318-19"'), m.push(" "), m.push('TABLE:  "MATERIAL PROPERTIES - GENERAL"'), m.push(`   Material=4000Psi   Type=Concrete   SymType=Isotropic   Grade="f'c 4000 psi"   Color=Gray8Dark   GUID=${Uo()}`), m.push(`   Material=A615Gr60   Type=Rebar   SymType=Uniaxial   Grade="Grade 60"   Color=Green   GUID=${Uo()}`), m.push(" "), m.push('TABLE:  "MATERIAL PROPERTIES - BASIC MECHANICAL PROPERTIES"'), m.push(`   Material=4000Psi   DensityType=Weight   UnitWeight=${p(c)}   UnitMass=${p(d)}   E1=${p(r)}   G12=${p(l)}   U12=0.2   A1=9.9E-06`), m.push("   Material=A615Gr60   DensityType=Weight   UnitWeight=7.849   UnitMass=0.800380   E1=20389019.16   A1=6.5E-06"), m.push(" "), m.push('TABLE:  "MATERIAL PROPERTIES - CONCRETE DATA"'), m.push(`   Material=4000Psi   Fc=${p(u)}   LtWtConc=No   IsUserFr=No   SSCurveOpt=Mander   SSHysType=Concrete   SFc=0.00221914   SCap=0.005   FinalSlope=-0.1   FAngle=0   DAngle=0`), m.push(" "), m.push('TABLE:  "MATERIAL PROPERTIES - REBAR DATA"'), m.push("   Material=A615Gr60   Fy=42184.18   Fu=63276.27   Fye=46402.60   Fue=69603.89   SSCurveOpt=Simple   SSHysType=Kinematic   SHard=0.01   SCap=0.09   FinalSlope=-0.1"), m.push(" "), m.push('TABLE:  "AREA SECTION PROPERTY DEFINITIONS - SUMMARY"');
     for (let S = 0; S < s; S++) {
@@ -97435,7 +97435,7 @@ ${a} va a tardar ~${Math.round(t)} s y la p\xE1gina queda sin responder mientras
 `);
   }
   function R5(e, t = "cimentacion_edificio.f2k") {
-    const n = Fu(e), o = new Blob([
+    const n = Du(e), o = new Blob([
       n
     ], {
       type: "text/plain;charset=utf-8"
@@ -97445,7 +97445,7 @@ ${a} va a tardar ~${Math.round(t)} s y la p\xE1gina queda sin responder mientras
   const P5 = Object.freeze(Object.defineProperty({
     __proto__: null,
     downloadEdificioCimentacionF2k: R5,
-    exportEdificioCimentacionF2k: Fu
+    exportEdificioCimentacionF2k: Du
   }, Symbol.toStringTag, {
     value: "Module"
   }));
@@ -98542,7 +98542,7 @@ ${a} va a tardar ~${Math.round(t)} s y la p\xE1gina queda sin responder mientras
     const n = e[t[0]], o = e[t[1]], a = Math.abs(o[2] - n[2]), s = Math.sqrt((o[0] - n[0]) ** 2 + (o[1] - n[1]) ** 2), i = a > s * 0.5;
     return i && s > 0.01 ? "BRACE" : i ? "COLUMN" : "BEAM";
   }
-  function Gm(e, t, n = 0) {
+  function Um(e, t, n = 0) {
     const o = [
       t[0] - e[0],
       t[1] - e[1],
@@ -98617,7 +98617,7 @@ ${a} va a tardar ~${Math.round(t)} s y la p\xE1gina queda sin responder mientras
     const r = (p) => {
       const m = t.nodes.get(p.nI), f = t.nodes.get(p.nJ);
       if (!m || !f) return 1;
-      const E = Gm(m, f, t.frameAngles.get(p.id) ?? 0)[2].map((M) => +M.toFixed(9)), A = E.join(",");
+      const E = Um(m, f, t.frameAngles.get(p.id) ?? 0)[2].map((M) => +M.toFixed(9)), A = E.join(",");
       return s.has(A) || (s.set(A, ++i), n.push(`geomTransf Linear ${i} ${E.join(" ")}`)), s.get(A);
     };
     let l = 0;
@@ -98637,7 +98637,7 @@ ${a} va a tardar ~${Math.round(t)} s y la p\xE1gina queda sin responder mientras
         if (!f || !h) continue;
         const E = t.nodes.get(h.nI), A = t.nodes.get(h.nJ);
         if (!E || !A) continue;
-        const [M, g, S] = Gm(E, A, t.frameAngles.get(p) ?? 0), I = Sd(m, M), x = Sd(m, g), b = Sd(m, S);
+        const [M, g, S] = Um(E, A, t.frameAngles.get(p) ?? 0), I = Sd(m, M), x = Sd(m, g), b = Sd(m, S);
         n.push(`  eleLoad -ele ${f} -type -beamUniform ${$o(x)} ${$o(b)} ${$o(I)}`);
       }
       n.push("}");
@@ -98682,7 +98682,7 @@ ${a} va a tardar ~${Math.round(t)} s y la p\xE1gina queda sin responder mientras
         if (h >= 0 && E >= 0) {
           const A = ia(m[h + 1]), M = parseFloat(m[E + 1] ?? "0"), g = parseFloat(m[E + 2] ?? "0"), S = parseFloat(m[E + 3] ?? "0"), I = r.get(A), x = l.get(A), b = I && i.get(I.nI), N = I && i.get(I.nJ);
           if (I && x && b && N) {
-            const [T, _, v] = Gm(b, N, c.get(A) ?? 0), L = [
+            const [T, _, v] = Um(b, N, c.get(A) ?? 0), L = [
               0,
               1,
               2
@@ -98721,7 +98721,7 @@ ${a} va a tardar ~${Math.round(t)} s y la p\xE1gina queda sin responder mientras
             a.push(`frame ${++d} ${E} ${A} ${M.E} ${M.A} ${M.Iy} ${M.Iz} ${M.J} ${g} 2.45`), M.as && a.push(`as ${d} ${M.as[0]} ${M.as[1]}`);
             const S = o.get(M.tr), I = i.get(E), x = i.get(A);
             if (S && I && x) {
-              const [, b, N] = Gm(I, x, 0), _ = +(Math.atan2(-Sd(S, b), Sd(S, N)) * 180 / Math.PI).toFixed(4);
+              const [, b, N] = Um(I, x, 0), _ = +(Math.atan2(-Sd(S, b), Sd(S, N)) * 180 / Math.PI).toFixed(4);
               Math.abs(_) > 1e-3 && a.push(`ang ${d} ${_}`), c.set(ia(m[2]), _);
             }
           } else a.push(`frame ${++d} ${E} ${A}`);
@@ -98907,7 +98907,7 @@ ${a} va a tardar ~${Math.round(t)} s y la p\xE1gina queda sin responder mientras
         ]
       };
     }), m = nb(o);
-    u2(o);
+    p2(o);
     const f = new Map([
       ...o.cargasPatron ?? /* @__PURE__ */ new Map()
     ].map(([R, k]) => [
@@ -99185,7 +99185,7 @@ ${a} va a tardar ~${Math.round(t)} s y la p\xE1gina queda sin responder mientras
         B >= 0 && T.push(`shelltype ${B === z ? B : `${B}-${z}`} ${G}`);
       };
       for (const j of C) {
-        const K = _(I.plateFormulations, j), re = K === void 0 ? "" : ((_m2 = Rm(K)) == null ? void 0 : _m2.clave) ?? "thick";
+        const K = _(I.plateFormulations, j), re = K === void 0 ? "" : ((_m2 = Pm(K)) == null ? void 0 : _m2.clave) ?? "thick";
         if (re && re === G && j + 1 === z + 1) {
           z = j + 1;
           continue;
@@ -99194,7 +99194,7 @@ ${a} va a tardar ~${Math.round(t)} s y la p\xE1gina queda sin responder mientras
       }
       Q();
       for (const { id: j, e: K } of H) {
-        const re = _(I.plateFormulations, K), ce = re === void 0 ? "" : ((_n2 = Rm(re)) == null ? void 0 : _n2.clave) ?? "thick";
+        const re = _(I.plateFormulations, K), ce = re === void 0 ? "" : ((_n2 = Pm(re)) == null ? void 0 : _n2.clave) ?? "thick";
         ce && T.push(`shelltype ${j} ${ce}`);
       }
       for (const j of C) {
@@ -101471,7 +101471,7 @@ body.hk-cad .tp-mllv_i, body.hk-cad .tp-txtv_i, body.hk-cad textarea{
       ordenes: a
     };
   }
-  const Sf = `; P\xF3rtico de 3 vanos con columnas en bucle y una losa
+  const Mf = `; P\xF3rtico de 3 vanos con columnas en bucle y una losa
 let luz = 6
 let alto = 4
 para i 0 3
@@ -101568,9 +101568,9 @@ rec 0,0 {3*luz},{alto}
     t.id = "hk-script-cad", t.style.cssText = "position:fixed;left:320px;bottom:140px;width:400px;z-index:9200;background:rgba(15,23,42,.97);border:1px solid #22d3ee;border-radius:10px;box-shadow:0 10px 40px rgba(0,0,0,.6);color:#cbd5e1;font:12px system-ui,-apple-system,Segoe UI,sans-serif;", t.innerHTML = '<div id="hk-script-cab" style="display:flex;align-items:center;gap:8px;padding:7px 10px;cursor:move;border-bottom:1px solid #1e3a4a"><b style="color:#22d3ee">\u{1F4DD} Script de dibujo</b><span style="flex:1"></span><button id="hk-script-x" title="Cerrar" style="background:none;border:0;color:#94a3b8;cursor:pointer;font-size:14px">\u2715</button></div><textarea id="hk-script-txt" spellcheck="false" rows="12" style="width:calc(100% - 20px);margin:8px 10px 4px;background:#0b1220;color:#e2e8f0;border:1px solid #334155;border-radius:6px;padding:8px;font:12px/1.5 Consolas,monospace;resize:vertical;box-sizing:border-box"></textarea><div style="display:flex;gap:6px;padding:4px 10px 6px;align-items:center"><button id="hk-script-go" style="cursor:pointer;background:#0e7490;border:1px solid #22d3ee;color:#ecfeff;border-radius:6px;padding:5px 12px;font:600 12px inherit">\u25B6 Ejecutar <small>(Ctrl+Enter)</small></button><button id="hk-script-ej" style="cursor:pointer;background:transparent;border:1px solid #475569;color:#cbd5e1;border-radius:6px;padding:5px 10px;font:12px inherit">Ejemplo</button><button id="hk-script-un" title="Deshace lo dibujado por el script (Ctrl+Z, una vez por orden)" style="cursor:pointer;background:transparent;border:1px solid #475569;color:#cbd5e1;border-radius:6px;padding:5px 10px;font:12px inherit">\u21B6 Deshacer</button></div><div id="hk-script-est" style="padding:0 10px 8px;color:#94a3b8;min-height:16px">Una l\xEDnea = una orden: <code>l 0,0 6,0 6,4</code> \xB7 <code>para i 0 3 \u2026 fin</code> \xB7 <code>{i*6}</code> \xB7 <code>let a = 6</code></div>', document.body.appendChild(t), K1 = t;
     const n = (l) => t.querySelector("#" + l), o = n("hk-script-txt"), a = n("hk-script-est");
     try {
-      o.value = localStorage.getItem(wg) || Sf;
+      o.value = localStorage.getItem(wg) || Mf;
     } catch {
-      o.value = Sf;
+      o.value = Mf;
     }
     let s = 0;
     const i = async () => {
@@ -101599,7 +101599,7 @@ rec 0,0 {3*luz},{alto}
     n("hk-script-go").addEventListener("click", i), o.addEventListener("keydown", (l) => {
       l.ctrlKey && l.key === "Enter" && (l.preventDefault(), i()), l.stopPropagation();
     }, true), n("hk-script-ej").addEventListener("click", () => {
-      o.value = Sf, i();
+      o.value = Mf, i();
     }), n("hk-script-un").addEventListener("click", () => {
       var _a4;
       for (let l = 0; l < Math.max(1, s); l++) (_a4 = window.__hekatanUndo) == null ? void 0 : _a4.call(window);
@@ -101616,7 +101616,7 @@ rec 0,0 {3*luz},{alto}
       window.addEventListener("pointermove", p), window.addEventListener("pointerup", m);
     }), o.focus();
   }
-  const Og = 4e3, z2 = "hk_caja_negra_v1", G5 = Date.now();
+  const Og = 4e3, H2 = "hk_caja_negra_v1", G5 = Date.now();
   let er = [], Rg = false;
   const e7 = () => (/* @__PURE__ */ new Date()).toTimeString().slice(0, 8);
   function t7(e) {
@@ -101631,14 +101631,14 @@ rec 0,0 {3*luz},{alto}
       tipo: e,
       que: t7(t),
       datos: n
-    }), er.length > Og && (er = er.slice(-Math.floor(Og * 0.8))), e === "error" && Um();
+    }), er.length > Og && (er = er.slice(-Math.floor(Og * 0.8))), e === "error" && jm();
   }
-  let Mf;
-  function Um() {
-    Mf || (Mf = window.setTimeout(() => {
-      Mf = void 0;
+  let gf;
+  function jm() {
+    gf || (gf = window.setTimeout(() => {
+      gf = void 0;
       try {
-        localStorage.setItem(z2, JSON.stringify(er.slice(-1200)));
+        localStorage.setItem(H2, JSON.stringify(er.slice(-1200)));
       } catch {
       }
     }, 1500));
@@ -101654,8 +101654,8 @@ rec 0,0 {3*luz},{alto}
     if (!Rg) {
       Rg = true;
       try {
-        const e = localStorage.getItem(z2);
-        e && localStorage.setItem(z2 + "_anterior", e);
+        const e = localStorage.getItem(H2);
+        e && localStorage.setItem(H2 + "_anterior", e);
       } catch {
       }
       cl("inicio", "sesi\xF3n nueva", {
@@ -101713,7 +101713,7 @@ rec 0,0 {3*luz},{alto}
           detalle: JSON.stringify(n).slice(0, 300)
         } : void 0);
       });
-      window.addEventListener("beforeunload", Um), setInterval(Um, 2e4), window.hkInforme = U5, window.hkEventos = () => er, i7();
+      window.addEventListener("beforeunload", jm), setInterval(jm, 2e4), window.hkInforme = U5, window.hkEventos = () => er, i7();
     }
   }
   function a7() {
@@ -101737,7 +101737,7 @@ rec 0,0 {3*luz},{alto}
 `);
   }
   function U5() {
-    Um();
+    jm();
     const e = new Blob([
       a7()
     ], {
@@ -101794,28 +101794,28 @@ rec 0,0 {3*luz},{alto}
     };
     document.body ? t() : document.addEventListener("DOMContentLoaded", t);
   }
-  const gf = [
+  const If = [
     "u\u2081",
     "u\u2082",
     "u\u2083",
     "r\u2081",
     "r\u2082",
     "r\u2083"
-  ], If = (e) => (e == null ? void 0 : e.rawVal) ?? (e == null ? void 0 : e.val) ?? e, Hi = (e, t, n = 0) => {
+  ], bf = (e) => (e == null ? void 0 : e.rawVal) ?? (e == null ? void 0 : e.val) ?? e, Hi = (e, t, n = 0) => {
     var _a3;
     const o = ((_a3 = e == null ? void 0 : e.get) == null ? void 0 : _a3.call(e, t)) ?? (e == null ? void 0 : e[t]), a = Number(o);
     return Number.isFinite(a) ? a : n;
   };
-  function Du(e) {
+  function Bu(e) {
     return {
-      nodos: If(e == null ? void 0 : e.nodes) ?? [],
-      elems: If(e == null ? void 0 : e.elements) ?? [],
-      ei: If(e == null ? void 0 : e.elementInputs) ?? {}
+      nodos: bf(e == null ? void 0 : e.nodes) ?? [],
+      elems: bf(e == null ? void 0 : e.elements) ?? [],
+      ei: bf(e == null ? void 0 : e.elementInputs) ?? {}
     };
   }
-  function Bu(e, t) {
+  function Yu(e, t) {
     var _a3, _b3, _c3, _d2;
-    const { nodos: n, elems: o, ei: a } = Du(e), s = o[t];
+    const { nodos: n, elems: o, ei: a } = Bu(e), s = o[t];
     if (!s || s.length !== 2) return null;
     const i = n[s[0]], r = n[s[1]];
     if (!i || !r) return null;
@@ -101852,7 +101852,7 @@ rec 0,0 {3*luz},{alto}
     };
   }
   function hA(e, t) {
-    const { nodos: n, elems: o, ei: a } = Du(e), s = o[t];
+    const { nodos: n, elems: o, ei: a } = Bu(e), s = o[t];
     if (!s || s.length !== 2) return null;
     const i = NN([
       n[s[0]],
@@ -101969,13 +101969,13 @@ rec 0,0 {3*luz},{alto}
     return t < 1e-9 ? "0" : t >= 1e7 || t < 1e-3 ? e.toExponential(3).replace("e+", "e") : String(+e.toPrecision(5));
   }
   function d7(e) {
-    const { elems: t, ei: n } = Du(e);
+    const { elems: t, ei: n } = Bu(e);
     let o = 0, a = 0, s = 0, i = 0, r = 0, l = 0, c = 0;
     t.forEach((u, p) => {
       var _a3, _b3, _c3, _d2, _e, _f2, _g2, _h2;
       if (u.length === 2) {
         o++;
-        const m = Bu(e, p);
+        const m = Yu(e, p);
         m && (m.phi2 > 0 || m.phi3 > 0) && c++;
       } else if (u.length === 3) a++;
       else if (u.length === 4) {
@@ -102017,7 +102017,7 @@ rec 0,0 {3*luz},{alto}
     let s = e.toFixed(a);
     return s.includes(".") && (s = s.replace(/0+$/, "").replace(/\.$/, "")), s;
   }
-  const bf = (e, t, n) => "[" + e.slice(t, t + 6).map((o) => o.slice(n, n + 6).map((a) => Math.abs(a) < 1e-9 ? "0" : Qn(a, 6)).join(", ")).join("; ") + "]";
+  const xf = (e, t, n) => "[" + e.slice(t, t + 6).map((o) => o.slice(n, n + 6).map((a) => Math.abs(a) < 1e-9 ? "0" : Qn(a, 6)).join(", ")).join("; ") + "]";
   function m7(e, t) {
     const n = J5(e, t).split(`
 `), o = n.findIndex((a) => a.startsWith("## 3 \xB7 Los datos"));
@@ -102069,7 +102069,7 @@ rec 0,0 {3*luz},{alto}
       const E = Qn(m), A = Qn(f);
       f > 0 && s.push(`phi_${h} = dec(${A}, 6) [\u2014] 'par\xE1metro de cortante`), s.push(`k_v${h} = dec(12*${c}*${E}/(${l}^3*(1 + ${A})), 2) [kN/m]`, `k_m${h} = dec(6*${c}*${E}/(${l}^2*(1 + ${A})), 2) [kN]`, `k_g${h} = dec(4*${c}*${E}*(1 + ${A}/4)/(${l}*(1 + ${A})), 2) [kN\xB7m]`, `k_c${h} = dec(2*${c}*${E}*(1 - ${A}/2)/(${l}*(1 + ${A})), 2) [kN\xB7m]`);
     };
-    u(e.I33, e.phi3, "3"), s.push("#: Flexi\xF3n en el plano 1-3 (inercia I_{22}, cortante V_{3}):"), u(e.I22, e.phi2, "2"), s.push("", "## 5 \xB7 La matriz que usa el solver", "#: Orden de filas y columnas: u\u2081 u\u2082 u\u2083 r\u2081 r\u2082 r\u2083 del nudo inicial y los mismos seis del nudo final. Unidades: kN y m.", "#: La matriz de doce por doce se lee en cuatro bloques de seis por seis: las fuerzas de un nudo por los desplazamientos de un nudo.", "#: **Nudo inicial con nudo inicial:**", "K_ii = " + bf(t, 0, 0), "#: **Nudo inicial con nudo final** (el bloque del otro lado es este mismo, traspuesto):", "K_ij = " + bf(t, 0, 6), "#: **Nudo final con nudo final:**", "K_jj = " + bf(t, 6, 6), `#: **Comprobaciones sobre esta matriz:** es sim\xE9trica (${a.simetrica ? "s\xED" : "NO"}) y los seis movimientos de s\xF3lido r\xEDgido no generan fuerza (${a.rigido ? "s\xED" : "NO"}).`);
+    u(e.I33, e.phi3, "3"), s.push("#: Flexi\xF3n en el plano 1-3 (inercia I_{22}, cortante V_{3}):"), u(e.I22, e.phi2, "2"), s.push("", "## 5 \xB7 La matriz que usa el solver", "#: Orden de filas y columnas: u\u2081 u\u2082 u\u2083 r\u2081 r\u2082 r\u2083 del nudo inicial y los mismos seis del nudo final. Unidades: kN y m.", "#: La matriz de doce por doce se lee en cuatro bloques de seis por seis: las fuerzas de un nudo por los desplazamientos de un nudo.", "#: **Nudo inicial con nudo inicial:**", "K_ii = " + xf(t, 0, 0), "#: **Nudo inicial con nudo final** (el bloque del otro lado es este mismo, traspuesto):", "K_ij = " + xf(t, 0, 6), "#: **Nudo final con nudo final:**", "K_jj = " + xf(t, 6, 6), `#: **Comprobaciones sobre esta matriz:** es sim\xE9trica (${a.simetrica ? "s\xED" : "NO"}) y los seis movimientos de s\xF3lido r\xEDgido no generan fuerza (${a.rigido ? "s\xED" : "NO"}).`);
     const p = j5(e, t);
     if (p.aplica && s.push(`#: **La matriz en letras con estos n\xFAmeros es la del solver:** ${p.difRel < 1e-9 ? "s\xED" : "NO"} (la mayor diferencia es ${p.difRel < 1e-12 ? "menor que una billon\xE9sima" : Qn(p.difRel * 100, 3) + " %"} del mayor t\xE9rmino).`), n.length) {
       s.push("", "## 6 \xB7 Los elementos que usa este modelo", "#| Elemento | Cantidad | Formulaci\xF3n |", "#|---|---:|---|");
@@ -102469,7 +102469,7 @@ f_giro = Kt*u_giro
   };
   function Z5(e, t) {
     var _a3, _b3;
-    const { nodos: n, elems: o, ei: a } = Du(e), s = o[t];
+    const { nodos: n, elems: o, ei: a } = Bu(e), s = o[t];
     if (!s || s.length !== 4 && s.length !== 3) return null;
     const i = s.map((A) => n[A]);
     if (i.some((A) => !A)) return null;
@@ -102568,7 +102568,7 @@ f_giro = Kt*u_giro
     };
   }
   const Si = (e, t) => String(+e.toFixed(t)), p7 = (e, t, n, o, a) => "[" + e.slice(t, t + o).map((s) => s.slice(n, n + a).map((i) => Math.abs(i) < 1e-9 ? "0" : Qn(i, 6)).join(", ")).join("; ") + "]";
-  function H2(e) {
+  function X2(e) {
     const t = tx(e), n = e.p.length === 4, o = e.tipoPlaca === 1, { xl: a, yl: s } = e.k, i = [
       `# Matriz de rigidez local \xB7 pa\xF1o ${e.idx + 1}`,
       `#: Pa\xF1o de **${e.p.length} nudos** (${e.nudos.join(", ")}) del modelo abierto en Hekatan Struct. Un pa\xF1o de c\xE1scara plana son **dos elementos superpuestos** que no se acoplan: una **placa** (flexi\xF3n: el pa\xF1o se dobla) y una **membrana** (el pa\xF1o se estira en su plano). Por eso la matriz se ense\xF1a en dos bloques.`,
@@ -102678,7 +102678,7 @@ f_giro = Kt*u_giro
     return t ? ox(W5[t].simbolica, e) : h7(e);
   }
   function h7(e) {
-    const t = H2(e).split(`
+    const t = X2(e).split(`
 `), n = t.findIndex((r) => r.startsWith("## 5 \xB7 Los datos")), o = e.p.length, a = e.tipoPlaca !== 1, s = (r) => e.nudos.map((l, c) => r.map((d) => `${d}(${c + 1})`).join(" ")).join(" \xB7 "), i = t.slice(0, n);
     return i[0] = i[0] + " \xB7 formulaci\xF3n simb\xF3lica", i.push("", "## 5 \xB7 La matriz de rigidez, con sus f\xF3rmulas en su posici\xF3n", "#: En cada casilla va el integrando: K = \u222B (casilla) dA. Con a_{i} = \u2202N_{i}/\u2202x y b_{i} = \u2202N_{i}/\u2202y de cada nudo (numerados 1 a " + o + " dentro del pa\xF1o), c = (1 \u2212 \u03BD)/2, D_{0} = E\xB7t\xB3/(12\xB7(1 \u2212 \u03BD\xB2)), S = (5/6)\xB7G\xB7t y M = E\xB7t/(1 \u2212 \u03BD\xB2).", `#: **Placa** (${3 * o} \xD7 ${3 * o}), filas y columnas: ${s([
       "w",
@@ -102694,14 +102694,14 @@ f_giro = Kt*u_giro
   function A7(e) {
     const t = nx(e);
     if (t) {
-      const a = H2(e).split(`
+      const a = X2(e).split(`
 `), s = a.findIndex((i) => i.startsWith("## 7 \xB7 La matriz que usa"));
       return ox(W5[t].numerica, e) + `
 
 ` + a.slice(s).join(`
 `);
     }
-    const n = H2(e).split(`
+    const n = X2(e).split(`
 `), o = n.findIndex((a) => a.startsWith("## 5 \xB7 Los datos"));
     return [
       n[0] + " \xB7 formulaci\xF3n num\xE9rica",
@@ -102752,7 +102752,7 @@ f_giro = Kt*u_giro
     };
   }
   const S7 = 450, kr = () => window;
-  let So = null, Fg = 0, $d = 0, Fd = "", jm = false, ai = "numeros", Dg = true;
+  let So = null, Fg = 0, $d = 0, Fd = "", Vm = false, ai = "numeros", Dg = true;
   const M7 = `
 #hk-klocal{position:fixed;z-index:9300;display:none;max-width:min(880px,calc(100vw - 24px));
   background:#fbf7ee;color:#1d1b17;border:1px solid #cdbf9a;border-radius:8px;
@@ -102802,9 +102802,9 @@ f_giro = Kt*u_giro
     e.textContent = M7, document.head.appendChild(e);
     const t = document.createElement("div");
     return t.id = "hk-klocal", t.addEventListener("pointerenter", () => {
-      jm = true, clearTimeout($d);
+      Vm = true, clearTimeout($d);
     }), t.addEventListener("pointerleave", () => {
-      jm = false, ix(250);
+      Vm = false, ix(250);
     }), document.body.appendChild(t), t;
   }
   function EA() {
@@ -102812,12 +102812,12 @@ f_giro = Kt*u_giro
   }
   function ix(e) {
     clearTimeout($d), $d = window.setTimeout(() => {
-      jm || EA();
+      Vm || EA();
     }, e);
   }
   const Bg = (e) => e.replace(/([₀-₉]+)/g, "<sub>$1</sub>").replace(/[₀-₉]/g, (t) => String("\u2080\u2081\u2082\u2083\u2084\u2085\u2086\u2087\u2088\u2089".indexOf(t))), wa = (e, t, n) => `<span><i>${e}</i> = ${t}<small>${n}</small></span>`, jo = (e) => Math.abs(e) >= 1e6 || e !== 0 && Math.abs(e) < 1e-3 ? e.toExponential(3).replace("e+", "e") : String(+e.toPrecision(6));
-  function X2(e, t, n) {
-    const o = kr().__hekatanStates, a = Bu(o, e);
+  function G2(e, t, n) {
+    const o = kr().__hekatanStates, a = Yu(o, e);
     let s = null;
     try {
       s = a ? hA(o, e) : null;
@@ -102826,12 +102826,12 @@ f_giro = Kt*u_giro
     }
     if (!a || !s) return;
     So || (So = sx());
-    const i = V5(s, a.L), r = gf.concat(gf).map((E, A) => `<th class="${A === 6 ? "s" : ""}">${Bg(E)}${A > 5 ? "\u2032" : ""}</th>`).join(""), l = AA(), c = a.brazos ? "Lf" : "L", d = (E) => l7(E, c), u = s.map((E, A) => `<tr class="${A === 6 ? "s" : ""}"><th class="f">${Bg(gf[A % 6])}${A > 5 ? "\u2032" : ""}</th>` + E.map((M, g) => ai === "letras" ? `<td class="${l[A][g] === "0" ? "c" : "l"}${l[A][g].startsWith("-") ? " n" : ""}${g === 6 ? " s" : ""}">${d(l[A][g])}</td>` : `<td class="${Math.abs(M) < 1e-9 ? "c" : ""}${g === 6 ? " s" : ""}">${q5(M)}</td>`).join("") + "</tr>").join(""), p = j5(a, s), m = a.brazos ? "L<sub>f</sub>" : "L", f = ai !== "letras" ? "" : `<div class="ley">\u03C6<sub>3</sub> = 12<i>EI</i><sub>33</sub>/(<i>GA</i><sub>s2</sub>${m}\xB2) \xB7 \u03C6<sub>2</sub> = 12<i>EI</i><sub>22</sub>/(<i>GA</i><sub>s3</sub>${m}\xB2) \xB7 con \u03C6 = 0, Euler-Bernoulli<br>` + (p.aplica ? `<span class="${p.difRel < 1e-9 ? "ok" : "mal"}">${p.difRel < 1e-9 ? "\u2713" : "\u2715"} con los n\xFAmeros de esta barra da la matriz del solver</span>` : `<span class="u">esta barra tiene ${a.liberaciones ? "liberaciones" : "brazos r\xEDgidos"}: el solver usa la matriz ${a.liberaciones ? "condensada" : "con los brazos"} (pesta\xF1a \xABCon n\xFAmeros\xBB)</span>`) + "</div>";
+    const i = V5(s, a.L), r = If.concat(If).map((E, A) => `<th class="${A === 6 ? "s" : ""}">${Bg(E)}${A > 5 ? "\u2032" : ""}</th>`).join(""), l = AA(), c = a.brazos ? "Lf" : "L", d = (E) => l7(E, c), u = s.map((E, A) => `<tr class="${A === 6 ? "s" : ""}"><th class="f">${Bg(If[A % 6])}${A > 5 ? "\u2032" : ""}</th>` + E.map((M, g) => ai === "letras" ? `<td class="${l[A][g] === "0" ? "c" : "l"}${l[A][g].startsWith("-") ? " n" : ""}${g === 6 ? " s" : ""}">${d(l[A][g])}</td>` : `<td class="${Math.abs(M) < 1e-9 ? "c" : ""}${g === 6 ? " s" : ""}">${q5(M)}</td>`).join("") + "</tr>").join(""), p = j5(a, s), m = a.brazos ? "L<sub>f</sub>" : "L", f = ai !== "letras" ? "" : `<div class="ley">\u03C6<sub>3</sub> = 12<i>EI</i><sub>33</sub>/(<i>GA</i><sub>s2</sub>${m}\xB2) \xB7 \u03C6<sub>2</sub> = 12<i>EI</i><sub>22</sub>/(<i>GA</i><sub>s3</sub>${m}\xB2) \xB7 con \u03C6 = 0, Euler-Bernoulli<br>` + (p.aplica ? `<span class="${p.difRel < 1e-9 ? "ok" : "mal"}">${p.difRel < 1e-9 ? "\u2713" : "\u2715"} con los n\xFAmeros de esta barra da la matriz del solver</span>` : `<span class="u">esta barra tiene ${a.liberaciones ? "liberaciones" : "brazos r\xEDgidos"}: el solver usa la matriz ${a.liberaciones ? "condensada" : "con los brazos"} (pesta\xF1a \xABCon n\xFAmeros\xBB)</span>`) + "</div>";
     So.innerHTML = `<h4>Matriz de rigidez local \xB7 barra ${a.idx + 1}</h4><div class="sub">nudo ${a.n1} \u2192 nudo ${a.n2} \xB7 ${a.formulacion}</div>` + (a.brazos ? `<div class="sub">Brazos r\xEDgidos: ${jo(a.brazos[0])} m y ${jo(a.brazos[1])} m \xB7 factor ${jo(a.brazos[2])} \xB7 longitud flexible ${jo(a.Lf)} m</div>` : "") + '<div class="datos">' + wa("L", jo(a.L), "m") + wa("E", jo(a.E), "kN/m\xB2") + wa("G", jo(a.G), "kN/m\xB2") + wa("A", jo(a.A), "m\xB2") + wa("I<sub>33</sub>", jo(a.I33), "m\u2074") + wa("I<sub>22</sub>", jo(a.I22), "m\u2074") + wa("A<sub>s2</sub>", jo(a.As2), "m\xB2") + wa("A<sub>s3</sub>", jo(a.As3), "m\xB2") + wa("J", jo(a.J), "m\u2074") + wa("\u03C6<sub>3</sub>", jo(a.phi3), "") + wa("\u03C6<sub>2</sub>", jo(a.phi2), "") + wa("\xE1ngulo", jo(a.ang), "\xB0") + `</div><div class="tabs"><button data-v="numeros" class="${ai === "numeros" ? "on" : ""}">Con n\xFAmeros</button><button data-v="letras" class="${ai === "letras" ? "on" : ""}">En letras</button></div><div class="mat"><b>K</b><span>=</span><table class="${ai === "letras" ? "fx" : ""}"><tr><th></th>${r}</tr>${u}</table></div>` + f + `<div class="pie"><span class="u">kN y m \xB7 ejes de la barra \xB7 \u2032 = nudo final</span><span class="${i.simetrica ? "ok" : "mal"}">${i.simetrica ? "\u2713" : "\u2715"} sim\xE9trica</span><span class="${i.rigido ? "ok" : "mal"}">${i.rigido ? "\u2713" : "\u2715"} s\xF3lido r\xEDgido sin fuerza</span><span class="hojas"><button class="sim" id="hk-klocal-sim">\u{1F4D0} Formulaci\xF3n simb\xF3lica</button><button id="hk-klocal-num">\u{1F522} Formulaci\xF3n num\xE9rica</button></span></div>`, So.style.display = "block", rx(t, n), Fd = "frame:" + e;
     const h = SA(e);
     So.querySelector("#hk-klocal-sim").onclick = () => l0(h == null ? void 0 : h.sim), So.querySelector("#hk-klocal-num").onclick = () => l0(h == null ? void 0 : h.num), So.querySelectorAll(".tabs button").forEach((E) => {
       E.onclick = () => {
-        ai = E.dataset.v, X2(e, t, n);
+        ai = E.dataset.v, G2(e, t, n);
       };
     });
   }
@@ -102852,7 +102852,7 @@ f_giro = Kt*u_giro
     const o = n.flatMap((r) => t.map((l) => `${l}<sub>${r}</sub>`)), a = t.length, s = o.map((r, l) => `<th class="${l > 0 && l % a === 0 ? "s" : ""}">${r}</th>`).join(""), i = e.map((r, l) => `<tr class="${l > 0 && l % a === 0 ? "s" : ""}"><th class="f">${o[l]}</th>` + r.map((c, d) => `<td class="${Math.abs(c) < 1e-9 ? "c" : ""}${d > 0 && d % a === 0 ? " s" : ""}">${q5(c)}</td>`).join("") + "</tr>").join("");
     return `<table><tr><th></th>${s}</tr>${i}</table>`;
   }
-  function G2(e, t, n) {
+  function U2(e, t, n) {
     const o = Z5(kr().__hekatanStates, e);
     if (!o) return;
     So || (So = sx());
@@ -102861,7 +102861,7 @@ f_giro = Kt*u_giro
     const l = MA(e);
     So.querySelector("#hk-klocal-sim").onclick = () => l0(l == null ? void 0 : l.sim), So.querySelector("#hk-klocal-num").onclick = () => l0(l == null ? void 0 : l.num), So.querySelectorAll(".tabs button").forEach((c) => {
       c.onclick = () => {
-        ai = c.dataset.v, G2(e, t, n);
+        ai = c.dataset.v, U2(e, t, n);
       };
     });
   }
@@ -102891,7 +102891,7 @@ f_giro = Kt*u_giro
     return n + '</table><div class="u" style="margin-top:4px">cada casilla es un bloque 3 \xD7 3 con i = fila, j = columna</div>';
   }
   function SA(e) {
-    const t = kr().__hekatanStates, n = Bu(t, e), o = n ? hA(t, e) : null;
+    const t = kr().__hekatanStates, n = Yu(t, e), o = n ? hA(t, e) : null;
     return !n || !o ? null : {
       sim: [
         `K local \xB7 barra ${n.idx + 1} \xB7 simb\xF3lica`,
@@ -102934,29 +102934,29 @@ f_giro = Kt*u_giro
       },
       hoja: lx,
       abierta: () => Fd,
-      ver: (e, t = 300, n = 200) => X2(e, t, n),
-      verPano: (e, t = 300, n = 200) => G2(e, t, n),
+      ver: (e, t = 300, n = 200) => G2(e, t, n),
+      verPano: (e, t = 300, n = 200) => U2(e, t, n),
       hojaPano: I7,
       hojasBarra: SA,
       hojasPano: MA,
       vista: (e) => {
         ai = e;
       },
-      datos: (e) => Bu(kr().__hekatanStates, e),
+      datos: (e) => Yu(kr().__hekatanStates, e),
       matriz: (e) => hA(kr().__hekatanStates, e)
     }, window.addEventListener("hk:hover", (e) => {
       const t = e.detail;
       clearTimeout(Fg);
       const n = t && (t.type === "frame" && KA.kBarras.val || t.type === "shell" && KA.kAreas.val);
       if (!Dg || !t || !n) {
-        jm || ix(300);
+        Vm || ix(300);
         return;
       }
       if (t.type + ":" + t.idx === Fd) {
         clearTimeout($d);
         return;
       }
-      clearTimeout($d), Fg = window.setTimeout(() => (t.type === "frame" ? X2 : G2)(t.idx, t.x, t.y), S7);
+      clearTimeout($d), Fg = window.setTimeout(() => (t.type === "frame" ? G2 : U2)(t.idx, t.x, t.y), S7);
     }));
   }
   var gA = (e, t, n) => {
@@ -103010,7 +103010,7 @@ f_giro = Kt*u_giro
     jn[1],
     jn[2],
     jn[3]
-  ]), xf = (e) => (yi.setInt32(0, 2 ** 30 * e, false), [
+  ]), Nf = (e) => (yi.setInt32(0, 2 ** 30 * e, false), [
     jn[0],
     jn[1],
     jn[2],
@@ -103018,7 +103018,7 @@ f_giro = Kt*u_giro
   ]), Ys = (e, t = false) => {
     let n = Array(e.length).fill(null).map((o, a) => e.charCodeAt(a));
     return t && n.push(0), n;
-  }, Vm = (e) => e && e[e.length - 1], bA = (e) => {
+  }, qm = (e) => e && e[e.length - 1], bA = (e) => {
     let t;
     for (let n of e) (!t || n.presentationTimestamp > t.presentationTimestamp) && (t = n);
     return t;
@@ -103041,13 +103041,13 @@ f_giro = Kt*u_giro
   }, mx = dx(0), ux = (e) => [
     bi(e[0]),
     bi(e[1]),
-    xf(e[2]),
+    Nf(e[2]),
     bi(e[3]),
     bi(e[4]),
-    xf(e[5]),
+    Nf(e[5]),
     bi(e[6]),
     bi(e[7]),
-    xf(e[8])
+    Nf(e[8])
   ], Md = (e) => !e || typeof e != "object" ? e : Array.isArray(e) ? e.map(Md) : Object.fromEntries(Object.entries(e).map(([t, n]) => [
     t,
     Md(n)
@@ -103074,7 +103074,7 @@ f_giro = Kt*u_giro
       e.holdsAvc ? Ys("avc1") : [],
       Ys("mp41")
     ]);
-  }, U2 = (e) => ({
+  }, j2 = (e) => ({
     type: "mdat",
     largeSize: e
   }), C7 = (e) => ({
@@ -103088,11 +103088,11 @@ f_giro = Kt*u_giro
     let n = Ti(Math.max(0, ...t.filter((i) => i.samples.length > 0).map((i) => {
       const r = bA(i.samples);
       return r.presentationTimestamp + r.duration;
-    })), q2), o = Math.max(...t.map((i) => i.id)) + 1, a = !c0(e) || !c0(n), s = a ? Ul : fn;
+    })), J2), o = Math.max(...t.map((i) => i.id)) + 1, a = !c0(e) || !c0(n), s = a ? Ul : fn;
     return yo("mvhd", +a, 0, [
       s(e),
       s(e),
-      fn(q2),
+      fn(J2),
       s(n),
       bi(1),
       IA(1),
@@ -103105,7 +103105,7 @@ f_giro = Kt*u_giro
     L7(e, t),
     w7(e, t)
   ]), L7 = (e, t) => {
-    let n = bA(e.samples), o = Ti(n ? n.presentationTimestamp + n.duration : 0, q2), a = !c0(t) || !c0(o), s = a ? Ul : fn, i;
+    let n = bA(e.samples), o = Ti(n ? n.presentationTimestamp + n.duration : 0, J2), a = !c0(t) || !c0(o), s = a ? Ul : fn, i;
     return e.info.type === "video" ? i = typeof e.info.rotation == "number" ? dx(e.info.rotation) : e.info.rotation : i = mx, yo("tkhd", +a, 3, [
       s(t),
       s(t),
@@ -103315,7 +103315,7 @@ f_giro = Kt*u_giro
     fn(0),
     fn(e.samples.length),
     e.samples.map((t) => fn(t.size))
-  ]), aD = (e) => e.finalizedChunks.length > 0 && Vm(e.finalizedChunks).offset >= 2 ** 32 ? yo("co64", 0, 0, [
+  ]), aD = (e) => e.finalizedChunks.length > 0 && qm(e.finalizedChunks).offset >= 2 ** 32 ? yo("co64", 0, 0, [
     fn(e.finalizedChunks.length),
     e.finalizedChunks.map((t) => Ul(t.offset))
   ]) : yo("stco", 0, 0, [
@@ -103408,12 +103408,12 @@ f_giro = Kt*u_giro
   }, MD = {
     aac: K7,
     opus: Q7
-  }, Yu = class {
-  }, fx = class extends Yu {
+  }, zu = class {
+  }, fx = class extends zu {
     constructor() {
       super(...arguments), this.buffer = null;
     }
-  }, hx = class extends Yu {
+  }, hx = class extends zu {
     constructor(e) {
       if (super(), this.options = e, typeof e != "object") throw new TypeError("StreamTarget requires an options object to be passed to its constructor.");
       if (e.onData) {
@@ -103423,7 +103423,7 @@ f_giro = Kt*u_giro
       if (e.chunked !== void 0 && typeof e.chunked != "boolean") throw new TypeError("options.chunked, when provided, must be a boolean.");
       if (e.chunkSize !== void 0 && (!Number.isInteger(e.chunkSize) || e.chunkSize < 1024)) throw new TypeError("options.chunkSize, when provided, must be an integer and not smaller than 1024.");
     }
-  }, gD = class extends Yu {
+  }, gD = class extends zu {
     constructor(e, t) {
       if (super(), this.stream = e, this.options = t, !(e instanceof FileSystemWritableFileStream)) throw new TypeError("FileSystemWritableFileStreamTarget requires a FileSystemWritableFileStream instance.");
       if (t !== void 0 && typeof t != "object") throw new TypeError("FileSystemWritableFileStreamTarget's options, when provided, must be an object.");
@@ -103476,15 +103476,15 @@ f_giro = Kt*u_giro
   };
   Ml = /* @__PURE__ */ new WeakMap();
   Dc = /* @__PURE__ */ new WeakMap();
-  var bm, Dl, Dd, ad, xm, j2, ID = class extends Ax {
+  var bm, Dl, Dd, ad, xm, V2, ID = class extends Ax {
     constructor(e) {
       super(), Dn(this, xm), Dn(this, bm, void 0), Dn(this, Dl, new ArrayBuffer(2 ** 16)), Dn(this, Dd, new Uint8Array(_t(this, Dl))), Dn(this, ad, 0), ya(this, bm, e);
     }
     write(e) {
-      Xn(this, xm, j2).call(this, this.pos + e.byteLength), _t(this, Dd).set(e, this.pos), this.pos += e.byteLength, ya(this, ad, Math.max(_t(this, ad), this.pos));
+      Xn(this, xm, V2).call(this, this.pos + e.byteLength), _t(this, Dd).set(e, this.pos), this.pos += e.byteLength, ya(this, ad, Math.max(_t(this, ad), this.pos));
     }
     finalize() {
-      Xn(this, xm, j2).call(this, this.pos), _t(this, bm).buffer = _t(this, Dl).slice(0, Math.max(_t(this, ad), this.pos));
+      Xn(this, xm, V2).call(this, this.pos), _t(this, bm).buffer = _t(this, Dl).slice(0, Math.max(_t(this, ad), this.pos));
     }
   };
   bm = /* @__PURE__ */ new WeakMap();
@@ -103492,17 +103492,17 @@ f_giro = Kt*u_giro
   Dd = /* @__PURE__ */ new WeakMap();
   ad = /* @__PURE__ */ new WeakMap();
   xm = /* @__PURE__ */ new WeakSet();
-  j2 = function(e) {
+  V2 = function(e) {
     let t = _t(this, Dl).byteLength;
     for (; t < e; ) t *= 2;
     if (t === _t(this, Dl).byteLength) return;
     let n = new ArrayBuffer(t), o = new Uint8Array(n);
     o.set(_t(this, Dd), 0), ya(this, Dl, n), ya(this, Dd, o);
   };
-  var bD = 2 ** 24, xD = 2, gd, gl, sd, sr, _s, qm, V2, xA, Ex, NA, Sx, Id, Jm, TA = class extends Ax {
+  var bD = 2 ** 24, xD = 2, gd, gl, sd, sr, _s, Jm, q2, xA, Ex, NA, Sx, Id, Wm, TA = class extends Ax {
     constructor(e) {
       var _a3, _b3;
-      super(), Dn(this, qm), Dn(this, xA), Dn(this, NA), Dn(this, Id), Dn(this, gd, void 0), Dn(this, gl, []), Dn(this, sd, void 0), Dn(this, sr, void 0), Dn(this, _s, []), ya(this, gd, e), ya(this, sd, ((_a3 = e.options) == null ? void 0 : _a3.chunked) ?? false), ya(this, sr, ((_b3 = e.options) == null ? void 0 : _b3.chunkSize) ?? bD);
+      super(), Dn(this, Jm), Dn(this, xA), Dn(this, NA), Dn(this, Id), Dn(this, gd, void 0), Dn(this, gl, []), Dn(this, sd, void 0), Dn(this, sr, void 0), Dn(this, _s, []), ya(this, gd, e), ya(this, sd, ((_a3 = e.options) == null ? void 0 : _a3.chunked) ?? false), ya(this, sr, ((_b3 = e.options) == null ? void 0 : _b3.chunkSize) ?? bD);
     }
     write(e) {
       _t(this, gl).push({
@@ -103530,12 +103530,12 @@ f_giro = Kt*u_giro
       for (let n of e) {
         n.data = new Uint8Array(n.size);
         for (let o of _t(this, gl)) n.start <= o.start && o.start < n.start + n.size && n.data.set(o.data, o.start - n.start);
-        _t(this, sd) ? (Xn(this, qm, V2).call(this, n.data, n.start), Xn(this, Id, Jm).call(this)) : (_b3 = (_a3 = _t(this, gd).options).onData) == null ? void 0 : _b3.call(_a3, n.data, n.start);
+        _t(this, sd) ? (Xn(this, Jm, q2).call(this, n.data, n.start), Xn(this, Id, Wm).call(this)) : (_b3 = (_a3 = _t(this, gd).options).onData) == null ? void 0 : _b3.call(_a3, n.data, n.start);
       }
       _t(this, gl).length = 0;
     }
     finalize() {
-      _t(this, sd) && Xn(this, Id, Jm).call(this, true);
+      _t(this, sd) && Xn(this, Id, Wm).call(this, true);
     }
   };
   gd = /* @__PURE__ */ new WeakMap();
@@ -103543,8 +103543,8 @@ f_giro = Kt*u_giro
   sd = /* @__PURE__ */ new WeakMap();
   sr = /* @__PURE__ */ new WeakMap();
   _s = /* @__PURE__ */ new WeakMap();
-  qm = /* @__PURE__ */ new WeakSet();
-  V2 = function(e, t) {
+  Jm = /* @__PURE__ */ new WeakSet();
+  q2 = function(e, t) {
     let n = _t(this, _s).findIndex((r) => r.start <= t && t < r.start + _t(this, sr));
     n === -1 && (n = Xn(this, NA, Sx).call(this, t));
     let o = _t(this, _s)[n], a = t - o.start, s = e.subarray(0, Math.min(_t(this, sr) - a, e.byteLength));
@@ -103555,9 +103555,9 @@ f_giro = Kt*u_giro
     };
     if (Xn(this, xA, Ex).call(this, o, i), o.written[0].start === 0 && o.written[0].end === _t(this, sr) && (o.shouldFlush = true), _t(this, _s).length > xD) {
       for (let r = 0; r < _t(this, _s).length - 1; r++) _t(this, _s)[r].shouldFlush = true;
-      Xn(this, Id, Jm).call(this);
+      Xn(this, Id, Wm).call(this);
     }
-    s.byteLength < e.byteLength && Xn(this, qm, V2).call(this, e.subarray(s.byteLength), t + s.byteLength);
+    s.byteLength < e.byteLength && Xn(this, Jm, q2).call(this, e.subarray(s.byteLength), t + s.byteLength);
   };
   xA = /* @__PURE__ */ new WeakSet();
   Ex = function(e, t) {
@@ -103579,7 +103579,7 @@ f_giro = Kt*u_giro
     return _t(this, _s).push(n), _t(this, _s).sort((o, a) => o.start - a.start), _t(this, _s).indexOf(n);
   };
   Id = /* @__PURE__ */ new WeakSet();
-  Jm = function(e = false) {
+  Wm = function(e = false) {
     var _a3, _b3;
     for (let t = 0; t < _t(this, _s).length; t++) {
       let n = _t(this, _s)[t];
@@ -103602,7 +103602,7 @@ f_giro = Kt*u_giro
         chunkSize: (_a3 = e.options) == null ? void 0 : _a3.chunkSize
       }));
     }
-  }, q2 = 1e3, TD = [
+  }, J2 = 1e3, TD = [
     "avc",
     "hevc",
     "vp9",
@@ -103614,16 +103614,16 @@ f_giro = Kt*u_giro
     "strict",
     "offset",
     "cross-track-offset"
-  ], Tn, vn, Wm, Ts, Oa, Ia, Gc, e0, yA, Il, bl, bd, J2, Mx, W2, gx, CA, Ix, Z2, bx, _A, xx, Nm, K2, Ei, Gi, vA, Nx, xd, Zm, Km, LA, d0, r1, Tm, Q2, vD = class {
+  ], Tn, vn, Zm, Ts, Oa, Ia, Gc, e0, yA, Il, bl, bd, W2, Mx, Z2, gx, CA, Ix, K2, bx, _A, xx, Nm, Q2, Ei, Gi, vA, Nx, xd, Km, Qm, LA, d0, r1, Tm, eh, vD = class {
     constructor(e) {
-      if (Dn(this, J2), Dn(this, W2), Dn(this, CA), Dn(this, Z2), Dn(this, _A), Dn(this, Nm), Dn(this, Ei), Dn(this, vA), Dn(this, xd), Dn(this, Km), Dn(this, d0), Dn(this, Tm), Dn(this, Tn, void 0), Dn(this, vn, void 0), Dn(this, Wm, void 0), Dn(this, Ts, void 0), Dn(this, Oa, null), Dn(this, Ia, null), Dn(this, Gc, Math.floor(Date.now() / 1e3) + CD), Dn(this, e0, []), Dn(this, yA, 1), Dn(this, Il, []), Dn(this, bl, []), Dn(this, bd, false), Xn(this, J2, Mx).call(this, e), e.video = Md(e.video), e.audio = Md(e.audio), e.fastStart = Md(e.fastStart), this.target = e.target, ya(this, Tn, {
+      if (Dn(this, W2), Dn(this, Z2), Dn(this, CA), Dn(this, K2), Dn(this, _A), Dn(this, Nm), Dn(this, Ei), Dn(this, vA), Dn(this, xd), Dn(this, Qm), Dn(this, d0), Dn(this, Tm), Dn(this, Tn, void 0), Dn(this, vn, void 0), Dn(this, Zm, void 0), Dn(this, Ts, void 0), Dn(this, Oa, null), Dn(this, Ia, null), Dn(this, Gc, Math.floor(Date.now() / 1e3) + CD), Dn(this, e0, []), Dn(this, yA, 1), Dn(this, Il, []), Dn(this, bl, []), Dn(this, bd, false), Xn(this, W2, Mx).call(this, e), e.video = Md(e.video), e.audio = Md(e.audio), e.fastStart = Md(e.fastStart), this.target = e.target, ya(this, Tn, {
         firstTimestampBehavior: "strict",
         ...e
       }), e.target instanceof fx) ya(this, vn, new ID(e.target));
       else if (e.target instanceof hx) ya(this, vn, new TA(e.target));
       else if (e.target instanceof gD) ya(this, vn, new ND(e.target));
       else throw new Error(`Invalid target: ${e.target}`);
-      Xn(this, Z2, bx).call(this), Xn(this, W2, gx).call(this);
+      Xn(this, K2, bx).call(this), Xn(this, Z2, gx).call(this);
     }
     addVideoChunk(e, t, n, o) {
       if (!(e instanceof EncodedVideoChunk)) throw new TypeError("addVideoChunk's first argument (sample) must be of type EncodedVideoChunk.");
@@ -103640,9 +103640,9 @@ f_giro = Kt*u_giro
       if (!Number.isFinite(o) || o < 0) throw new TypeError("addVideoChunkRaw's fourth argument (duration) must be a non-negative real number.");
       if (a && typeof a != "object") throw new TypeError("addVideoChunkRaw's fifth argument (meta), when provided, must be an object.");
       if (s !== void 0 && !Number.isFinite(s)) throw new TypeError("addVideoChunkRaw's sixth argument (compositionTimeOffset), when provided, must be a real number.");
-      if (Xn(this, Tm, Q2).call(this), !_t(this, Tn).video) throw new Error("No video track declared.");
+      if (Xn(this, Tm, eh).call(this), !_t(this, Tn).video) throw new Error("No video track declared.");
       if (typeof _t(this, Tn).fastStart == "object" && _t(this, Oa).samples.length === _t(this, Tn).fastStart.expectedVideoChunks) throw new Error(`Cannot add more video chunks than specified in 'fastStart' (${_t(this, Tn).fastStart.expectedVideoChunks}).`);
-      let i = Xn(this, Nm, K2).call(this, _t(this, Oa), e, t, n, o, a, s);
+      let i = Xn(this, Nm, Q2).call(this, _t(this, Oa), e, t, n, o, a, s);
       if (_t(this, Tn).fastStart === "fragmented" && _t(this, Ia)) {
         for (; _t(this, bl).length > 0 && _t(this, bl)[0].decodeTimestamp <= i.decodeTimestamp; ) {
           let r = _t(this, bl).shift();
@@ -103664,9 +103664,9 @@ f_giro = Kt*u_giro
       if (!Number.isFinite(n) || n < 0) throw new TypeError("addAudioChunkRaw's third argument (timestamp) must be a non-negative real number.");
       if (!Number.isFinite(o) || o < 0) throw new TypeError("addAudioChunkRaw's fourth argument (duration) must be a non-negative real number.");
       if (a && typeof a != "object") throw new TypeError("addAudioChunkRaw's fifth argument (meta), when provided, must be an object.");
-      if (Xn(this, Tm, Q2).call(this), !_t(this, Tn).audio) throw new Error("No audio track declared.");
+      if (Xn(this, Tm, eh).call(this), !_t(this, Tn).audio) throw new Error("No audio track declared.");
       if (typeof _t(this, Tn).fastStart == "object" && _t(this, Ia).samples.length === _t(this, Tn).fastStart.expectedAudioChunks) throw new Error(`Cannot add more audio chunks than specified in 'fastStart' (${_t(this, Tn).fastStart.expectedAudioChunks}).`);
-      let s = Xn(this, Nm, K2).call(this, _t(this, Ia), e, t, n, o, a);
+      let s = Xn(this, Nm, Q2).call(this, _t(this, Ia), e, t, n, o, a);
       if (_t(this, Tn).fastStart === "fragmented" && _t(this, Oa)) {
         for (; _t(this, Il).length > 0 && _t(this, Il)[0].decodeTimestamp <= s.decodeTimestamp; ) {
           let i = _t(this, Il).shift();
@@ -103680,8 +103680,8 @@ f_giro = Kt*u_giro
       if (_t(this, Tn).fastStart === "fragmented") {
         for (let t of _t(this, Il)) Xn(this, Ei, Gi).call(this, _t(this, Oa), t);
         for (let t of _t(this, bl)) Xn(this, Ei, Gi).call(this, _t(this, Ia), t);
-        Xn(this, Km, LA).call(this, false);
-      } else _t(this, Oa) && Xn(this, xd, Zm).call(this, _t(this, Oa)), _t(this, Ia) && Xn(this, xd, Zm).call(this, _t(this, Ia));
+        Xn(this, Qm, LA).call(this, false);
+      } else _t(this, Oa) && Xn(this, xd, Km).call(this, _t(this, Oa)), _t(this, Ia) && Xn(this, xd, Km).call(this, _t(this, Ia));
       let e = [
         _t(this, Oa),
         _t(this, Ia)
@@ -103712,7 +103712,7 @@ f_giro = Kt*u_giro
         _t(this, Ts).size = n, _t(this, Ts).largeSize = n >= 2 ** 32, _t(this, vn).patchBox(_t(this, Ts));
         let o = Im(e, _t(this, Gc));
         if (typeof _t(this, Tn).fastStart == "object") {
-          _t(this, vn).seek(_t(this, Wm)), _t(this, vn).writeBox(o);
+          _t(this, vn).seek(_t(this, Zm)), _t(this, vn).writeBox(o);
           let a = t - _t(this, vn).pos;
           _t(this, vn).writeBox(C7(a));
         } else _t(this, vn).writeBox(o);
@@ -103722,7 +103722,7 @@ f_giro = Kt*u_giro
   };
   Tn = /* @__PURE__ */ new WeakMap();
   vn = /* @__PURE__ */ new WeakMap();
-  Wm = /* @__PURE__ */ new WeakMap();
+  Zm = /* @__PURE__ */ new WeakMap();
   Ts = /* @__PURE__ */ new WeakMap();
   Oa = /* @__PURE__ */ new WeakMap();
   Ia = /* @__PURE__ */ new WeakMap();
@@ -103732,10 +103732,10 @@ f_giro = Kt*u_giro
   Il = /* @__PURE__ */ new WeakMap();
   bl = /* @__PURE__ */ new WeakMap();
   bd = /* @__PURE__ */ new WeakMap();
-  J2 = /* @__PURE__ */ new WeakSet();
+  W2 = /* @__PURE__ */ new WeakSet();
   Mx = function(e) {
     if (typeof e != "object") throw new TypeError("The muxer requires an options object to be passed to its constructor.");
-    if (!(e.target instanceof Yu)) throw new TypeError("The target must be provided and an instance of Target.");
+    if (!(e.target instanceof zu)) throw new TypeError("The target must be provided and an instance of Target.");
     if (e.video) {
       if (!TD.includes(e.video.codec)) throw new TypeError(`Unsupported video codec: ${e.video.codec}`);
       if (!Number.isInteger(e.video.width) || e.video.width <= 0) throw new TypeError(`Invalid video width: ${e.video.width}. Must be a positive integer.`);
@@ -103772,19 +103772,19 @@ f_giro = Kt*u_giro
     ].includes(e.fastStart)) throw new TypeError("'fastStart' option must be false, 'in-memory', 'fragmented' or an object.");
     if (e.minFragmentDuration !== void 0 && (!Number.isFinite(e.minFragmentDuration) || e.minFragmentDuration < 0)) throw new TypeError("'minFragmentDuration' must be a non-negative number.");
   };
-  W2 = /* @__PURE__ */ new WeakSet();
+  Z2 = /* @__PURE__ */ new WeakSet();
   gx = function() {
     var _a3;
     if (_t(this, vn).writeBox(y7({
       holdsAvc: ((_a3 = _t(this, Tn).video) == null ? void 0 : _a3.codec) === "avc",
       fragmented: _t(this, Tn).fastStart === "fragmented"
-    })), ya(this, Wm, _t(this, vn).pos), _t(this, Tn).fastStart === "in-memory") ya(this, Ts, U2(false));
+    })), ya(this, Zm, _t(this, vn).pos), _t(this, Tn).fastStart === "in-memory") ya(this, Ts, j2(false));
     else if (_t(this, Tn).fastStart !== "fragmented") {
       if (typeof _t(this, Tn).fastStart == "object") {
         let e = Xn(this, CA, Ix).call(this);
         _t(this, vn).seek(_t(this, vn).pos + e);
       }
-      ya(this, Ts, U2(true)), _t(this, vn).writeBox(_t(this, Ts));
+      ya(this, Ts, j2(true)), _t(this, vn).writeBox(_t(this, Ts));
     }
     Xn(this, d0, r1).call(this);
   };
@@ -103798,7 +103798,7 @@ f_giro = Kt*u_giro
     for (let n of t) n && (e += 8 * Math.ceil(2 / 3 * n), e += 4 * n, e += 12 * Math.ceil(2 / 3 * n), e += 4 * n, e += 8 * n);
     return e += 4096, e;
   };
-  Z2 = /* @__PURE__ */ new WeakSet();
+  K2 = /* @__PURE__ */ new WeakSet();
   bx = function() {
     if (_t(this, Tn).video && ya(this, Oa, {
       id: 1,
@@ -103876,7 +103876,7 @@ f_giro = Kt*u_giro
     return l;
   };
   Nm = /* @__PURE__ */ new WeakSet();
-  K2 = function(e, t, n, o, a, s, i) {
+  Q2 = function(e, t, n, o, a, s, i) {
     let r = o / 1e6, l = (o - (i ?? 0)) / 1e6, c = a / 1e6, d = Xn(this, vA, Nx).call(this, r, l, e);
     return r = d.presentationTimestamp, l = d.decodeTimestamp, (s == null ? void 0 : s.decoderConfig) && (e.info.decoderConfig === null ? e.info.decoderConfig = s.decoderConfig : Object.assign(e.info.decoderConfig, s.decoderConfig)), {
       presentationTimestamp: r,
@@ -103895,12 +103895,12 @@ f_giro = Kt*u_giro
     if (e.lastTimescaleUnits !== null) {
       let a = Ti(t.decodeTimestamp, e.timescale, false), s = Math.round(a - e.lastTimescaleUnits);
       if (e.lastTimescaleUnits += s, e.lastSample.timescaleUnitsToNextSample = s, _t(this, Tn).fastStart !== "fragmented") {
-        let i = Vm(e.timeToSampleTable);
+        let i = qm(e.timeToSampleTable);
         i.sampleCount === 1 ? (i.sampleDelta = s, i.sampleCount++) : i.sampleDelta === s ? i.sampleCount++ : (i.sampleCount--, e.timeToSampleTable.push({
           sampleCount: 2,
           sampleDelta: s
         }));
-        const r = Vm(e.compositionTimeOffsetTable);
+        const r = qm(e.compositionTimeOffsetTable);
         r.sampleCompositionTimeOffset === n ? r.sampleCount++ : e.compositionTimeOffsetTable.push({
           sampleCount: 1,
           sampleCompositionTimeOffset: n
@@ -103921,10 +103921,10 @@ f_giro = Kt*u_giro
       if (_t(this, Tn).fastStart === "fragmented") {
         let s = _t(this, Oa) ?? _t(this, Ia);
         const i = _t(this, Tn).minFragmentDuration ?? 1;
-        e === s && t.type === "key" && a >= i && (o = true, Xn(this, Km, LA).call(this));
+        e === s && t.type === "key" && a >= i && (o = true, Xn(this, Qm, LA).call(this));
       } else o = a >= 0.5;
     }
-    o && (e.currentChunk && Xn(this, xd, Zm).call(this, e), e.currentChunk = {
+    o && (e.currentChunk && Xn(this, xd, Km).call(this, e), e.currentChunk = {
       startTimestamp: t.presentationTimestamp,
       samples: []
     }), e.currentChunk.samples.push(t);
@@ -103949,10 +103949,10 @@ If you want to offset all timestamps of a track such that the first one is zero,
     };
   };
   xd = /* @__PURE__ */ new WeakSet();
-  Zm = function(e) {
+  Km = function(e) {
     if (_t(this, Tn).fastStart === "fragmented") throw new Error("Can't finalize individual chunks if 'fastStart' is set to 'fragmented'.");
     if (e.currentChunk) {
-      if (e.finalizedChunks.push(e.currentChunk), _t(this, e0).push(e.currentChunk), (e.compactlyCodedChunkTable.length === 0 || Vm(e.compactlyCodedChunkTable).samplesPerChunk !== e.currentChunk.samples.length) && e.compactlyCodedChunkTable.push({
+      if (e.finalizedChunks.push(e.currentChunk), _t(this, e0).push(e.currentChunk), (e.compactlyCodedChunkTable.length === 0 || qm(e.compactlyCodedChunkTable).samplesPerChunk !== e.currentChunk.samples.length) && e.compactlyCodedChunkTable.push({
         firstChunk: e.finalizedChunks.length,
         samplesPerChunk: e.currentChunk.samples.length
       }), _t(this, Tn).fastStart === "in-memory") {
@@ -103964,7 +103964,7 @@ If you want to offset all timestamps of a track such that the first one is zero,
       Xn(this, d0, r1).call(this);
     }
   };
-  Km = /* @__PURE__ */ new WeakSet();
+  Qm = /* @__PURE__ */ new WeakSet();
   LA = function(e = true) {
     if (_t(this, Tn).fastStart !== "fragmented") throw new Error("Can't finalize a fragment unless 'fastStart' is set to 'fragmented'.");
     let t = [
@@ -103980,7 +103980,7 @@ If you want to offset all timestamps of a track such that the first one is zero,
     let o = _t(this, vn).pos, a = Hg(n, t);
     _t(this, vn).writeBox(a);
     {
-      let r = U2(false), l = 0;
+      let r = j2(false), l = 0;
       for (let d of t) for (let u of d.currentChunk.samples) l += u.size;
       let c = _t(this, vn).measureBox(r) + l;
       c >= 2 ** 32 && (r.largeSize = true, c = _t(this, vn).measureBox(r) + l), r.size = c, _t(this, vn).writeBox(r);
@@ -104001,7 +104001,7 @@ If you want to offset all timestamps of a track such that the first one is zero,
     _t(this, vn) instanceof TA && _t(this, vn).flush();
   };
   Tm = /* @__PURE__ */ new WeakSet();
-  Q2 = function() {
+  eh = function() {
     if (_t(this, bd)) throw new Error("Cannot add new video or audio chunks after the file has been finalized.");
   };
   const _r = 30, vc = 48e3;
@@ -104335,7 +104335,7 @@ If you want to offset all timestamps of a track such that the first one is zero,
     document.body ? t() : document.addEventListener("DOMContentLoaded", t), window.hkGrabar = () => e.click(), window.hkGrabarDesde = (n) => Tx(n, e);
   }
   const zD = 1920, Uc = 10, _x = 400;
-  let jc = false, Qm = null;
+  let jc = false, eu = null;
   const Cl = (e) => String(e).padStart(2, "0");
   function em(e, t = false) {
     let n = document.getElementById("hk-grabar-aviso");
@@ -104389,7 +104389,7 @@ If you want to offset all timestamps of a track such that the first one is zero,
           N.buffer
         ]), ym(t, ++d);
       }, 1e3 / Uc);
-      Qm = () => {
+      eu = () => {
         jc = false;
       };
     });
@@ -104410,7 +104410,7 @@ If you want to offset all timestamps of a track such that the first one is zero,
     }), E = h.size / 1048576, A = /* @__PURE__ */ new Date(), M = document.createElement("a");
     M.href = URL.createObjectURL(h), M.download = `hekatan_struct_${A.getFullYear()}-${Cl(A.getMonth() + 1)}-${Cl(A.getDate())}_${Cl(A.getHours())}-${Cl(A.getMinutes())}-${Cl(A.getSeconds())}.gif`, document.body.appendChild(M), M.click(), setTimeout(() => {
       URL.revokeObjectURL(M.href), M.remove();
-    }, 3e3), jc = false, Qm = null, ym(t, 0);
+    }, 3e3), jc = false, eu = null, ym(t, 0);
     const g = 36152320, S = s * i * d;
     if (S > g || d > 500) {
       const I = Math.round(Math.sqrt(g / (10 * Uc) * (s / i)));
@@ -104444,14 +104444,14 @@ If you want to offset all timestamps of a track such that the first one is zero,
       "opacity:.85",
       "box-shadow:0 3px 10px rgba(0,0,0,.35)"
     ].join(";"), ym(e, 0), e.onclick = () => {
-      jc ? Qm == null ? void 0 : Qm() : HD(e);
-    }, window.hkGifDesde = (n) => vx(n, e), window.hkGifParar = () => Qm == null ? void 0 : Qm();
+      jc ? eu == null ? void 0 : eu() : HD(e);
+    }, window.hkGifDesde = (n) => vx(n, e), window.hkGifParar = () => eu == null ? void 0 : eu();
     const t = () => {
       document.body && (document.body.appendChild(e), XD(e));
     };
     document.body ? t() : document.addEventListener("DOMContentLoaded", t);
   }
-  const eu = () => window, so = (e) => e == null ? "\u2014" : (e * 1e3).toFixed(e * 1e3 < 10 ? 1 : 0);
+  const tu = () => window, so = (e) => e == null ? "\u2014" : (e * 1e3).toFixed(e * 1e3 < 10 ? 1 : 0);
   function Xg(e) {
     if (e.name) return e.name;
     const t = e.type;
@@ -104787,14 +104787,14 @@ If you want to offset all timestamps of a track such that the first one is zero,
   }
   function Lx() {
     var _a3, _b3, _c3, _d2, _e;
-    const e = eu().__hekatanModelSelection ?? [];
+    const e = tu().__hekatanModelSelection ?? [];
     let t = null;
     for (let r = e.length - 1; r >= 0; r--) if (e[r].type === "frame") {
       t = e[r];
       break;
     }
     if (!t) return "Design\xE1 una barra en el visor (clic encima).";
-    const n = eu().__hekatanStates, o = ((_a3 = n == null ? void 0 : n.elementInputs) == null ? void 0 : _a3.val) ?? ((_b3 = n == null ? void 0 : n.elementInputs) == null ? void 0 : _b3.rawVal) ?? {}, a = (r, l) => {
+    const n = tu().__hekatanStates, o = ((_a3 = n == null ? void 0 : n.elementInputs) == null ? void 0 : _a3.val) ?? ((_b3 = n == null ? void 0 : n.elementInputs) == null ? void 0 : _b3.rawVal) ?? {}, a = (r, l) => {
       var _a4;
       return Number(((_a4 = r == null ? void 0 : r.get) == null ? void 0 : _a4.call(r, t.idx)) ?? (r == null ? void 0 : r[t.idx]) ?? l) || l;
     }, s = (_d2 = (_c3 = o.sectionShapes) == null ? void 0 : _c3.get) == null ? void 0 : _d2.call(_c3, t.idx);
@@ -104805,7 +104805,7 @@ If you want to offset all timestamps of a track such that the first one is zero,
       vr && (vr.style.display = "none");
     }), `Barra ${t.idx + 1}: ${Xg(s)}`;
   }
-  function tu() {
+  function nu() {
     const e = Lx();
     if (e.startsWith("Design\xE1") || e.startsWith("La barra")) {
       const t = document.createElement("div");
@@ -104832,10 +104832,10 @@ If you want to offset all timestamps of a track such that the first one is zero,
       "opacity:.85",
       "box-shadow:0 3px 10px rgba(0,0,0,.35)"
     ].join(";"), e.onclick = () => {
-      tu();
+      nu();
     };
     const t = () => document.body && document.body.appendChild(e);
-    document.body ? t() : document.addEventListener("DOMContentLoaded", t), eu().hkSeccion = Lx, eu().hkSeccionConAviso = tu;
+    document.body ? t() : document.addEventListener("DOMContentLoaded", t), tu().hkSeccion = Lx, tu().hkSeccionConAviso = nu;
   }
   const Ya = 6, JD = () => window, Lo = (e) => document.querySelector(e);
   function js(e) {
@@ -105076,7 +105076,7 @@ If you want to offset all timestamps of a track such that the first one is zero,
       s && (n.left = Math.min(n.left, s.left), n.top = Math.min(n.top, s.top), n.right = Math.max(n.right, s.right), n.bottom = Math.max(n.bottom, s.bottom));
     }), n;
   }
-  function Nf(e, t, n, o, a, s, i = 1 / 0) {
+  function Tf(e, t, n, o, a, s, i = 1 / 0) {
     const r = /* @__PURE__ */ new Set([
       e
     ]), l = /* @__PURE__ */ new Set([
@@ -105177,14 +105177,14 @@ If you want to offset all timestamps of a track such that the first one is zero,
       const m = a.pref(t, u, p, o);
       let f = null, h = p;
       if (a.encoger) for (let M = p; M >= a.encoger; M *= 0.9) {
-        const g = Nf(m.x, m.y, u, M, t, n, 40);
+        const g = Tf(m.x, m.y, u, M, t, n, 40);
         if (g) {
           f = g, h = M;
           break;
         }
       }
-      if (f || (f = Nf(m.x, m.y, u, p, t, n), h = p), !f && a.encoger) for (let M = p * 0.85; M >= a.encoger; M *= 0.85) {
-        const g = Nf(m.x, m.y, u, M, t, n);
+      if (f || (f = Tf(m.x, m.y, u, p, t, n), h = p), !f && a.encoger) for (let M = p * 0.85; M >= a.encoger; M *= 0.85) {
+        const g = Tf(m.x, m.y, u, M, t, n);
         if (g) {
           f = g, h = M;
           break;
@@ -105639,7 +105639,7 @@ No hay datos para esta viga.`;
         n("hkdv-info").textContent = `Error: ${(l == null ? void 0 : l.message) ?? l}`;
       }
     };
-    Au({
+    Eu({
       id: "diseno-vigas-rc",
       orden: 4,
       icono: "\u25A3",
@@ -105652,7 +105652,7 @@ No hay datos para esta viga.`;
       t.style.display = "none";
     }, n("hkdv-run").onclick = s, n("hkdv-csv").onclick = () => p9(a);
   }
-  const eh = () => window, h9 = [
+  const th = () => window, h9 = [
     {
       titulo: "1 \xB7 El camino",
       puntos: [
@@ -105743,8 +105743,8 @@ No hay datos para esta viga.`;
   let $s = null;
   function A9(e, t) {
     const n = new URL(location.href);
-    if (n.searchParams.set("t", e), t ? n.searchParams.set("tutor", "1") : n.searchParams.delete("tutor"), !t && eh().__hekatanCargarEjemplo) try {
-      eh().__hekatanCargarEjemplo(e), history.replaceState(null, "", n.toString());
+    if (n.searchParams.set("t", e), t ? n.searchParams.set("tutor", "1") : n.searchParams.delete("tutor"), !t && th().__hekatanCargarEjemplo) try {
+      th().__hekatanCargarEjemplo(e), history.replaceState(null, "", n.toString());
       return;
     } catch {
     }
@@ -105763,7 +105763,7 @@ No hay datos para esta viga.`;
     }), $s.querySelectorAll("[data-ej]").forEach((n) => n.addEventListener("click", () => A9(n.dataset.ej, n.dataset.tutor === "1")));
   }
   function E9() {
-    eh().__hekatanGuiaFem = Zg, Au({
+    th().__hekatanGuiaFem = Zg, Eu({
       id: "guia-fem",
       orden: 4,
       icono: "\u{1F4D8}",
@@ -105811,7 +105811,7 @@ No hay datos para esta viga.`;
     for (; performance.now() < t; ) ;
     return Promise.resolve();
   };
-  function th(e = true) {
+  function nh(e = true) {
     var _a3;
     const t = document.getElementById(kx);
     if (!e) {
@@ -106189,8 +106189,8 @@ No hay datos para esta viga.`;
     };
     window.__hkRaton = E;
   }
-  window.__hkCursorAux = th;
-  new URLSearchParams(location.search).get("cursor") === "1" && (document.body ? th(true) : addEventListener("DOMContentLoaded", () => th(true)));
+  window.__hkCursorAux = nh;
+  new URLSearchParams(location.search).get("cursor") === "1" && (document.body ? nh(true) : addEventListener("DOMContentLoaded", () => nh(true)));
   const $x = /* @__PURE__ */ new Set([
     "hk3-cmd-input",
     "hk-dyn-input",
@@ -106241,17 +106241,17 @@ No hay datos para esta viga.`;
       }
     }, true);
   }
-  const Jo = new URLSearchParams(window.location.search), zu = window.location.hash.startsWith("#h=") ? window.location.hash.slice(3) : "";
-  (Jo.get("heks") || Jo.get("m") || Jo.get("k") || zu) && document.documentElement.classList.add("hk-enlace");
+  const Jo = new URLSearchParams(window.location.search), Hu = window.location.hash.startsWith("#h=") ? window.location.hash.slice(3) : "";
+  (Jo.get("heks") || Jo.get("m") || Jo.get("k") || Hu) && document.documentElement.classList.add("hk-enlace");
   let Vc = null;
-  function nh() {
+  function oh() {
     try {
       Vc == null ? void 0 : Vc.remove();
     } catch {
     }
     Vc = null;
   }
-  if (Jo.get("heks") || Jo.get("m") || Jo.get("k") || zu) {
+  if (Jo.get("heks") || Jo.get("m") || Jo.get("k") || Hu) {
     Vc = document.createElement("div"), Vc.textContent = "Cargando modelo\u2026", Vc.style.cssText = [
       "position:fixed",
       "inset:0",
@@ -106265,16 +106265,16 @@ No hay datos para esta viga.`;
       "pointer-events:none"
     ].join(";");
     const e = () => document.body && document.body.appendChild(Vc);
-    document.body ? e() : document.addEventListener("DOMContentLoaded", e), setTimeout(nh, 15e3);
+    document.body ? e() : document.addEventListener("DOMContentLoaded", e), setTimeout(oh, 15e3);
   }
-  const Kg = Jo.get("m"), Fx = "hash:modelo", Qg = "https://hekatan-enlaces.j-b-jazz.workers.dev", Dx = Jo.get("k"), Bx = "clave:modelo", ir = Kg ? `/hekatan-struct-lineal/m/${encodeURIComponent(Kg)}/modelo.heks`.replace(/([^:])\/\//g, "$1/") : Dx ? Bx : Jo.get("heks") || Jo.get("e2k") || Jo.get("s2k") || Jo.get("f2k") || (zu ? Fx : null);
+  const Kg = Jo.get("m"), Fx = "hash:modelo", Qg = "https://hekatan-enlaces.j-b-jazz.workers.dev", Dx = Jo.get("k"), Bx = "clave:modelo", ir = Kg ? `/hekatan-struct-lineal/m/${encodeURIComponent(Kg)}/modelo.heks`.replace(/([^:])\/\//g, "$1/") : Dx ? Bx : Jo.get("heks") || Jo.get("e2k") || Jo.get("s2k") || Jo.get("f2k") || (Hu ? Fx : null);
   function x9(e, t) {
     var _a3, _b3;
     const n = (((_a3 = t.split(/[?#]/)[0].match(/\.([a-z0-9$]+)$/i)) == null ? void 0 : _a3[1]) ?? "").toLowerCase(), o = decodeURIComponent(t.split(/[?#]/)[0].split("/").pop() || "modelo"), a = n === "f2k" || Jo.has("f2k") || /^TABLE:/m.test(e) && /ProgramName=SAFE/i.test(e), s = n === "s2k" || n === "$2k" || Jo.has("s2k") || /^TABLE:/m.test(e) && /SAP2000/i.test(e), i = n === "e2k" || n === "$et" || Jo.has("e2k") || /^\$ PROGRAM INFORMATION/m.test(e);
     if (a) return $5(e, o).heks;
     if (s) {
       const r = D5(e);
-      return $u({
+      return Fu({
         nodes: {
           val: r.nodes
         },
@@ -106311,19 +106311,19 @@ No hay datos para esta viga.`;
     ]).stream().pipeThrough(new DecompressionStream("deflate-raw"));
     return await new Response(a).text();
   }
-  const Yx = "hekatan.workspace.autoMeshShells", nu = wn.state(localStorage.getItem(Yx) === "true");
+  const Yx = "hekatan.workspace.autoMeshShells", ou = wn.state(localStorage.getItem(Yx) === "true");
   wn.derive(() => {
-    localStorage.setItem(Yx, String(nu.val));
+    localStorage.setItem(Yx, String(ou.val));
   });
   window.__hekatanCercha = b6;
   window.__hekatanCerchaEvaluar = fI;
   window.__hekatanCerchaPresets = hI;
-  window.__hekatanCerchaOpts = window.__hekatanCerchaOpts ?? JSON.parse(JSON.stringify(Gf));
+  window.__hekatanCerchaOpts = window.__hekatanCerchaOpts ?? JSON.parse(JSON.stringify(Uf));
   window.__hekatanGalponCurvo = g6;
   window.__hekatanGalponParams = window.__hekatanGalponParams ?? {
     ...uI
   };
-  window.__hekatanExportF2kCim = Fu;
+  window.__hekatanExportF2kCim = Du;
   window.__hekatanDownloadF2kCim = R5;
   window.__hekatanGenF2k = async function() {
     var _a3, _b3;
@@ -106402,7 +106402,7 @@ No hay datos para esta viga.`;
       });
     }
     return {
-      f2k: Fu({
+      f2k: Du({
         zapatas: p,
         vigasAmarre: m,
         ks_kNm3: r,
@@ -106477,16 +106477,16 @@ No hay datos para esta viga.`;
   wn.derive(() => {
     _N.val = us.val;
   });
-  const vs = wn.state([]), rr = wn.state([]), RA = wn.state({}), PA = wn.state({}), si = wn.state({}), m0 = wn.state({}), kA = wn.state([]), Hu = wn.state("");
+  const vs = wn.state([]), rr = wn.state([]), RA = wn.state({}), PA = wn.state({}), si = wn.state({}), m0 = wn.state({}), kA = wn.state([]), Xu = wn.state("");
   let y9 = 0;
-  function ou(e = "") {
+  function au(e = "") {
     const t = (qt == null ? void 0 : qt.id) ?? "(sin ejemplo)", n = vs.rawVal.length, o = rr.rawVal.length, a = Qo.rawVal ?? "", s = `${t}#${n}n/${o}e#${a}${e ? "#" + e : ""}#${++y9}`;
-    return Hu.val = s, s;
+    return Xu.val = s, s;
   }
-  function au(e, t, n) {
+  function su(e, t, n) {
     t && (t.caseId = e), n && (n.caseId = e);
   }
-  window.__hekatanCaseId = () => Hu.rawVal;
+  window.__hekatanCaseId = () => Xu.rawVal;
   const Yd = "hk_drawingPoints", zd = "hk_drawingPolylines", Hd = "hk_drawingAreas", C9 = () => {
     try {
       const e = sessionStorage.getItem(Yd), t = sessionStorage.getItem(zd), n = sessionStorage.getItem(Hd);
@@ -106515,18 +106515,18 @@ No hay datos para esta viga.`;
     } catch {
     }
   });
-  const su = "hk_levels", iu = "hk_axisGrids";
-  let oh = false;
+  const iu = "hk_levels", ru = "hk_axisGrids";
+  let ah = false;
   const Xd = () => {
-    if (oh) try {
+    if (ah) try {
       const e = window, t = JSON.stringify(e.__hekatanLevels ?? []), n = JSON.stringify(e.__hekatanAxisGrids ?? []);
-      sessionStorage.setItem(su, t), sessionStorage.setItem(iu, n), Xa.rawVal.length > 0 && (localStorage.setItem(su, t), localStorage.setItem(iu, n));
+      sessionStorage.setItem(iu, t), sessionStorage.setItem(ru, n), Xa.rawVal.length > 0 && (localStorage.setItem(iu, t), localStorage.setItem(ru, n));
     } catch {
     }
-  }, ah = (e) => {
+  }, sh = (e) => {
     var _a3, _b3, _c3, _d2, _e;
     try {
-      const t = window, n = JSON.parse(e.getItem(su) || "null"), o = JSON.parse(e.getItem(iu) || "null");
+      const t = window, n = JSON.parse(e.getItem(iu) || "null"), o = JSON.parse(e.getItem(ru) || "null");
       if (!Array.isArray(n) || !Array.isArray(o) || !n.length && !o.length) return false;
       const a = t.__hekatanLevels, s = t.__hekatanAxisGrids;
       return !Array.isArray(a) || !Array.isArray(s) ? false : (a.splice(0, a.length, ...n), s.splice(0, s.length, ...o), (_a3 = t.__hekatanRefreshLevels) == null ? void 0 : _a3.call(t), (_b3 = t.__hekatanRefreshAxes) == null ? void 0 : _b3.call(t), (_c3 = t.__hekatanRefrescarGrillas) == null ? void 0 : _c3.call(t), (_e = (_d2 = t.__hekatanModoRevit) == null ? void 0 : _d2.refrescar) == null ? void 0 : _e.call(_d2), true);
@@ -106559,9 +106559,9 @@ No hay datos para esta viga.`;
         };
         i.__conGuardado = true, o[a] = i;
       }
-      t || (t = true, ah(sessionStorage) ? setTimeout(() => {
-        ah(sessionStorage), oh = true, Xd();
-      }, 600) : oh = true);
+      t || (t = true, sh(sessionStorage) ? setTimeout(() => {
+        sh(sessionStorage), ah = true, Xd();
+      }, 600) : ah = true);
     };
     setTimeout(n, 50);
   }
@@ -106620,12 +106620,12 @@ No hay datos para esta viga.`;
     const l = document.createElement("button");
     l.textContent = "Recuperarlo", l.style.cssText = "cursor:pointer;padding:3px 10px;border-radius:5px;border:1px solid #f59e0b;background:#78350f;color:#fde68a;font:600 11px inherit", l.onclick = () => {
       var _a3, _b3;
-      a = true, Xa.val = e, ri.val = t, Ci.val = n, ah(localStorage), (_a3 = window.__hekatanRebuild) == null ? void 0 : _a3.call(window), (_b3 = window.__hekatanAutoFit) == null ? void 0 : _b3.call(window), s();
+      a = true, Xa.val = e, ri.val = t, Ci.val = n, sh(localStorage), (_a3 = window.__hekatanRebuild) == null ? void 0 : _a3.call(window), (_b3 = window.__hekatanAutoFit) == null ? void 0 : _b3.call(window), s();
     };
     const c = document.createElement("button");
     c.textContent = "Empezar en blanco", c.style.cssText = "cursor:pointer;padding:3px 10px;border-radius:5px;border:1px solid #334155;background:transparent;color:#94a3b8;font:11px inherit", c.onclick = () => {
       try {
-        localStorage.removeItem(Yd), localStorage.removeItem(zd), localStorage.removeItem(Hd), localStorage.removeItem(su), localStorage.removeItem(iu);
+        localStorage.removeItem(Yd), localStorage.removeItem(zd), localStorage.removeItem(Hd), localStorage.removeItem(iu), localStorage.removeItem(ru);
       } catch {
       }
       s();
@@ -106698,7 +106698,7 @@ No hay datos para esta viga.`;
       areas: a.length
     };
   };
-  window.__hekatanModeloAHeks = () => $u(Gt, {
+  window.__hekatanModeloAHeks = () => Fu(Gt, {
     nombre: (qt == null ? void 0 : qt.name) ?? "Modelo de Hekatan Struct"
   });
   window.__hekatanHayModelo = () => hF(Gt);
@@ -106712,7 +106712,7 @@ No hay datos para esta viga.`;
         typeof o == "string" && o.trim() && o !== n.texto && (e[t] = o);
         continue;
       }
-      const a = typeof o == "number" ? o * lu(n) : o;
+      const a = typeof o == "number" ? o * cu(n) : o;
       typeof a == "number" && Number.isFinite(a) && Math.abs(a - n.default) > 1e-9 * Math.max(1, Math.abs(n.default)) && (e[t] = a);
     }
     return Object.keys(e).length && Object.values((qt == null ? void 0 : qt.params) ?? {}).some((t) => t.unitType) && (e._si = 1), e;
@@ -106745,11 +106745,11 @@ No hay datos para esta viga.`;
   const Gs = T6();
   Gs.div.style.display = "none";
   function t0() {
-    Gt.objects3D.val = [], Gt.nodes.val = [], Gt.elements.val = [], Gt.nodeInputs.val = {}, Gt.elementInputs.val = {}, Gt.deformOutputs.val = {}, Gt.analyzeOutputs.val = {}, Hu.val = "";
+    Gt.objects3D.val = [], Gt.nodes.val = [], Gt.elements.val = [], Gt.nodeInputs.val = {}, Gt.elementInputs.val = {}, Gt.deformOutputs.val = {}, Gt.analyzeOutputs.val = {}, Xu.val = "";
   }
   let Gd = false;
   const DA = /* @__PURE__ */ new Map();
-  let Ud = null, Tf = false;
+  let Ud = null, yf = false;
   function k9() {
     if (Ud) for (const [e, t] of Ud.entries()) try {
       const n = t.expanded;
@@ -106758,7 +106758,7 @@ No hay datos para esta viga.`;
     }
   }
   const Rl = [];
-  let sh = false;
+  let ih = false;
   function $9() {
     var _a3, _b3;
     const e = Rl.pop();
@@ -106771,7 +106771,7 @@ No hay datos para esta viga.`;
     }
     const t = qn.find((n) => n.id === e);
     if (t) {
-      sh = true, ua(t);
+      ih = true, ua(t);
       try {
         (_b3 = window.__hekatanActualizarBotonVolver) == null ? void 0 : _b3.call(window, Rl.length > 0);
       } catch {
@@ -106840,7 +106840,7 @@ No hay datos para esta viga.`;
   }
   function ua(e) {
     var _a3, _b3, _c3, _d2, _e, _f2, _g2, _h2, _i2, _j, _k2, _l2;
-    !sh && qt && qt.id !== e.id && (Rl.push(qt.id), Rl.length > 50 && Rl.shift()), sh = false;
+    !ih && qt && qt.id !== e.id && (Rl.push(qt.id), Rl.length > 50 && Rl.shift()), ih = false;
     try {
       (_a3 = window.__hekatanActualizarBotonVolver) == null ? void 0 : _a3.call(window, Rl.length > 0);
     } catch {
@@ -107028,7 +107028,7 @@ No hay datos para esta viga.`;
       const s = window.__hekatanClip;
       s && (s.enableX || s.enableY || s.enableZ) && (s.enableX = s.enableY = s.enableZ = false, (_h2 = window.__hekatanClipApply) == null ? void 0 : _h2.call(window));
     }
-    if ((_i2 = e.build) == null ? void 0 : _i2.call(e, n0(), Gt, Gs), Vx(), au(ou(), Gt.deformOutputs.rawVal, Gt.analyzeOutputs.rawVal), nu.val) try {
+    if ((_i2 = e.build) == null ? void 0 : _i2.call(e, n0(), Gt, Gs), Vx(), su(au(), Gt.deformOutputs.rawVal, Gt.analyzeOutputs.rawVal), ou.val) try {
       const s = Gt.nodes.rawVal ?? [], i = Gt.elements.rawVal ?? [];
       if (s.length > 0 && i.length > 0) {
         const r = {
@@ -107081,7 +107081,7 @@ No hay datos para esta viga.`;
             ...r.elementInputs
           };
           const p = Jt(r.nodes, r.elements, Gt.nodeInputs.rawVal, r.elementInputs), m = Kt(r.nodes, r.elements, r.elementInputs, p);
-          au(ou("automesh"), p, m), Gt.deformOutputs.val = p, Gt.analyzeOutputs.val = m;
+          su(au("automesh"), p, m), Gt.deformOutputs.val = p, Gt.analyzeOutputs.val = m;
         }
       }
     } catch (s) {
@@ -107119,12 +107119,12 @@ No hay datos para esta viga.`;
       const s = tn.__settings;
       (s == null ? void 0 : s.shellResults) && (s.shellResults.val = e.defaultShellResult ?? "none"), (s == null ? void 0 : s.frameResults) && e.defaultFrameResult && (s.frameResults.val = e.defaultFrameResult), (s == null ? void 0 : s.loads) && (s.loads.val = true), (s == null ? void 0 : s.supports) && (s.supports.val = true);
     }
-    e.availableShellResults, dh = "", Ux(), Xu(), Pl = null;
+    e.availableShellResults, vm = "", Ux(), Gu(), Pl = null;
     try {
       (_l2 = window.__hkReiniciarColoresFijos) == null ? void 0 : _l2.call(window);
     } catch {
     }
-    zr(), Fr(), Xl(), f9(), tr(), e.id !== "new-blank" && (window.__hekatanModeloAHeks = () => $u(Gt, {
+    zr(), Fr(), Xl(), f9(), tr(), e.id !== "new-blank" && (window.__hekatanModeloAHeks = () => Fu(Gt, {
       nombre: e.name ?? "Modelo de Hekatan Struct"
     }));
     try {
@@ -107150,7 +107150,7 @@ No hay datos para esta viga.`;
     } catch {
     }
   }
-  let X0 = null, yf = "";
+  let X0 = null, Cf = "";
   const xl = {
     on: false
   };
@@ -107163,13 +107163,13 @@ No hay datos para esta viga.`;
     } catch {
     }
   }
-  let ih = null, Lc = 0, wc = null, ga = "case", U0 = null;
+  let rh = null, Lc = 0, wc = null, ga = "case", U0 = null;
   const vl = {};
-  let am = null, xi = null, Or = false, Mi = false, Nd = false, ru = false, Gx = "", Fs = null;
+  let am = null, xi = null, Or = false, Mi = false, Nd = false, lu = false, Gx = "", Fs = null;
   function n3() {
     var _a3;
-    Fs || (Fs = document.createElement("div"), Fs.style.cssText = "position:fixed; bottom:10px; left:10px; z-index:9998; background:rgba(0,0,0,0.92); border:1px solid #ff06; border-radius:6px; padding:8px 10px; box-shadow:0 4px 20px rgba(0,0,0,0.5);", document.body.appendChild(Fs)), Fs.innerHTML = `<div class="hk-sp-hdr" style="display:flex;justify-content:space-between;align-items:center;margin-bottom:4px;cursor:move;user-select:none"><b style="color:#ff0;font:12px monospace">\u{1F4C8} Espectro de dise\xF1o NEC-15</b><button id="__spclose" style="background:#7a2d2d;color:#fff;border:1px solid #b04545;border-radius:3px;cursor:pointer;font-size:10px;padding:2px 8px">\u2715</button></div>${Gx || "<div style='color:#888;font:11px monospace'>Corr\xE9 el modal primero.</div>"}`, Fs.style.display = ru ? "block" : "none", (_a3 = Fs.querySelector("#__spclose")) == null ? void 0 : _a3.addEventListener("click", () => {
-      ru = false, Fs && (Fs.style.display = "none");
+    Fs || (Fs = document.createElement("div"), Fs.style.cssText = "position:fixed; bottom:10px; left:10px; z-index:9998; background:rgba(0,0,0,0.92); border:1px solid #ff06; border-radius:6px; padding:8px 10px; box-shadow:0 4px 20px rgba(0,0,0,0.5);", document.body.appendChild(Fs)), Fs.innerHTML = `<div class="hk-sp-hdr" style="display:flex;justify-content:space-between;align-items:center;margin-bottom:4px;cursor:move;user-select:none"><b style="color:#ff0;font:12px monospace">\u{1F4C8} Espectro de dise\xF1o NEC-15</b><button id="__spclose" style="background:#7a2d2d;color:#fff;border:1px solid #b04545;border-radius:3px;cursor:pointer;font-size:10px;padding:2px 8px">\u2715</button></div>${Gx || "<div style='color:#888;font:11px monospace'>Corr\xE9 el modal primero.</div>"}`, Fs.style.display = lu ? "block" : "none", (_a3 = Fs.querySelector("#__spclose")) == null ? void 0 : _a3.addEventListener("click", () => {
+      lu = false, Fs && (Fs.style.display = "none");
     });
     const e = Fs.querySelector(".hk-sp-hdr");
     e && (e.onmousedown = (n) => {
@@ -107201,7 +107201,7 @@ No hay datos para esta viga.`;
       h && (h.innerHTML = "");
     };
   }
-  let rh = null, Xi = null;
+  let lh = null, Xi = null;
   function hi(e, t) {
     var _a3;
     Xi || (Xi = document.createElement("div"), Xi.style.cssText = "position:fixed; bottom:10px; right:10px; z-index:9999; background:rgba(0,0,0,0.92); color:#0f0; font:12px monospace; border:1px solid #0f06; border-radius:6px; padding:8px 12px; max-width:46vw; max-height:60vh; overflow:auto; box-shadow:0 4px 20px rgba(0,0,0,0.5);", document.body.appendChild(Xi)), Xi.innerHTML = `<div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:6px"><b style="color:#ff0">\u{1F4CB} ${e}</b><button id="__tclose" style="background:#7a2d2d;color:#fff;border:1px solid #b04545;border-radius:3px;cursor:pointer;font-size:10px;padding:2px 8px">\u2715</button></div>${t}`, Xi.style.display = "block", (_a3 = Xi.querySelector("#__tclose")) == null ? void 0 : _a3.addEventListener("click", () => {
@@ -107414,7 +107414,7 @@ No hay datos para esta viga.`;
       }, E = () => {
         var _a4, _b3;
         if (!Gn) return;
-        if (a(yf) || Mi && ((_a4 = xi == null ? void 0 : xi.modeShapes) == null ? void 0 : _a4.length)) {
+        if (a(Cf) || Mi && ((_a4 = xi == null ? void 0 : xi.modeShapes) == null ? void 0 : _a4.length)) {
           h();
           return;
         }
@@ -107450,10 +107450,10 @@ No hay datos para esta viga.`;
           ]
         }), Gn.setMode(0), Gn.play();
       };
-      window.__hekatanAnimarCaso = E, yf = String(u.case);
+      window.__hekatanAnimarCaso = E, Cf = String(u.case);
       const A = (S) => {
         var _a4, _b3, _c3, _d2, _e, _f2;
-        if (yf = S, S !== "__nada") {
+        if (Cf = S, S !== "__nada") {
           if (vl[ga] = S, a(S) && ((_a4 = xi == null ? void 0 : xi.modeShapes) == null ? void 0 : _a4.length)) {
             Mi = true, h();
             return;
@@ -107484,7 +107484,7 @@ No hay datos para esta viga.`;
             } catch {
             }
             try {
-              rh == null ? void 0 : rh.rebuildCases();
+              lh == null ? void 0 : lh.rebuildCases();
             } catch {
             }
           }
@@ -107508,10 +107508,10 @@ No hay datos para esta viga.`;
         } catch {
           return false;
         }
-      }) || (ih = e.addBinding(xl, "on", {
+      }) || (rh = e.addBinding(xl, "on", {
         label: "\u{1F39E} Animar",
         index: 1
-      }), ih.on("change", () => E())), !(e.children || []).some((S) => {
+      }), rh.on("change", () => E())), !(e.children || []).some((S) => {
         try {
           return S.title === "\u{1F4CB} Tablas";
         } catch {
@@ -107591,23 +107591,23 @@ No hay datos para esta viga.`;
     const g = ((_d2 = qt == null ? void 0 : qt.id) == null ? void 0 : _d2.startsWith("conexion-")) || (qt == null ? void 0 : qt.id) === "placa-base";
     e.displayScale && (e.displayScale.val = g ? -6 : -3);
   }
-  let Cf = false, lh = null;
+  let _f = false, ch = null;
   function Fr() {
-    const e = !Cf;
-    Cf = true;
+    const e = !_f;
+    _f = true;
     try {
-      ch();
+      dh();
     } finally {
       e && requestAnimationFrame(() => {
         try {
-          ch();
+          dh();
         } finally {
-          Cf = false;
+          _f = false;
         }
       });
     }
   }
-  function ch() {
+  function dh() {
     var _a3;
     const e = tn.__ctx;
     if (!e) return;
@@ -107617,7 +107617,7 @@ No hay datos para esta viga.`;
     })(), c = [
       ...Gt.nodes.rawVal || [],
       ...l,
-      ...lh ?? []
+      ...ch ?? []
     ];
     let d = 1 / 0, u = 1 / 0, p = 1 / 0, m = -1 / 0, f = -1 / 0, h = -1 / 0;
     for (const L of c) !isFinite(L[0]) || !isFinite(L[1]) || !isFinite(L[2]) || (L[0] < d && (d = L[0]), L[0] > m && (m = L[0]), L[1] < u && (u = L[1]), L[1] > f && (f = L[1]), L[2] < p && (p = L[2]), L[2] > h && (h = L[2]));
@@ -107673,7 +107673,7 @@ No hay datos para esta viga.`;
     Uy: "displacementY",
     Uz: "displacementZ"
   }, z9 = (e) => Y9[e] ?? e;
-  function Xu() {
+  function Gu() {
     const e = Gt.elements.rawVal ?? [], t = e.filter((c) => c.length === 3 || c.length === 4).length, n = e.filter((c) => c.length === 2).length, o = e.filter((c) => c.length === 8).length, a = Array.from(tn.querySelectorAll("select")), s = (c, d, u) => {
       var _a3, _b3;
       if (!c) return;
@@ -107726,29 +107726,34 @@ No hay datos para esta viga.`;
       }
     }
   }
-  window.__hekatanAjustarResultados = Xu;
-  let dh = "";
+  window.__hekatanAjustarResultados = Gu;
+  let vm = "";
   function Ux() {
+    var _a3;
     const e = tn.__settings;
     if (!e || !qt) return;
-    const t = Gt.elements.rawVal ?? [], n = t.some((r) => r.length === 8), o = t.some((r) => r.length === 3 || r.length === 4), a = Gt.analyzeOutputs.rawVal ?? {}, s = Object.keys(a).filter((r) => a[r] instanceof Map && a[r].size > 0).sort().join(","), i = `${qt.id}|${n}|${o}|${s}`;
-    if (i !== dh) {
-      dh = i, e.solidResults && (n ? e.solidResults.val === "none" && qt.defaultSolidResult && (e.solidResults.val = qt.defaultSolidResult) : e.solidResults.val = "none"), e.shellResults && (!o && n ? e.shellResults.val = "none" : o && e.shellResults.val === "none" && qt.defaultShellResult && (e.shellResults.val = qt.defaultShellResult));
+    const t = Gt.elements.rawVal ?? [], n = t.some((l) => l.length === 8), o = t.some((l) => l.length === 3 || l.length === 4), a = Gt.analyzeOutputs.rawVal ?? {}, s = Object.keys(a).filter((l) => a[l] instanceof Map && a[l].size > 0).sort().join(","), i = (Mn == null ? void 0 : Mn.modelo) ?? "", r = `${qt.id}|${n}|${o}|${s}|${i}`;
+    if (r !== vm) {
+      if (vm) try {
+        (_a3 = window.__hkReiniciarColoresFijos) == null ? void 0 : _a3.call(window);
+      } catch {
+      }
+      vm = r, e.solidResults && (n ? e.solidResults.val === "none" && qt.defaultSolidResult && (e.solidResults.val = qt.defaultSolidResult) : e.solidResults.val = "none"), e.shellResults && (!o && n ? e.shellResults.val = "none" : o && e.shellResults.val === "none" && qt.defaultShellResult && (e.shellResults.val = qt.defaultShellResult));
       try {
-        setTimeout(Xu, 60);
+        setTimeout(Gu, 60);
       } catch {
       }
     }
   }
-  function lu(e) {
-    return e.unitType === "force" ? Su[oo.val] : e.unitType === "moment" ? Oh() : 1;
+  function cu(e) {
+    return e.unitType === "force" ? Mu[oo.val] : e.unitType === "moment" ? Oh() : 1;
   }
   function s3(e) {
     const t = {};
-    for (const [n, o] of Object.entries((qt == null ? void 0 : qt.params) ?? {})) o.unitType && (t[n] = lu(o));
+    for (const [n, o] of Object.entries((qt == null ? void 0 : qt.params) ?? {})) o.unitType && (t[n] = cu(o));
     e();
     for (const [n, o] of Object.entries(t)) {
-      const a = lu(qt.params[n]);
+      const a = cu(qt.params[n]);
       typeof Mn[n] == "number" && a && (Mn[n] = Mn[n] * o / a);
     }
   }
@@ -107817,8 +107822,8 @@ No hay datos para esta viga.`;
     } catch {
     }
   };
-  window.__hekatanAbrirResultados = () => cu();
-  function cu() {
+  window.__hekatanAbrirResultados = () => du();
+  function du() {
     var _a3;
     const e = Gt.elementInputs.val ?? {}, t = Gt.nodeInputs.val ?? {}, n = window.__hekatanCliVista, o = [
       .../* @__PURE__ */ new Set([
@@ -107892,7 +107897,7 @@ No hay datos para esta viga.`;
       SG: Dr.val
     }, n = {};
     for (const [o, a] of Object.entries(e)) {
-      const s = typeof a == "number" ? String(a) : typeof a == "string" ? a.trim() : "", i = /^-?\d[\d,]*\.?\d*(e[-+]?\d+)?$/i.test(s) ? Eu(o, t) : null;
+      const s = typeof a == "number" ? String(a) : typeof a == "string" ? a.trim() : "", i = /^-?\d[\d,]*\.?\d*(e[-+]?\d+)?$/i.test(s) ? Su(o, t) : null;
       if (!i) {
         n[o] = a;
         continue;
@@ -107916,7 +107921,7 @@ No hay datos para esta viga.`;
         liveF: i
       };
     } else window.__hekatanActiveCombo = null;
-    jx(), qt.build(n0(), Gt, Gs), Vx(), au(ou(), Gt.deformOutputs.rawVal, Gt.analyzeOutputs.rawVal), Ux();
+    jx(), qt.build(n0(), Gt, Gs), Vx(), su(au(), Gt.deformOutputs.rawVal, Gt.analyzeOutputs.rawVal), Ux();
     try {
       const s = Qo.val, r = !!((_a3 = Mo.val.find((c) => c.name === s)) == null ? void 0 : _a3.type.startsWith("Modal"));
       let l = false;
@@ -107972,7 +107977,7 @@ No hay datos para esta viga.`;
     Wx = performance.now();
     const t = da(...e);
     try {
-      setTimeout(Xu, 60);
+      setTimeout(Gu, 60);
     } catch {
     }
     return t;
@@ -107997,11 +108002,11 @@ No hay datos para esta viga.`;
       +o[1],
       +o[2]
     ]), n = () => {
-      lh = t;
+      ch = t;
       try {
-        ch();
+        dh();
       } finally {
-        lh = null;
+        ch = null;
       }
     };
     n(), requestAnimationFrame(n);
@@ -108093,7 +108098,7 @@ No hay datos para esta viga.`;
     hasModal: !!e.hasModal
   }));
   let sm = null;
-  const du = (e = 200) => {
+  const mu = (e = 200) => {
     sm && clearTimeout(sm), sm = setTimeout(() => {
       try {
         Fr();
@@ -108102,8 +108107,8 @@ No hay datos para esta viga.`;
       sm = null;
     }, e);
   };
-  window.addEventListener("resize", () => du(200));
-  window.addEventListener("orientationchange", () => du(350));
+  window.addEventListener("resize", () => mu(200));
+  window.addEventListener("orientationchange", () => mu(350));
   window.__hekatanManualSupports = window.__hekatanManualSupports ?? /* @__PURE__ */ new Map();
   window.__hekatanManualLoads = window.__hekatanManualLoads ?? /* @__PURE__ */ new Map();
   window.__hekatanManualMass = window.__hekatanManualMass ?? /* @__PURE__ */ new Map();
@@ -109072,7 +109077,7 @@ No hay datos para esta viga.`;
   };
   window.__hekatanGetDisplayUnit = ph;
   window.__hekatanDisplayUnitsAll = Vi;
-  const _f = () => {
+  const vf = () => {
     const e = {};
     for (const [t, n] of ns.entries()) e[t] = n;
     localStorage.setItem("hk_displayUnits", JSON.stringify(e));
@@ -109230,7 +109235,7 @@ No hay datos para esta viga.`;
       }), zo.addButton({
         title: "\u21BB Reset Defaults"
       }).on("click", () => {
-        ns.clear(), _f();
+        ns.clear(), vf();
         for (const h of Vi) n[h.id] = {
           length: h.length ?? "\u2014",
           force: h.force ?? "\u2014",
@@ -109244,7 +109249,7 @@ No hay datos para esta viga.`;
       }), zo.addButton({
         title: "\u2713 OK"
       }).on("click", () => {
-        _f(), zo == null ? void 0 : zo.dispose(), zo = null, document.body.removeChild(e);
+        vf(), zo == null ? void 0 : zo.dispose(), zo = null, document.body.removeChild(e);
       }), zo.addButton({
         title: "\u2715 Cancel"
       }).on("click", () => {
@@ -109257,7 +109262,7 @@ No hay datos para esta viga.`;
         const u = ph(l.id);
         d.label = u.formula(u.length, u.force, u.temp);
       }
-      _f(), zo == null ? void 0 : zo.refresh();
+      vf(), zo == null ? void 0 : zo.refresh();
     };
     a(), document.body.appendChild(e), e.addEventListener("click", (i) => {
       i.target === e && (zo == null ? void 0 : zo.dispose(), zo = null, document.body.removeChild(e));
@@ -109484,8 +109489,8 @@ No hay datos para esta viga.`;
       }
     }
   });
-  document.readyState === "loading" ? document.addEventListener("DOMContentLoaded", () => du(300)) : du(300);
-  const xa = document.createElement("div"), Qx = "hk_paneHostPos", vf = (() => {
+  document.readyState === "loading" ? document.addEventListener("DOMContentLoaded", () => mu(300)) : mu(300);
+  const xa = document.createElement("div"), Qx = "hk_paneHostPos", Lf = (() => {
     try {
       const e = localStorage.getItem(Qx);
       if (e) {
@@ -109505,7 +109510,7 @@ No hay datos para esta viga.`;
   };
   VF("sin titulo");
   xa.id = "hk-pane-host";
-  xa.style.cssText = "position:fixed;" + (vf ? `left:${vf.left}px;top:${vf.top}px;right:auto;` : "top:96px;right:16px;") + "width:min(320px,calc(100vw - 32px));max-width:90vw;z-index:100;max-height:calc(100vh - 112px);overflow-y:auto;font-size:12px;box-shadow:0 6px 24px rgba(0,0,0,0.35);border:1px solid rgba(255,255,255,0.08);";
+  xa.style.cssText = "position:fixed;" + (Lf ? `left:${Lf.left}px;top:${Lf.top}px;right:auto;` : "top:96px;right:16px;") + "width:min(320px,calc(100vw - 32px));max-width:90vw;z-index:100;max-height:calc(100vh - 112px);overflow-y:auto;font-size:12px;box-shadow:0 6px 24px rgba(0,0,0,0.35);border:1px solid rgba(255,255,255,0.08);";
   document.body.appendChild(xa);
   if (window.innerWidth > 600) {
     const e = document.createElement("button");
@@ -110376,12 +110381,12 @@ Ojo: el modelo queda congelado con los valores de ahora; los sliders de la plant
     }
   }
   let Hl = null;
-  function Gu(e, t = []) {
-    for (const n of (e == null ? void 0 : e.children) ?? []) typeof n.title == "string" && n.children && (t.push(n), Gu(n, t));
+  function Uu(e, t = []) {
+    for (const n of (e == null ? void 0 : e.children) ?? []) typeof n.title == "string" && n.children && (t.push(n), Uu(n, t));
     return t;
   }
   function nN(e) {
-    for (const t of Gu(e)) try {
+    for (const t of Uu(e)) try {
       t.expanded = false;
     } catch {
     }
@@ -110389,7 +110394,7 @@ Ojo: el modelo queda congelado con los valores de ahora; los sliders de la plant
   function q9(e) {
     var _a3, _b3;
     if (!Hl) return false;
-    const t = Gu(Hl), n = t.find((s) => String(s.title).toLowerCase().includes(e.toLowerCase()));
+    const t = Uu(Hl), n = t.find((s) => String(s.title).toLowerCase().includes(e.toLowerCase()));
     if (!n) return false;
     nN(Hl);
     let o = n;
@@ -110421,7 +110426,7 @@ Ojo: el modelo queda congelado con los valores de ahora; los sliders de la plant
       }
     },
     "Ver \u25B8 Secci\xF3n transversal": () => {
-      tu();
+      nu();
     },
     ...Object.fromEntries([
       [
@@ -110503,7 +110508,7 @@ Ojo: el modelo queda congelado con los valores de ahora; los sliders de la plant
       "Plano \u25B8 XZ (frontal)",
       "Plano \u25B8 YZ (lateral)"
     ]
-  }, Lf = {
+  }, wf = {
     frame: [
       [
         "Ver \u25B8 Secci\xF3n transversal",
@@ -110636,18 +110641,18 @@ Ojo: el modelo queda congelado con los valores de ahora; los sliders de la plant
       r.stopPropagation();
       const d = ((_c4 = (_b4 = (_a4 = window.__hekatanCadState) == null ? void 0 : _a4.get) == null ? void 0 : _b4.call(_a4)) == null ? void 0 : _c4.tool) ?? "select", p = d === "select" || d === "none" || !d ? (_d2 = window.__hekatanFindHovered) == null ? void 0 : _d2.call(window, r.clientX, r.clientY) : null;
       if ((p == null ? void 0 : p.type) === "frame") {
-        (_e = window.__hekatanDesignarExacto) == null ? void 0 : _e.call(window, "frame", p.idx), tu();
+        (_e = window.__hekatanDesignarExacto) == null ? void 0 : _e.call(window, "frame", p.idx), nu();
         return;
       }
       const m = (Gt.elements.rawVal ?? []).some((g) => g.length >= 3), f = (p == null ? void 0 : p.type) === "node" ? "joint" : (p == null ? void 0 : p.type) === "shell" || m ? "area" : "frame", h = !p && (Gt.elements.rawVal ?? []).length === 0, E = h ? [
-        ...Lf.nada
+        ...wf.nada
       ] : [
-        ...Lf[f],
+        ...wf[f],
         [
           "",
           ""
         ],
-        ...Lf.nada
+        ...wf.nada
       ];
       n.innerHTML = "";
       const A = document.createElement("div");
@@ -110694,7 +110699,7 @@ Ojo: el modelo queda congelado con los valores de ahora; los sliders de la plant
             return;
           }
           if (!S) {
-            for (const N of Gu(Hl)) try {
+            for (const N of Uu(Hl)) try {
               N.expanded = true;
             } catch {
             }
@@ -110806,7 +110811,7 @@ Ojo: el modelo queda congelado con los valores de ahora; los sliders de la plant
       if (pe === ti || pe.startsWith(ti + " \xB7 ")) {
         const ae = pe === ti ? "" : pe.slice(ti.length + 3) + "-";
         return Object.fromEntries(qn.filter((Z) => Z.sap2000 && Z.sap2000.startsWith(ae)).sort((Z, ee) => Z.sap2000 < ee.sap2000 ? -1 : Z.sap2000 > ee.sap2000 ? 1 : Z.name.localeCompare(ee.name)).map((Z) => [
-          `${Ef(Z)} ${Z.name}`,
+          `${Sf(Z)} ${Z.name}`,
           Z.id
         ]));
       }
@@ -110814,7 +110819,7 @@ Ojo: el modelo queda congelado con los valores de ahora; los sliders de la plant
         var _a4, _b4;
         return pe === l ? true : pe === c || pe === "\u{1F3C1} Benchmarks (TODOS los 12)" ? (_a4 = ae.category) == null ? void 0 : _a4.startsWith("\u{1F3C1} Benchmarks") : pe === d ? !!((_b4 = ae.category) == null ? void 0 : _b4.includes("\u{1F300} Drilling ITW")) : S(ae.category, pe);
       }).map((ae) => [
-        `${Ef(ae)} ${ae.benchmark ? "\u{1F3C1} " : ""}${ae.name}`,
+        `${Sf(ae)} ${ae.benchmark ? "\u{1F3C1} " : ""}${ae.name}`,
         ae.id
       ]));
     };
@@ -110872,7 +110877,7 @@ Ojo: el modelo queda congelado con los valores de ahora; los sliders de la plant
         return;
       }
       M.label = `\u{1F50E} Buscar (${Z.length})`, window.__catSap = Z[0].sap2000 ? ti : void 0, T(Object.fromEntries(Z.map((ee) => [
-        `${Ef(ee)} ${ee.name}`,
+        `${Sf(ee)} ${ee.name}`,
         ee.id
       ])));
     }), g.on("change", (pe) => {
@@ -111382,7 +111387,7 @@ solve`, ee.value = window.__hekatanCliScript ?? "";
         }
         xe(), Gd = false;
         try {
-          cu();
+          du();
         } catch (et) {
           console.warn("[abrir .heks] resultados por defecto:", et);
         }
@@ -111636,7 +111641,7 @@ Quien lo abra ve el modelo y lo calcula en su navegador.` + et);
         et && (et.onclick = () => mt.click(), et.title = "Abrir .heks"), lt && (lt.onclick = () => $e(false)), Lt && (Lt.onclick = () => $e(true));
       }
       const Ge = ir;
-      Ge && (Ge === Fx ? e3(zu) : Ge === Bx ? fetch(`${Qg}/${encodeURIComponent(Dx)}`).then((Ye) => {
+      Ge && (Ge === Fx ? e3(Hu) : Ge === Bx ? fetch(`${Qg}/${encodeURIComponent(Dx)}`).then((Ye) => {
         if (!Ye.ok) throw new Error(Ye.status === 404 ? "el enlace no existe o caduc\xF3" : Ye.status + " " + Ye.statusText);
         return Ye.text();
       }).then(e3) : fetch(Ge).then((Ye) => {
@@ -111647,7 +111652,7 @@ Quien lo abra ve el modelo y lo calcula en su navegador.` + et);
         ee.value = Ye, setTimeout(() => {
           xe(), Gd = false;
           try {
-            cu();
+            du();
           } catch (lt) {
             console.warn("[enlace] resultados por defecto:", lt);
           }
@@ -111656,7 +111661,7 @@ Quien lo abra ve el modelo y lo calcula en su navegador.` + et);
               zr(), Fr();
             } catch {
             }
-          }, 300), nh();
+          }, 300), oh();
           const et = Jo.get("modal");
           et && (window.__hekatanCliModalModes = et, Or = true, setTimeout(() => {
             var _a5;
@@ -111692,7 +111697,7 @@ Quien lo abra ve el modelo y lo calcula en su navegador.` + et);
         } catch {
         }
       }).catch((Ye) => {
-        nh(), alert("No se pudo abrir \xAB" + Ge + "\xBB: " + Ye.message);
+        oh(), alert("No se pudo abrir \xAB" + Ge + "\xBB: " + Ye.message);
       }), ae.addButton({
         title: "\u{1F4BE} Guardar .heks"
       }).on("click", () => $e(false));
@@ -112052,7 +112057,7 @@ Los sliders del Tweakpane se actualizaron a estos valores.`);
               };
             }, void 0), et = Ye(De, Ge, Je, mt, qe);
             for (const it of et) it.t = be;
-            const lt = await ca(() => import("./aiAgent-7TlG9xu-.js").then(async (m10) => {
+            const lt = await ca(() => import("./aiAgent-r8ZpTCd9.js").then(async (m10) => {
               await m10.__tla;
               return m10;
             }).then((it) => it.aK), __vite__mapDeps([1,2])), Lt = Math.max(2, Math.round(pt.nSubZapata ?? 4)), kt = new lt.MeshStandardMaterial({
@@ -112394,7 +112399,7 @@ Us\xE1 el bot\xF3n "\u{1F3E2} Volver a vista superestructura" para restaurar.`),
                 for (let Dt = 0; Dt < bt.length - 1; Dt++) gt(bt[Dt], bt[Dt + 1]);
               }
             }
-            const Qe = await ca(() => import("./aiAgent-7TlG9xu-.js").then(async (m10) => {
+            const Qe = await ca(() => import("./aiAgent-r8ZpTCd9.js").then(async (m10) => {
               await m10.__tla;
               return m10;
             }).then((st) => st.aK), __vite__mapDeps([1,2])), ot = new Qe.LineBasicMaterial({
@@ -112444,7 +112449,7 @@ Us\xE1 el bot\xF3n "\u{1F3E2} Volver a vista superestructura" para restaurar.`),
             }, Gt.objects3D.val = At;
             try {
               const st = Jt(ft, ct, Gt.nodeInputs.val, Gt.elementInputs.val, ue), rt = Kt(ft, ct, Gt.elementInputs.val, st);
-              au(ou("cimentacion"), st, rt), Gt.deformOutputs.val = st;
+              su(au("cimentacion"), st, rt), Gt.deformOutputs.val = st;
               const It = pt * 9.80665;
               rt.colorMapRanges == null && (rt.colorMapRanges = {}), rt.colorMapRanges.pressure = [
                 -It,
@@ -112630,7 +112635,7 @@ Datos en window.__hekatanImportedCim. Para re-exportar el mismo modelo: window._
       });
     }
     if (qt) {
-      rh = uF({
+      lh = uF({
         pane: a,
         exampleId: qt.id,
         loadPatterns: Xs,
@@ -112848,7 +112853,7 @@ Datos en window.__hekatanImportedCim. Para re-exportar el mismo modelo: window._
                 elementInputs: {
                   val: Ue.elementInputs
                 }
-              }, Ge = $u(De, {
+              }, Ge = Fu(De, {
                 nombre: Ae.name,
                 directivas: [
                   "comportamiento sap2000"
@@ -112915,8 +112920,8 @@ Datos en window.__hekatanImportedCim. Para re-exportar el mismo modelo: window._
       force: oo.val,
       disp: ms.val
     }, z = () => {
-      Tf || (Tf = true, window.setTimeout(() => {
-        Tf = false, Xl(), da();
+      yf || (yf = true, window.setTimeout(() => {
+        yf = false, Xl(), da();
       }, 0));
     };
     J.addBinding(B, "force", {
@@ -112942,12 +112947,12 @@ Datos en window.__hekatanImportedCim. Para re-exportar el mismo modelo: window._
       pe.value !== ms.val && (ms.val = pe.value, z());
     });
     const G = {
-      autoMesh: nu.val
+      autoMesh: ou.val
     };
     J.addBinding(G, "autoMesh", {
       label: "\u{1F532} Auto-mesh shells (ETABS-like)"
     }).on("change", (pe) => {
-      nu.val = pe.value, console.log(`[workspace] Auto-mesh shells: ${pe.value ? "ON" : "OFF"}`), da();
+      ou.val = pe.value, console.log(`[workspace] Auto-mesh shells: ${pe.value ? "ON" : "OFF"}`), da();
     });
     const Q = J.addFolder({
       title: "\u{1F310} Sistema (preset)",
@@ -112965,7 +112970,7 @@ Datos en window.__hekatanImportedCim. Para re-exportar el mismo modelo: window._
       }
     }).on("change", (pe) => {
       const ae = pe.value;
-      ae !== "Custom" && ae !== ec() && (s3(() => Xf(ae)), z());
+      ae !== "Custom" && ae !== ec() && (s3(() => Gf(ae)), z());
     });
     const K = J.addFolder({
       title: "\u{1F4D0} Display Units (granular)",
@@ -113092,9 +113097,9 @@ Datos en window.__hekatanImportedCim. Para re-exportar el mismo modelo: window._
         });
         continue;
       }
-      const Me = Lm(ae.label ?? pe), Ee = ae.unitType === "force" ? ` ${W3()}` : ae.unitType === "moment" ? ` ${Z3()}` : ae.unitType === "disp" ? ` ${F4()}` : "";
+      const Me = wm(ae.label ?? pe), Ee = ae.unitType === "force" ? ` ${W3()}` : ae.unitType === "moment" ? ` ${Z3()}` : ae.unitType === "disp" ? ` ${F4()}` : "";
       let xe = Me + Ee;
-      const He = !ae.unitType && ae.options === void 0 ? Eu(ae.label ?? pe, {
+      const He = !ae.unitType && ae.options === void 0 ? Su(ae.label ?? pe, {
         F: oo.val,
         L: dr.val,
         LS: Br.val,
@@ -113114,7 +113119,7 @@ Datos en window.__hekatanImportedCim. Para re-exportar el mismo modelo: window._
       })() : Mn, ke = {
         label: xe
       };
-      ae.options !== void 0 ? ke.options = ae.options : (ae.min !== void 0 && (ke.min = He ? ae.min * He.k : ae.min), ae.max !== void 0 && (ke.max = He ? ae.max * He.k : ae.max), ae.step !== void 0 && (ke.step = He ? Hf(ae.step * He.k) : ae.step));
+      ae.options !== void 0 ? ke.options = ae.options : (ae.min !== void 0 && (ke.min = He ? ae.min * He.k : ae.min), ae.max !== void 0 && (ke.max = He ? ae.max * He.k : ae.max), ae.step !== void 0 && (ke.step = He ? Xf(ae.step * He.k) : ae.step));
       let Ue = null;
       const pt = (qe, be) => {
         var _a4;
@@ -113189,7 +113194,7 @@ Datos en window.__hekatanImportedCim. Para re-exportar el mismo modelo: window._
         expanded: false
       });
       for (const ae of dt) {
-        const Z = qt.params[ae], ee = Lm(Z.label ?? ae), Me = Z.step ?? 1, Ee = Math.abs(Z.max - Z.min), xe = Z.min - Ee * 5, He = Z.max + Ee * 5;
+        const Z = qt.params[ae], ee = wm(Z.label ?? ae), Me = Z.step ?? 1, Ee = Math.abs(Z.max - Z.min), xe = Z.min - Ee * 5, He = Z.max + Ee * 5;
         pe.addBinding(le[ae], "min", {
           label: `${ee} min`,
           min: xe,
@@ -113289,7 +113294,7 @@ Datos en window.__hekatanImportedCim. Para re-exportar el mismo modelo: window._
           }), (_a4 = Ae == null ? void 0 : Ae.frequencies) == null ? void 0 : _a4.length) {
             Gn.setResults(Ae), Gn.setMode(0), Gn.play(), xl.on = true;
             try {
-              (_b4 = ih == null ? void 0 : ih.refresh) == null ? void 0 : _b4.call(ih);
+              (_b4 = rh == null ? void 0 : rh.refresh) == null ? void 0 : _b4.call(rh);
             } catch {
             }
             try {
@@ -113373,12 +113378,12 @@ Datos en window.__hekatanImportedCim. Para re-exportar el mismo modelo: window._
         }
       };
       const He = {
-        show: ru
+        show: lu
       };
       ae.addBinding(He, "show", {
         label: "\u{1F4C8} Mostrar espectro"
       }).on("change", (Ae) => {
-        ru = !!Ae.value;
+        lu = !!Ae.value;
         try {
           n3();
         } catch {
@@ -113530,7 +113535,7 @@ Datos en window.__hekatanImportedCim. Para re-exportar el mismo modelo: window._
           alCambiar: () => {
             var _a4;
             try {
-              (_a4 = rh == null ? void 0 : rh.rebuildCases) == null ? void 0 : _a4.call(rh);
+              (_a4 = lh == null ? void 0 : lh.rebuildCases) == null ? void 0 : _a4.call(lh);
             } catch {
             }
             try {
@@ -113577,7 +113582,7 @@ Datos en window.__hekatanImportedCim. Para re-exportar el mismo modelo: window._
         elementInputs: PA,
         deformOutputs: si,
         analyzeOutputs: m0,
-        caseId: Hu
+        caseId: Xu
       },
       objects3D: kA,
       settingsObj: Z9,
@@ -114842,7 +114847,7 @@ Datos en window.__hekatanImportedCim. Para re-exportar el mismo modelo: window._
 ` : "") + ke + `
 `, ((_A2 = He.__hekatanExample) == null ? void 0 : _A2.call(He)) === "cli-modeler" ? (_B = He.__hekatanRebuild) == null ? void 0 : _B.call(He) : (_C2 = He.__hekatanLoadExampleById) == null ? void 0 : _C2.call(He, "cli-modeler"), /^solve\b/i.test(ke) && setTimeout(() => {
             try {
-              cu();
+              du();
             } catch {
             }
           }, 400), T("\u2713 " + ke, true);
@@ -115448,7 +115453,7 @@ Datos en window.__hekatanImportedCim. Para re-exportar el mismo modelo: window._
           const c = JSON.parse(w9(l)), d = n.params ?? {}, u = Object.entries(c).filter(([p, m]) => p in d && (d[p].texto !== void 0 ? typeof m == "string" : Number.isFinite(Number(m))));
           u.length && setTimeout(() => {
             const p = c._si === 1;
-            for (const [m, f] of u) Mn[m] = d[m].texto !== void 0 ? String(f) : p ? Number(f) / lu(d[m]) : Number(f);
+            for (const [m, f] of u) Mn[m] = d[m].texto !== void 0 ? String(f) : p ? Number(f) / cu(d[m]) : Number(f);
             Xl(), da(), console.log(`\u2705 Enlace compartido: ${u.length} par\xE1metros aplicados (${u.map(([m, f]) => `${m}=${f}`).join(", ")})`);
           }, 300);
         } catch (c) {
@@ -115477,16 +115482,16 @@ Datos en window.__hekatanImportedCim. Para re-exportar el mismo modelo: window._
       }, 300);
     }
   }
-  function mu() {
+  function uu() {
     try {
       o7(), b7(), YD(), GD(), qD(), o9(), E9(), _4(), f3();
     } catch (e) {
       console.warn("[agente] no se pudo montar el lanzador:", e);
     }
   }
-  document.readyState === "loading" ? document.addEventListener("DOMContentLoaded", mu) : mu();
-  setTimeout(mu, 1200);
-  setTimeout(mu, 4e3);
+  document.readyState === "loading" ? document.addEventListener("DOMContentLoaded", uu) : uu();
+  setTimeout(uu, 1200);
+  setTimeout(uu, 4e3);
   const ho = Math.fround;
   class K9 {
     constructor(t, n) {
@@ -115538,7 +115543,7 @@ Datos en window.__hekatanImportedCim. Para re-exportar el mismo modelo: window._
       0
     ];
   }
-  function uu(e, t, n, o, a, s, i, r) {
+  function pu(e, t, n, o, a, s, i, r) {
     const l = (n - e) * (r - s) - (i - a) * (o - t);
     return Math.abs(l) < 1e-20 ? null : [
       ((a - e) * (r - s) - (i - a) * (s - t)) / l,
@@ -115594,7 +115599,7 @@ Datos en window.__hekatanImportedCim. Para re-exportar el mismo modelo: window._
     for (const m of a) {
       const f = m.P, h = f.length;
       for (let E = 0; E < h; E++) {
-        const A = f[E], M = f[(E + 1) % h], g = uu(e, t, n, o, A[0], A[1], M[0], M[1]);
+        const A = f[E], M = f[(E + 1) % h], g = pu(e, t, n, o, A[0], A[1], M[0], M[1]);
         g && g[0] >= 0 && g[0] <= 1 && g[1] >= 0 && g[1] <= 1 && l.push({
           on: true,
           e: m.e,
@@ -115683,7 +115688,7 @@ Datos en window.__hekatanImportedCim. Para re-exportar el mismo modelo: window._
     let d = 0, u = 0, p = 0, m = 0, f = 0, h = 0;
     if (e.sloc === 3 && e.sedge > 0) d = s, u = i, p = e.sedge;
     else for (let g = 0; g < o; g++) {
-      const S = t[g], I = t[(g + 1) % o], x = uu(s, i, r, l, S[0], S[1], I[0], I[1]);
+      const S = t[g], I = t[(g + 1) % o], x = pu(s, i, r, l, S[0], S[1], I[0], I[1]);
       if (x && x[0] < 1e-6 && x[1] > -1e-6 && x[1] < 1.000001) {
         d = s + x[0] * (r - s), u = i + x[0] * (l - i), p = g + 1;
         break;
@@ -115691,7 +115696,7 @@ Datos en window.__hekatanImportedCim. Para re-exportar el mismo modelo: window._
     }
     if (e.eloc === 3 && e.eedge > 0) m = r, f = l, h = e.eedge;
     else for (let g = 0; g < o; g++) {
-      const S = t[g], I = t[(g + 1) % o], x = uu(s, i, r, l, S[0], S[1], I[0], I[1]);
+      const S = t[g], I = t[(g + 1) % o], x = pu(s, i, r, l, S[0], S[1], I[0], I[1]);
       if (x && x[0] > 1e-6 && x[1] > -1e-6 && x[1] < 1.000001) {
         m = s + x[0] * (r - s), f = i + x[0] * (l - i), h = g + 1;
         break;
@@ -116125,7 +116130,7 @@ Datos en window.__hekatanImportedCim. Para re-exportar el mismo modelo: window._
       if (!d.design) continue;
       const u = d.xy.length;
       for (let p = 0; p < u; p++) {
-        const m = d.xy[p], f = d.xy[(p + 1) % u], h = uu(o, a, s, i, m[0], m[1], f[0], f[1]);
+        const m = d.xy[p], f = d.xy[(p + 1) % u], h = pu(o, a, s, i, m[0], m[1], f[0], f[1]);
         h && h[0] > 0 && h[0] < 1 && h[1] >= 0 && h[1] <= 1 && l.push(h[0] * r);
       }
     }
@@ -116199,7 +116204,7 @@ Datos en window.__hekatanImportedCim. Para re-exportar el mismo modelo: window._
       }
     }), i;
   }
-  const wf = [
+  const Of = [
     8,
     10,
     12,
@@ -116212,7 +116217,7 @@ Datos en window.__hekatanImportedCim. Para re-exportar el mismo modelo: window._
     28,
     32
   ], c3 = (e) => Math.PI * (e / 1e3) ** 2 / 4;
-  function Of(e, t, n, o, a = 0.025) {
+  function Rf(e, t, n, o, a = 0.025) {
     const s = o && o.s > 0 ? c3(o.dmm) / o.s * t : 0, i = Math.max(e - s, 0), r = c3(n), l = i > 0 ? Math.ceil(i / r - 1e-9) : 0;
     let c = l > 0 ? Math.floor(t / l / a + 1e-9) * a : 0;
     l > 0 && c <= 0 && (c = a);
@@ -116404,13 +116409,13 @@ Datos en window.__hekatanImportedCim. Para re-exportar el mismo modelo: window._
     <label>fy <input id="hkf-fy" type="number" value="4200" style="width:56px"></label> kgf/cm\xB2<br>
     <label>recubr. sup <input id="hkf-rt" type="number" value="1.5" step="0.5" style="width:40px"></label>
     <label>inf <input id="hkf-rb" type="number" value="1.5" step="0.5" style="width:40px"></label> cm
-    <label>\xD8 c\xE1lculo d <select id="hkf-dbd">${n(wf, 18)}</select></label>
+    <label>\xD8 c\xE1lculo d <select id="hkf-dbd">${n(Of, 18)}</select></label>
     <label>capa interior <select id="hkf-inner"><option>B</option><option>A</option></select></label>
   </fieldset>
   <fieldset style="border:1px solid #445;padding:4px"><legend>Armado</legend>
-    <label>Varilla <select id="hkf-db">${n(wf, 12)}</select></label>
+    <label>Varilla <select id="hkf-db">${n(Of, 12)}</select></label>
     <label><input id="hkf-tip" type="checkbox"> t\xEDpico (malla base)</label>
-    <select id="hkf-tipd">${n(wf, 12)}</select> @ <input id="hkf-tips" type="number" value="20" style="width:40px"> cm
+    <select id="hkf-tipd">${n(Of, 12)}</select> @ <input id="hkf-tips" type="number" value="20" style="width:40px"> cm
     <div>Ver en 3D: <select id="hkf-cara"><option value="top">superior</option><option value="bot">inferior</option></select>
     <select id="hkf-verCapa"><option>A</option><option>B</option><option value="AB">A y B</option></select></div>
     <div style="color:#999;font-size:11px">n = \u2308As adicional / Ab\u2309 (regla de SAFE). La separaci\xF3n \xAB@ s\xBB = ancho/n redondeada hacia abajo a 2.5 cm es convenci\xF3n de Hekatan (SAFE solo da n).</div>
@@ -116478,7 +116483,7 @@ Datos en window.__hekatanImportedCim. Para re-exportar el mismo modelo: window._
         for (const F of y.spans) {
           const $ = y.zonas.filter((k) => k.span === F.name), Y = $.reduce((k, H) => (A === "top" ? H.AsTop : H.AsBot) > (A === "top" ? k.AsTop : k.AsBot) ? H : k, $[0]);
           if (!Y) continue;
-          const D = A === "top" ? Y.AsTop : Y.AsBot, X = (A === "top" ? Y.widthTop : Y.widthBot) || d(y, F, Y.location), R = Of(D, X, w, P).texto;
+          const D = A === "top" ? Y.AsTop : Y.AsBot, X = (A === "top" ? Y.widthTop : Y.widthBot) || d(y, F, Y.location), R = Rf(D, X, w, P).texto;
           i.add(u(R, O((F.start + F.end) / 2, 0)));
         }
       }
@@ -116596,7 +116601,7 @@ Datos en window.__hekatanImportedCim. Para re-exportar el mismo modelo: window._
         s: +o("hkf-tips").value / 100
       } : null, M = [];
       for (const g of s) for (const S of g.zonas) {
-        const I = g.spans.find((_) => _.name === S.span), x = S.widthTop || d(g, I, S.location), b = S.widthBot || x, N = Of(S.AsTop, x, E, A), T = Of(S.AsBot, b, E, A);
+        const I = g.spans.find((_) => _.name === S.span), x = S.widthTop || d(g, I, S.location), b = S.widthBot || x, N = Rf(S.AsTop, x, E, A), T = Rf(S.AsBot, b, E, A);
         M.push([
           g.strip.name,
           g.strip.layer,
@@ -116675,7 +116680,7 @@ export {
   __tla,
   RI as a,
   jC as m,
-  Au as r,
+  Eu as r,
   fB as v,
   VC as z
 };
