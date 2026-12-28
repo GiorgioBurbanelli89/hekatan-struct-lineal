@@ -121,7 +121,7 @@ export const muroManabi: ExampleDef = {
   defaultShellResult: "displacementX",
   defaultSolidResult: "vonMises",
   params: {
-    modelo: { default: D.modelo, label: "Modelo", folder: "Modelo", options: { "Membrana (sección)": 0, "Cáscara 3D": 1, "Sólido H8": 2 } },
+    modelo: { default: D.modelo, label: "Modelo", folder: "Modelo", rapido: "cargas", options: { "Membrana (sección)": 0, "Cáscara 3D": 1, "Sólido H8": 2 } },
     caso:   { default: D.caso, label: "Caso", folder: "Modelo", options: { "Estático": 0, "Sísmico (Mononobe-Okabe)": 1 } },
     ms:     P("Modelo", "tamaño de elemento (m)", D.ms, 0.05, 0.4, 0.05),
     L:      P("Modelo", "longitud de muro L (m)", D.L, 0.2, 5, 0.2),

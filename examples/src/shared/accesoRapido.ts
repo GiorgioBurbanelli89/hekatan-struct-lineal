@@ -16,7 +16,7 @@ import { convertirEtiqueta, pasoRedondo } from "../workspace/unidadEtiqueta";
 import { forceUnit, lengthStructureUnit, lengthSectionUnit, stressUnit, subgradeUnit, stripUnitSuffix, forceUnitSuffix, momentUnitSuffix } from "../workspace/units";
 
 type Grupo = "cargas" | "dim" | "res";
-type Def = { default: number; min?: number; max?: number; step?: number; label?: string; options?: Record<string, number>; boolean?: boolean; folder?: string; unitType?: string };
+type Def = { default: number; min?: number; max?: number; step?: number; label?: string; options?: Record<string, number>; boolean?: boolean; folder?: string; unitType?: string; rapido?: Grupo };
 
 /** La misma conversión que el panel principal (unidadEtiqueta.ts): etiqueta y factor k (se enseña valor × k). */
 function enSistema(d: Def, etq: string): { etq: string; k: number } {
@@ -77,7 +77,13 @@ function botonReal(t: string): HTMLButtonElement | null {
 /** Escribe en la fila real y dispara su change (Tweakpane lee el input en «change»). */
 function escribirFila(f: HTMLElement, v: string | number | boolean): boolean {
   const sel = f.querySelector<HTMLSelectElement>("select");
-  if (sel) { sel.value = String(v); sel.dispatchEvent(new Event("change", { bubbles: true })); return true; }
+  if (sel) {
+    // Tweakpane pone en cada <option> el TEXTO (no el número): se busca por valor y, si no, por texto. Sin opción que
+    // case NO se dispara el change (Tweakpane revienta con la lista sin selección) y se devuelve false.
+    const i = [...sel.options].findIndex((o) => o.value === String(v) || txt(o) === String(v));
+    if (i < 0) return false;
+    sel.selectedIndex = i; sel.dispatchEvent(new Event("change", { bubbles: true })); return true;
+  }
   const ck = f.querySelector<HTMLInputElement>("input[type=checkbox]");
   if (ck) { if (ck.checked !== !!v) ck.click(); return true; }
   const inp = f.querySelector<HTMLInputElement>("input.tp-txtv_i, input");
@@ -155,8 +161,10 @@ export function montarAccesoRapido(): void {
   const prio = (k: string) => { const l = defs()[k]?.label ?? k; const i = PRIO.findIndex((re) => re.test(l)); return i < 0 ? 99 : i; };
   const elegidos = (g: Grupo, todos: string[]) => {
     const s = lsGet(`sel_${ejemplo}_${g}`, "");
-    if (s) return s.split(",").filter((k) => k in defs());
-    return [...todos].sort((a, b) => prio(a) - prio(b)).slice(0, 8);
+    // «rapido» en el ParamDef: ese mando va SIEMPRE el primero de su grupo (p. ej. Membrana / Cáscara / Sólido)
+    const D = defs(), fijos = Object.keys(D).filter((k) => D[k].rapido === g);
+    const resto = s ? s.split(",").filter((k) => k in D) : [...todos].sort((a, b) => prio(a) - prio(b)).slice(0, 8);
+    return [...fijos, ...resto.filter((k) => !fijos.includes(k))];
   };
 
   /** Un mando de PARÁMETRO del ejemplo. */
@@ -168,8 +176,15 @@ export function montarAccesoRapido(): void {
     const v0 = params()[k];
     const v = typeof v0 === "number" ? redondo(v0 * fk) : v0;
     const aplicar = (val: number) => {
+      if (d.options) {
+        // lista: el texto de la opción, y la fila que TENGA esa opción (hay otras filas con la misma etiqueta: «Modelo» de la IA)
+        const t = Object.entries(d.options).find(([, n]) => n === val)?.[0] ?? String(val);
+        const filas = [...document.querySelectorAll<HTMLElement>("#hk-pane-host .tp-lblv")].filter((f) => txt(f.querySelector(".tp-lblv_l")) === etq);
+        if (!filas.some((f) => escribirFila(f, t))) w.__hekatanSetParam?.(k, val);
+        return;
+      }
       const fr = filaReal(etq, "params");
-      if (!(fr && escribirFila(fr, d.options ? val : d.boolean ? !!val : val))) w.__hekatanSetParam?.(k, val / fk);
+      if (!(fr && escribirFila(fr, d.boolean ? !!val : val))) w.__hekatanSetParam?.(k, val / fk);
     };
     if (d.options) {
       const s = document.createElement("select");
@@ -256,7 +271,7 @@ export function montarAccesoRapido(): void {
   function pintar() {
     const D = defs(), claves = Object.keys(D);
     const por: Record<Grupo, string[]> = { cargas: [], dim: [], res: [] };
-    for (const k of claves) { const g = grupoDe(k, D[k]); if (g) por[g].push(k); }
+    for (const k of claves) { const g = D[k].rapido ?? grupoDe(k, D[k]); if (g) por[g].push(k); }
     el.innerHTML = "";
     const cab = document.createElement("div"); cab.className = "ar-cab";
     cab.innerHTML = `<span>⚡ Acceso rápido</span><span class="ar-esp"></span>`;

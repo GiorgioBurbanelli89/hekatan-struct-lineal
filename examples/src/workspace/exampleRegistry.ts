@@ -28,6 +28,7 @@ export interface ParamDef {
   /** Folder del Tweakpane donde va (e.g. "Geometría", "Luces", "Cargas").
    *  Si no se define, va en el folder raíz "Parámetros". */
   folder?: string;
+  rapido?: "cargas" | "dim" | "res";   // va el PRIMERO de ese grupo del panel «Acceso rápido»
   /** Si true, el param NO va en el panel de parámetros; se rinde dentro del folder
    *  "⚡ Modal + Animación" en Settings (p.ej. N° de modos, Método modal). */
   inModal?: boolean;
