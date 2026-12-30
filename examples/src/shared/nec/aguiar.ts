@@ -9,7 +9,7 @@
  *   4. las columnas forman la flexibilidad F (3n × 3n) y K_E = F⁻¹.
  * Comprobación: los periodos de K_E·φ = ω²·M·φ, M = diag(m, m, J), con los del modal completo (dual del artículo:
  * 0.4823 / 0.4317 s contra 0.4826 / 0.4318 s; validation/articulo-revista/torsion_aguiar.{mjs,py}).
- * Lectura de la torsión, por piso: e_x = −K_xθ/K_xx, e_y = K_yθ/K_yy (distancia CM → CR) y ρ = |K_yθ|/√(K_yy·K_θθ),
+ * Lectura de la torsión, por piso: e_x = K_yθ/K_yy, e_y = −K_xθ/K_xx (vector CM → CR) y ρ = |K_yθ|/√(K_yy·K_θθ),
  * 0 = sin acoplamiento lateral-torsión, cerca de 1 = torsión fuerte.
  */
 import { deform } from "hekatan-fem";
@@ -66,7 +66,7 @@ export function matrizDePiso(nodes: number[][], elements: number[][], nodeInputs
   const pisosA = pisos.map((p, k) => {
     const B = (a: number, b: number) => KE[3 * k + a][3 * k + b];
     return { k: p.k, Kxx: B(0, 0), Kyy: B(1, 1), Ktt: B(2, 2), Kxt: B(0, 2), Kyt: B(1, 2), Kxy: B(0, 1),
-      ex: -B(0, 2) / B(0, 0), ey: B(1, 2) / B(1, 1),
+      ex: B(1, 2) / B(1, 1), ey: -B(0, 2) / B(0, 0),
       rhoX: Math.abs(B(0, 2)) / Math.sqrt(B(0, 0) * B(2, 2)), rhoY: Math.abs(B(1, 2)) / Math.sqrt(B(1, 1) * B(2, 2)) };
   });
   const cr = pisos.map((p, k) => {
@@ -74,6 +74,17 @@ export function matrizDePiso(nodes: number[][], elements: number[][], nodeInputs
     return [p.cm[0] - tFy / tMz, p.cm[1] + tFx / tMz] as [number, number];
   });
   return { KE, T, part, pisos: pisosA, F, cr };
+}
+
+/** avisos de torsión (ρ > 0.3): hacia dónde está el CR y qué muros la bajan */
+export function lecturaTorsion(pisos: PisoAguiar[]): string[] {
+  const L: string[] = [];
+  if (!pisos.length) return L;
+  const peor = (r: "rhoX" | "rhoY") => pisos.reduce((a, b) => (b[r] > a[r] ? b : a));
+  const y = peor("rhoY"), x = peor("rhoX"), s = (v: number) => (v < 0 ? "−" : "+");
+  if (y.rhoY > 0.3) L.push(`P${y.k}: el CR está a ${Math.abs(y.ex).toFixed(2)} m del CM hacia ${s(y.ex)}X: la rigidez en Y se concentra en ese lado. Baja con muros que se extiendan en Y hacia ${s(-y.ex)}X.`);
+  if (x.rhoX > 0.3) L.push(`P${x.k}: el CR está a ${Math.abs(x.ey).toFixed(2)} m del CM hacia ${s(x.ey)}Y: la rigidez en X se concentra en ese lado. Baja con muros que se extiendan en X hacia ${s(-x.ey)}Y.`);
+  return L;
 }
 
 function inversa(M: number[][]): number[][] {

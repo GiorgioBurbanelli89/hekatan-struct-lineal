@@ -13,7 +13,7 @@ import { pisosDeModelo, opcionesMasa } from "./pisos";
 import { centrosDeRigidez } from "./derivas";
 import { calcularJueces, type Jueces } from "./jueces";
 import { calcularNEC, agrietar, enMasa, type ResultadoNEC } from "./calculo";
-import { matrizDePiso, type ResultadoAguiar } from "./aguiar";
+import { matrizDePiso, lecturaTorsion, type ResultadoAguiar } from "./aguiar";
 import { NOMBRES, type ClaveIrr } from "./irregularidades";
 import { jointMass } from "hekatan-fem";
 import { PORTOVIEJO_D, type Norma, espectro } from "./estatico";
@@ -387,8 +387,8 @@ ${graficaDerivas(r)}
 <div style="line-height:1.5;margin-bottom:6px">
  3 GDL por piso en el CM: <b>u_x, u_y, θz</b>. Con pórticos planos K_E = Σ Aᵀ·K_L·A (A = [cos α  sen α  r]); con losas y muros de
  cáscara, por <b>condensación</b>: Fx = 1, Fy = 1, Mz = 1 en el CM de cada piso → flexibilidad F → <b>K_E = F⁻¹</b>.<br>
- <b>Torsión</b>: K_xθ, K_yθ (rojo) acoplan traslación y giro · e_x = −K_xθ/K_xx, e_y = K_yθ/K_yy (CM → CR, m) ·
- ρ = |K_yθ|/√(K_yy·K_θθ): 0 sin acoplamiento, cerca de 1 torsión fuerte.
+ <b>Torsión</b>: K_xθ, K_yθ (rojo) acoplan traslación y giro · e_x = K_yθ/K_yy, e_y = −K_xθ/K_xx (CM → CR, m) ·
+ ρ_x = |K_xθ|/√(K_xx·K_θθ), ρ_y = |K_yθ|/√(K_yy·K_θθ): 0 sin acoplamiento, cerca de 1 torsión fuerte.${lecturaTorsion(a.pisos).map((s) => `<br><b style="color:#fbbf24">⚠ ${s}</b>`).join("")}
 </div>
 <table style="border-collapse:collapse;font-variant-numeric:tabular-nums;white-space:nowrap;margin-bottom:8px">
 <tr>${["Piso", "K_xx", "K_yy", "K_θθ", "K_xθ", "K_yθ", "e_x m", "e_y m", "ρ_x", "ρ_y"].map(th).join("")}</tr>${pp}</table>
@@ -521,7 +521,7 @@ function panelJueces() {
     let t1 = `<table style="border-collapse:collapse;font-variant-numeric:tabular-nums;white-space:nowrap"><tr>${["", "K_xx", "K_yy", "K_θθ", "K_xθ", "K_yθ", "ρ_x", "ρ_y"].map(th).join("")}</tr>`;
     for (const q of [...A.pisos].reverse()) t1 += `<tr>${td("P" + q.k)}${td(k(q.Kxx))}${td(k(q.Kyy))}${td(k(q.Ktt))}${td(k(q.Kxt), "color:" + rojo)}${td(k(q.Kyt), "color:" + rojo)}` +
       `${td(q.rhoX.toFixed(3), "font-weight:700;color:" + sem(q.rhoX, 0.1, 0.3))}${td(q.rhoY.toFixed(3), "font-weight:700;color:" + sem(q.rhoY, 0.1, 0.3))}</tr>`;
-    t1 += `</table><div style="margin-top:4px">ρ = |K_yθ|/√(K_yy·K_θθ): <b style="color:${sem(rhoMax, 0.1, 0.3)}">máx ${rhoMax.toFixed(3)}</b> · antes: ${_histRho.slice(1, 5).map((v) => v.toFixed(2)).join(" → ") || "—"}</div>`;
+    t1 += `</table><div style="margin-top:4px">ρ = |K_iθ|/√(K_ii·K_θθ), i = x, y: <b style="color:${sem(rhoMax, 0.1, 0.3)}">máx ${rhoMax.toFixed(3)}</b> · antes: ${_histRho.slice(1, 5).map((v) => v.toFixed(2)).join(" → ") || "—"}</div>` + lecturaTorsion(A.pisos).map((s) => `<div style="margin-top:4px;color:${ambar}">⚠ ${s}</div>`).join("");
     // 2. planta CM / CR (el CR del bloque diagonal de la misma flexibilidad de Aguiar)
     const r = { pisos: j.pisos, cr: A.cr } as any;
     const xs = nodes.map((q) => q[0]), ys = nodes.map((q) => q[1]), Lx = Math.max(...xs) - Math.min(...xs), Ly = Math.max(...ys) - Math.min(...ys);

@@ -42,15 +42,15 @@ export async function correr() {
     const r = m.calcularNEC(d.nodes, d.elements, ni, eiM, { sitio, irregular: false, nModos: 12, ecc: 0.05 });
     const masas = m.jointMass(d.nodes, d.elements, eiM, { incluyeElementos: 1 });
     const ag = m.matrizDePiso(d.nodes, d.elements, ni, ei, r.pisos, masas);
-    // juez SAP2000 (validation/articulo-revista/sap_aguiar.py): K_E entera; con cáscaras solo e_y y ρ_y (la membrana difiere)
+    // juez SAP2000 (validation/articulo-revista/sap_aguiar.py): K_E entera; con cáscaras solo e_x y ρ_y (la membrana difiere). OJO: e_x = K_yθ/K_yy; los JSON de SAP la guardan con la clave vieja «ey»
     const KS = sap[nom].KE_sap, mx = Math.max(...KS.flat().map(Math.abs));
     const dS = Math.max(...KS.flatMap((f, i) => f.map((v, j) => Math.abs(v - ag.KE[i][j])))) / mx * 100;
     if (nom === "porticoAsim") filas.push({ que: "pórtico asimétrico: K_E app vs SAP2000 (% del máx)", medido: dS, limite: 0.001, ok: dS <= 0.001,
-      detalle: `e_y ${ag.pisos[0].ey.toFixed(3)} / ${sap[nom].pisos[0].sap.ey.toFixed(3)} m · ρy ${ag.pisos[0].rhoY.toFixed(3)} / ${sap[nom].pisos[0].sap.rho_y.toFixed(3)}` });
+      detalle: `e_x ${ag.pisos[0].ex.toFixed(3)} / ${sap[nom].pisos[0].sap.ey.toFixed(3)} m · ρy ${ag.pisos[0].rhoY.toFixed(3)} / ${sap[nom].pisos[0].sap.rho_y.toFixed(3)}` });
     else {
-      const de = Math.max(...ag.pisos.map((q, k) => Math.abs(q.ey - sap[nom].pisos[k].sap.ey)));
+      const de = Math.max(...ag.pisos.map((q, k) => Math.abs(q.ex - sap[nom].pisos[k].sap.ey)));
       const dr = Math.max(...ag.pisos.map((q, k) => Math.abs(q.rhoY - sap[nom].pisos[k].sap.rho_y)));
-      filas.push({ que: `${nom}: e_y vs SAP2000 (m)`, medido: de, limite: 0.05, ok: de <= 0.05, detalle: `K_E entera ${dS.toFixed(2)} % (membrana del muro)` });
+      filas.push({ que: `${nom}: e_x vs SAP2000 (m)`, medido: de, limite: 0.05, ok: de <= 0.05, detalle: `K_E entera ${dS.toFixed(2)} % (membrana del muro)` });
       filas.push({ que: `${nom}: ρy vs SAP2000`, medido: dr, limite: 0.01, ok: dr <= 0.01, detalle: ag.pisos.map((q) => q.rhoY.toFixed(3)).join(" ") });
     }
     if (nom === "porticoAsim") continue;
@@ -63,7 +63,9 @@ export async function correr() {
       dif = Math.max(dif, Math.abs(q.Ktt - KEr[k].Ktt) / Math.abs(KEr[k].Ktt));
     });
     filas.push({ que: `${nom}: K_E app vs validación (% del máx)`, medido: dif * 100, limite: 1e-6, ok: dif * 100 <= 1e-6,
-      detalle: `ρy ${ag.pisos.map((q) => q.rhoY.toFixed(3)).join(" ")} · e_y ${ag.pisos[0].ey.toFixed(3)} m` });
+      detalle: `ρy ${ag.pisos.map((q) => q.rhoY.toFixed(3)).join(" ")} · e_x ${ag.pisos[0].ex.toFixed(3)} m` });
+    if (nom === "articulo") filas.push({ que: "articulo: P1 con e_x < 0 y |e_x| > |e_y| (muros en −X)", medido: ag.pisos[0].ex, limite: 0,
+      ok: ag.pisos[0].ex < 0 && Math.abs(ag.pisos[0].ex) > Math.abs(ag.pisos[0].ey), detalle: `e_x ${ag.pisos[0].ex.toFixed(3)} · e_y ${ag.pisos[0].ey.toFixed(3)} m` });
     const dT = Math.max(...[0, 1, 2].map((k) => Math.abs(ag.T[k] - ref[nom].T_aguiar[k]) / ref[nom].T_aguiar[k])) * 100;
     filas.push({ que: `${nom}: T reducido app vs validación (%)`, medido: dT, limite: 1e-6, ok: dT <= 1e-6, detalle: ag.T.slice(0, 3).map((t) => t.toFixed(4)).join(" ") });
     const dM = Math.max(...[0, 1, 2].map((k) => Math.abs(ag.T[k] - r.modos[k].T) / r.modos[k].T)) * 100;
